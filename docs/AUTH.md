@@ -25,8 +25,10 @@ publishable key. The service-role key is server-only and must never use a
 3. In Authentication → URL Configuration, set the Site URL for the deployment.
 4. Add `http://localhost:3000/auth/callback` for local development and
    `https://YOUR_DOMAIN/auth/callback` for production to Redirect URLs.
-5. Add approved users manually with lowercase emails. There is intentionally no
-   public allowlist-management endpoint or admin UI.
+5. Developers with Second Look catalog-management permission can add, deactivate,
+   and reactivate approved users at `/developer/members`. The protected API uses
+   the server-only service role; `allowed_users` remains unavailable to normal
+   browser clients. The SQL below remains available as an administrative fallback.
 
 ```sql
 insert into public.allowed_users (email, first_name, last_name)

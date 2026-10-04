@@ -12,6 +12,16 @@ async function main() {
     assert.match(source, /requireAuthorizedUser/);
   }
 
+  const developerMembersRoute = await readFile("app/api/developer/members/route.ts", "utf8");
+  assert.match(developerMembersRoute, /requireAuthorizedUser/);
+  assert.match(developerMembersRoute, /canManageSecondLookCatalog/);
+  assert.match(developerMembersRoute, /createAdminClient/);
+  assert.doesNotMatch(developerMembersRoute, /report_text|clinical_history|accession_number/i);
+
+  const developerLayout = await readFile("app/developer/layout.tsx", "utf8");
+  assert.match(developerLayout, /requireAuthorizedUser/);
+  assert.match(developerLayout, /canManageSecondLookCatalog/);
+
   const profileIndex = await readFile("app/profile/page.tsx", "utf8");
   assert.match(profileIndex, /redirect\("\/profile\/library"\)/);
   const profileLayout = await readFile("app/profile/layout.tsx", "utf8");
