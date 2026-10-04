@@ -9,6 +9,7 @@ type Field = {
   multiline?: boolean;
   required?: boolean;
   maxLength?: number;
+  type?: "text" | "url";
 };
 export function DatabaseEditForm({
   label,
@@ -71,6 +72,7 @@ export function DatabaseEditForm({
             />
           ) : (
             <input
+              type={f.type ?? "text"}
               name={f.name}
               defaultValue={f.value}
               required={f.required ?? true}

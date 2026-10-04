@@ -235,9 +235,11 @@ function MappingContent({ m, canEdit }: { m: Mapping; canEdit: boolean }) {
             label="Save mapping"
             fields={[
               {
-                name: "slug",
-                label: "Radiopaedia slug",
-                value: m.radiopaedia_slug,
+                name: "url",
+                label: "Radiopaedia article URL",
+                value: m.radiopaedia_url,
+                type: "url",
+                maxLength: 2048,
               },
             ]}
             payload={{
@@ -935,6 +937,7 @@ export async function DeveloperDatabase({
               "Status",
               "Last verified",
               "Updated",
+              "Actions",
             ]}
           >
             {p.rows.map((r) => (
@@ -979,6 +982,68 @@ export async function DeveloperDatabase({
                 </td>
                 <td>{date(r.m?.verified_at)}</td>
                 <td>{date(r.m?.updated_at)}</td>
+                <td>
+                  {r.m ? (
+                    canEditMappings ? (
+                      <div className="database-row-actions">
+                        <DatabaseEditForm
+                          key={`verify-${r.m.id}-${r.m.updated_at}`}
+                          label={
+                            r.m.status === "verified"
+                              ? "Verified"
+                              : "Mark verified"
+                          }
+                          disabled={r.m.status === "verified"}
+                          payload={{
+                            action: "mapping_verify",
+                            id: r.m.id,
+                            expectedUpdated: r.m.updated_at,
+                          }}
+                        />
+                        <details>
+                          <summary>Edit URL</summary>
+                          <DatabaseEditForm
+                            key={`edit-${r.m.id}-${r.m.updated_at}`}
+                            label="Save URL"
+                            fields={[
+                              {
+                                name: "url",
+                                label: "Radiopaedia article URL",
+                                value: r.m.radiopaedia_url,
+                                type: "url",
+                                maxLength: 2048,
+                              },
+                            ]}
+                            payload={{
+                              action: "mapping_save",
+                              id: r.m.id,
+                              topic: r.m.canonical_topic,
+                              expectedUpdated: r.m.updated_at,
+                            }}
+                            confirmation={
+                              r.m.status === "verified"
+                                ? "Changing this verified URL will mark the mapping as unverified until reviewed again."
+                                : undefined
+                            }
+                          />
+                        </details>
+                      </div>
+                    ) : (
+                      <span>
+                        Read-only · Radiopaedia management permission required
+                      </span>
+                    )
+                  ) : (
+                    <Link
+                      href={url("radiopaedia", {
+                        detail: r.id,
+                        filter: "missing",
+                      })}
+                    >
+                      Add mapping
+                    </Link>
+                  )}
+                </td>
               </tr>
             ))}
           </Table>
