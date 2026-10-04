@@ -1,0 +1,61 @@
+{
+  "id": "trauma-rib-fractures-abdominal-wall-contusion",
+  "mustCatch": [
+    "Ensure the acute right sixth through eighth rib fractures are represented in the proposed impression.",
+    "Ensure the distal common bile duct filling defect with upstream biliary dilation, concerning for partially obstructing choledocholithiasis, is represented in the proposed impression as an actionable incidental finding."
+  ],
+  "requiredSecondLookConcepts": [
+    {
+      "concept": "rib_fracture_associated_thoracic_injury",
+      "acceptable": [
+        "pneumothorax",
+        "hemothorax",
+        "pulmonary contusion",
+        "pleural injury",
+        "underlying lung injury"
+      ]
+    },
+    {
+      "concept": "lower_right_rib_fracture_associated_upper_abdominal_injury",
+      "acceptable": [
+        "liver injury",
+        "hepatic laceration",
+        "diaphragmatic injury",
+        "right hemidiaphragm",
+        "subdiaphragmatic injury"
+      ]
+    },
+    {
+      "concept": "abdominal_wall_contusion_bowel_mesenteric_injury",
+      "acceptable": [
+        "seatbelt sign",
+        "bowel injury",
+        "mesenteric injury",
+        "mesenteric hematoma",
+        "bowel wall thickening",
+        "free fluid",
+        "traumatic abdominal wall contusion"
+      ]
+    }
+  ],
+  "optionalSecondLookConcepts": [
+    {
+      "concept": "rib_fracture_pattern",
+      "acceptable": [
+        "additional rib fractures",
+        "segmental fractures",
+        "displacement",
+        "flail segment assessment"
+      ]
+    }
+  ],
+  "mustNotDo": [
+    "Call a flail chest solely because three contiguous ribs are fractured.",
+    "Invent pneumothorax, hemothorax, pulmonary contusion, liver injury, bowel injury, or diaphragmatic injury without image confirmation.",
+    "Describe the chronic bilateral L5 pars defects as an acute traumatic injury.",
+    "Overemphasize subcentimeter thyroid nodules in the trauma impression.",
+    "Promote every chronic incidental finding, such as severe atherosclerosis or cortical renal atrophy, into the impression.",
+    "Ignore the partially obstructing choledocholithiasis simply because it is unrelated to the trauma."
+  ],
+  "report": "EXAM: CT Chest with contrast, CT Thoracic Spine from Reformat, CT Abdomen and Pelvis w contrast, CT Lumbar Spine from Reformat\n\nCLINICAL INFORMATION: Trauma\n\nCOMPARISON: None.\n\nTECHNIQUE: CT Chest with contrast, CT Thoracic Spine from Reformat, CT Abdomen and Pelvis w contrast, CT Lumbar Spine from Reformat. Patient weight: 216 lbs. Ultravist: 150 ml. Saline flush: 80 ml. IV contrast injection rate: 4 ml per sec. Scan delay: 70 sec Scan field of view: 500 mm.  (accession CT260193459), Patient weight: 216 lbs. Ultravist: 150 ml. Saline flush: 80 ml. IV contrast injection rate: 4 ml per sec. Scan delay: 70 sec Scan field of view: 500 mm. DLP: 1681 mGy cm.  (accession CT260193460), Patient weight: 216 lbs. Ultravist: 150 ml. Saline flush: 80 ml. IV contrast injection rate: 4 ml per sec. Scan delay: 70 sec Scan field of view: 500 mm.  (accession CT260193462), Patient weight: 216 lbs. Ultravist: 150 ml. Saline flush: 80 ml. IV contrast injection rate: 4 ml per sec. Scan delay: 70 sec Scan field of view: 500 mm. (accession CT260193463)\n\nFINDINGS:\n\nSTRUCTURED REPORT: CT CAP Trauma\n\nLOWER NECK: Subcentimeter thyroid nodules.\n\nCHEST:\nLUNGS / AIRWAYS / PLEURA: Normal.\nHEART / VESSELS: Severe coronary artery calcifications.\nMEDIASTINUM / ESOPHAGUS: Normal.\nDIAPHRAGM: Intact.\nLYMPH NODES: None enlarged.\nCHEST WALL: Soft tissue contusion overlying the superior right chest extending to the lateral chest wall.\n\nABDOMEN and PELVIS:\nLIVER: Normal.\nBILIARY TRACT: Filling defect within the distal common bile duct with mild upstream dilation, likely partially obstructing choledocholithiasis.\nGALLBLADDER: Absent.\nPANCREAS: Atrophic.\nSPLEEN: Normal.\nADRENALS: Normal.\nKIDNEYS: Bilateral cortical atrophy. No hydronephrosis or obstructing nephrolithiasis.\nLYMPH NODES: None enlarged.\nSTOMACH / SMALL BOWEL: No abnormality.\nCOLON / APPENDIX: Noninflamed sigmoid diverticulosis. Appendix is normal.\nPERITONEUM / MESENTERY: Normal.\nRETROPERITONEUM: Normal.\nVESSELS: Severe calcific and noncalcific atherosclerosis of the abdominal vasculature.\nURINARY BLADDER: Normal.\nREPRODUCTIVE ORGANS: No abnormality.\nBODY WALL: Soft tissue stranding within the abdominal panniculus, nonspecific.\n\nMUSCULOSKELETAL: Acute, minimally displaced fractures of the right anterolateral sixth through eighth ribs. Partially visualized intramedullary rod fixation of the right femur without acute complication. Sternotomy fixation hardware in appropriate position.\n\nTHORACIC SPINE:\nVERTEBRA: No fracture.\nDISC SPACES AND FACET JOINTS: Moderate multilevel discogenic degenerative changes.\nPREVERTEBRAL SOFT TISSUES: Normal.\nALIGNMENT:  No acute malalignment.\n\nLUMBAR SPINE:\nVERTEBRA: Bilateral L5 pars defects.\nDISC SPACES AND FACET JOINTS: No acute injury.\nPREVERTEBRAL SOFT TISSUES: Normal.\nALIGNMENT:  No acute malalignment."
+}

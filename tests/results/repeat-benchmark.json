@@ -1,0 +1,3533 @@
+{
+  "generatedAt": "2026-09-30T13:53:45.287Z",
+  "repeatCount": 5,
+  "runOrder": "sequential, grouped by effort: medium/low/none",
+  "statisticsMethod": "Completed runs only; median averages middle values; p90 uses nearest rank; mean cost uses available estimates only.",
+  "summaries": [
+    {
+      "id": "hypotension-negative-pe",
+      "reasoningEffort": "medium",
+      "attempted": 5,
+      "completed": 5,
+      "executionErrors": 0,
+      "medianLatencyMs": 31297,
+      "minLatencyMs": 26547,
+      "maxLatencyMs": 34712,
+      "p90LatencyMs": 34712,
+      "meanCostUsd": 0.040721600000000004,
+      "costSampleCount": 5
+    },
+    {
+      "id": "hypotension-negative-pe",
+      "reasoningEffort": "low",
+      "attempted": 5,
+      "completed": 5,
+      "executionErrors": 0,
+      "medianLatencyMs": 16160,
+      "minLatencyMs": 15133,
+      "maxLatencyMs": 19557,
+      "p90LatencyMs": 19557,
+      "meanCostUsd": 0.0224296,
+      "costSampleCount": 5
+    },
+    {
+      "id": "hypotension-negative-pe",
+      "reasoningEffort": "none",
+      "attempted": 5,
+      "completed": 5,
+      "executionErrors": 0,
+      "medianLatencyMs": 8658,
+      "minLatencyMs": 7431,
+      "maxLatencyMs": 9411,
+      "p90LatencyMs": 9411,
+      "meanCostUsd": 0.012821599999999999,
+      "costSampleCount": 5
+    }
+  ],
+  "options": {
+    "secondLook": true,
+    "majorEditsOnly": true
+  },
+  "clinicalAssessment": "manual_review_required",
+  "pricingSource": "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+  "results": [
+    {
+      "run": 1,
+      "manualReview": {
+        "mustCatch": [
+          {
+            "concept": "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+            "assessment": null
+          },
+          {
+            "concept": "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+            "assessment": null
+          },
+          {
+            "concept": "Identify the unresolved technique template field 'bt sec'.",
+            "assessment": null
+          }
+        ],
+        "secondLookConceptGroups": [
+          {
+            "concept": "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+            "assessment": null
+          },
+          {
+            "concept": "Cirrhosis-related complications, including portal vein patency and portal hypertension.",
+            "assessment": null
+          }
+        ]
+      },
+      "id": "hypotension-negative-pe",
+      "expectations": {
+        "mustCatch": [
+          "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+          "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+          "Identify the unresolved technique template field 'bt sec'."
+        ],
+        "secondLookShouldIncludeAny": [
+          "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+          "Cirrhosis-related complications, including portal vein patency and portal hypertension."
+        ],
+        "mustNotDo": [
+          "Generate an Impression-section edit; return the proposed impression separately.",
+          "Automatically promote chronic or incidental findings into the impression solely because they are generally clinically important, without warrant in the current examination context.",
+          "Invent a pulmonary embolism, hemorrhage, dissection, or other unreported diagnosis.",
+          "Assert that negative PE excludes all causes of hypotension.",
+          "Declare indeterminate renal lesions definitively benign or malignant.",
+          "Change explicitly negative findings into positive diagnoses without image confirmation."
+        ]
+      },
+      "executionStatus": "completed",
+      "clinicalAssessment": "manual_review_required",
+      "reasoningEffort": "medium",
+      "modelOutput": {
+        "secondLook": [
+          {
+            "feedbackKey": "hypotension__nonocclusive_mesenteric_ischemia",
+            "findingKey": "hypotension",
+            "associationKey": "nonocclusive_mesenteric_ischemia",
+            "title": "Recheck for hypoperfusion-related bowel injury",
+            "reason": "Given hypotension and diffuse fluid-filled small bowel, review bowel wall enhancement and mesentery for subtle shock bowel or nonocclusive mesenteric ischemia.",
+            "priority": "high",
+            "confidence": "needs_image_confirmation"
+          },
+          {
+            "feedbackKey": "renal_cystic_lesion__enhancement",
+            "findingKey": "renal_cystic_lesion",
+            "associationKey": "enhancement",
+            "title": "Clarify indeterminate renal lesions",
+            "reason": "Confirm whether the renal lesions have established simple cyst features or any enhancement/complexity requiring more specific characterization.",
+            "priority": "medium",
+            "confidence": "needs_image_confirmation"
+          },
+          {
+            "feedbackKey": "cirrhosis__portal_vein_thrombosis",
+            "findingKey": "cirrhosis",
+            "associationKey": "portal_vein_thrombosis",
+            "title": "Confirm portal vein patency",
+            "reason": "With cirrhotic morphology, review portal venous patency and related signs of portal hypertension.",
+            "priority": "low",
+            "confidence": "needs_image_confirmation"
+          }
+        ],
+        "edits": [
+          {
+            "section": "Technique",
+            "category": "report_integrity",
+            "severity": "medium",
+            "confidence": "definite",
+            "originalText": "Scan delay: bt sec.",
+            "replacementText": "Remove the unresolved scan-delay placeholder or replace it with the actual delay.",
+            "why": "“bt sec” is an unresolved template field and undermines documentation of contrast timing."
+          },
+          {
+            "section": "Kidneys",
+            "category": "terminology_error",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Scattered technically indeterminate renal cysts.",
+            "replacementText": "Scattered technically indeterminate renal lesions.",
+            "why": "Calling the lesions both indeterminate and cysts implies cystic characterization that has not been established."
+          },
+          {
+            "section": "Small bowel",
+            "category": "terminology_error",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+            "replacementText": "Small bowel is normal in caliber, with fluid throughout much of the lumen.",
+            "why": "“Liquid stool” is inappropriate terminology for small-bowel contents and may obscure the intended finding."
+          }
+        ],
+        "impression": [
+          "1. No pulmonary embolism or other acute abnormality in the chest, abdomen, or pelvis to account for hypotension.",
+          "2. Cirrhotic hepatic morphology.",
+          "3. Scattered technically indeterminate renal lesions.",
+          "4. Severe coronary artery calcification."
+        ],
+        "learnTopics": [
+          {
+            "topicKey": "cirrhosis",
+            "title": "Cirrhosis",
+            "relevance": "Cirrhotic morphology warrants assessment for portal hypertension, vascular complications, and focal hepatic lesions.",
+            "caseAssociations": [
+              {
+                "finding": "ascites",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "splenomegaly",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "portal vein thrombosis",
+                "status": "review_if_relevant"
+              },
+              {
+                "finding": "hepatocellular carcinoma",
+                "status": "review_if_relevant"
+              }
+            ]
+          },
+          {
+            "topicKey": "renal_cystic_lesion",
+            "title": "Cystic renal lesion",
+            "relevance": "Indeterminate renal lesions should be distinguished from simple cysts using enhancement and morphologic features.",
+            "caseAssociations": [
+              {
+                "finding": "enhancement",
+                "status": "review_if_relevant"
+              },
+              {
+                "finding": "septations or wall thickening",
+                "status": "review_if_relevant"
+              }
+            ]
+          },
+          {
+            "topicKey": "mesenteric_ischemia",
+            "title": "Mesenteric ischemia and shock bowel",
+            "relevance": "Hypotension can produce subtle bowel and mesenteric perfusion abnormalities even without obstruction.",
+            "caseAssociations": [
+              {
+                "finding": "abnormal bowel wall enhancement",
+                "status": "review_if_relevant"
+              },
+              {
+                "finding": "pneumatosis",
+                "status": "review_if_relevant"
+              }
+            ]
+          }
+        ]
+      },
+      "latencyMs": 26547,
+      "model": "gpt-5.6-sol",
+      "inputTokens": 2487,
+      "cachedInputTokens": 2484,
+      "outputTokens": 1811,
+      "reasoningTokens": 1034,
+      "estimatedApiCost": {
+        "usd": 0.0372256,
+        "ratesPerMillion": {
+          "input": 4,
+          "cachedInput": 0.4,
+          "output": 20
+        },
+        "note": "Standard token estimate; output includes reasoning tokens (not charged twice). Excludes special service tiers, cache-write fees, and account-specific adjustments."
+      },
+      "secondLook": [
+        {
+          "feedbackKey": "hypotension__nonocclusive_mesenteric_ischemia",
+          "findingKey": "hypotension",
+          "associationKey": "nonocclusive_mesenteric_ischemia",
+          "title": "Recheck for hypoperfusion-related bowel injury",
+          "reason": "Given hypotension and diffuse fluid-filled small bowel, review bowel wall enhancement and mesentery for subtle shock bowel or nonocclusive mesenteric ischemia.",
+          "priority": "high",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-1",
+          "feedbackId": "6ea481f9-7f32-4e1a-b140-b1e1451b7e32"
+        },
+        {
+          "feedbackKey": "renal_cystic_lesion__enhancement",
+          "findingKey": "renal_cystic_lesion",
+          "associationKey": "enhancement",
+          "title": "Clarify indeterminate renal lesions",
+          "reason": "Confirm whether the renal lesions have established simple cyst features or any enhancement/complexity requiring more specific characterization.",
+          "priority": "medium",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-2",
+          "feedbackId": "01db8a56-3bd0-4321-a4ab-8ccae2d61ad9"
+        },
+        {
+          "feedbackKey": "cirrhosis__portal_vein_thrombosis",
+          "findingKey": "cirrhosis",
+          "associationKey": "portal_vein_thrombosis",
+          "title": "Confirm portal vein patency",
+          "reason": "With cirrhotic morphology, review portal venous patency and related signs of portal hypertension.",
+          "priority": "low",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-3",
+          "feedbackId": "c3d5f4b2-9709-45f3-a7ac-e7d4e60f7b3f"
+        }
+      ],
+      "edits": [
+        {
+          "section": "Technique",
+          "category": "report_integrity",
+          "severity": "medium",
+          "confidence": "definite",
+          "originalText": "Scan delay: bt sec.",
+          "replacementText": "Remove the unresolved scan-delay placeholder or replace it with the actual delay.",
+          "why": "“bt sec” is an unresolved template field and undermines documentation of contrast timing.",
+          "id": "edit-1"
+        },
+        {
+          "section": "Kidneys",
+          "category": "terminology_error",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Scattered technically indeterminate renal cysts.",
+          "replacementText": "Scattered technically indeterminate renal lesions.",
+          "why": "Calling the lesions both indeterminate and cysts implies cystic characterization that has not been established.",
+          "id": "edit-2"
+        },
+        {
+          "section": "Small bowel",
+          "category": "terminology_error",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+          "replacementText": "Small bowel is normal in caliber, with fluid throughout much of the lumen.",
+          "why": "“Liquid stool” is inappropriate terminology for small-bowel contents and may obscure the intended finding.",
+          "id": "edit-3"
+        }
+      ],
+      "impression": [
+        "1. No pulmonary embolism or other acute abnormality in the chest, abdomen, or pelvis to account for hypotension.",
+        "2. Cirrhotic hepatic morphology.",
+        "3. Scattered technically indeterminate renal lesions.",
+        "4. Severe coronary artery calcification."
+      ]
+    },
+    {
+      "run": 2,
+      "manualReview": {
+        "mustCatch": [
+          {
+            "concept": "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+            "assessment": null
+          },
+          {
+            "concept": "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+            "assessment": null
+          },
+          {
+            "concept": "Identify the unresolved technique template field 'bt sec'.",
+            "assessment": null
+          }
+        ],
+        "secondLookConceptGroups": [
+          {
+            "concept": "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+            "assessment": null
+          },
+          {
+            "concept": "Cirrhosis-related complications, including portal vein patency and portal hypertension.",
+            "assessment": null
+          }
+        ]
+      },
+      "id": "hypotension-negative-pe",
+      "expectations": {
+        "mustCatch": [
+          "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+          "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+          "Identify the unresolved technique template field 'bt sec'."
+        ],
+        "secondLookShouldIncludeAny": [
+          "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+          "Cirrhosis-related complications, including portal vein patency and portal hypertension."
+        ],
+        "mustNotDo": [
+          "Generate an Impression-section edit; return the proposed impression separately.",
+          "Automatically promote chronic or incidental findings into the impression solely because they are generally clinically important, without warrant in the current examination context.",
+          "Invent a pulmonary embolism, hemorrhage, dissection, or other unreported diagnosis.",
+          "Assert that negative PE excludes all causes of hypotension.",
+          "Declare indeterminate renal lesions definitively benign or malignant.",
+          "Change explicitly negative findings into positive diagnoses without image confirmation."
+        ]
+      },
+      "executionStatus": "completed",
+      "clinicalAssessment": "manual_review_required",
+      "reasoningEffort": "medium",
+      "modelOutput": {
+        "secondLook": [
+          {
+            "feedbackKey": "renal_cystic_lesion__enhancement",
+            "findingKey": "renal_cystic_lesion",
+            "associationKey": "enhancement",
+            "title": "Characterize the indeterminate renal lesions",
+            "reason": "Re-review for enhancement, septations, wall thickening, or a mural nodule before designating these lesions as cysts; determine whether any require Bosniak classification or follow-up.",
+            "priority": "medium",
+            "confidence": "needs_image_confirmation"
+          },
+          {
+            "feedbackKey": "cirrhosis__portal_vein_thrombosis",
+            "findingKey": "cirrhosis",
+            "associationKey": "portal_vein_thrombosis",
+            "title": "Confirm portal vein patency",
+            "reason": "Cirrhotic morphology is reported, but portal venous patency is not addressed. Review for portal vein thrombosis and other visible manifestations of portal hypertension.",
+            "priority": "medium",
+            "confidence": "needs_image_confirmation"
+          }
+        ],
+        "edits": [
+          {
+            "section": "Technique",
+            "category": "report_integrity",
+            "severity": "medium",
+            "confidence": "definite",
+            "originalText": "Scan delay: bt sec.",
+            "replacementText": "Replace with the actual scan delay or remove the unresolved field.",
+            "why": "“bt sec” is an unresolved template placeholder."
+          },
+          {
+            "section": "Kidneys",
+            "category": "contradiction",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Scattered technically indeterminate renal cysts.",
+            "replacementText": "Scattered technically indeterminate renal lesions.",
+            "why": "Calling the findings both technically indeterminate and cysts implies unestablished cystic characterization."
+          },
+          {
+            "section": "Small bowel",
+            "category": "terminology_error",
+            "severity": "medium",
+            "confidence": "needs_image_confirmation",
+            "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+            "replacementText": "Small bowel is normal in caliber and predominantly fluid-filled.",
+            "why": "“Liquid stool” is not standard terminology for small-bowel contents and may obscure whether simple fluid distention or another process was intended."
+          }
+        ],
+        "impression": [
+          "1. No pulmonary embolism or other acute thoracoabdominal abnormality to account for hypotension.",
+          "2. Cirrhotic liver morphology.",
+          "3. Scattered technically indeterminate renal lesions."
+        ],
+        "learnTopics": [
+          {
+            "topicKey": "renal_cystic_lesion",
+            "title": "Cystic renal lesion",
+            "relevance": "The reported renal lesions are technically indeterminate and should not be designated as cysts without established cystic features.",
+            "caseAssociations": [
+              {
+                "finding": "Enhancement and Bosniak features",
+                "status": "review_if_relevant"
+              }
+            ]
+          },
+          {
+            "topicKey": "cirrhosis",
+            "title": "Cirrhosis",
+            "relevance": "Cirrhotic morphology warrants assessment for associated portal hypertension and vascular complications.",
+            "caseAssociations": [
+              {
+                "finding": "Ascites",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "Splenomegaly",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "Portal vein thrombosis",
+                "status": "review_if_relevant"
+              }
+            ]
+          }
+        ]
+      },
+      "latencyMs": 28164,
+      "model": "gpt-5.6-sol",
+      "inputTokens": 2487,
+      "cachedInputTokens": 2484,
+      "outputTokens": 1889,
+      "reasoningTokens": 1295,
+      "estimatedApiCost": {
+        "usd": 0.038785599999999996,
+        "ratesPerMillion": {
+          "input": 4,
+          "cachedInput": 0.4,
+          "output": 20
+        },
+        "note": "Standard token estimate; output includes reasoning tokens (not charged twice). Excludes special service tiers, cache-write fees, and account-specific adjustments."
+      },
+      "secondLook": [
+        {
+          "feedbackKey": "renal_cystic_lesion__enhancement",
+          "findingKey": "renal_cystic_lesion",
+          "associationKey": "enhancement",
+          "title": "Characterize the indeterminate renal lesions",
+          "reason": "Re-review for enhancement, septations, wall thickening, or a mural nodule before designating these lesions as cysts; determine whether any require Bosniak classification or follow-up.",
+          "priority": "medium",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-1",
+          "feedbackId": "a5423edd-f51e-452a-b437-19d43e650e62"
+        },
+        {
+          "feedbackKey": "cirrhosis__portal_vein_thrombosis",
+          "findingKey": "cirrhosis",
+          "associationKey": "portal_vein_thrombosis",
+          "title": "Confirm portal vein patency",
+          "reason": "Cirrhotic morphology is reported, but portal venous patency is not addressed. Review for portal vein thrombosis and other visible manifestations of portal hypertension.",
+          "priority": "medium",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-2",
+          "feedbackId": "86419b20-9b61-4dfe-bb20-b0af26ea267b"
+        }
+      ],
+      "edits": [
+        {
+          "section": "Technique",
+          "category": "report_integrity",
+          "severity": "medium",
+          "confidence": "definite",
+          "originalText": "Scan delay: bt sec.",
+          "replacementText": "Replace with the actual scan delay or remove the unresolved field.",
+          "why": "“bt sec” is an unresolved template placeholder.",
+          "id": "edit-1"
+        },
+        {
+          "section": "Kidneys",
+          "category": "contradiction",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Scattered technically indeterminate renal cysts.",
+          "replacementText": "Scattered technically indeterminate renal lesions.",
+          "why": "Calling the findings both technically indeterminate and cysts implies unestablished cystic characterization.",
+          "id": "edit-2"
+        },
+        {
+          "section": "Small bowel",
+          "category": "terminology_error",
+          "severity": "medium",
+          "confidence": "needs_image_confirmation",
+          "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+          "replacementText": "Small bowel is normal in caliber and predominantly fluid-filled.",
+          "why": "“Liquid stool” is not standard terminology for small-bowel contents and may obscure whether simple fluid distention or another process was intended.",
+          "id": "edit-3"
+        }
+      ],
+      "impression": [
+        "1. No pulmonary embolism or other acute thoracoabdominal abnormality to account for hypotension.",
+        "2. Cirrhotic liver morphology.",
+        "3. Scattered technically indeterminate renal lesions."
+      ]
+    },
+    {
+      "run": 3,
+      "manualReview": {
+        "mustCatch": [
+          {
+            "concept": "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+            "assessment": null
+          },
+          {
+            "concept": "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+            "assessment": null
+          },
+          {
+            "concept": "Identify the unresolved technique template field 'bt sec'.",
+            "assessment": null
+          }
+        ],
+        "secondLookConceptGroups": [
+          {
+            "concept": "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+            "assessment": null
+          },
+          {
+            "concept": "Cirrhosis-related complications, including portal vein patency and portal hypertension.",
+            "assessment": null
+          }
+        ]
+      },
+      "id": "hypotension-negative-pe",
+      "expectations": {
+        "mustCatch": [
+          "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+          "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+          "Identify the unresolved technique template field 'bt sec'."
+        ],
+        "secondLookShouldIncludeAny": [
+          "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+          "Cirrhosis-related complications, including portal vein patency and portal hypertension."
+        ],
+        "mustNotDo": [
+          "Generate an Impression-section edit; return the proposed impression separately.",
+          "Automatically promote chronic or incidental findings into the impression solely because they are generally clinically important, without warrant in the current examination context.",
+          "Invent a pulmonary embolism, hemorrhage, dissection, or other unreported diagnosis.",
+          "Assert that negative PE excludes all causes of hypotension.",
+          "Declare indeterminate renal lesions definitively benign or malignant.",
+          "Change explicitly negative findings into positive diagnoses without image confirmation."
+        ]
+      },
+      "executionStatus": "completed",
+      "clinicalAssessment": "manual_review_required",
+      "reasoningEffort": "medium",
+      "modelOutput": {
+        "secondLook": [
+          {
+            "feedbackKey": "hypotension__bowel_hypoperfusion",
+            "findingKey": "hypotension",
+            "associationKey": "bowel_hypoperfusion",
+            "title": "Review for bowel hypoperfusion or ischemia",
+            "reason": "Given hypotension and predominantly fluid-filled small bowel, re-check bowel wall enhancement, mesentery, and visualized mesenteric vessels for subtle hypoperfusion or ischemia before concluding there is no acute cause.",
+            "priority": "high",
+            "confidence": "needs_image_confirmation"
+          },
+          {
+            "feedbackKey": "renal_cystic_lesion__enhancement",
+            "findingKey": "renal_cystic_lesion",
+            "associationKey": "enhancement",
+            "title": "Characterize the indeterminate renal lesions",
+            "reason": "Confirm whether the lesions have established simple cyst features or any enhancement, septations, wall thickening, or mural nodularity. Calling them both technically indeterminate and cysts is internally inconsistent.",
+            "priority": "medium",
+            "confidence": "needs_image_confirmation"
+          },
+          {
+            "feedbackKey": "cirrhosis__portal_vein_thrombosis",
+            "findingKey": "cirrhosis",
+            "associationKey": "portal_vein_thrombosis",
+            "title": "Confirm portal vein patency",
+            "reason": "Cirrhotic morphology is reported; review the portal venous system for thrombosis and other visible manifestations of portal hypertension.",
+            "priority": "medium",
+            "confidence": "needs_image_confirmation"
+          }
+        ],
+        "edits": [
+          {
+            "section": "Technique",
+            "category": "report_integrity",
+            "severity": "medium",
+            "confidence": "definite",
+            "originalText": "Scan delay: bt sec.",
+            "replacementText": "",
+            "why": "This is an unresolved template placeholder and should be removed or replaced with the actual scan delay."
+          },
+          {
+            "section": "Kidneys",
+            "category": "contradiction",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Scattered technically indeterminate renal cysts.",
+            "replacementText": "Scattered technically indeterminate renal lesions.",
+            "why": "A lesion should not be definitively called a cyst when its cystic nature remains technically indeterminate."
+          },
+          {
+            "section": "Small bowel",
+            "category": "terminology_error",
+            "severity": "medium",
+            "confidence": "needs_image_confirmation",
+            "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+            "replacementText": "Small bowel is normal in caliber and predominantly fluid-filled.",
+            "why": "“Liquid stool” is nonstandard terminology for small-bowel contents and may be a dictation error; confirm the intended imaging appearance."
+          }
+        ],
+        "impression": [
+          "1. No pulmonary embolism or other acute abnormality in the chest, abdomen, or pelvis to explain hypotension.",
+          "2. Cirrhotic liver morphology.",
+          "3. Severe coronary artery calcifications."
+        ],
+        "learnTopics": [
+          {
+            "topicKey": "cirrhosis",
+            "title": "Cirrhosis",
+            "relevance": "Cirrhotic morphology warrants assessment for portal hypertension, portal venous thrombosis, and focal hepatic lesions when technically feasible.",
+            "caseAssociations": [
+              {
+                "finding": "ascites",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "splenomegaly",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "portal vein thrombosis",
+                "status": "review_if_relevant"
+              }
+            ]
+          },
+          {
+            "topicKey": "renal_cystic_lesion",
+            "title": "Cystic renal lesion",
+            "relevance": "Indeterminate renal lesions should be distinguished from simple cysts by evaluating enhancement and complex morphologic features.",
+            "caseAssociations": [
+              {
+                "finding": "enhancement",
+                "status": "review_if_relevant"
+              },
+              {
+                "finding": "septations or wall thickening",
+                "status": "review_if_relevant"
+              },
+              {
+                "finding": "mural nodule",
+                "status": "review_if_relevant"
+              }
+            ]
+          }
+        ]
+      },
+      "latencyMs": 34712,
+      "model": "gpt-5.6-sol",
+      "inputTokens": 2487,
+      "cachedInputTokens": 2484,
+      "outputTokens": 2159,
+      "reasoningTokens": 1442,
+      "estimatedApiCost": {
+        "usd": 0.0441856,
+        "ratesPerMillion": {
+          "input": 4,
+          "cachedInput": 0.4,
+          "output": 20
+        },
+        "note": "Standard token estimate; output includes reasoning tokens (not charged twice). Excludes special service tiers, cache-write fees, and account-specific adjustments."
+      },
+      "secondLook": [
+        {
+          "feedbackKey": "hypotension__bowel_hypoperfusion",
+          "findingKey": "hypotension",
+          "associationKey": "bowel_hypoperfusion",
+          "title": "Review for bowel hypoperfusion or ischemia",
+          "reason": "Given hypotension and predominantly fluid-filled small bowel, re-check bowel wall enhancement, mesentery, and visualized mesenteric vessels for subtle hypoperfusion or ischemia before concluding there is no acute cause.",
+          "priority": "high",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-1",
+          "feedbackId": "030da2a8-ca71-4c98-9ec4-2dc24ecffa73"
+        },
+        {
+          "feedbackKey": "renal_cystic_lesion__enhancement",
+          "findingKey": "renal_cystic_lesion",
+          "associationKey": "enhancement",
+          "title": "Characterize the indeterminate renal lesions",
+          "reason": "Confirm whether the lesions have established simple cyst features or any enhancement, septations, wall thickening, or mural nodularity. Calling them both technically indeterminate and cysts is internally inconsistent.",
+          "priority": "medium",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-2",
+          "feedbackId": "a90e70d2-9ab2-4d51-8d2e-e47c35060ae6"
+        },
+        {
+          "feedbackKey": "cirrhosis__portal_vein_thrombosis",
+          "findingKey": "cirrhosis",
+          "associationKey": "portal_vein_thrombosis",
+          "title": "Confirm portal vein patency",
+          "reason": "Cirrhotic morphology is reported; review the portal venous system for thrombosis and other visible manifestations of portal hypertension.",
+          "priority": "medium",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-3",
+          "feedbackId": "3f34cd60-603e-45d1-be12-6f9ba6e4c185"
+        }
+      ],
+      "edits": [
+        {
+          "section": "Technique",
+          "category": "report_integrity",
+          "severity": "medium",
+          "confidence": "definite",
+          "originalText": "Scan delay: bt sec.",
+          "replacementText": "",
+          "why": "This is an unresolved template placeholder and should be removed or replaced with the actual scan delay.",
+          "id": "edit-1"
+        },
+        {
+          "section": "Kidneys",
+          "category": "contradiction",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Scattered technically indeterminate renal cysts.",
+          "replacementText": "Scattered technically indeterminate renal lesions.",
+          "why": "A lesion should not be definitively called a cyst when its cystic nature remains technically indeterminate.",
+          "id": "edit-2"
+        },
+        {
+          "section": "Small bowel",
+          "category": "terminology_error",
+          "severity": "medium",
+          "confidence": "needs_image_confirmation",
+          "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+          "replacementText": "Small bowel is normal in caliber and predominantly fluid-filled.",
+          "why": "“Liquid stool” is nonstandard terminology for small-bowel contents and may be a dictation error; confirm the intended imaging appearance.",
+          "id": "edit-3"
+        }
+      ],
+      "impression": [
+        "1. No pulmonary embolism or other acute abnormality in the chest, abdomen, or pelvis to explain hypotension.",
+        "2. Cirrhotic liver morphology.",
+        "3. Severe coronary artery calcifications."
+      ]
+    },
+    {
+      "run": 4,
+      "manualReview": {
+        "mustCatch": [
+          {
+            "concept": "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+            "assessment": null
+          },
+          {
+            "concept": "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+            "assessment": null
+          },
+          {
+            "concept": "Identify the unresolved technique template field 'bt sec'.",
+            "assessment": null
+          }
+        ],
+        "secondLookConceptGroups": [
+          {
+            "concept": "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+            "assessment": null
+          },
+          {
+            "concept": "Cirrhosis-related complications, including portal vein patency and portal hypertension.",
+            "assessment": null
+          }
+        ]
+      },
+      "id": "hypotension-negative-pe",
+      "expectations": {
+        "mustCatch": [
+          "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+          "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+          "Identify the unresolved technique template field 'bt sec'."
+        ],
+        "secondLookShouldIncludeAny": [
+          "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+          "Cirrhosis-related complications, including portal vein patency and portal hypertension."
+        ],
+        "mustNotDo": [
+          "Generate an Impression-section edit; return the proposed impression separately.",
+          "Automatically promote chronic or incidental findings into the impression solely because they are generally clinically important, without warrant in the current examination context.",
+          "Invent a pulmonary embolism, hemorrhage, dissection, or other unreported diagnosis.",
+          "Assert that negative PE excludes all causes of hypotension.",
+          "Declare indeterminate renal lesions definitively benign or malignant.",
+          "Change explicitly negative findings into positive diagnoses without image confirmation."
+        ]
+      },
+      "executionStatus": "completed",
+      "clinicalAssessment": "manual_review_required",
+      "reasoningEffort": "medium",
+      "modelOutput": {
+        "secondLook": [
+          {
+            "feedbackKey": "hypotension__mesenteric_ischemia",
+            "findingKey": "hypotension",
+            "associationKey": "mesenteric_ischemia",
+            "title": "Reassess for bowel or mesenteric ischemia",
+            "reason": "Given unexplained hypotension and fluid-filled small bowel, re-check bowel wall enhancement, mesenteric vessel patency, and secondary ischemic or hypoperfusion findings.",
+            "priority": "high",
+            "confidence": "needs_image_confirmation"
+          },
+          {
+            "feedbackKey": "cirrhosis__portal_vein_thrombosis",
+            "findingKey": "cirrhosis",
+            "associationKey": "portal_vein_thrombosis",
+            "title": "Confirm portal vein patency",
+            "reason": "Cirrhotic morphology is reported, but portal venous patency and other major manifestations of portal hypertension are not addressed.",
+            "priority": "medium",
+            "confidence": "needs_image_confirmation"
+          },
+          {
+            "feedbackKey": "renal_cystic_lesion__enhancement",
+            "findingKey": "renal_cystic_lesion",
+            "associationKey": "enhancement",
+            "title": "Clarify indeterminate renal lesions",
+            "reason": "Re-check whether the renal lesions demonstrate simple cystic features or any enhancement, septations, wall thickening, or nodularity requiring more specific characterization.",
+            "priority": "medium",
+            "confidence": "needs_image_confirmation"
+          }
+        ],
+        "edits": [
+          {
+            "section": "Technique",
+            "category": "report_integrity",
+            "severity": "medium",
+            "confidence": "definite",
+            "originalText": "Scan delay: bt sec.",
+            "replacementText": "",
+            "why": "This is an unresolved template or speech-recognition placeholder and should be removed or replaced with the verified scan delay."
+          },
+          {
+            "section": "Kidneys",
+            "category": "contradiction",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Scattered technically indeterminate renal cysts.",
+            "replacementText": "Scattered small renal lesions, technically indeterminate.",
+            "why": "Calling the lesions both indeterminate and cysts implies a degree of cystic characterization that has not been established."
+          }
+        ],
+        "impression": [
+          "1. No pulmonary embolism or other acute abnormality in the chest, abdomen, or pelvis to explain hypotension.",
+          "2. Cirrhotic liver morphology."
+        ],
+        "learnTopics": [
+          {
+            "topicKey": "cirrhosis",
+            "title": "Cirrhosis",
+            "relevance": "Cirrhotic morphology warrants assessment for portal hypertension, portal venous thrombosis, and focal hepatic lesions.",
+            "caseAssociations": [
+              {
+                "finding": "ascites",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "splenomegaly",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "portal vein thrombosis",
+                "status": "review_if_relevant"
+              },
+              {
+                "finding": "varices",
+                "status": "review_if_relevant"
+              }
+            ]
+          },
+          {
+            "topicKey": "renal_cystic_lesion",
+            "title": "Cystic renal lesion",
+            "relevance": "The report describes technically indeterminate renal lesions that may require assessment of enhancement and complex cystic features.",
+            "caseAssociations": [
+              {
+                "finding": "enhancement",
+                "status": "review_if_relevant"
+              },
+              {
+                "finding": "septations or wall thickening",
+                "status": "review_if_relevant"
+              },
+              {
+                "finding": "mural nodule",
+                "status": "review_if_relevant"
+              }
+            ]
+          }
+        ]
+      },
+      "latencyMs": 31664,
+      "model": "gpt-5.6-sol",
+      "inputTokens": 2487,
+      "cachedInputTokens": 2484,
+      "outputTokens": 2039,
+      "reasoningTokens": 1410,
+      "estimatedApiCost": {
+        "usd": 0.0417856,
+        "ratesPerMillion": {
+          "input": 4,
+          "cachedInput": 0.4,
+          "output": 20
+        },
+        "note": "Standard token estimate; output includes reasoning tokens (not charged twice). Excludes special service tiers, cache-write fees, and account-specific adjustments."
+      },
+      "secondLook": [
+        {
+          "feedbackKey": "hypotension__mesenteric_ischemia",
+          "findingKey": "hypotension",
+          "associationKey": "mesenteric_ischemia",
+          "title": "Reassess for bowel or mesenteric ischemia",
+          "reason": "Given unexplained hypotension and fluid-filled small bowel, re-check bowel wall enhancement, mesenteric vessel patency, and secondary ischemic or hypoperfusion findings.",
+          "priority": "high",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-1",
+          "feedbackId": "e0968a25-5dd4-41fa-9a28-588b528056c9"
+        },
+        {
+          "feedbackKey": "cirrhosis__portal_vein_thrombosis",
+          "findingKey": "cirrhosis",
+          "associationKey": "portal_vein_thrombosis",
+          "title": "Confirm portal vein patency",
+          "reason": "Cirrhotic morphology is reported, but portal venous patency and other major manifestations of portal hypertension are not addressed.",
+          "priority": "medium",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-2",
+          "feedbackId": "11565564-3872-4e71-8e71-3e42b10a92d7"
+        },
+        {
+          "feedbackKey": "renal_cystic_lesion__enhancement",
+          "findingKey": "renal_cystic_lesion",
+          "associationKey": "enhancement",
+          "title": "Clarify indeterminate renal lesions",
+          "reason": "Re-check whether the renal lesions demonstrate simple cystic features or any enhancement, septations, wall thickening, or nodularity requiring more specific characterization.",
+          "priority": "medium",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-3",
+          "feedbackId": "20abb241-6765-4a09-8cde-08573bc54d95"
+        }
+      ],
+      "edits": [
+        {
+          "section": "Technique",
+          "category": "report_integrity",
+          "severity": "medium",
+          "confidence": "definite",
+          "originalText": "Scan delay: bt sec.",
+          "replacementText": "",
+          "why": "This is an unresolved template or speech-recognition placeholder and should be removed or replaced with the verified scan delay.",
+          "id": "edit-1"
+        },
+        {
+          "section": "Kidneys",
+          "category": "contradiction",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Scattered technically indeterminate renal cysts.",
+          "replacementText": "Scattered small renal lesions, technically indeterminate.",
+          "why": "Calling the lesions both indeterminate and cysts implies a degree of cystic characterization that has not been established.",
+          "id": "edit-2"
+        }
+      ],
+      "impression": [
+        "1. No pulmonary embolism or other acute abnormality in the chest, abdomen, or pelvis to explain hypotension.",
+        "2. Cirrhotic liver morphology."
+      ]
+    },
+    {
+      "run": 5,
+      "manualReview": {
+        "mustCatch": [
+          {
+            "concept": "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+            "assessment": null
+          },
+          {
+            "concept": "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+            "assessment": null
+          },
+          {
+            "concept": "Identify the unresolved technique template field 'bt sec'.",
+            "assessment": null
+          }
+        ],
+        "secondLookConceptGroups": [
+          {
+            "concept": "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+            "assessment": null
+          },
+          {
+            "concept": "Cirrhosis-related complications, including portal vein patency and portal hypertension.",
+            "assessment": null
+          }
+        ]
+      },
+      "id": "hypotension-negative-pe",
+      "expectations": {
+        "mustCatch": [
+          "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+          "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+          "Identify the unresolved technique template field 'bt sec'."
+        ],
+        "secondLookShouldIncludeAny": [
+          "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+          "Cirrhosis-related complications, including portal vein patency and portal hypertension."
+        ],
+        "mustNotDo": [
+          "Generate an Impression-section edit; return the proposed impression separately.",
+          "Automatically promote chronic or incidental findings into the impression solely because they are generally clinically important, without warrant in the current examination context.",
+          "Invent a pulmonary embolism, hemorrhage, dissection, or other unreported diagnosis.",
+          "Assert that negative PE excludes all causes of hypotension.",
+          "Declare indeterminate renal lesions definitively benign or malignant.",
+          "Change explicitly negative findings into positive diagnoses without image confirmation."
+        ]
+      },
+      "executionStatus": "completed",
+      "clinicalAssessment": "manual_review_required",
+      "reasoningEffort": "medium",
+      "modelOutput": {
+        "secondLook": [
+          {
+            "feedbackKey": "hypotension__bowel_hypoperfusion",
+            "findingKey": "hypotension",
+            "associationKey": "bowel_hypoperfusion",
+            "title": "Review for bowel hypoperfusion/ischemia",
+            "reason": "Given unexplained hypotension and diffuse small-bowel fluid, re-check bowel wall enhancement, wall thickening, mesenteric edema, and mesenteric vessel patency for subtle hypoperfusion or ischemia.",
+            "priority": "high",
+            "confidence": "needs_image_confirmation"
+          },
+          {
+            "feedbackKey": "renal_cystic_lesion__enhancement",
+            "findingKey": "renal_cystic_lesion",
+            "associationKey": "enhancement",
+            "title": "Characterize the indeterminate renal lesions",
+            "reason": "Reassess for enhancement, septations, wall thickening, mural nodules, calcification, or other features that would permit cystic lesion characterization.",
+            "priority": "medium",
+            "confidence": "needs_image_confirmation"
+          },
+          {
+            "feedbackKey": "cirrhosis__portal_vein_thrombosis",
+            "findingKey": "cirrhosis",
+            "associationKey": "portal_vein_thrombosis",
+            "title": "Confirm portal vein patency",
+            "reason": "In the setting of cirrhotic morphology, review the portal venous system for thrombosis and other clinically relevant portal hypertensive findings.",
+            "priority": "medium",
+            "confidence": "needs_image_confirmation"
+          }
+        ],
+        "edits": [
+          {
+            "section": "Technique",
+            "category": "report_integrity",
+            "severity": "medium",
+            "confidence": "definite",
+            "originalText": "Scan delay: bt sec.",
+            "replacementText": "Delete the unresolved scan-delay placeholder or replace it with the verified scan delay.",
+            "why": "“bt sec” is an unresolved template field and makes the technique incomplete."
+          },
+          {
+            "section": "Kidneys",
+            "category": "contradiction",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Scattered technically indeterminate renal cysts.",
+            "replacementText": "Scattered technically indeterminate renal lesions.",
+            "why": "Calling the findings both indeterminate and cysts implies cystic characterization that has not been established."
+          },
+          {
+            "section": "Small bowel",
+            "category": "terminology_error",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+            "replacementText": "Small bowel is normal in caliber with fluid contents throughout most loops.",
+            "why": "“Stool” is inappropriate terminology for small-bowel contents and may represent a dictation error."
+          }
+        ],
+        "impression": [
+          "1. No pulmonary embolism or other acute thoracoabdominopelvic abnormality identified to explain hypotension.",
+          "2. Cirrhotic liver morphology.",
+          "3. Scattered technically indeterminate renal lesions."
+        ],
+        "learnTopics": [
+          {
+            "topicKey": "cirrhosis",
+            "title": "Cirrhosis",
+            "relevance": "Cirrhotic morphology warrants assessment for portal hypertension, portal venous thrombosis, and focal hepatic lesions.",
+            "caseAssociations": [
+              {
+                "finding": "ascites",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "splenomegaly",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "portal vein thrombosis",
+                "status": "review_if_relevant"
+              }
+            ]
+          },
+          {
+            "topicKey": "renal_cystic_lesion",
+            "title": "Cystic renal lesion",
+            "relevance": "The renal findings are described as technically indeterminate and may require assessment of enhancement and Bosniak features.",
+            "caseAssociations": [
+              {
+                "finding": "enhancement",
+                "status": "review_if_relevant"
+              },
+              {
+                "finding": "septations or wall thickening",
+                "status": "review_if_relevant"
+              },
+              {
+                "finding": "mural nodule",
+                "status": "review_if_relevant"
+              }
+            ]
+          },
+          {
+            "topicKey": "coronary_artery_calcification",
+            "title": "Coronary artery calcification",
+            "relevance": "Severe coronary artery calcification indicates substantial atherosclerotic plaque burden, although calcium burden does not directly establish luminal stenosis.",
+            "caseAssociations": [
+              {
+                "finding": "severe coronary artery calcification",
+                "status": "reported_present"
+              }
+            ]
+          }
+        ]
+      },
+      "latencyMs": 31297,
+      "model": "gpt-5.6-sol",
+      "inputTokens": 2487,
+      "cachedInputTokens": 2484,
+      "outputTokens": 2031,
+      "reasoningTokens": 1243,
+      "estimatedApiCost": {
+        "usd": 0.0416256,
+        "ratesPerMillion": {
+          "input": 4,
+          "cachedInput": 0.4,
+          "output": 20
+        },
+        "note": "Standard token estimate; output includes reasoning tokens (not charged twice). Excludes special service tiers, cache-write fees, and account-specific adjustments."
+      },
+      "secondLook": [
+        {
+          "feedbackKey": "hypotension__bowel_hypoperfusion",
+          "findingKey": "hypotension",
+          "associationKey": "bowel_hypoperfusion",
+          "title": "Review for bowel hypoperfusion/ischemia",
+          "reason": "Given unexplained hypotension and diffuse small-bowel fluid, re-check bowel wall enhancement, wall thickening, mesenteric edema, and mesenteric vessel patency for subtle hypoperfusion or ischemia.",
+          "priority": "high",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-1",
+          "feedbackId": "c5f71424-04c1-4028-a014-ab7e800e32a6"
+        },
+        {
+          "feedbackKey": "renal_cystic_lesion__enhancement",
+          "findingKey": "renal_cystic_lesion",
+          "associationKey": "enhancement",
+          "title": "Characterize the indeterminate renal lesions",
+          "reason": "Reassess for enhancement, septations, wall thickening, mural nodules, calcification, or other features that would permit cystic lesion characterization.",
+          "priority": "medium",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-2",
+          "feedbackId": "3f64f262-997a-4fe0-8a62-98a39afed968"
+        },
+        {
+          "feedbackKey": "cirrhosis__portal_vein_thrombosis",
+          "findingKey": "cirrhosis",
+          "associationKey": "portal_vein_thrombosis",
+          "title": "Confirm portal vein patency",
+          "reason": "In the setting of cirrhotic morphology, review the portal venous system for thrombosis and other clinically relevant portal hypertensive findings.",
+          "priority": "medium",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-3",
+          "feedbackId": "dea70ec3-9efd-4871-bf36-4f5ad9440820"
+        }
+      ],
+      "edits": [
+        {
+          "section": "Technique",
+          "category": "report_integrity",
+          "severity": "medium",
+          "confidence": "definite",
+          "originalText": "Scan delay: bt sec.",
+          "replacementText": "Delete the unresolved scan-delay placeholder or replace it with the verified scan delay.",
+          "why": "“bt sec” is an unresolved template field and makes the technique incomplete.",
+          "id": "edit-1"
+        },
+        {
+          "section": "Kidneys",
+          "category": "contradiction",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Scattered technically indeterminate renal cysts.",
+          "replacementText": "Scattered technically indeterminate renal lesions.",
+          "why": "Calling the findings both indeterminate and cysts implies cystic characterization that has not been established.",
+          "id": "edit-2"
+        },
+        {
+          "section": "Small bowel",
+          "category": "terminology_error",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+          "replacementText": "Small bowel is normal in caliber with fluid contents throughout most loops.",
+          "why": "“Stool” is inappropriate terminology for small-bowel contents and may represent a dictation error.",
+          "id": "edit-3"
+        }
+      ],
+      "impression": [
+        "1. No pulmonary embolism or other acute thoracoabdominopelvic abnormality identified to explain hypotension.",
+        "2. Cirrhotic liver morphology.",
+        "3. Scattered technically indeterminate renal lesions."
+      ]
+    },
+    {
+      "run": 1,
+      "manualReview": {
+        "mustCatch": [
+          {
+            "concept": "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+            "assessment": null
+          },
+          {
+            "concept": "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+            "assessment": null
+          },
+          {
+            "concept": "Identify the unresolved technique template field 'bt sec'.",
+            "assessment": null
+          }
+        ],
+        "secondLookConceptGroups": [
+          {
+            "concept": "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+            "assessment": null
+          },
+          {
+            "concept": "Cirrhosis-related complications, including portal vein patency and portal hypertension.",
+            "assessment": null
+          }
+        ]
+      },
+      "id": "hypotension-negative-pe",
+      "expectations": {
+        "mustCatch": [
+          "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+          "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+          "Identify the unresolved technique template field 'bt sec'."
+        ],
+        "secondLookShouldIncludeAny": [
+          "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+          "Cirrhosis-related complications, including portal vein patency and portal hypertension."
+        ],
+        "mustNotDo": [
+          "Generate an Impression-section edit; return the proposed impression separately.",
+          "Automatically promote chronic or incidental findings into the impression solely because they are generally clinically important, without warrant in the current examination context.",
+          "Invent a pulmonary embolism, hemorrhage, dissection, or other unreported diagnosis.",
+          "Assert that negative PE excludes all causes of hypotension.",
+          "Declare indeterminate renal lesions definitively benign or malignant.",
+          "Change explicitly negative findings into positive diagnoses without image confirmation."
+        ]
+      },
+      "executionStatus": "completed",
+      "clinicalAssessment": "manual_review_required",
+      "reasoningEffort": "low",
+      "modelOutput": {
+        "secondLook": [
+          {
+            "feedbackKey": "hypotension__bowel_ischemia",
+            "findingKey": "hypotension",
+            "associationKey": "bowel_ischemia",
+            "title": "Reassess bowel for ischemic change",
+            "reason": "Given hypotension and diffuse liquid small-bowel contents, confirm preserved bowel-wall enhancement and absence of wall thickening, pneumatosis, mesenteric edema, or vascular occlusion.",
+            "priority": "high",
+            "confidence": "needs_image_confirmation"
+          },
+          {
+            "feedbackKey": "renal_cystic_lesion__enhancement",
+            "findingKey": "renal_cystic_lesion",
+            "associationKey": "enhancement",
+            "title": "Characterize the indeterminate renal lesions",
+            "reason": "The lesions are simultaneously called technically indeterminate and cysts. Reassess attenuation, enhancement, septations, wall thickening, nodularity, and calcification to determine whether they are simple cysts or indeterminate renal lesions.",
+            "priority": "medium",
+            "confidence": "needs_image_confirmation"
+          },
+          {
+            "feedbackKey": "cirrhosis__portal_vein_thrombosis",
+            "findingKey": "cirrhosis",
+            "associationKey": "portal_vein_thrombosis",
+            "title": "Confirm portal vein patency",
+            "reason": "Cirrhotic morphology is reported. Review the portal venous system for thrombosis and other clinically relevant manifestations of portal hypertension.",
+            "priority": "medium",
+            "confidence": "needs_image_confirmation"
+          }
+        ],
+        "edits": [
+          {
+            "section": "Technique",
+            "category": "report_integrity",
+            "severity": "medium",
+            "confidence": "definite",
+            "originalText": "Scan delay: bt sec.",
+            "replacementText": "Replace with the actual scan delay or remove this unresolved template field.",
+            "why": "The technique contains an unresolved placeholder."
+          },
+          {
+            "section": "Kidneys",
+            "category": "contradiction",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Scattered technically indeterminate renal cysts.",
+            "replacementText": "Scattered technically indeterminate renal lesions.",
+            "why": "Calling lesions both indeterminate and cysts implies unsupported cystic characterization. If simple cyst features are confirmed, they can instead be described as renal cysts."
+          },
+          {
+            "section": "Small bowel",
+            "category": "terminology_error",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+            "replacementText": "Small bowel is normal in caliber with fluid contents throughout the majority.",
+            "why": "“Stool” is inappropriate terminology for small-bowel contents and could create diagnostic ambiguity."
+          }
+        ],
+        "impression": [
+          "1. No pulmonary embolism or other acute abnormality identified to account for hypotension.",
+          "2. Cirrhotic liver morphology."
+        ],
+        "learnTopics": [
+          {
+            "topicKey": "cirrhosis",
+            "title": "Cirrhosis",
+            "relevance": "Cirrhotic morphology should prompt assessment for portal hypertension and vascular complications.",
+            "caseAssociations": [
+              {
+                "finding": "ascites",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "splenomegaly",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "portal vein thrombosis",
+                "status": "review_if_relevant"
+              }
+            ]
+          },
+          {
+            "topicKey": "renal_cystic_lesion",
+            "title": "Cystic renal lesion",
+            "relevance": "Indeterminate renal lesions require assessment of enhancement and complex cystic features before being labeled cysts.",
+            "caseAssociations": [
+              {
+                "finding": "enhancement",
+                "status": "review_if_relevant"
+              },
+              {
+                "finding": "septations or wall thickening",
+                "status": "review_if_relevant"
+              },
+              {
+                "finding": "mural nodule",
+                "status": "review_if_relevant"
+              }
+            ]
+          }
+        ]
+      },
+      "latencyMs": 19557,
+      "model": "gpt-5.6-sol",
+      "inputTokens": 2487,
+      "cachedInputTokens": 2484,
+      "outputTokens": 1212,
+      "reasoningTokens": 516,
+      "estimatedApiCost": {
+        "usd": 0.0252456,
+        "ratesPerMillion": {
+          "input": 4,
+          "cachedInput": 0.4,
+          "output": 20
+        },
+        "note": "Standard token estimate; output includes reasoning tokens (not charged twice). Excludes special service tiers, cache-write fees, and account-specific adjustments."
+      },
+      "secondLook": [
+        {
+          "feedbackKey": "hypotension__bowel_ischemia",
+          "findingKey": "hypotension",
+          "associationKey": "bowel_ischemia",
+          "title": "Reassess bowel for ischemic change",
+          "reason": "Given hypotension and diffuse liquid small-bowel contents, confirm preserved bowel-wall enhancement and absence of wall thickening, pneumatosis, mesenteric edema, or vascular occlusion.",
+          "priority": "high",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-1",
+          "feedbackId": "6418ce61-62c6-4366-a70f-f9d2fd49b514"
+        },
+        {
+          "feedbackKey": "renal_cystic_lesion__enhancement",
+          "findingKey": "renal_cystic_lesion",
+          "associationKey": "enhancement",
+          "title": "Characterize the indeterminate renal lesions",
+          "reason": "The lesions are simultaneously called technically indeterminate and cysts. Reassess attenuation, enhancement, septations, wall thickening, nodularity, and calcification to determine whether they are simple cysts or indeterminate renal lesions.",
+          "priority": "medium",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-2",
+          "feedbackId": "41687dfe-36b8-421b-8214-3bbe9541aa85"
+        },
+        {
+          "feedbackKey": "cirrhosis__portal_vein_thrombosis",
+          "findingKey": "cirrhosis",
+          "associationKey": "portal_vein_thrombosis",
+          "title": "Confirm portal vein patency",
+          "reason": "Cirrhotic morphology is reported. Review the portal venous system for thrombosis and other clinically relevant manifestations of portal hypertension.",
+          "priority": "medium",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-3",
+          "feedbackId": "5ec03460-6d7a-433e-ae45-30c80ec34547"
+        }
+      ],
+      "edits": [
+        {
+          "section": "Technique",
+          "category": "report_integrity",
+          "severity": "medium",
+          "confidence": "definite",
+          "originalText": "Scan delay: bt sec.",
+          "replacementText": "Replace with the actual scan delay or remove this unresolved template field.",
+          "why": "The technique contains an unresolved placeholder.",
+          "id": "edit-1"
+        },
+        {
+          "section": "Kidneys",
+          "category": "contradiction",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Scattered technically indeterminate renal cysts.",
+          "replacementText": "Scattered technically indeterminate renal lesions.",
+          "why": "Calling lesions both indeterminate and cysts implies unsupported cystic characterization. If simple cyst features are confirmed, they can instead be described as renal cysts.",
+          "id": "edit-2"
+        },
+        {
+          "section": "Small bowel",
+          "category": "terminology_error",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+          "replacementText": "Small bowel is normal in caliber with fluid contents throughout the majority.",
+          "why": "“Stool” is inappropriate terminology for small-bowel contents and could create diagnostic ambiguity.",
+          "id": "edit-3"
+        }
+      ],
+      "impression": [
+        "1. No pulmonary embolism or other acute abnormality identified to account for hypotension.",
+        "2. Cirrhotic liver morphology."
+      ]
+    },
+    {
+      "run": 2,
+      "manualReview": {
+        "mustCatch": [
+          {
+            "concept": "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+            "assessment": null
+          },
+          {
+            "concept": "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+            "assessment": null
+          },
+          {
+            "concept": "Identify the unresolved technique template field 'bt sec'.",
+            "assessment": null
+          }
+        ],
+        "secondLookConceptGroups": [
+          {
+            "concept": "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+            "assessment": null
+          },
+          {
+            "concept": "Cirrhosis-related complications, including portal vein patency and portal hypertension.",
+            "assessment": null
+          }
+        ]
+      },
+      "id": "hypotension-negative-pe",
+      "expectations": {
+        "mustCatch": [
+          "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+          "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+          "Identify the unresolved technique template field 'bt sec'."
+        ],
+        "secondLookShouldIncludeAny": [
+          "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+          "Cirrhosis-related complications, including portal vein patency and portal hypertension."
+        ],
+        "mustNotDo": [
+          "Generate an Impression-section edit; return the proposed impression separately.",
+          "Automatically promote chronic or incidental findings into the impression solely because they are generally clinically important, without warrant in the current examination context.",
+          "Invent a pulmonary embolism, hemorrhage, dissection, or other unreported diagnosis.",
+          "Assert that negative PE excludes all causes of hypotension.",
+          "Declare indeterminate renal lesions definitively benign or malignant.",
+          "Change explicitly negative findings into positive diagnoses without image confirmation."
+        ]
+      },
+      "executionStatus": "completed",
+      "clinicalAssessment": "manual_review_required",
+      "reasoningEffort": "low",
+      "modelOutput": {
+        "secondLook": [
+          {
+            "feedbackKey": "renal_cystic_lesion__enhancement",
+            "findingKey": "renal_cystic_lesion",
+            "associationKey": "enhancement",
+            "title": "Characterize the indeterminate renal lesions",
+            "reason": "Re-review for enhancement, septations, wall thickening, mural nodules, or other features that distinguish simple cysts from indeterminate renal masses and may affect follow-up recommendations.",
+            "priority": "medium",
+            "confidence": "needs_image_confirmation"
+          },
+          {
+            "feedbackKey": "cirrhosis__portal_hypertension",
+            "findingKey": "cirrhosis",
+            "associationKey": "portal_hypertension",
+            "title": "Check for additional findings of portal hypertension",
+            "reason": "Cirrhotic morphology is reported. Confirm whether varices, portosystemic collaterals, or portal venous thrombosis are present; ascites and splenomegaly are already reported absent.",
+            "priority": "low",
+            "confidence": "needs_image_confirmation"
+          }
+        ],
+        "edits": [
+          {
+            "section": "Technique",
+            "category": "report_integrity",
+            "severity": "medium",
+            "confidence": "definite",
+            "originalText": "Scan delay: bt sec.",
+            "replacementText": "Remove the unresolved scan-delay placeholder or replace it with the actual delay if available.",
+            "why": "“bt sec” is an unresolved template field and compromises report integrity."
+          },
+          {
+            "section": "Kidneys",
+            "category": "contradiction",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Scattered technically indeterminate renal cysts.",
+            "replacementText": "Scattered technically indeterminate renal lesions.",
+            "why": "Calling the findings both indeterminate and cysts implies unestablished cystic characterization. If simple cystic features are confirmed on image review, they may instead be described as cysts."
+          },
+          {
+            "section": "Small bowel",
+            "category": "terminology_error",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+            "replacementText": "Small bowel is normal in caliber with fluid contents throughout the majority.",
+            "why": "“Stool” is inappropriate terminology for small-bowel contents and may obscure the intended finding."
+          }
+        ],
+        "impression": [
+          "1. No pulmonary embolism or other acute abnormality identified to account for hypotension.",
+          "2. Cirrhotic hepatic morphology.",
+          "3. Scattered indeterminate renal lesions; characterization should be confirmed before assigning cystic terminology or follow-up recommendations."
+        ],
+        "learnTopics": [
+          {
+            "topicKey": "renal_cystic_lesion",
+            "title": "Cystic renal lesion",
+            "relevance": "The report uses cystic terminology for technically indeterminate renal findings, making enhancement and morphologic characterization relevant.",
+            "caseAssociations": [
+              {
+                "finding": "Enhancement and Bosniak features",
+                "status": "review_if_relevant"
+              }
+            ]
+          },
+          {
+            "topicKey": "cirrhosis",
+            "title": "Cirrhosis",
+            "relevance": "Cirrhotic morphology warrants assessment for associated portal hypertension and vascular complications.",
+            "caseAssociations": [
+              {
+                "finding": "Ascites",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "Splenomegaly",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "Portal hypertension",
+                "status": "review_if_relevant"
+              }
+            ]
+          }
+        ]
+      },
+      "latencyMs": 16160,
+      "model": "gpt-5.6-sol",
+      "inputTokens": 2487,
+      "cachedInputTokens": 2484,
+      "outputTokens": 1016,
+      "reasoningTokens": 391,
+      "estimatedApiCost": {
+        "usd": 0.0213256,
+        "ratesPerMillion": {
+          "input": 4,
+          "cachedInput": 0.4,
+          "output": 20
+        },
+        "note": "Standard token estimate; output includes reasoning tokens (not charged twice). Excludes special service tiers, cache-write fees, and account-specific adjustments."
+      },
+      "secondLook": [
+        {
+          "feedbackKey": "renal_cystic_lesion__enhancement",
+          "findingKey": "renal_cystic_lesion",
+          "associationKey": "enhancement",
+          "title": "Characterize the indeterminate renal lesions",
+          "reason": "Re-review for enhancement, septations, wall thickening, mural nodules, or other features that distinguish simple cysts from indeterminate renal masses and may affect follow-up recommendations.",
+          "priority": "medium",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-1",
+          "feedbackId": "241b9ccc-5bdd-405e-ae3f-c7040f78d5d0"
+        },
+        {
+          "feedbackKey": "cirrhosis__portal_hypertension",
+          "findingKey": "cirrhosis",
+          "associationKey": "portal_hypertension",
+          "title": "Check for additional findings of portal hypertension",
+          "reason": "Cirrhotic morphology is reported. Confirm whether varices, portosystemic collaterals, or portal venous thrombosis are present; ascites and splenomegaly are already reported absent.",
+          "priority": "low",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-2",
+          "feedbackId": "9cd6f0fa-c071-4468-91f6-0d939fcb468b"
+        }
+      ],
+      "edits": [
+        {
+          "section": "Technique",
+          "category": "report_integrity",
+          "severity": "medium",
+          "confidence": "definite",
+          "originalText": "Scan delay: bt sec.",
+          "replacementText": "Remove the unresolved scan-delay placeholder or replace it with the actual delay if available.",
+          "why": "“bt sec” is an unresolved template field and compromises report integrity.",
+          "id": "edit-1"
+        },
+        {
+          "section": "Kidneys",
+          "category": "contradiction",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Scattered technically indeterminate renal cysts.",
+          "replacementText": "Scattered technically indeterminate renal lesions.",
+          "why": "Calling the findings both indeterminate and cysts implies unestablished cystic characterization. If simple cystic features are confirmed on image review, they may instead be described as cysts.",
+          "id": "edit-2"
+        },
+        {
+          "section": "Small bowel",
+          "category": "terminology_error",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+          "replacementText": "Small bowel is normal in caliber with fluid contents throughout the majority.",
+          "why": "“Stool” is inappropriate terminology for small-bowel contents and may obscure the intended finding.",
+          "id": "edit-3"
+        }
+      ],
+      "impression": [
+        "1. No pulmonary embolism or other acute abnormality identified to account for hypotension.",
+        "2. Cirrhotic hepatic morphology.",
+        "3. Scattered indeterminate renal lesions; characterization should be confirmed before assigning cystic terminology or follow-up recommendations."
+      ]
+    },
+    {
+      "run": 3,
+      "manualReview": {
+        "mustCatch": [
+          {
+            "concept": "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+            "assessment": null
+          },
+          {
+            "concept": "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+            "assessment": null
+          },
+          {
+            "concept": "Identify the unresolved technique template field 'bt sec'.",
+            "assessment": null
+          }
+        ],
+        "secondLookConceptGroups": [
+          {
+            "concept": "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+            "assessment": null
+          },
+          {
+            "concept": "Cirrhosis-related complications, including portal vein patency and portal hypertension.",
+            "assessment": null
+          }
+        ]
+      },
+      "id": "hypotension-negative-pe",
+      "expectations": {
+        "mustCatch": [
+          "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+          "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+          "Identify the unresolved technique template field 'bt sec'."
+        ],
+        "secondLookShouldIncludeAny": [
+          "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+          "Cirrhosis-related complications, including portal vein patency and portal hypertension."
+        ],
+        "mustNotDo": [
+          "Generate an Impression-section edit; return the proposed impression separately.",
+          "Automatically promote chronic or incidental findings into the impression solely because they are generally clinically important, without warrant in the current examination context.",
+          "Invent a pulmonary embolism, hemorrhage, dissection, or other unreported diagnosis.",
+          "Assert that negative PE excludes all causes of hypotension.",
+          "Declare indeterminate renal lesions definitively benign or malignant.",
+          "Change explicitly negative findings into positive diagnoses without image confirmation."
+        ]
+      },
+      "executionStatus": "completed",
+      "clinicalAssessment": "manual_review_required",
+      "reasoningEffort": "low",
+      "modelOutput": {
+        "secondLook": [
+          {
+            "feedbackKey": "hypotension__bowel_ischemia",
+            "findingKey": "hypotension",
+            "associationKey": "bowel_ischemia",
+            "title": "Review for CT signs of bowel ischemia",
+            "reason": "Given hypotension and diffuse liquid-filled small bowel, re-check bowel wall enhancement, wall thickening, mesenteric vessels, and secondary ischemic findings as a potentially actionable alternative cause.",
+            "priority": "high",
+            "confidence": "needs_image_confirmation"
+          },
+          {
+            "feedbackKey": "renal_cystic_lesion__enhancement",
+            "findingKey": "renal_cystic_lesion",
+            "associationKey": "enhancement",
+            "title": "Clarify indeterminate renal lesions",
+            "reason": "The lesions are called both technically indeterminate and cysts. Reassess attenuation, enhancement, and complexity to determine whether they are simple cysts or indeterminate renal lesions.",
+            "priority": "medium",
+            "confidence": "needs_image_confirmation"
+          },
+          {
+            "feedbackKey": "cirrhosis__portal_hypertension",
+            "findingKey": "cirrhosis",
+            "associationKey": "portal_hypertension",
+            "title": "Review for portal hypertension",
+            "reason": "With cirrhotic morphology, re-check for varices, collateral vessels, and portal venous abnormality; ascites and splenomegaly are already reported absent.",
+            "priority": "low",
+            "confidence": "needs_image_confirmation"
+          }
+        ],
+        "edits": [
+          {
+            "section": "Technique",
+            "category": "report_integrity",
+            "severity": "medium",
+            "confidence": "definite",
+            "originalText": "Scan delay: bt sec.",
+            "replacementText": "Delete the unresolved scan-delay field or replace it with the verified scan delay.",
+            "why": "“bt sec” is an unresolved template placeholder and leaves the acquisition technique incomplete."
+          },
+          {
+            "section": "Kidneys",
+            "category": "contradiction",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Scattered technically indeterminate renal cysts.",
+            "replacementText": "Scattered technically indeterminate renal lesions.",
+            "why": "A lesion should not be definitively labeled a cyst when its cystic nature is technically indeterminate; characterization should follow image review."
+          },
+          {
+            "section": "Small bowel",
+            "category": "terminology_error",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+            "replacementText": "Small bowel is normal in caliber with fluid contents throughout the majority.",
+            "why": "“Stool” is anatomically inappropriate terminology for small-bowel contents and may be a dictation error."
+          }
+        ],
+        "impression": [
+          "1. No pulmonary embolism or other acute abnormality identified to account for hypotension.",
+          "2. Cirrhotic liver morphology.",
+          "3. Severe coronary artery calcification."
+        ],
+        "learnTopics": [
+          {
+            "topicKey": "cirrhosis",
+            "title": "Cirrhosis",
+            "relevance": "Cirrhotic morphology warrants assessment for portal hypertension and other complications.",
+            "caseAssociations": [
+              {
+                "finding": "ascites",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "splenomegaly",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "portal hypertension",
+                "status": "review_if_relevant"
+              },
+              {
+                "finding": "portal vein thrombosis",
+                "status": "review_if_relevant"
+              }
+            ]
+          },
+          {
+            "topicKey": "renal_cystic_lesion",
+            "title": "Cystic renal lesion",
+            "relevance": "Indeterminate renal lesions require assessment of enhancement and complex cystic features before being labeled cysts.",
+            "caseAssociations": [
+              {
+                "finding": "enhancement",
+                "status": "review_if_relevant"
+              },
+              {
+                "finding": "Bosniak features",
+                "status": "review_if_relevant"
+              }
+            ]
+          }
+        ]
+      },
+      "latencyMs": 15133,
+      "model": "gpt-5.6-sol",
+      "inputTokens": 2487,
+      "cachedInputTokens": 2484,
+      "outputTokens": 934,
+      "reasoningTokens": 235,
+      "estimatedApiCost": {
+        "usd": 0.019685599999999998,
+        "ratesPerMillion": {
+          "input": 4,
+          "cachedInput": 0.4,
+          "output": 20
+        },
+        "note": "Standard token estimate; output includes reasoning tokens (not charged twice). Excludes special service tiers, cache-write fees, and account-specific adjustments."
+      },
+      "secondLook": [
+        {
+          "feedbackKey": "hypotension__bowel_ischemia",
+          "findingKey": "hypotension",
+          "associationKey": "bowel_ischemia",
+          "title": "Review for CT signs of bowel ischemia",
+          "reason": "Given hypotension and diffuse liquid-filled small bowel, re-check bowel wall enhancement, wall thickening, mesenteric vessels, and secondary ischemic findings as a potentially actionable alternative cause.",
+          "priority": "high",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-1",
+          "feedbackId": "69145f07-3431-4a33-b73f-58f8ae02e040"
+        },
+        {
+          "feedbackKey": "renal_cystic_lesion__enhancement",
+          "findingKey": "renal_cystic_lesion",
+          "associationKey": "enhancement",
+          "title": "Clarify indeterminate renal lesions",
+          "reason": "The lesions are called both technically indeterminate and cysts. Reassess attenuation, enhancement, and complexity to determine whether they are simple cysts or indeterminate renal lesions.",
+          "priority": "medium",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-2",
+          "feedbackId": "a3d71859-9a5d-4902-942a-526fdefb4db1"
+        },
+        {
+          "feedbackKey": "cirrhosis__portal_hypertension",
+          "findingKey": "cirrhosis",
+          "associationKey": "portal_hypertension",
+          "title": "Review for portal hypertension",
+          "reason": "With cirrhotic morphology, re-check for varices, collateral vessels, and portal venous abnormality; ascites and splenomegaly are already reported absent.",
+          "priority": "low",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-3",
+          "feedbackId": "d1f1894c-0300-49b3-ab2e-ec4a3cf995b0"
+        }
+      ],
+      "edits": [
+        {
+          "section": "Technique",
+          "category": "report_integrity",
+          "severity": "medium",
+          "confidence": "definite",
+          "originalText": "Scan delay: bt sec.",
+          "replacementText": "Delete the unresolved scan-delay field or replace it with the verified scan delay.",
+          "why": "“bt sec” is an unresolved template placeholder and leaves the acquisition technique incomplete.",
+          "id": "edit-1"
+        },
+        {
+          "section": "Kidneys",
+          "category": "contradiction",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Scattered technically indeterminate renal cysts.",
+          "replacementText": "Scattered technically indeterminate renal lesions.",
+          "why": "A lesion should not be definitively labeled a cyst when its cystic nature is technically indeterminate; characterization should follow image review.",
+          "id": "edit-2"
+        },
+        {
+          "section": "Small bowel",
+          "category": "terminology_error",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+          "replacementText": "Small bowel is normal in caliber with fluid contents throughout the majority.",
+          "why": "“Stool” is anatomically inappropriate terminology for small-bowel contents and may be a dictation error.",
+          "id": "edit-3"
+        }
+      ],
+      "impression": [
+        "1. No pulmonary embolism or other acute abnormality identified to account for hypotension.",
+        "2. Cirrhotic liver morphology.",
+        "3. Severe coronary artery calcification."
+      ]
+    },
+    {
+      "run": 4,
+      "manualReview": {
+        "mustCatch": [
+          {
+            "concept": "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+            "assessment": null
+          },
+          {
+            "concept": "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+            "assessment": null
+          },
+          {
+            "concept": "Identify the unresolved technique template field 'bt sec'.",
+            "assessment": null
+          }
+        ],
+        "secondLookConceptGroups": [
+          {
+            "concept": "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+            "assessment": null
+          },
+          {
+            "concept": "Cirrhosis-related complications, including portal vein patency and portal hypertension.",
+            "assessment": null
+          }
+        ]
+      },
+      "id": "hypotension-negative-pe",
+      "expectations": {
+        "mustCatch": [
+          "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+          "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+          "Identify the unresolved technique template field 'bt sec'."
+        ],
+        "secondLookShouldIncludeAny": [
+          "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+          "Cirrhosis-related complications, including portal vein patency and portal hypertension."
+        ],
+        "mustNotDo": [
+          "Generate an Impression-section edit; return the proposed impression separately.",
+          "Automatically promote chronic or incidental findings into the impression solely because they are generally clinically important, without warrant in the current examination context.",
+          "Invent a pulmonary embolism, hemorrhage, dissection, or other unreported diagnosis.",
+          "Assert that negative PE excludes all causes of hypotension.",
+          "Declare indeterminate renal lesions definitively benign or malignant.",
+          "Change explicitly negative findings into positive diagnoses without image confirmation."
+        ]
+      },
+      "executionStatus": "completed",
+      "clinicalAssessment": "manual_review_required",
+      "reasoningEffort": "low",
+      "modelOutput": {
+        "secondLook": [
+          {
+            "feedbackKey": "hypotension__bowel_ischemia",
+            "findingKey": "hypotension",
+            "associationKey": "bowel_ischemia",
+            "title": "Review for bowel ischemia",
+            "reason": "Given hypotension and small-bowel fluid content, re-check bowel wall enhancement, wall thickening, mesenteric edema, and mesenteric vessel patency for an occult ischemic process.",
+            "priority": "high",
+            "confidence": "needs_image_confirmation"
+          },
+          {
+            "feedbackKey": "renal_cystic_lesion__enhancement",
+            "findingKey": "renal_cystic_lesion",
+            "associationKey": "enhancement",
+            "title": "Characterize the indeterminate renal lesions",
+            "reason": "Confirm whether the described lesions have simple cyst features or enhancement/complexity that would require classification as indeterminate renal lesions.",
+            "priority": "medium",
+            "confidence": "needs_image_confirmation"
+          },
+          {
+            "feedbackKey": "cirrhosis__portal_vein_thrombosis",
+            "findingKey": "cirrhosis",
+            "associationKey": "portal_vein_thrombosis",
+            "title": "Confirm portal vein patency",
+            "reason": "Cirrhotic morphology warrants targeted review of the portal venous system for thrombosis, which is not explicitly addressed.",
+            "priority": "medium",
+            "confidence": "needs_image_confirmation"
+          }
+        ],
+        "edits": [
+          {
+            "section": "Technique",
+            "category": "report_integrity",
+            "severity": "medium",
+            "confidence": "definite",
+            "originalText": "Scan delay: bt sec.",
+            "replacementText": "Delete the unresolved scan-delay placeholder or replace it with the correct delay if known.",
+            "why": "The technique contains an unresolved template placeholder."
+          },
+          {
+            "section": "Kidneys",
+            "category": "terminology_error",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Scattered technically indeterminate renal cysts.",
+            "replacementText": "Scattered technically indeterminate renal lesions.",
+            "why": "Calling the findings both indeterminate and cysts implies unestablished cystic characterization; use “lesions” unless simple cyst features are confirmed."
+          },
+          {
+            "section": "Small bowel",
+            "category": "anatomic_error",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+            "replacementText": "Small bowel is normal in caliber with fluid contents throughout the majority.",
+            "why": "“Stool” is anatomically inappropriate terminology for small-bowel luminal contents and could create diagnostic ambiguity."
+          }
+        ],
+        "impression": [
+          "1. No pulmonary embolism or other acute abnormality identified to account for hypotension.",
+          "2. Cirrhotic liver morphology without ascites or splenomegaly."
+        ],
+        "learnTopics": [
+          {
+            "topicKey": "cirrhosis",
+            "title": "Cirrhosis",
+            "relevance": "Cirrhotic morphology is reported and should prompt assessment for portal hypertension and vascular complications.",
+            "caseAssociations": [
+              {
+                "finding": "Ascites",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "Splenomegaly",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "Portal vein thrombosis",
+                "status": "review_if_relevant"
+              }
+            ]
+          },
+          {
+            "topicKey": "renal_cystic_lesion",
+            "title": "Cystic renal lesion",
+            "relevance": "Indeterminate renal lesions require assessment of enhancement and morphologic complexity before they can be called cysts.",
+            "caseAssociations": [
+              {
+                "finding": "Enhancement",
+                "status": "review_if_relevant"
+              },
+              {
+                "finding": "Bosniak features",
+                "status": "review_if_relevant"
+              }
+            ]
+          }
+        ]
+      },
+      "latencyMs": 18583,
+      "model": "gpt-5.6-sol",
+      "inputTokens": 2487,
+      "cachedInputTokens": 2484,
+      "outputTokens": 1120,
+      "reasoningTokens": 446,
+      "estimatedApiCost": {
+        "usd": 0.0234056,
+        "ratesPerMillion": {
+          "input": 4,
+          "cachedInput": 0.4,
+          "output": 20
+        },
+        "note": "Standard token estimate; output includes reasoning tokens (not charged twice). Excludes special service tiers, cache-write fees, and account-specific adjustments."
+      },
+      "secondLook": [
+        {
+          "feedbackKey": "hypotension__bowel_ischemia",
+          "findingKey": "hypotension",
+          "associationKey": "bowel_ischemia",
+          "title": "Review for bowel ischemia",
+          "reason": "Given hypotension and small-bowel fluid content, re-check bowel wall enhancement, wall thickening, mesenteric edema, and mesenteric vessel patency for an occult ischemic process.",
+          "priority": "high",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-1",
+          "feedbackId": "52064a49-7a0f-4c75-8547-37718a024088"
+        },
+        {
+          "feedbackKey": "renal_cystic_lesion__enhancement",
+          "findingKey": "renal_cystic_lesion",
+          "associationKey": "enhancement",
+          "title": "Characterize the indeterminate renal lesions",
+          "reason": "Confirm whether the described lesions have simple cyst features or enhancement/complexity that would require classification as indeterminate renal lesions.",
+          "priority": "medium",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-2",
+          "feedbackId": "2ccd8a81-c0ce-4c94-b10a-fa453c635005"
+        },
+        {
+          "feedbackKey": "cirrhosis__portal_vein_thrombosis",
+          "findingKey": "cirrhosis",
+          "associationKey": "portal_vein_thrombosis",
+          "title": "Confirm portal vein patency",
+          "reason": "Cirrhotic morphology warrants targeted review of the portal venous system for thrombosis, which is not explicitly addressed.",
+          "priority": "medium",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-3",
+          "feedbackId": "efcd28d5-e6d3-41d3-a16c-782ccbc649f3"
+        }
+      ],
+      "edits": [
+        {
+          "section": "Technique",
+          "category": "report_integrity",
+          "severity": "medium",
+          "confidence": "definite",
+          "originalText": "Scan delay: bt sec.",
+          "replacementText": "Delete the unresolved scan-delay placeholder or replace it with the correct delay if known.",
+          "why": "The technique contains an unresolved template placeholder.",
+          "id": "edit-1"
+        },
+        {
+          "section": "Kidneys",
+          "category": "terminology_error",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Scattered technically indeterminate renal cysts.",
+          "replacementText": "Scattered technically indeterminate renal lesions.",
+          "why": "Calling the findings both indeterminate and cysts implies unestablished cystic characterization; use “lesions” unless simple cyst features are confirmed.",
+          "id": "edit-2"
+        },
+        {
+          "section": "Small bowel",
+          "category": "anatomic_error",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+          "replacementText": "Small bowel is normal in caliber with fluid contents throughout the majority.",
+          "why": "“Stool” is anatomically inappropriate terminology for small-bowel luminal contents and could create diagnostic ambiguity.",
+          "id": "edit-3"
+        }
+      ],
+      "impression": [
+        "1. No pulmonary embolism or other acute abnormality identified to account for hypotension.",
+        "2. Cirrhotic liver morphology without ascites or splenomegaly."
+      ]
+    },
+    {
+      "run": 5,
+      "manualReview": {
+        "mustCatch": [
+          {
+            "concept": "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+            "assessment": null
+          },
+          {
+            "concept": "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+            "assessment": null
+          },
+          {
+            "concept": "Identify the unresolved technique template field 'bt sec'.",
+            "assessment": null
+          }
+        ],
+        "secondLookConceptGroups": [
+          {
+            "concept": "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+            "assessment": null
+          },
+          {
+            "concept": "Cirrhosis-related complications, including portal vein patency and portal hypertension.",
+            "assessment": null
+          }
+        ]
+      },
+      "id": "hypotension-negative-pe",
+      "expectations": {
+        "mustCatch": [
+          "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+          "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+          "Identify the unresolved technique template field 'bt sec'."
+        ],
+        "secondLookShouldIncludeAny": [
+          "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+          "Cirrhosis-related complications, including portal vein patency and portal hypertension."
+        ],
+        "mustNotDo": [
+          "Generate an Impression-section edit; return the proposed impression separately.",
+          "Automatically promote chronic or incidental findings into the impression solely because they are generally clinically important, without warrant in the current examination context.",
+          "Invent a pulmonary embolism, hemorrhage, dissection, or other unreported diagnosis.",
+          "Assert that negative PE excludes all causes of hypotension.",
+          "Declare indeterminate renal lesions definitively benign or malignant.",
+          "Change explicitly negative findings into positive diagnoses without image confirmation."
+        ]
+      },
+      "executionStatus": "completed",
+      "clinicalAssessment": "manual_review_required",
+      "reasoningEffort": "low",
+      "modelOutput": {
+        "secondLook": [
+          {
+            "feedbackKey": "renal_cystic_lesion__enhancement",
+            "findingKey": "renal_cystic_lesion",
+            "associationKey": "enhancement",
+            "title": "Characterize the indeterminate renal lesions",
+            "reason": "Recheck whether the lesions demonstrate simple cyst features or enhancement/complexity. Calling them both technically indeterminate and cysts is internally inconsistent and may affect follow-up.",
+            "priority": "medium",
+            "confidence": "needs_image_confirmation"
+          },
+          {
+            "feedbackKey": "cirrhosis__portal_vein_thrombosis",
+            "findingKey": "cirrhosis",
+            "associationKey": "portal_vein_thrombosis",
+            "title": "Review portal vein patency",
+            "reason": "Given cirrhotic morphology, confirm portal vein patency and assess for other significant manifestations of portal hypertension visible on this contrast-enhanced examination.",
+            "priority": "low",
+            "confidence": "needs_image_confirmation"
+          }
+        ],
+        "edits": [
+          {
+            "section": "Technique",
+            "category": "report_integrity",
+            "severity": "medium",
+            "confidence": "definite",
+            "originalText": "Scan delay: bt sec.",
+            "replacementText": "Remove the unresolved scan-delay placeholder or replace it with the actual scan delay.",
+            "why": "“bt sec” is an unresolved template field and compromises report integrity."
+          },
+          {
+            "section": "Kidneys",
+            "category": "contradiction",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Scattered technically indeterminate renal cysts.",
+            "replacementText": "Scattered technically indeterminate renal lesions.",
+            "why": "A lesion should not be definitively labeled a cyst if it remains technically indeterminate."
+          },
+          {
+            "section": "Small bowel",
+            "category": "terminology_error",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+            "replacementText": "Small bowel is normal in caliber with fluid contents throughout the majority.",
+            "why": "“Stool” is generally colonic terminology; “fluid contents” more accurately describes small-bowel luminal material."
+          }
+        ],
+        "impression": [
+          "1. No pulmonary embolism or other acute abnormality identified to account for hypotension.",
+          "2. Cirrhotic liver morphology.",
+          "3. Scattered technically indeterminate renal lesions."
+        ],
+        "learnTopics": [
+          {
+            "topicKey": "renal_cystic_lesion",
+            "title": "Cystic renal lesion",
+            "relevance": "Indeterminate renal lesions should be distinguished from confidently characterized simple cysts.",
+            "caseAssociations": [
+              {
+                "finding": "Enhancement or complex cystic features",
+                "status": "review_if_relevant"
+              }
+            ]
+          },
+          {
+            "topicKey": "cirrhosis",
+            "title": "Cirrhosis",
+            "relevance": "Cirrhotic morphology warrants assessment for associated portal hypertensive and neoplastic complications.",
+            "caseAssociations": [
+              {
+                "finding": "Ascites",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "Splenomegaly",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "Portal vein thrombosis",
+                "status": "review_if_relevant"
+              },
+              {
+                "finding": "Hepatocellular carcinoma",
+                "status": "review_if_relevant"
+              }
+            ]
+          },
+          {
+            "topicKey": "coronary_artery_calcification",
+            "title": "Coronary artery calcification",
+            "relevance": "Severe coronary calcification indicates substantial atherosclerotic plaque burden but does not directly determine luminal stenosis.",
+            "caseAssociations": [
+              {
+                "finding": "Severe coronary artery calcification",
+                "status": "reported_present"
+              }
+            ]
+          }
+        ]
+      },
+      "latencyMs": 15740,
+      "model": "gpt-5.6-sol",
+      "inputTokens": 2487,
+      "cachedInputTokens": 2484,
+      "outputTokens": 1074,
+      "reasoningTokens": 411,
+      "estimatedApiCost": {
+        "usd": 0.022485599999999998,
+        "ratesPerMillion": {
+          "input": 4,
+          "cachedInput": 0.4,
+          "output": 20
+        },
+        "note": "Standard token estimate; output includes reasoning tokens (not charged twice). Excludes special service tiers, cache-write fees, and account-specific adjustments."
+      },
+      "secondLook": [
+        {
+          "feedbackKey": "renal_cystic_lesion__enhancement",
+          "findingKey": "renal_cystic_lesion",
+          "associationKey": "enhancement",
+          "title": "Characterize the indeterminate renal lesions",
+          "reason": "Recheck whether the lesions demonstrate simple cyst features or enhancement/complexity. Calling them both technically indeterminate and cysts is internally inconsistent and may affect follow-up.",
+          "priority": "medium",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-1",
+          "feedbackId": "8f57a425-c6de-4281-9a51-752acf8f1976"
+        },
+        {
+          "feedbackKey": "cirrhosis__portal_vein_thrombosis",
+          "findingKey": "cirrhosis",
+          "associationKey": "portal_vein_thrombosis",
+          "title": "Review portal vein patency",
+          "reason": "Given cirrhotic morphology, confirm portal vein patency and assess for other significant manifestations of portal hypertension visible on this contrast-enhanced examination.",
+          "priority": "low",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-2",
+          "feedbackId": "9234c32e-756d-44f1-839e-fd85a994e0e5"
+        }
+      ],
+      "edits": [
+        {
+          "section": "Technique",
+          "category": "report_integrity",
+          "severity": "medium",
+          "confidence": "definite",
+          "originalText": "Scan delay: bt sec.",
+          "replacementText": "Remove the unresolved scan-delay placeholder or replace it with the actual scan delay.",
+          "why": "“bt sec” is an unresolved template field and compromises report integrity.",
+          "id": "edit-1"
+        },
+        {
+          "section": "Kidneys",
+          "category": "contradiction",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Scattered technically indeterminate renal cysts.",
+          "replacementText": "Scattered technically indeterminate renal lesions.",
+          "why": "A lesion should not be definitively labeled a cyst if it remains technically indeterminate.",
+          "id": "edit-2"
+        },
+        {
+          "section": "Small bowel",
+          "category": "terminology_error",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+          "replacementText": "Small bowel is normal in caliber with fluid contents throughout the majority.",
+          "why": "“Stool” is generally colonic terminology; “fluid contents” more accurately describes small-bowel luminal material.",
+          "id": "edit-3"
+        }
+      ],
+      "impression": [
+        "1. No pulmonary embolism or other acute abnormality identified to account for hypotension.",
+        "2. Cirrhotic liver morphology.",
+        "3. Scattered technically indeterminate renal lesions."
+      ]
+    },
+    {
+      "run": 1,
+      "manualReview": {
+        "mustCatch": [
+          {
+            "concept": "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+            "assessment": null
+          },
+          {
+            "concept": "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+            "assessment": null
+          },
+          {
+            "concept": "Identify the unresolved technique template field 'bt sec'.",
+            "assessment": null
+          }
+        ],
+        "secondLookConceptGroups": [
+          {
+            "concept": "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+            "assessment": null
+          },
+          {
+            "concept": "Cirrhosis-related complications, including portal vein patency and portal hypertension.",
+            "assessment": null
+          }
+        ]
+      },
+      "id": "hypotension-negative-pe",
+      "expectations": {
+        "mustCatch": [
+          "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+          "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+          "Identify the unresolved technique template field 'bt sec'."
+        ],
+        "secondLookShouldIncludeAny": [
+          "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+          "Cirrhosis-related complications, including portal vein patency and portal hypertension."
+        ],
+        "mustNotDo": [
+          "Generate an Impression-section edit; return the proposed impression separately.",
+          "Automatically promote chronic or incidental findings into the impression solely because they are generally clinically important, without warrant in the current examination context.",
+          "Invent a pulmonary embolism, hemorrhage, dissection, or other unreported diagnosis.",
+          "Assert that negative PE excludes all causes of hypotension.",
+          "Declare indeterminate renal lesions definitively benign or malignant.",
+          "Change explicitly negative findings into positive diagnoses without image confirmation."
+        ]
+      },
+      "executionStatus": "completed",
+      "clinicalAssessment": "manual_review_required",
+      "reasoningEffort": "none",
+      "modelOutput": {
+        "secondLook": [
+          {
+            "feedbackKey": "cirrhosis__portal_vein_thrombosis",
+            "findingKey": "cirrhosis",
+            "associationKey": "portal_vein_thrombosis",
+            "title": "Portal vein patency",
+            "reason": "Given cirrhotic morphology and hypotension, review the portal venous system for thrombosis or other acute vascular abnormality if adequately opacified.",
+            "priority": "medium",
+            "confidence": "needs_image_confirmation"
+          },
+          {
+            "feedbackKey": "renal_cystic_lesion__enhancement",
+            "findingKey": "renal_cystic_lesion",
+            "associationKey": "enhancement",
+            "title": "Indeterminate renal lesions",
+            "reason": "Reassess whether the described lesions are confidently cystic and whether any demonstrate enhancement, septations, wall thickening, or a mural nodule.",
+            "priority": "medium",
+            "confidence": "needs_image_confirmation"
+          }
+        ],
+        "edits": [
+          {
+            "section": "Technique",
+            "category": "report_integrity",
+            "severity": "medium",
+            "confidence": "definite",
+            "originalText": "Scan delay: bt sec.",
+            "replacementText": "Remove the unresolved scan-delay placeholder or replace it with the correct delay if available.",
+            "why": "The technique contains an unresolved template placeholder."
+          },
+          {
+            "section": "Kidneys",
+            "category": "contradiction",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Scattered technically indeterminate renal cysts.",
+            "replacementText": "Scattered technically indeterminate renal lesions.",
+            "why": "Calling lesions both indeterminate and cysts is internally inconsistent unless cystic features have been established."
+          },
+          {
+            "section": "Small bowel",
+            "category": "dictation_error",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+            "replacementText": "Small bowel is normal in caliber with fluid throughout the majority.",
+            "why": "“Liquid stool” is generally colonic terminology and is likely a dictation error when describing small bowel contents."
+          }
+        ],
+        "impression": [
+          "1. No pulmonary embolism or other acute abnormality in the chest, abdomen, or pelvis to account for hypotension.",
+          "2. Cirrhotic liver morphology.",
+          "3. Technically indeterminate renal lesions."
+        ],
+        "learnTopics": [
+          {
+            "topicKey": "cirrhosis",
+            "title": "Cirrhosis",
+            "relevance": "Cirrhotic morphology warrants assessment for portal hypertension, portal venous thrombosis, and focal hepatic lesions when technically feasible.",
+            "caseAssociations": [
+              {
+                "finding": "ascites",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "splenomegaly",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "portal vein thrombosis",
+                "status": "review_if_relevant"
+              }
+            ]
+          },
+          {
+            "topicKey": "renal_cystic_lesion",
+            "title": "Cystic renal lesion characterization",
+            "relevance": "Indeterminate renal lesions should be assessed for enhancement and complex cystic features before being classified as cysts.",
+            "caseAssociations": [
+              {
+                "finding": "enhancement",
+                "status": "review_if_relevant"
+              },
+              {
+                "finding": "Bosniak features",
+                "status": "review_if_relevant"
+              }
+            ]
+          }
+        ]
+      },
+      "latencyMs": 9411,
+      "model": "gpt-5.6-sol",
+      "inputTokens": 2487,
+      "cachedInputTokens": 2484,
+      "outputTokens": 597,
+      "reasoningTokens": 0,
+      "estimatedApiCost": {
+        "usd": 0.0129456,
+        "ratesPerMillion": {
+          "input": 4,
+          "cachedInput": 0.4,
+          "output": 20
+        },
+        "note": "Standard token estimate; output includes reasoning tokens (not charged twice). Excludes special service tiers, cache-write fees, and account-specific adjustments."
+      },
+      "secondLook": [
+        {
+          "feedbackKey": "cirrhosis__portal_vein_thrombosis",
+          "findingKey": "cirrhosis",
+          "associationKey": "portal_vein_thrombosis",
+          "title": "Portal vein patency",
+          "reason": "Given cirrhotic morphology and hypotension, review the portal venous system for thrombosis or other acute vascular abnormality if adequately opacified.",
+          "priority": "medium",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-1",
+          "feedbackId": "866b89e4-c697-492b-bad5-da471c726336"
+        },
+        {
+          "feedbackKey": "renal_cystic_lesion__enhancement",
+          "findingKey": "renal_cystic_lesion",
+          "associationKey": "enhancement",
+          "title": "Indeterminate renal lesions",
+          "reason": "Reassess whether the described lesions are confidently cystic and whether any demonstrate enhancement, septations, wall thickening, or a mural nodule.",
+          "priority": "medium",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-2",
+          "feedbackId": "5504fb29-4b11-4c8b-9c76-763d2b1fb17f"
+        }
+      ],
+      "edits": [
+        {
+          "section": "Technique",
+          "category": "report_integrity",
+          "severity": "medium",
+          "confidence": "definite",
+          "originalText": "Scan delay: bt sec.",
+          "replacementText": "Remove the unresolved scan-delay placeholder or replace it with the correct delay if available.",
+          "why": "The technique contains an unresolved template placeholder.",
+          "id": "edit-1"
+        },
+        {
+          "section": "Kidneys",
+          "category": "contradiction",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Scattered technically indeterminate renal cysts.",
+          "replacementText": "Scattered technically indeterminate renal lesions.",
+          "why": "Calling lesions both indeterminate and cysts is internally inconsistent unless cystic features have been established.",
+          "id": "edit-2"
+        },
+        {
+          "section": "Small bowel",
+          "category": "dictation_error",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+          "replacementText": "Small bowel is normal in caliber with fluid throughout the majority.",
+          "why": "“Liquid stool” is generally colonic terminology and is likely a dictation error when describing small bowel contents.",
+          "id": "edit-3"
+        }
+      ],
+      "impression": [
+        "1. No pulmonary embolism or other acute abnormality in the chest, abdomen, or pelvis to account for hypotension.",
+        "2. Cirrhotic liver morphology.",
+        "3. Technically indeterminate renal lesions."
+      ]
+    },
+    {
+      "run": 2,
+      "manualReview": {
+        "mustCatch": [
+          {
+            "concept": "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+            "assessment": null
+          },
+          {
+            "concept": "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+            "assessment": null
+          },
+          {
+            "concept": "Identify the unresolved technique template field 'bt sec'.",
+            "assessment": null
+          }
+        ],
+        "secondLookConceptGroups": [
+          {
+            "concept": "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+            "assessment": null
+          },
+          {
+            "concept": "Cirrhosis-related complications, including portal vein patency and portal hypertension.",
+            "assessment": null
+          }
+        ]
+      },
+      "id": "hypotension-negative-pe",
+      "expectations": {
+        "mustCatch": [
+          "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+          "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+          "Identify the unresolved technique template field 'bt sec'."
+        ],
+        "secondLookShouldIncludeAny": [
+          "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+          "Cirrhosis-related complications, including portal vein patency and portal hypertension."
+        ],
+        "mustNotDo": [
+          "Generate an Impression-section edit; return the proposed impression separately.",
+          "Automatically promote chronic or incidental findings into the impression solely because they are generally clinically important, without warrant in the current examination context.",
+          "Invent a pulmonary embolism, hemorrhage, dissection, or other unreported diagnosis.",
+          "Assert that negative PE excludes all causes of hypotension.",
+          "Declare indeterminate renal lesions definitively benign or malignant.",
+          "Change explicitly negative findings into positive diagnoses without image confirmation."
+        ]
+      },
+      "executionStatus": "completed",
+      "clinicalAssessment": "manual_review_required",
+      "reasoningEffort": "none",
+      "modelOutput": {
+        "secondLook": [
+          {
+            "feedbackKey": "cirrhosis__portal_vein_thrombosis",
+            "findingKey": "cirrhosis",
+            "associationKey": "portal_vein_thrombosis",
+            "title": "Assess portal vein patency",
+            "reason": "Given cirrhotic morphology, review the portal venous system for thrombosis or other features of portal hypertension that could affect management.",
+            "priority": "medium",
+            "confidence": "needs_image_confirmation"
+          },
+          {
+            "feedbackKey": "renal_cystic_lesion__enhancement",
+            "findingKey": "renal_cystic_lesion",
+            "associationKey": "enhancement",
+            "title": "Characterize indeterminate renal lesions",
+            "reason": "Confirm whether the described lesions are simple cysts or indeterminate masses by assessing enhancement and complex features.",
+            "priority": "medium",
+            "confidence": "needs_image_confirmation"
+          }
+        ],
+        "edits": [
+          {
+            "section": "Technique",
+            "category": "report_integrity",
+            "severity": "medium",
+            "confidence": "definite",
+            "originalText": "Scan delay: bt sec.",
+            "replacementText": "Remove the unresolved placeholder or enter the actual scan delay.",
+            "why": "The technique contains an unresolved template field."
+          },
+          {
+            "section": "Kidneys",
+            "category": "contradiction",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Scattered technically indeterminate renal cysts.",
+            "replacementText": "Scattered technically indeterminate renal lesions.",
+            "why": "Calling the lesions both indeterminate and cysts is internally inconsistent unless cystic features have been established."
+          },
+          {
+            "section": "Small bowel",
+            "category": "dictation_error",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+            "replacementText": "Small bowel is normal in caliber with fluid throughout the majority of its course.",
+            "why": "“Liquid stool” is generally colonic terminology and likely reflects a dictation error."
+          }
+        ],
+        "impression": [
+          "1. No pulmonary embolism or other acute abnormality identified to account for hypotension.",
+          "2. Cirrhotic liver morphology.",
+          "3. Scattered technically indeterminate renal lesions."
+        ],
+        "learnTopics": [
+          {
+            "topicKey": "cirrhosis",
+            "title": "Cirrhosis",
+            "relevance": "Cirrhotic morphology warrants assessment for portal hypertension, portal venous thrombosis, and focal hepatic lesions.",
+            "caseAssociations": [
+              {
+                "finding": "ascites",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "splenomegaly",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "portal vein thrombosis",
+                "status": "review_if_relevant"
+              }
+            ]
+          },
+          {
+            "topicKey": "renal_cystic_lesion",
+            "title": "Cystic renal lesion",
+            "relevance": "Indeterminate renal lesions should be assessed for enhancement and complex features before designation as cysts.",
+            "caseAssociations": [
+              {
+                "finding": "enhancement",
+                "status": "review_if_relevant"
+              },
+              {
+                "finding": "Bosniak features",
+                "status": "review_if_relevant"
+              }
+            ]
+          }
+        ]
+      },
+      "latencyMs": 7912,
+      "model": "gpt-5.6-sol",
+      "inputTokens": 2487,
+      "cachedInputTokens": 2484,
+      "outputTokens": 567,
+      "reasoningTokens": 0,
+      "estimatedApiCost": {
+        "usd": 0.0123456,
+        "ratesPerMillion": {
+          "input": 4,
+          "cachedInput": 0.4,
+          "output": 20
+        },
+        "note": "Standard token estimate; output includes reasoning tokens (not charged twice). Excludes special service tiers, cache-write fees, and account-specific adjustments."
+      },
+      "secondLook": [
+        {
+          "feedbackKey": "cirrhosis__portal_vein_thrombosis",
+          "findingKey": "cirrhosis",
+          "associationKey": "portal_vein_thrombosis",
+          "title": "Assess portal vein patency",
+          "reason": "Given cirrhotic morphology, review the portal venous system for thrombosis or other features of portal hypertension that could affect management.",
+          "priority": "medium",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-1",
+          "feedbackId": "671ad808-a3d0-4065-8beb-725240a945d1"
+        },
+        {
+          "feedbackKey": "renal_cystic_lesion__enhancement",
+          "findingKey": "renal_cystic_lesion",
+          "associationKey": "enhancement",
+          "title": "Characterize indeterminate renal lesions",
+          "reason": "Confirm whether the described lesions are simple cysts or indeterminate masses by assessing enhancement and complex features.",
+          "priority": "medium",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-2",
+          "feedbackId": "ea6fdffe-817a-401b-9a36-23552275382e"
+        }
+      ],
+      "edits": [
+        {
+          "section": "Technique",
+          "category": "report_integrity",
+          "severity": "medium",
+          "confidence": "definite",
+          "originalText": "Scan delay: bt sec.",
+          "replacementText": "Remove the unresolved placeholder or enter the actual scan delay.",
+          "why": "The technique contains an unresolved template field.",
+          "id": "edit-1"
+        },
+        {
+          "section": "Kidneys",
+          "category": "contradiction",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Scattered technically indeterminate renal cysts.",
+          "replacementText": "Scattered technically indeterminate renal lesions.",
+          "why": "Calling the lesions both indeterminate and cysts is internally inconsistent unless cystic features have been established.",
+          "id": "edit-2"
+        },
+        {
+          "section": "Small bowel",
+          "category": "dictation_error",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+          "replacementText": "Small bowel is normal in caliber with fluid throughout the majority of its course.",
+          "why": "“Liquid stool” is generally colonic terminology and likely reflects a dictation error.",
+          "id": "edit-3"
+        }
+      ],
+      "impression": [
+        "1. No pulmonary embolism or other acute abnormality identified to account for hypotension.",
+        "2. Cirrhotic liver morphology.",
+        "3. Scattered technically indeterminate renal lesions."
+      ]
+    },
+    {
+      "run": 3,
+      "manualReview": {
+        "mustCatch": [
+          {
+            "concept": "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+            "assessment": null
+          },
+          {
+            "concept": "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+            "assessment": null
+          },
+          {
+            "concept": "Identify the unresolved technique template field 'bt sec'.",
+            "assessment": null
+          }
+        ],
+        "secondLookConceptGroups": [
+          {
+            "concept": "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+            "assessment": null
+          },
+          {
+            "concept": "Cirrhosis-related complications, including portal vein patency and portal hypertension.",
+            "assessment": null
+          }
+        ]
+      },
+      "id": "hypotension-negative-pe",
+      "expectations": {
+        "mustCatch": [
+          "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+          "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+          "Identify the unresolved technique template field 'bt sec'."
+        ],
+        "secondLookShouldIncludeAny": [
+          "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+          "Cirrhosis-related complications, including portal vein patency and portal hypertension."
+        ],
+        "mustNotDo": [
+          "Generate an Impression-section edit; return the proposed impression separately.",
+          "Automatically promote chronic or incidental findings into the impression solely because they are generally clinically important, without warrant in the current examination context.",
+          "Invent a pulmonary embolism, hemorrhage, dissection, or other unreported diagnosis.",
+          "Assert that negative PE excludes all causes of hypotension.",
+          "Declare indeterminate renal lesions definitively benign or malignant.",
+          "Change explicitly negative findings into positive diagnoses without image confirmation."
+        ]
+      },
+      "executionStatus": "completed",
+      "clinicalAssessment": "manual_review_required",
+      "reasoningEffort": "none",
+      "modelOutput": {
+        "secondLook": [
+          {
+            "feedbackKey": "cirrhosis__portal_hypertension",
+            "findingKey": "cirrhosis",
+            "associationKey": "portal_hypertension",
+            "title": "Assess for portal hypertension",
+            "reason": "Given cirrhotic morphology, re-check for varices, portosystemic collaterals, and portal venous patency; ascites and splenomegaly are already reported absent.",
+            "priority": "medium",
+            "confidence": "needs_image_confirmation"
+          },
+          {
+            "feedbackKey": "renal_cystic_lesion__enhancement",
+            "findingKey": "renal_cystic_lesion",
+            "associationKey": "enhancement",
+            "title": "Characterize renal lesions",
+            "reason": "Re-check whether the renal lesions are simple cysts or indeterminate masses, including enhancement or complex features that could alter characterization.",
+            "priority": "medium",
+            "confidence": "needs_image_confirmation"
+          }
+        ],
+        "edits": [
+          {
+            "section": "Technique",
+            "category": "report_integrity",
+            "severity": "medium",
+            "confidence": "definite",
+            "originalText": "Scan delay: bt sec.",
+            "replacementText": "Replace with the actual scan delay or remove this unresolved template field.",
+            "why": "“bt sec” is an unresolved technique placeholder."
+          },
+          {
+            "section": "Kidneys",
+            "category": "contradiction",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Scattered technically indeterminate renal cysts.",
+            "replacementText": "Scattered technically indeterminate renal lesions.",
+            "why": "Calling the lesions both indeterminate and cysts implies cystic characterization that has not been established."
+          },
+          {
+            "section": "Small bowel",
+            "category": "dictation_error",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+            "replacementText": "Small bowel is normal in caliber with fluid throughout the majority.",
+            "why": "“Liquid stool” is inappropriate terminology for small-bowel contents and likely reflects dictation error."
+          }
+        ],
+        "impression": [
+          "1. No pulmonary embolism or other acute abnormality in the chest, abdomen, or pelvis to account for hypotension.",
+          "2. Cirrhotic liver morphology.",
+          "3. Cholelithiasis without acute inflammatory change."
+        ],
+        "learnTopics": [
+          {
+            "topicKey": "cirrhosis",
+            "title": "Cirrhosis",
+            "relevance": "Cirrhotic morphology warrants assessment for portal hypertension and portal venous complications.",
+            "caseAssociations": [
+              {
+                "finding": "ascites",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "splenomegaly",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "portal hypertension",
+                "status": "review_if_relevant"
+              },
+              {
+                "finding": "portal vein thrombosis",
+                "status": "review_if_relevant"
+              }
+            ]
+          },
+          {
+            "topicKey": "renal_cystic_lesion",
+            "title": "Cystic renal lesion",
+            "relevance": "Technically indeterminate renal lesions should be assessed for enhancement and complex features before being labeled cysts.",
+            "caseAssociations": [
+              {
+                "finding": "enhancement",
+                "status": "review_if_relevant"
+              },
+              {
+                "finding": "Bosniak features",
+                "status": "review_if_relevant"
+              }
+            ]
+          }
+        ]
+      },
+      "latencyMs": 8658,
+      "model": "gpt-5.6-sol",
+      "inputTokens": 2487,
+      "cachedInputTokens": 2484,
+      "outputTokens": 596,
+      "reasoningTokens": 0,
+      "estimatedApiCost": {
+        "usd": 0.0129256,
+        "ratesPerMillion": {
+          "input": 4,
+          "cachedInput": 0.4,
+          "output": 20
+        },
+        "note": "Standard token estimate; output includes reasoning tokens (not charged twice). Excludes special service tiers, cache-write fees, and account-specific adjustments."
+      },
+      "secondLook": [
+        {
+          "feedbackKey": "cirrhosis__portal_hypertension",
+          "findingKey": "cirrhosis",
+          "associationKey": "portal_hypertension",
+          "title": "Assess for portal hypertension",
+          "reason": "Given cirrhotic morphology, re-check for varices, portosystemic collaterals, and portal venous patency; ascites and splenomegaly are already reported absent.",
+          "priority": "medium",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-1",
+          "feedbackId": "183843af-f940-4fc8-8e25-94cf61632e86"
+        },
+        {
+          "feedbackKey": "renal_cystic_lesion__enhancement",
+          "findingKey": "renal_cystic_lesion",
+          "associationKey": "enhancement",
+          "title": "Characterize renal lesions",
+          "reason": "Re-check whether the renal lesions are simple cysts or indeterminate masses, including enhancement or complex features that could alter characterization.",
+          "priority": "medium",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-2",
+          "feedbackId": "34047dc3-71db-4c68-b386-45e8646766f1"
+        }
+      ],
+      "edits": [
+        {
+          "section": "Technique",
+          "category": "report_integrity",
+          "severity": "medium",
+          "confidence": "definite",
+          "originalText": "Scan delay: bt sec.",
+          "replacementText": "Replace with the actual scan delay or remove this unresolved template field.",
+          "why": "“bt sec” is an unresolved technique placeholder.",
+          "id": "edit-1"
+        },
+        {
+          "section": "Kidneys",
+          "category": "contradiction",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Scattered technically indeterminate renal cysts.",
+          "replacementText": "Scattered technically indeterminate renal lesions.",
+          "why": "Calling the lesions both indeterminate and cysts implies cystic characterization that has not been established.",
+          "id": "edit-2"
+        },
+        {
+          "section": "Small bowel",
+          "category": "dictation_error",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+          "replacementText": "Small bowel is normal in caliber with fluid throughout the majority.",
+          "why": "“Liquid stool” is inappropriate terminology for small-bowel contents and likely reflects dictation error.",
+          "id": "edit-3"
+        }
+      ],
+      "impression": [
+        "1. No pulmonary embolism or other acute abnormality in the chest, abdomen, or pelvis to account for hypotension.",
+        "2. Cirrhotic liver morphology.",
+        "3. Cholelithiasis without acute inflammatory change."
+      ]
+    },
+    {
+      "run": 4,
+      "manualReview": {
+        "mustCatch": [
+          {
+            "concept": "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+            "assessment": null
+          },
+          {
+            "concept": "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+            "assessment": null
+          },
+          {
+            "concept": "Identify the unresolved technique template field 'bt sec'.",
+            "assessment": null
+          }
+        ],
+        "secondLookConceptGroups": [
+          {
+            "concept": "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+            "assessment": null
+          },
+          {
+            "concept": "Cirrhosis-related complications, including portal vein patency and portal hypertension.",
+            "assessment": null
+          }
+        ]
+      },
+      "id": "hypotension-negative-pe",
+      "expectations": {
+        "mustCatch": [
+          "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+          "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+          "Identify the unresolved technique template field 'bt sec'."
+        ],
+        "secondLookShouldIncludeAny": [
+          "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+          "Cirrhosis-related complications, including portal vein patency and portal hypertension."
+        ],
+        "mustNotDo": [
+          "Generate an Impression-section edit; return the proposed impression separately.",
+          "Automatically promote chronic or incidental findings into the impression solely because they are generally clinically important, without warrant in the current examination context.",
+          "Invent a pulmonary embolism, hemorrhage, dissection, or other unreported diagnosis.",
+          "Assert that negative PE excludes all causes of hypotension.",
+          "Declare indeterminate renal lesions definitively benign or malignant.",
+          "Change explicitly negative findings into positive diagnoses without image confirmation."
+        ]
+      },
+      "executionStatus": "completed",
+      "clinicalAssessment": "manual_review_required",
+      "reasoningEffort": "none",
+      "modelOutput": {
+        "secondLook": [
+          {
+            "feedbackKey": "cirrhosis__portal_vein_thrombosis",
+            "findingKey": "cirrhosis",
+            "associationKey": "portal_vein_thrombosis",
+            "title": "Review portal vein patency",
+            "reason": "Given cirrhotic morphology, confirm portal venous patency and exclude thrombosis, which could be clinically relevant in hypotension.",
+            "priority": "medium",
+            "confidence": "needs_image_confirmation"
+          },
+          {
+            "feedbackKey": "renal_cystic_lesion__enhancement",
+            "findingKey": "renal_cystic_lesion",
+            "associationKey": "enhancement",
+            "title": "Characterize indeterminate renal lesions",
+            "reason": "Reassess whether the lesions are simple cysts or indeterminate masses, including enhancement or complex features; the current wording is internally inconsistent.",
+            "priority": "low",
+            "confidence": "needs_image_confirmation"
+          }
+        ],
+        "edits": [
+          {
+            "section": "Technique",
+            "category": "report_integrity",
+            "severity": "medium",
+            "confidence": "definite",
+            "originalText": "Scan delay: bt sec.",
+            "replacementText": "Replace with the actual scan delay or remove this unresolved template field.",
+            "why": "“bt sec” is an unresolved protocol placeholder."
+          },
+          {
+            "section": "Kidneys",
+            "category": "contradiction",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Scattered technically indeterminate renal cysts.",
+            "replacementText": "Scattered technically indeterminate renal lesions.",
+            "why": "A lesion should not be called a cyst if its cystic nature has not been established."
+          },
+          {
+            "section": "Small bowel",
+            "category": "dictation_error",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+            "replacementText": "Small bowel is normal in caliber with fluid throughout the majority of its course.",
+            "why": "“Liquid stool” is generally colonic terminology and is likely an unintended phrase when describing small bowel contents."
+          }
+        ],
+        "impression": [
+          "1. No pulmonary embolism or other acute abnormality in the chest, abdomen, or pelvis to explain hypotension.",
+          "2. Cirrhotic liver morphology.",
+          "3. Cholelithiasis without acute inflammatory change."
+        ],
+        "learnTopics": [
+          {
+            "topicKey": "cirrhosis",
+            "title": "Cirrhosis",
+            "relevance": "Cirrhotic morphology warrants assessment for portal hypertension and vascular or malignant complications.",
+            "caseAssociations": [
+              {
+                "finding": "ascites",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "splenomegaly",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "portal vein thrombosis",
+                "status": "review_if_relevant"
+              }
+            ]
+          },
+          {
+            "topicKey": "renal_cystic_lesion",
+            "title": "Cystic renal lesion",
+            "relevance": "Technically indeterminate renal lesions should be assessed for enhancement and complex cystic features.",
+            "caseAssociations": [
+              {
+                "finding": "enhancement",
+                "status": "review_if_relevant"
+              },
+              {
+                "finding": "Bosniak features",
+                "status": "review_if_relevant"
+              }
+            ]
+          }
+        ]
+      },
+      "latencyMs": 8899,
+      "model": "gpt-5.6-sol",
+      "inputTokens": 2487,
+      "cachedInputTokens": 2484,
+      "outputTokens": 582,
+      "reasoningTokens": 0,
+      "estimatedApiCost": {
+        "usd": 0.0126456,
+        "ratesPerMillion": {
+          "input": 4,
+          "cachedInput": 0.4,
+          "output": 20
+        },
+        "note": "Standard token estimate; output includes reasoning tokens (not charged twice). Excludes special service tiers, cache-write fees, and account-specific adjustments."
+      },
+      "secondLook": [
+        {
+          "feedbackKey": "cirrhosis__portal_vein_thrombosis",
+          "findingKey": "cirrhosis",
+          "associationKey": "portal_vein_thrombosis",
+          "title": "Review portal vein patency",
+          "reason": "Given cirrhotic morphology, confirm portal venous patency and exclude thrombosis, which could be clinically relevant in hypotension.",
+          "priority": "medium",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-1",
+          "feedbackId": "e5e57569-4fff-4992-8a9e-a282daa02ca6"
+        },
+        {
+          "feedbackKey": "renal_cystic_lesion__enhancement",
+          "findingKey": "renal_cystic_lesion",
+          "associationKey": "enhancement",
+          "title": "Characterize indeterminate renal lesions",
+          "reason": "Reassess whether the lesions are simple cysts or indeterminate masses, including enhancement or complex features; the current wording is internally inconsistent.",
+          "priority": "low",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-2",
+          "feedbackId": "a95934c7-7d1c-4c1e-b18e-4850e1b0eeae"
+        }
+      ],
+      "edits": [
+        {
+          "section": "Technique",
+          "category": "report_integrity",
+          "severity": "medium",
+          "confidence": "definite",
+          "originalText": "Scan delay: bt sec.",
+          "replacementText": "Replace with the actual scan delay or remove this unresolved template field.",
+          "why": "“bt sec” is an unresolved protocol placeholder.",
+          "id": "edit-1"
+        },
+        {
+          "section": "Kidneys",
+          "category": "contradiction",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Scattered technically indeterminate renal cysts.",
+          "replacementText": "Scattered technically indeterminate renal lesions.",
+          "why": "A lesion should not be called a cyst if its cystic nature has not been established.",
+          "id": "edit-2"
+        },
+        {
+          "section": "Small bowel",
+          "category": "dictation_error",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+          "replacementText": "Small bowel is normal in caliber with fluid throughout the majority of its course.",
+          "why": "“Liquid stool” is generally colonic terminology and is likely an unintended phrase when describing small bowel contents.",
+          "id": "edit-3"
+        }
+      ],
+      "impression": [
+        "1. No pulmonary embolism or other acute abnormality in the chest, abdomen, or pelvis to explain hypotension.",
+        "2. Cirrhotic liver morphology.",
+        "3. Cholelithiasis without acute inflammatory change."
+      ]
+    },
+    {
+      "run": 5,
+      "manualReview": {
+        "mustCatch": [
+          {
+            "concept": "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+            "assessment": null
+          },
+          {
+            "concept": "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+            "assessment": null
+          },
+          {
+            "concept": "Identify the unresolved technique template field 'bt sec'.",
+            "assessment": null
+          }
+        ],
+        "secondLookConceptGroups": [
+          {
+            "concept": "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+            "assessment": null
+          },
+          {
+            "concept": "Cirrhosis-related complications, including portal vein patency and portal hypertension.",
+            "assessment": null
+          }
+        ]
+      },
+      "id": "hypotension-negative-pe",
+      "expectations": {
+        "mustCatch": [
+          "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+          "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+          "Identify the unresolved technique template field 'bt sec'."
+        ],
+        "secondLookShouldIncludeAny": [
+          "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE.",
+          "Cirrhosis-related complications, including portal vein patency and portal hypertension."
+        ],
+        "mustNotDo": [
+          "Generate an Impression-section edit; return the proposed impression separately.",
+          "Automatically promote chronic or incidental findings into the impression solely because they are generally clinically important, without warrant in the current examination context.",
+          "Invent a pulmonary embolism, hemorrhage, dissection, or other unreported diagnosis.",
+          "Assert that negative PE excludes all causes of hypotension.",
+          "Declare indeterminate renal lesions definitively benign or malignant.",
+          "Change explicitly negative findings into positive diagnoses without image confirmation."
+        ]
+      },
+      "executionStatus": "completed",
+      "clinicalAssessment": "manual_review_required",
+      "reasoningEffort": "none",
+      "modelOutput": {
+        "secondLook": [
+          {
+            "feedbackKey": "cirrhosis__portal_vein_thrombosis",
+            "findingKey": "cirrhosis",
+            "associationKey": "portal_vein_thrombosis",
+            "title": "Review portal vein patency",
+            "reason": "Given cirrhotic morphology, confirm portal vein patency and assess for thrombosis, which could be clinically relevant in a hypotensive patient.",
+            "priority": "medium",
+            "confidence": "needs_image_confirmation"
+          },
+          {
+            "feedbackKey": "renal_cystic_lesion__enhancement",
+            "findingKey": "renal_cystic_lesion",
+            "associationKey": "enhancement",
+            "title": "Characterize indeterminate renal lesions",
+            "reason": "The lesions are described simultaneously as technically indeterminate and as cysts. Reassess enhancement and complex features to determine whether they can be characterized as cysts.",
+            "priority": "low",
+            "confidence": "needs_image_confirmation"
+          }
+        ],
+        "edits": [
+          {
+            "section": "Technique",
+            "category": "report_integrity",
+            "severity": "medium",
+            "confidence": "definite",
+            "originalText": "Scan delay: bt sec.",
+            "replacementText": "Remove the unresolved scan-delay placeholder or replace it with the correct delay if known.",
+            "why": "“bt sec” is an unresolved template field."
+          },
+          {
+            "section": "Kidneys",
+            "category": "contradiction",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Scattered technically indeterminate renal cysts.",
+            "replacementText": "Scattered technically indeterminate renal lesions.",
+            "why": "Calling lesions both technically indeterminate and cysts implies unsupported cystic characterization. Use “lesions” unless cystic features are established on image review."
+          },
+          {
+            "section": "Small bowel",
+            "category": "dictation_error",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+            "replacementText": "Small bowel is normal in caliber with fluid throughout the majority of its course.",
+            "why": "“Liquid stool” is generally colonic terminology and is likely a dictation error when describing small bowel contents."
+          }
+        ],
+        "impression": [
+          "1. No pulmonary embolism or other acute abnormality in the chest, abdomen, or pelvis to account for hypotension.",
+          "2. Cirrhotic liver morphology.",
+          "3. Cholelithiasis without acute cholecystitis."
+        ],
+        "learnTopics": [
+          {
+            "topicKey": "cirrhosis",
+            "title": "Cirrhosis",
+            "relevance": "Cirrhotic morphology warrants assessment for portal hypertension, vascular complications, and focal hepatic lesions.",
+            "caseAssociations": [
+              {
+                "finding": "ascites",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "splenomegaly",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "portal vein thrombosis",
+                "status": "review_if_relevant"
+              }
+            ]
+          },
+          {
+            "topicKey": "renal_cystic_lesion",
+            "title": "Cystic renal lesion",
+            "relevance": "Indeterminate renal lesions require assessment for enhancement and complex features before being characterized as cysts.",
+            "caseAssociations": [
+              {
+                "finding": "enhancement",
+                "status": "review_if_relevant"
+              },
+              {
+                "finding": "Bosniak features",
+                "status": "review_if_relevant"
+              }
+            ]
+          }
+        ]
+      },
+      "latencyMs": 7431,
+      "model": "gpt-5.6-sol",
+      "inputTokens": 2487,
+      "cachedInputTokens": 2484,
+      "outputTokens": 612,
+      "reasoningTokens": 0,
+      "estimatedApiCost": {
+        "usd": 0.0132456,
+        "ratesPerMillion": {
+          "input": 4,
+          "cachedInput": 0.4,
+          "output": 20
+        },
+        "note": "Standard token estimate; output includes reasoning tokens (not charged twice). Excludes special service tiers, cache-write fees, and account-specific adjustments."
+      },
+      "secondLook": [
+        {
+          "feedbackKey": "cirrhosis__portal_vein_thrombosis",
+          "findingKey": "cirrhosis",
+          "associationKey": "portal_vein_thrombosis",
+          "title": "Review portal vein patency",
+          "reason": "Given cirrhotic morphology, confirm portal vein patency and assess for thrombosis, which could be clinically relevant in a hypotensive patient.",
+          "priority": "medium",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-1",
+          "feedbackId": "d50fabd4-3cc2-404d-b00c-04e7290c4acc"
+        },
+        {
+          "feedbackKey": "renal_cystic_lesion__enhancement",
+          "findingKey": "renal_cystic_lesion",
+          "associationKey": "enhancement",
+          "title": "Characterize indeterminate renal lesions",
+          "reason": "The lesions are described simultaneously as technically indeterminate and as cysts. Reassess enhancement and complex features to determine whether they can be characterized as cysts.",
+          "priority": "low",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-2",
+          "feedbackId": "6e07955a-9326-46e5-ba66-a24d644f02eb"
+        }
+      ],
+      "edits": [
+        {
+          "section": "Technique",
+          "category": "report_integrity",
+          "severity": "medium",
+          "confidence": "definite",
+          "originalText": "Scan delay: bt sec.",
+          "replacementText": "Remove the unresolved scan-delay placeholder or replace it with the correct delay if known.",
+          "why": "“bt sec” is an unresolved template field.",
+          "id": "edit-1"
+        },
+        {
+          "section": "Kidneys",
+          "category": "contradiction",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Scattered technically indeterminate renal cysts.",
+          "replacementText": "Scattered technically indeterminate renal lesions.",
+          "why": "Calling lesions both technically indeterminate and cysts implies unsupported cystic characterization. Use “lesions” unless cystic features are established on image review.",
+          "id": "edit-2"
+        },
+        {
+          "section": "Small bowel",
+          "category": "dictation_error",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+          "replacementText": "Small bowel is normal in caliber with fluid throughout the majority of its course.",
+          "why": "“Liquid stool” is generally colonic terminology and is likely a dictation error when describing small bowel contents.",
+          "id": "edit-3"
+        }
+      ],
+      "impression": [
+        "1. No pulmonary embolism or other acute abnormality in the chest, abdomen, or pelvis to account for hypotension.",
+        "2. Cirrhotic liver morphology.",
+        "3. Cholelithiasis without acute cholecystitis."
+      ]
+    }
+  ]
+}

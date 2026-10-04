@@ -1,0 +1,48 @@
+{
+  "name": "becquerel",
+  "version": "0.3.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "eval:golden": "tsx scripts/eval-golden.ts",
+    "test:architecture": "node --import tsx scripts/test-review-architecture.ts",
+    "test:auth": "node --import tsx scripts/test-auth.ts",
+    "radiographics": "node --import tsx scripts/radiographics.ts",
+    "radiographics:discover": "node --import tsx scripts/radiographics.ts discover",
+    "radiographics:ingest": "node --import tsx scripts/radiographics.ts ingest",
+    "radiographics:status": "node --import tsx scripts/radiographics.ts status",
+    "radiographics:report": "node --import tsx scripts/report-radiographics.ts",
+    "test:radiographics": "node --import tsx --test tests/radiographics/*.test.ts",
+    "test:learn-workspace": "node --import tsx scripts/test-learn-workspace.ts",
+    "test:radiopaedia": "node --import tsx scripts/test-radiopaedia.ts",
+    "test:second-look": "node --import tsx --test tests/second-look/*.test.ts",
+    "test:impression": "node --import tsx --test tests/impression/*.test.ts",
+    "eval:impression-reconciliation": "node --conditions=react-server --env-file=.env.local --import tsx scripts/eval-impression-reconciliation.ts",
+    "benchmark:impression": "node --conditions=react-server --env-file=.env.local --import tsx scripts/benchmark-impression.ts",
+    "benchmark:latency": "node --conditions=react-server --env-file=.env.local --import tsx scripts/benchmark-latency.ts",
+    "benchmark:review-tail": "node --conditions=react-server --env-file=.env.local --import tsx scripts/benchmark-review-tail.ts",
+    "experiment:review-reasoning": "node --conditions=react-server --env-file=.env.local --import tsx scripts/experiment-review-reasoning.ts",
+    "radiographics:ingest-manifest": "node --import tsx scripts/radiographics.ts ingest-manifest data/radiographics/radiographics_rgteam_top10_manifest.json"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.117.2",
+    "lucide-react": "^0.468.0",
+    "next": "^16.0.0",
+    "openai": "^6.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "server-only": "^0.0.1",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.7.0"
+  }
+}

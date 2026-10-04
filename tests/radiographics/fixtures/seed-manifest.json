@@ -1,0 +1,32 @@
+{
+  "version": "radiographics-seed-v1",
+  "sourceCollection": "RG TEAM Top 10",
+  "articles": [
+    {
+      "title": "HCC and Portal Venous Invasion",
+      "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.2024230099?utm_source=seed",
+      "sourceSubspecialty": "Gastrointestinal",
+      "sourceListLabel": "Resident Year 3 - Intermediate",
+      "sourcePageUrl": "https://pubs.rsna.org/page/radiographics/rgteam/top10_gastrointestinal",
+      "doi": "https://doi.org/10.1148/RG.2024230099",
+      "authors": ["Alex A. Author", "Bela B. Author"],
+      "publicationDate": "2024-07-01",
+      "abstract": "This review discusses hepatocellular carcinoma and portal venous tumor invasion at CT and MRI.",
+      "keywords": ["HCC", "portal vein", "MRI"]
+    },
+    {
+      "title": "HCC and Portal Venous Invasion",
+      "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.2024230099",
+      "sourceSubspecialty": "Gastrointestinal",
+      "sourceListLabel": "Fellows",
+      "sourcePageUrl": "https://pubs.rsna.org/page/radiographics/rgteam/top10_gastrointestinal",
+      "doi": "10.1148/rg.2024230099"
+    },
+    {
+      "title": "Adrenal Incidentaloma Imaging",
+      "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.2024240001",
+      "sourceSubspecialty": "Genitourinary",
+      "doi": "10.1148/rg.2024240001"
+    }
+  ]
+}

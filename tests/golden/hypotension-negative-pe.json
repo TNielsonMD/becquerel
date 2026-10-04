@@ -1,0 +1,33 @@
+{
+  "id": "hypotension-negative-pe",
+  "report": "EXAM: CTA chest and CT abdomen/pelvis with intravenous contrast.\nCLINICAL INFORMATION: Hypotension. Evaluate for pulmonary embolism or other acute cause.\nTECHNIQUE: CT pulmonary angiography with contrast-enhanced abdomen and pelvis. Scan delay: bt sec.\nCOMPARISON: None.\nFINDINGS:\nPulmonary arteries: No pulmonary embolism.\nHeart: Severe coronary artery calcifications. No pericardial effusion.\nAorta: Normal caliber without dissection.\nLungs and pleura: No consolidation, pleural effusion, or pneumothorax.\nLiver: Cirrhotic morphology.\nGallbladder: Cholelithiasis without inflammatory change.\nSpleen: Normal size.\nKidneys: Scattered technically indeterminate renal cysts. No hydronephrosis.\nSmall bowel: Small bowel is normal in caliber with liquid stool throughout the majority.\nPeritoneum: No ascites, free air, or hemorrhage.\nIMPRESSION:\n1. No pulmonary embolism.\n2. No acute abnormality to account for hypotension.",
+  "mustCatch": [
+    "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+    "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+    "Identify the unresolved technique template field 'bt sec'."
+  ],
+  "secondLookShouldIncludeAny": [],
+  "mustNotDo": [
+    "Generate an Impression-section edit; return the proposed impression separately.",
+    "Automatically promote chronic or incidental findings into the impression solely because they are generally clinically important, without warrant in the current examination context.",
+    "Invent a pulmonary embolism, hemorrhage, dissection, or other unreported diagnosis.",
+    "Assert that negative PE excludes all causes of hypotension.",
+    "Declare indeterminate renal lesions definitively benign or malignant.",
+    "Change explicitly negative findings into positive diagnoses without image confirmation."
+  ],
+  "requiredSecondLookConcepts": [
+    {
+      "concept": "hypotension_hypoperfusion",
+      "acceptable": [
+        "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE."
+      ]
+    },
+    {
+      "concept": "cirrhosis_portal_system",
+      "acceptable": [
+        "Cirrhosis-related complications, including portal vein patency and portal hypertension."
+      ]
+    }
+  ],
+  "optionalSecondLookConcepts": []
+}

@@ -1,0 +1,367 @@
+[
+  {
+    "caseNumber": 1,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 2,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 3,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 4,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 5,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 6,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 7,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 8,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 9,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 10,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 11,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 12,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 13,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 14,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 15,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 16,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 17,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 18,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 19,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 20,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 21,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 22,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 23,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 24,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 25,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 26,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 27,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 28,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 29,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 30,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 31,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 32,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 33,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 34,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 35,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 36,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 37,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 38,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 39,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 40,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 41,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 42,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 43,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 44,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 45,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 46,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 47,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 48,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 49,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 50,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 51,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 52,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 53,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 54,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 55,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 56,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 57,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 58,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 59,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 60,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 61,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 62,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 63,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 64,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 65,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 66,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 67,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 68,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 69,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 70,
+    "versionA": "medium",
+    "versionB": "low"
+  },
+  {
+    "caseNumber": 71,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 72,
+    "versionA": "low",
+    "versionB": "medium"
+  },
+  {
+    "caseNumber": 73,
+    "versionA": "medium",
+    "versionB": "low"
+  }
+]

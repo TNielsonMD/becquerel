@@ -1,0 +1,3050 @@
+{
+  "generatedAt": "2026-10-04T00:15:11.416Z",
+  "configuration": {
+    "model": "gpt-6.1-sol",
+    "reasoningEffort": "medium"
+  },
+  "reportContentPersisted": false,
+  "measurementBoundary": "In-process production Impression service: model request, SDK parse, schema validation, and response postprocessing. Browser network and React render are not available in this harness, so clientEndToEndMs remains null per run.",
+  "statistics": {
+    "latency": {
+      "count": 50,
+      "mean": 2627.853710120001,
+      "p50": 2395.530167000001,
+      "p90": 3980.8287500000006,
+      "p95": 4294.4122500000085,
+      "min": 1635.2787090000056,
+      "max": 5774.979583999993
+    },
+    "requestsUnderFiveSeconds": 48,
+    "percentUnderFiveSeconds": 96,
+    "meanInputTokens": 560.2,
+    "meanCachedInputTokens": 0,
+    "meanOutputTokens": 74.34,
+    "meanReasoningTokens": 12.04
+  },
+  "fullReviewReference": {
+    "source": "latency-results/review-tail-latest.json",
+    "statistics": {
+      "count": 73,
+      "mean": 10737.812442931505,
+      "median": 9738.942207999993,
+      "p50": 9738.942207999993,
+      "p75": 13278.326082999993,
+      "p90": 18345.539374999993,
+      "p95": 21716.08870799991,
+      "min": 2954.9870409999858,
+      "max": 23610.52820900001,
+      "standardDeviation": 4955.078057447119
+    },
+    "configuration": {
+      "model": "gpt-5.6-sol",
+      "reasoningEffort": "medium",
+      "sdkMaxRetries": 2,
+      "sdkTimeoutMs": 600000,
+      "reportContentPersisted": false
+    }
+  },
+  "runs": [
+    {
+      "fixtureId": "short-ct-abdomen-pelvis",
+      "iteration": 1,
+      "requestId": "BECQUEREL-LATENCY-2A19D9",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2424.104625,
+      "modelDurationMs": 2422.6450419999996,
+      "clientEndToEndMs": null,
+      "inputTokens": 525,
+      "cachedInputTokens": 0,
+      "outputTokens": 38,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 1.3452910000000031,
+          "endMs": 2423.9903329999997,
+          "durationMs": 2422.6450419999996,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 525,
+            "cachedInputTokens": 0,
+            "outputTokens": 38,
+            "reasoningTokens": 0,
+            "totalTokens": 563
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2424.031,
+          "endMs": 2424.0719999999997,
+          "durationMs": 0.0409999999997126,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 525,
+            "cachedInputTokens": 0,
+            "outputTokens": 38,
+            "reasoningTokens": 0,
+            "totalTokens": 563
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2424.076125,
+          "endMs": 2424.0879999999997,
+          "durationMs": 0.011874999999690772
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "short-ct-abdomen-pelvis",
+      "iteration": 2,
+      "requestId": "BECQUEREL-LATENCY-6DB7E0",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 1717.8481659999998,
+      "modelDurationMs": 1717.6530829999997,
+      "clientEndToEndMs": null,
+      "inputTokens": 525,
+      "cachedInputTokens": 0,
+      "outputTokens": 38,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.048083000000133325,
+          "endMs": 1717.7011659999998,
+          "durationMs": 1717.6530829999997,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 525,
+            "cachedInputTokens": 0,
+            "outputTokens": 38,
+            "reasoningTokens": 0,
+            "totalTokens": 563
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 1717.7380410000005,
+          "endMs": 1717.804,
+          "durationMs": 0.065958999999566,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 525,
+            "cachedInputTokens": 0,
+            "outputTokens": 38,
+            "reasoningTokens": 0,
+            "totalTokens": 563
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 1717.8180410000004,
+          "endMs": 1717.822916,
+          "durationMs": 0.004874999999628926
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "short-ct-abdomen-pelvis",
+      "iteration": 3,
+      "requestId": "BECQUEREL-LATENCY-69BB55",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 1920.4787919999999,
+      "modelDurationMs": 1920.296958,
+      "clientEndToEndMs": null,
+      "inputTokens": 525,
+      "cachedInputTokens": 0,
+      "outputTokens": 38,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.10341700000026322,
+          "endMs": 1920.4003750000002,
+          "durationMs": 1920.296958,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 525,
+            "cachedInputTokens": 0,
+            "outputTokens": 38,
+            "reasoningTokens": 0,
+            "totalTokens": 563
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 1920.4195829999999,
+          "endMs": 1920.4458750000003,
+          "durationMs": 0.026292000000466942,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 525,
+            "cachedInputTokens": 0,
+            "outputTokens": 38,
+            "reasoningTokens": 0,
+            "totalTokens": 563
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 1920.453958,
+          "endMs": 1920.4579999999996,
+          "durationMs": 0.004041999999571999
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "short-ct-abdomen-pelvis",
+      "iteration": 4,
+      "requestId": "BECQUEREL-LATENCY-EE63B9",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 1934.9975410000006,
+      "modelDurationMs": 1934.8205829999997,
+      "clientEndToEndMs": null,
+      "inputTokens": 525,
+      "cachedInputTokens": 0,
+      "outputTokens": 38,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.07962500000030559,
+          "endMs": 1934.900208,
+          "durationMs": 1934.8205829999997,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 525,
+            "cachedInputTokens": 0,
+            "outputTokens": 38,
+            "reasoningTokens": 0,
+            "totalTokens": 563
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 1934.9207080000006,
+          "endMs": 1934.9625000000005,
+          "durationMs": 0.04179199999998673,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 525,
+            "cachedInputTokens": 0,
+            "outputTokens": 38,
+            "reasoningTokens": 0,
+            "totalTokens": 563
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 1934.9717500000006,
+          "endMs": 1934.976458,
+          "durationMs": 0.0047079999994821264
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "short-ct-abdomen-pelvis",
+      "iteration": 5,
+      "requestId": "BECQUEREL-LATENCY-A74FFF",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 1642.3400409999995,
+      "modelDurationMs": 1642.1083750000007,
+      "clientEndToEndMs": null,
+      "inputTokens": 525,
+      "cachedInputTokens": 0,
+      "outputTokens": 38,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.09941600000001927,
+          "endMs": 1642.2077910000007,
+          "durationMs": 1642.1083750000007,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 525,
+            "cachedInputTokens": 0,
+            "outputTokens": 38,
+            "reasoningTokens": 0,
+            "totalTokens": 563
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 1642.2447499999998,
+          "endMs": 1642.2857910000002,
+          "durationMs": 0.04104100000040489,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 525,
+            "cachedInputTokens": 0,
+            "outputTokens": 38,
+            "reasoningTokens": 0,
+            "totalTokens": 563
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 1642.3009999999995,
+          "endMs": 1642.3082910000012,
+          "durationMs": 0.007291000001714565
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "long-ct-abdomen-pelvis",
+      "iteration": 1,
+      "requestId": "BECQUEREL-LATENCY-E3AC1E",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2395.530167000001,
+      "modelDurationMs": 2395.3222499999993,
+      "clientEndToEndMs": null,
+      "inputTokens": 619,
+      "cachedInputTokens": 0,
+      "outputTokens": 64,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.09812500000043656,
+          "endMs": 2395.4203749999997,
+          "durationMs": 2395.3222499999993,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 619,
+            "cachedInputTokens": 0,
+            "outputTokens": 64,
+            "reasoningTokens": 0,
+            "totalTokens": 683
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2395.4545,
+          "endMs": 2395.4801669999997,
+          "durationMs": 0.025666999999884865,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 619,
+            "cachedInputTokens": 0,
+            "outputTokens": 64,
+            "reasoningTokens": 0,
+            "totalTokens": 683
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2395.4951249999995,
+          "endMs": 2395.5023340000007,
+          "durationMs": 0.007209000001239474
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "long-ct-abdomen-pelvis",
+      "iteration": 2,
+      "requestId": "BECQUEREL-LATENCY-97380A",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2519.985375,
+      "modelDurationMs": 2519.7650839999988,
+      "clientEndToEndMs": null,
+      "inputTokens": 619,
+      "cachedInputTokens": 0,
+      "outputTokens": 65,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.1062500000007276,
+          "endMs": 2519.8713339999995,
+          "durationMs": 2519.7650839999988,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 619,
+            "cachedInputTokens": 0,
+            "outputTokens": 65,
+            "reasoningTokens": 0,
+            "totalTokens": 684
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2519.896667000001,
+          "endMs": 2519.92475,
+          "durationMs": 0.02808299999924202,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 619,
+            "cachedInputTokens": 0,
+            "outputTokens": 65,
+            "reasoningTokens": 0,
+            "totalTokens": 684
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2519.9449590000004,
+          "endMs": 2519.953375000001,
+          "durationMs": 0.008416000000579515
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "long-ct-abdomen-pelvis",
+      "iteration": 3,
+      "requestId": "BECQUEREL-LATENCY-A2A48D",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2273.406583000002,
+      "modelDurationMs": 2273.169249999999,
+      "clientEndToEndMs": null,
+      "inputTokens": 619,
+      "cachedInputTokens": 0,
+      "outputTokens": 64,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.11254100000041944,
+          "endMs": 2273.2817909999994,
+          "durationMs": 2273.169249999999,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 619,
+            "cachedInputTokens": 0,
+            "outputTokens": 64,
+            "reasoningTokens": 0,
+            "totalTokens": 683
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2273.3064160000013,
+          "endMs": 2273.343583,
+          "durationMs": 0.037166999998589745,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 619,
+            "cachedInputTokens": 0,
+            "outputTokens": 64,
+            "reasoningTokens": 0,
+            "totalTokens": 683
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2273.363958,
+          "endMs": 2273.3725829999985,
+          "durationMs": 0.008624999998573912
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "long-ct-abdomen-pelvis",
+      "iteration": 4,
+      "requestId": "BECQUEREL-LATENCY-51119B",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2287.7068340000005,
+      "modelDurationMs": 2287.392083999999,
+      "clientEndToEndMs": null,
+      "inputTokens": 619,
+      "cachedInputTokens": 0,
+      "outputTokens": 65,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.16812500000014552,
+          "endMs": 2287.5602089999993,
+          "durationMs": 2287.392083999999,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 619,
+            "cachedInputTokens": 0,
+            "outputTokens": 65,
+            "reasoningTokens": 0,
+            "totalTokens": 684
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2287.5850420000024,
+          "endMs": 2287.6320000000014,
+          "durationMs": 0.04695799999899464,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 619,
+            "cachedInputTokens": 0,
+            "outputTokens": 65,
+            "reasoningTokens": 0,
+            "totalTokens": 684
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2287.6633340000008,
+          "endMs": 2287.673417000002,
+          "durationMs": 0.010083000001031905
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "long-ct-abdomen-pelvis",
+      "iteration": 5,
+      "requestId": "BECQUEREL-LATENCY-D83D44",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2206.055958000001,
+      "modelDurationMs": 2205.758958000002,
+      "clientEndToEndMs": null,
+      "inputTokens": 619,
+      "cachedInputTokens": 0,
+      "outputTokens": 64,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.1477500000000873,
+          "endMs": 2205.9067080000023,
+          "durationMs": 2205.758958000002,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 619,
+            "cachedInputTokens": 0,
+            "outputTokens": 64,
+            "reasoningTokens": 0,
+            "totalTokens": 683
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2205.9472910000004,
+          "endMs": 2205.979875000001,
+          "durationMs": 0.032584000000497326,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 619,
+            "cachedInputTokens": 0,
+            "outputTokens": 64,
+            "reasoningTokens": 0,
+            "totalTokens": 683
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2206.003458000003,
+          "endMs": 2206.0154580000017,
+          "durationMs": 0.011999999998806743
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "cta-chest",
+      "iteration": 1,
+      "requestId": "BECQUEREL-LATENCY-BF61BF",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2346.119292000003,
+      "modelDurationMs": 2345.9375,
+      "clientEndToEndMs": null,
+      "inputTokens": 544,
+      "cachedInputTokens": 0,
+      "outputTokens": 61,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.10925000000133878,
+          "endMs": 2346.0467500000013,
+          "durationMs": 2345.9375,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 544,
+            "cachedInputTokens": 0,
+            "outputTokens": 61,
+            "reasoningTokens": 0,
+            "totalTokens": 605
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2346.058917000002,
+          "endMs": 2346.074458000003,
+          "durationMs": 0.015541000000666827,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 544,
+            "cachedInputTokens": 0,
+            "outputTokens": 61,
+            "reasoningTokens": 0,
+            "totalTokens": 605
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2346.084125000001,
+          "endMs": 2346.0964170000007,
+          "durationMs": 0.012291999999433756
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "cta-chest",
+      "iteration": 2,
+      "requestId": "BECQUEREL-LATENCY-2170C5",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2321.4585420000003,
+      "modelDurationMs": 2321.310666000001,
+      "clientEndToEndMs": null,
+      "inputTokens": 544,
+      "cachedInputTokens": 0,
+      "outputTokens": 61,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.06795899999997346,
+          "endMs": 2321.378625000001,
+          "durationMs": 2321.310666000001,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 544,
+            "cachedInputTokens": 0,
+            "outputTokens": 61,
+            "reasoningTokens": 0,
+            "totalTokens": 605
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2321.3949170000014,
+          "endMs": 2321.4109590000007,
+          "durationMs": 0.016041999999288237,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 544,
+            "cachedInputTokens": 0,
+            "outputTokens": 61,
+            "reasoningTokens": 0,
+            "totalTokens": 605
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2321.4175419999992,
+          "endMs": 2321.4276250000003,
+          "durationMs": 0.010083000001031905
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "cta-chest",
+      "iteration": 3,
+      "requestId": "BECQUEREL-LATENCY-675606",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 1990.505416,
+      "modelDurationMs": 1990.346540999999,
+      "clientEndToEndMs": null,
+      "inputTokens": 544,
+      "cachedInputTokens": 0,
+      "outputTokens": 61,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.08212500000081491,
+          "endMs": 1990.4286659999998,
+          "durationMs": 1990.346540999999,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 544,
+            "cachedInputTokens": 0,
+            "outputTokens": 61,
+            "reasoningTokens": 0,
+            "totalTokens": 605
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 1990.4439160000002,
+          "endMs": 1990.462875000001,
+          "durationMs": 0.01895900000090478,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 544,
+            "cachedInputTokens": 0,
+            "outputTokens": 61,
+            "reasoningTokens": 0,
+            "totalTokens": 605
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 1990.4687080000003,
+          "endMs": 1990.473541000003,
+          "durationMs": 0.004833000002690824
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "cta-chest",
+      "iteration": 4,
+      "requestId": "BECQUEREL-LATENCY-685F04",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2257.2848749999976,
+      "modelDurationMs": 2257.108541999998,
+      "clientEndToEndMs": null,
+      "inputTokens": 544,
+      "cachedInputTokens": 0,
+      "outputTokens": 61,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.0754159999996773,
+          "endMs": 2257.183957999998,
+          "durationMs": 2257.108541999998,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 544,
+            "cachedInputTokens": 0,
+            "outputTokens": 61,
+            "reasoningTokens": 0,
+            "totalTokens": 605
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2257.2012909999976,
+          "endMs": 2257.217457999999,
+          "durationMs": 0.01616700000158744,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 544,
+            "cachedInputTokens": 0,
+            "outputTokens": 61,
+            "reasoningTokens": 0,
+            "totalTokens": 605
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2257.224374999998,
+          "endMs": 2257.2295829999966,
+          "durationMs": 0.005207999998674495
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "cta-chest",
+      "iteration": 5,
+      "requestId": "BECQUEREL-LATENCY-EB9880",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 5305.114875000003,
+      "modelDurationMs": 5304.988666999998,
+      "clientEndToEndMs": null,
+      "inputTokens": 544,
+      "cachedInputTokens": 0,
+      "outputTokens": 187,
+      "reasoningTokens": 130,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.07491700000173296,
+          "endMs": 5305.0635839999995,
+          "durationMs": 5304.988666999998,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 544,
+            "cachedInputTokens": 0,
+            "outputTokens": 187,
+            "reasoningTokens": 130,
+            "totalTokens": 731
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 5305.079458999997,
+          "endMs": 5305.090625000001,
+          "durationMs": 0.011166000003868248,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 544,
+            "cachedInputTokens": 0,
+            "outputTokens": 187,
+            "reasoningTokens": 130,
+            "totalTokens": 731
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 5305.096291999998,
+          "endMs": 5305.101292000003,
+          "durationMs": 0.005000000004656613
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "cta-chest-abdomen-pelvis",
+      "iteration": 1,
+      "requestId": "BECQUEREL-LATENCY-39DB15",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2385.4330839999966,
+      "modelDurationMs": 2385.321665999996,
+      "clientEndToEndMs": null,
+      "inputTokens": 561,
+      "cachedInputTokens": 0,
+      "outputTokens": 44,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.062334000002010725,
+          "endMs": 2385.383999999998,
+          "durationMs": 2385.321665999996,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 561,
+            "cachedInputTokens": 0,
+            "outputTokens": 44,
+            "reasoningTokens": 0,
+            "totalTokens": 605
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2385.3964999999953,
+          "endMs": 2385.412583999998,
+          "durationMs": 0.016084000002592802,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 561,
+            "cachedInputTokens": 0,
+            "outputTokens": 44,
+            "reasoningTokens": 0,
+            "totalTokens": 605
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2385.4180419999975,
+          "endMs": 2385.4222089999967,
+          "durationMs": 0.004166999999142718
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "cta-chest-abdomen-pelvis",
+      "iteration": 2,
+      "requestId": "BECQUEREL-LATENCY-56EB4D",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2028.4111249999987,
+      "modelDurationMs": 2028.275416000004,
+      "clientEndToEndMs": null,
+      "inputTokens": 561,
+      "cachedInputTokens": 0,
+      "outputTokens": 44,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.06908399999520043,
+          "endMs": 2028.3444999999992,
+          "durationMs": 2028.275416000004,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 561,
+            "cachedInputTokens": 0,
+            "outputTokens": 44,
+            "reasoningTokens": 0,
+            "totalTokens": 605
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2028.3676669999986,
+          "endMs": 2028.3843339999949,
+          "durationMs": 0.016666999996232335,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 561,
+            "cachedInputTokens": 0,
+            "outputTokens": 44,
+            "reasoningTokens": 0,
+            "totalTokens": 605
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2028.3910839999953,
+          "endMs": 2028.395375,
+          "durationMs": 0.004291000004741363
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "cta-chest-abdomen-pelvis",
+      "iteration": 3,
+      "requestId": "BECQUEREL-LATENCY-20513F",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2143.5083339999983,
+      "modelDurationMs": 2143.3952080000017,
+      "clientEndToEndMs": null,
+      "inputTokens": 561,
+      "cachedInputTokens": 0,
+      "outputTokens": 44,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.0735419999982696,
+          "endMs": 2143.46875,
+          "durationMs": 2143.3952080000017,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 561,
+            "cachedInputTokens": 0,
+            "outputTokens": 44,
+            "reasoningTokens": 0,
+            "totalTokens": 605
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2143.4762499999997,
+          "endMs": 2143.4949169999963,
+          "durationMs": 0.018666999996639788,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 561,
+            "cachedInputTokens": 0,
+            "outputTokens": 44,
+            "reasoningTokens": 0,
+            "totalTokens": 605
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2143.498249999997,
+          "endMs": 2143.5004169999957,
+          "durationMs": 0.002166999998735264
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "cta-chest-abdomen-pelvis",
+      "iteration": 4,
+      "requestId": "BECQUEREL-LATENCY-1F4327",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2523.7457089999953,
+      "modelDurationMs": 2523.657042000006,
+      "clientEndToEndMs": null,
+      "inputTokens": 561,
+      "cachedInputTokens": 0,
+      "outputTokens": 44,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.0521249999947031,
+          "endMs": 2523.709167000001,
+          "durationMs": 2523.657042000006,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 561,
+            "cachedInputTokens": 0,
+            "outputTokens": 44,
+            "reasoningTokens": 0,
+            "totalTokens": 605
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2523.720416999997,
+          "endMs": 2523.728833999994,
+          "durationMs": 0.008416999997280072,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 561,
+            "cachedInputTokens": 0,
+            "outputTokens": 44,
+            "reasoningTokens": 0,
+            "totalTokens": 605
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2523.7314169999954,
+          "endMs": 2523.7352089999986,
+          "durationMs": 0.003792000003159046
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "cta-chest-abdomen-pelvis",
+      "iteration": 5,
+      "requestId": "BECQUEREL-LATENCY-132DAE",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 1635.2787090000056,
+      "modelDurationMs": 1635.1728750000038,
+      "clientEndToEndMs": null,
+      "inputTokens": 561,
+      "cachedInputTokens": 0,
+      "outputTokens": 44,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.03879199999937555,
+          "endMs": 1635.2116670000032,
+          "durationMs": 1635.1728750000038,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 561,
+            "cachedInputTokens": 0,
+            "outputTokens": 44,
+            "reasoningTokens": 0,
+            "totalTokens": 605
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 1635.2416250000024,
+          "endMs": 1635.254667000001,
+          "durationMs": 0.013041999998677056,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 561,
+            "cachedInputTokens": 0,
+            "outputTokens": 44,
+            "reasoningTokens": 0,
+            "totalTokens": 605
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 1635.2595419999998,
+          "endMs": 1635.264959,
+          "durationMs": 0.005417000000306871
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "trauma-pan-scan",
+      "iteration": 1,
+      "requestId": "BECQUEREL-LATENCY-4F7553",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2600.610708,
+      "modelDurationMs": 2600.487958000005,
+      "clientEndToEndMs": null,
+      "inputTokens": 567,
+      "cachedInputTokens": 0,
+      "outputTokens": 76,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.07095799999660812,
+          "endMs": 2600.558916000002,
+          "durationMs": 2600.487958000005,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 567,
+            "cachedInputTokens": 0,
+            "outputTokens": 76,
+            "reasoningTokens": 0,
+            "totalTokens": 643
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2600.574458000003,
+          "endMs": 2600.586457999998,
+          "durationMs": 0.011999999995168764,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 567,
+            "cachedInputTokens": 0,
+            "outputTokens": 76,
+            "reasoningTokens": 0,
+            "totalTokens": 643
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2600.5924159999995,
+          "endMs": 2600.597041000001,
+          "durationMs": 0.004625000001396984
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "trauma-pan-scan",
+      "iteration": 2,
+      "requestId": "BECQUEREL-LATENCY-83EE7B",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2557.396708,
+      "modelDurationMs": 2557.277500000004,
+      "clientEndToEndMs": null,
+      "inputTokens": 567,
+      "cachedInputTokens": 0,
+      "outputTokens": 76,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.07683299999916926,
+          "endMs": 2557.354333000003,
+          "durationMs": 2557.277500000004,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 567,
+            "cachedInputTokens": 0,
+            "outputTokens": 76,
+            "reasoningTokens": 0,
+            "totalTokens": 643
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2557.366083000001,
+          "endMs": 2557.3794160000034,
+          "durationMs": 0.013333000002603512,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 567,
+            "cachedInputTokens": 0,
+            "outputTokens": 76,
+            "reasoningTokens": 0,
+            "totalTokens": 643
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2557.3840409999975,
+          "endMs": 2557.3876660000024,
+          "durationMs": 0.003625000004831236
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "trauma-pan-scan",
+      "iteration": 3,
+      "requestId": "BECQUEREL-LATENCY-5F0421",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2663.929833999995,
+      "modelDurationMs": 2663.808708000004,
+      "clientEndToEndMs": null,
+      "inputTokens": 567,
+      "cachedInputTokens": 0,
+      "outputTokens": 70,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.06916699999419507,
+          "endMs": 2663.8778749999983,
+          "durationMs": 2663.808708000004,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 567,
+            "cachedInputTokens": 0,
+            "outputTokens": 70,
+            "reasoningTokens": 0,
+            "totalTokens": 637
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2663.8928749999977,
+          "endMs": 2663.9059169999964,
+          "durationMs": 0.013041999998677056,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 567,
+            "cachedInputTokens": 0,
+            "outputTokens": 70,
+            "reasoningTokens": 0,
+            "totalTokens": 637
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2663.9117499999993,
+          "endMs": 2663.916541999999,
+          "durationMs": 0.004791999999724794
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "trauma-pan-scan",
+      "iteration": 4,
+      "requestId": "BECQUEREL-LATENCY-4746DC",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2556.923708999995,
+      "modelDurationMs": 2556.818707999999,
+      "clientEndToEndMs": null,
+      "inputTokens": 567,
+      "cachedInputTokens": 0,
+      "outputTokens": 74,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.061792000000423286,
+          "endMs": 2556.8804999999993,
+          "durationMs": 2556.818707999999,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 567,
+            "cachedInputTokens": 0,
+            "outputTokens": 74,
+            "reasoningTokens": 0,
+            "totalTokens": 641
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2556.893041999996,
+          "endMs": 2556.9051249999975,
+          "durationMs": 0.012083000001439359,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 567,
+            "cachedInputTokens": 0,
+            "outputTokens": 74,
+            "reasoningTokens": 0,
+            "totalTokens": 641
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2556.9094999999943,
+          "endMs": 2556.913166999999,
+          "durationMs": 0.0036670000044978224
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "trauma-pan-scan",
+      "iteration": 5,
+      "requestId": "BECQUEREL-LATENCY-9F473E",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2556.0457090000054,
+      "modelDurationMs": 2555.94225,
+      "clientEndToEndMs": null,
+      "inputTokens": 567,
+      "cachedInputTokens": 0,
+      "outputTokens": 76,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.05770900000061374,
+          "endMs": 2555.9999590000007,
+          "durationMs": 2555.94225,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 567,
+            "cachedInputTokens": 0,
+            "outputTokens": 76,
+            "reasoningTokens": 0,
+            "totalTokens": 643
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2556.014375000006,
+          "endMs": 2556.0250000000015,
+          "durationMs": 0.010624999995343387,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 567,
+            "cachedInputTokens": 0,
+            "outputTokens": 76,
+            "reasoningTokens": 0,
+            "totalTokens": 643
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2556.029417000005,
+          "endMs": 2556.0331670000014,
+          "durationMs": 0.003749999996216502
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "abdominal-mri",
+      "iteration": 1,
+      "requestId": "BECQUEREL-LATENCY-5A02DE",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2929.7206250000017,
+      "modelDurationMs": 2929.5911250000063,
+      "clientEndToEndMs": null,
+      "inputTokens": 555,
+      "cachedInputTokens": 0,
+      "outputTokens": 93,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.06683299999713199,
+          "endMs": 2929.6579580000034,
+          "durationMs": 2929.5911250000063,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 555,
+            "cachedInputTokens": 0,
+            "outputTokens": 93,
+            "reasoningTokens": 0,
+            "totalTokens": 648
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2929.6747499999983,
+          "endMs": 2929.696415999999,
+          "durationMs": 0.02166600000055041,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 555,
+            "cachedInputTokens": 0,
+            "outputTokens": 93,
+            "reasoningTokens": 0,
+            "totalTokens": 648
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2929.702041000004,
+          "endMs": 2929.7065000000002,
+          "durationMs": 0.004458999996131752
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "abdominal-mri",
+      "iteration": 2,
+      "requestId": "BECQUEREL-LATENCY-0F7940",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 5774.979583999993,
+      "modelDurationMs": 5774.843792000007,
+      "clientEndToEndMs": null,
+      "inputTokens": 555,
+      "cachedInputTokens": 0,
+      "outputTokens": 253,
+      "reasoningTokens": 180,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.06829199999629054,
+          "endMs": 5774.912084000003,
+          "durationMs": 5774.843792000007,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 555,
+            "cachedInputTokens": 0,
+            "outputTokens": 253,
+            "reasoningTokens": 180,
+            "totalTokens": 808
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 5774.928500000002,
+          "endMs": 5774.950999999994,
+          "durationMs": 0.022499999991850927,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 555,
+            "cachedInputTokens": 0,
+            "outputTokens": 253,
+            "reasoningTokens": 180,
+            "totalTokens": 808
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 5774.958708999991,
+          "endMs": 5774.964083999999,
+          "durationMs": 0.005375000007916242
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "abdominal-mri",
+      "iteration": 3,
+      "requestId": "BECQUEREL-LATENCY-3515AE",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 4006.300667000003,
+      "modelDurationMs": 4006.155749999991,
+      "clientEndToEndMs": null,
+      "inputTokens": 555,
+      "cachedInputTokens": 0,
+      "outputTokens": 155,
+      "reasoningTokens": 83,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.07525000000896398,
+          "endMs": 4006.2309999999998,
+          "durationMs": 4006.155749999991,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 555,
+            "cachedInputTokens": 0,
+            "outputTokens": 155,
+            "reasoningTokens": 83,
+            "totalTokens": 710
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 4006.2473339999997,
+          "endMs": 4006.27083400001,
+          "durationMs": 0.02350000001024455,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 555,
+            "cachedInputTokens": 0,
+            "outputTokens": 155,
+            "reasoningTokens": 83,
+            "totalTokens": 710
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 4006.279792000001,
+          "endMs": 4006.2855839999975,
+          "durationMs": 0.005791999996290542
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "abdominal-mri",
+      "iteration": 4,
+      "requestId": "BECQUEREL-LATENCY-B37123",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 4294.4122500000085,
+      "modelDurationMs": 4294.27891600001,
+      "clientEndToEndMs": null,
+      "inputTokens": 555,
+      "cachedInputTokens": 0,
+      "outputTokens": 167,
+      "reasoningTokens": 89,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.08129200000257697,
+          "endMs": 4294.360208000013,
+          "durationMs": 4294.27891600001,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 555,
+            "cachedInputTokens": 0,
+            "outputTokens": 167,
+            "reasoningTokens": 89,
+            "totalTokens": 722
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 4294.376542000013,
+          "endMs": 4294.390708000006,
+          "durationMs": 0.014165999993565492,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 555,
+            "cachedInputTokens": 0,
+            "outputTokens": 167,
+            "reasoningTokens": 89,
+            "totalTokens": 722
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 4294.396125000014,
+          "endMs": 4294.400500000003,
+          "durationMs": 0.004374999989522621
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "abdominal-mri",
+      "iteration": 5,
+      "requestId": "BECQUEREL-LATENCY-13F121",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2964.5989160000026,
+      "modelDurationMs": 2964.4833329999965,
+      "clientEndToEndMs": null,
+      "inputTokens": 555,
+      "cachedInputTokens": 0,
+      "outputTokens": 97,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.06987500000104774,
+          "endMs": 2964.5532079999975,
+          "durationMs": 2964.4833329999965,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 555,
+            "cachedInputTokens": 0,
+            "outputTokens": 97,
+            "reasoningTokens": 0,
+            "totalTokens": 652
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2964.5654159999976,
+          "endMs": 2964.579666000005,
+          "durationMs": 0.01425000000745058,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 555,
+            "cachedInputTokens": 0,
+            "outputTokens": 97,
+            "reasoningTokens": 0,
+            "totalTokens": 652
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2964.5848750000005,
+          "endMs": 2964.5896249999932,
+          "durationMs": 0.00474999999278225
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "oncology-case",
+      "iteration": 1,
+      "requestId": "BECQUEREL-LATENCY-F6DB25",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2307.672749999998,
+      "modelDurationMs": 2307.4700830000074,
+      "clientEndToEndMs": null,
+      "inputTokens": 548,
+      "cachedInputTokens": 0,
+      "outputTokens": 61,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.1329589999950258,
+          "endMs": 2307.6030420000025,
+          "durationMs": 2307.4700830000074,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 548,
+            "cachedInputTokens": 0,
+            "outputTokens": 61,
+            "reasoningTokens": 0,
+            "totalTokens": 609
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2307.6197919999977,
+          "endMs": 2307.643750000003,
+          "durationMs": 0.023958000005222857,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 548,
+            "cachedInputTokens": 0,
+            "outputTokens": 61,
+            "reasoningTokens": 0,
+            "totalTokens": 609
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2307.6512090000033,
+          "endMs": 2307.657124999998,
+          "durationMs": 0.00591599999461323
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "oncology-case",
+      "iteration": 2,
+      "requestId": "BECQUEREL-LATENCY-6ABAA6",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2514.768583000012,
+      "modelDurationMs": 2514.641917000001,
+      "clientEndToEndMs": null,
+      "inputTokens": 548,
+      "cachedInputTokens": 0,
+      "outputTokens": 58,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.08100000000558794,
+          "endMs": 2514.7229170000064,
+          "durationMs": 2514.641917000001,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 548,
+            "cachedInputTokens": 0,
+            "outputTokens": 58,
+            "reasoningTokens": 0,
+            "totalTokens": 606
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2514.734625000012,
+          "endMs": 2514.7472500000003,
+          "durationMs": 0.012624999988474883,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 548,
+            "cachedInputTokens": 0,
+            "outputTokens": 58,
+            "reasoningTokens": 0,
+            "totalTokens": 606
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2514.752708,
+          "endMs": 2514.7578750000102,
+          "durationMs": 0.005167000010260381
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "oncology-case",
+      "iteration": 3,
+      "requestId": "BECQUEREL-LATENCY-7206BA",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2565.6022499999963,
+      "modelDurationMs": 2565.4725000000035,
+      "clientEndToEndMs": null,
+      "inputTokens": 548,
+      "cachedInputTokens": 0,
+      "outputTokens": 61,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.06141599999682512,
+          "endMs": 2565.5339160000003,
+          "durationMs": 2565.4725000000035,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 548,
+            "cachedInputTokens": 0,
+            "outputTokens": 61,
+            "reasoningTokens": 0,
+            "totalTokens": 609
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2565.5503749999916,
+          "endMs": 2565.57362499999,
+          "durationMs": 0.023249999998370185,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 548,
+            "cachedInputTokens": 0,
+            "outputTokens": 61,
+            "reasoningTokens": 0,
+            "totalTokens": 609
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2565.5813749999943,
+          "endMs": 2565.587541000001,
+          "durationMs": 0.006166000006487593
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "oncology-case",
+      "iteration": 4,
+      "requestId": "BECQUEREL-LATENCY-1E3DE0",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2551.846458999993,
+      "modelDurationMs": 2551.7010829999927,
+      "clientEndToEndMs": null,
+      "inputTokens": 548,
+      "cachedInputTokens": 0,
+      "outputTokens": 58,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.08095899999898393,
+          "endMs": 2551.7820419999916,
+          "durationMs": 2551.7010829999927,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 548,
+            "cachedInputTokens": 0,
+            "outputTokens": 58,
+            "reasoningTokens": 0,
+            "totalTokens": 606
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2551.7985419999895,
+          "endMs": 2551.8206669999927,
+          "durationMs": 0.022125000003143214,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 548,
+            "cachedInputTokens": 0,
+            "outputTokens": 58,
+            "reasoningTokens": 0,
+            "totalTokens": 606
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2551.827541999999,
+          "endMs": 2551.832874999993,
+          "durationMs": 0.00533299999369774
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "oncology-case",
+      "iteration": 5,
+      "requestId": "BECQUEREL-LATENCY-5126BB",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2043.3268329999992,
+      "modelDurationMs": 2043.200416000007,
+      "clientEndToEndMs": null,
+      "inputTokens": 548,
+      "cachedInputTokens": 0,
+      "outputTokens": 58,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.07829199999105185,
+          "endMs": 2043.278707999998,
+          "durationMs": 2043.200416000007,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 548,
+            "cachedInputTokens": 0,
+            "outputTokens": 58,
+            "reasoningTokens": 0,
+            "totalTokens": 606
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2043.2888749999984,
+          "endMs": 2043.3107499999896,
+          "durationMs": 0.02187499999126885,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 548,
+            "cachedInputTokens": 0,
+            "outputTokens": 58,
+            "reasoningTokens": 0,
+            "totalTokens": 606
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2043.3155419999966,
+          "endMs": 2043.318082999991,
+          "durationMs": 0.0025409999943803996
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "chest-case",
+      "iteration": 1,
+      "requestId": "BECQUEREL-LATENCY-F21FA0",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2498.484042000011,
+      "modelDurationMs": 2498.3473749999976,
+      "clientEndToEndMs": null,
+      "inputTokens": 530,
+      "cachedInputTokens": 0,
+      "outputTokens": 53,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.0640420000127051,
+          "endMs": 2498.4114170000103,
+          "durationMs": 2498.3473749999976,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 530,
+            "cachedInputTokens": 0,
+            "outputTokens": 53,
+            "reasoningTokens": 0,
+            "totalTokens": 583
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2498.4317500000034,
+          "endMs": 2498.4551250000077,
+          "durationMs": 0.023375000004307367,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 530,
+            "cachedInputTokens": 0,
+            "outputTokens": 53,
+            "reasoningTokens": 0,
+            "totalTokens": 583
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2498.462625,
+          "endMs": 2498.4686250000086,
+          "durationMs": 0.0060000000084983185
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "chest-case",
+      "iteration": 2,
+      "requestId": "BECQUEREL-LATENCY-0BA43D",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2235.7746250000055,
+      "modelDurationMs": 2235.6332500000135,
+      "clientEndToEndMs": null,
+      "inputTokens": 530,
+      "cachedInputTokens": 0,
+      "outputTokens": 53,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.0826249999954598,
+          "endMs": 2235.715875000009,
+          "durationMs": 2235.6332500000135,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 530,
+            "cachedInputTokens": 0,
+            "outputTokens": 53,
+            "reasoningTokens": 0,
+            "totalTokens": 583
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2235.733124999999,
+          "endMs": 2235.747457999998,
+          "durationMs": 0.01433299999916926,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 530,
+            "cachedInputTokens": 0,
+            "outputTokens": 53,
+            "reasoningTokens": 0,
+            "totalTokens": 583
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2235.754165999999,
+          "endMs": 2235.759082999997,
+          "durationMs": 0.004916999998386018
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "chest-case",
+      "iteration": 3,
+      "requestId": "BECQUEREL-LATENCY-14DAC4",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2281.782416999995,
+      "modelDurationMs": 2281.6608750000014,
+      "clientEndToEndMs": null,
+      "inputTokens": 530,
+      "cachedInputTokens": 0,
+      "outputTokens": 56,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.07437499999650754,
+          "endMs": 2281.735249999998,
+          "durationMs": 2281.6608750000014,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 530,
+            "cachedInputTokens": 0,
+            "outputTokens": 56,
+            "reasoningTokens": 0,
+            "totalTokens": 586
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2281.748166999998,
+          "endMs": 2281.76112499999,
+          "durationMs": 0.012957999992067926,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 530,
+            "cachedInputTokens": 0,
+            "outputTokens": 56,
+            "reasoningTokens": 0,
+            "totalTokens": 586
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2281.7663329999923,
+          "endMs": 2281.770749999996,
+          "durationMs": 0.004417000003741123
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "chest-case",
+      "iteration": 4,
+      "requestId": "BECQUEREL-LATENCY-E30E0C",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2150.252124999999,
+      "modelDurationMs": 2150.134832999989,
+      "clientEndToEndMs": null,
+      "inputTokens": 530,
+      "cachedInputTokens": 0,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.060834000003524125,
+          "endMs": 2150.1956669999927,
+          "durationMs": 2150.134832999989,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 530,
+            "cachedInputTokens": 0,
+            "outputTokens": 51,
+            "reasoningTokens": 0,
+            "totalTokens": 581
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2150.212916999997,
+          "endMs": 2150.2262499999924,
+          "durationMs": 0.013332999995327555,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 530,
+            "cachedInputTokens": 0,
+            "outputTokens": 51,
+            "reasoningTokens": 0,
+            "totalTokens": 581
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2150.2323340000003,
+          "endMs": 2150.238209000003,
+          "durationMs": 0.005875000002561137
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "chest-case",
+      "iteration": 5,
+      "requestId": "BECQUEREL-LATENCY-58D5DC",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2304.5713340000075,
+      "modelDurationMs": 2304.457125000001,
+      "clientEndToEndMs": null,
+      "inputTokens": 530,
+      "cachedInputTokens": 0,
+      "outputTokens": 54,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.0765419999952428,
+          "endMs": 2304.533666999996,
+          "durationMs": 2304.457125000001,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 530,
+            "cachedInputTokens": 0,
+            "outputTokens": 54,
+            "reasoningTokens": 0,
+            "totalTokens": 584
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2304.543583999999,
+          "endMs": 2304.553,
+          "durationMs": 0.009416000000783242,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 530,
+            "cachedInputTokens": 0,
+            "outputTokens": 54,
+            "reasoningTokens": 0,
+            "totalTokens": 584
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2304.5578340000066,
+          "endMs": 2304.561541999996,
+          "durationMs": 0.003707999989273958
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "musculoskeletal-case",
+      "iteration": 1,
+      "requestId": "BECQUEREL-LATENCY-7087FA",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2467.7905420000025,
+      "modelDurationMs": 2467.6615420000016,
+      "clientEndToEndMs": null,
+      "inputTokens": 548,
+      "cachedInputTokens": 0,
+      "outputTokens": 65,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.06087499999557622,
+          "endMs": 2467.722416999997,
+          "durationMs": 2467.6615420000016,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 548,
+            "cachedInputTokens": 0,
+            "outputTokens": 65,
+            "reasoningTokens": 0,
+            "totalTokens": 613
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2467.7406670000055,
+          "endMs": 2467.7626670000027,
+          "durationMs": 0.021999999997206032,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 548,
+            "cachedInputTokens": 0,
+            "outputTokens": 65,
+            "reasoningTokens": 0,
+            "totalTokens": 613
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2467.7696670000005,
+          "endMs": 2467.7749170000025,
+          "durationMs": 0.0052500000019790605
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "musculoskeletal-case",
+      "iteration": 2,
+      "requestId": "BECQUEREL-LATENCY-1E250F",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2476.5548750000016,
+      "modelDurationMs": 2476.372875000001,
+      "clientEndToEndMs": null,
+      "inputTokens": 548,
+      "cachedInputTokens": 0,
+      "outputTokens": 65,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.0841249999939464,
+          "endMs": 2476.456999999995,
+          "durationMs": 2476.372875000001,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 548,
+            "cachedInputTokens": 0,
+            "outputTokens": 65,
+            "reasoningTokens": 0,
+            "totalTokens": 613
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2476.4814999999944,
+          "endMs": 2476.5046250000014,
+          "durationMs": 0.02312500000698492,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 548,
+            "cachedInputTokens": 0,
+            "outputTokens": 65,
+            "reasoningTokens": 0,
+            "totalTokens": 613
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2476.511958000003,
+          "endMs": 2476.517790999991,
+          "durationMs": 0.005832999988342635
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "musculoskeletal-case",
+      "iteration": 3,
+      "requestId": "BECQUEREL-LATENCY-2C7BAC",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2262.360084,
+      "modelDurationMs": 2262.238666999998,
+      "clientEndToEndMs": null,
+      "inputTokens": 548,
+      "cachedInputTokens": 0,
+      "outputTokens": 65,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.07541700000001583,
+          "endMs": 2262.314083999998,
+          "durationMs": 2262.238666999998,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 548,
+            "cachedInputTokens": 0,
+            "outputTokens": 65,
+            "reasoningTokens": 0,
+            "totalTokens": 613
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2262.328416999997,
+          "endMs": 2262.3392919999897,
+          "durationMs": 0.010874999992665835,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 548,
+            "cachedInputTokens": 0,
+            "outputTokens": 65,
+            "reasoningTokens": 0,
+            "totalTokens": 613
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2262.344916999995,
+          "endMs": 2262.3484590000007,
+          "durationMs": 0.0035420000058365986
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "musculoskeletal-case",
+      "iteration": 4,
+      "requestId": "BECQUEREL-LATENCY-76E620",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2315.1585840000043,
+      "modelDurationMs": 2315.049082999991,
+      "clientEndToEndMs": null,
+      "inputTokens": 548,
+      "cachedInputTokens": 0,
+      "outputTokens": 65,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.06266700000560377,
+          "endMs": 2315.1117499999964,
+          "durationMs": 2315.049082999991,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 548,
+            "cachedInputTokens": 0,
+            "outputTokens": 65,
+            "reasoningTokens": 0,
+            "totalTokens": 613
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2315.123292000004,
+          "endMs": 2315.1381669999973,
+          "durationMs": 0.014874999993480742,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 548,
+            "cachedInputTokens": 0,
+            "outputTokens": 65,
+            "reasoningTokens": 0,
+            "totalTokens": 613
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2315.1434169999993,
+          "endMs": 2315.146959000005,
+          "durationMs": 0.0035420000058365986
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "musculoskeletal-case",
+      "iteration": 5,
+      "requestId": "BECQUEREL-LATENCY-613212",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2171.5224580000067,
+      "modelDurationMs": 2171.4166669999977,
+      "clientEndToEndMs": null,
+      "inputTokens": 548,
+      "cachedInputTokens": 0,
+      "outputTokens": 65,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.05458300000464078,
+          "endMs": 2171.4712500000023,
+          "durationMs": 2171.4166669999977,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 548,
+            "cachedInputTokens": 0,
+            "outputTokens": 65,
+            "reasoningTokens": 0,
+            "totalTokens": 613
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2171.4872909999976,
+          "endMs": 2171.4998750000086,
+          "durationMs": 0.012584000010974705,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 548,
+            "cachedInputTokens": 0,
+            "outputTokens": 65,
+            "reasoningTokens": 0,
+            "totalTokens": 613
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2171.505250000002,
+          "endMs": 2171.5091660000035,
+          "durationMs": 0.003916000001481734
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "complex-multisystem-case",
+      "iteration": 1,
+      "requestId": "BECQUEREL-LATENCY-53CDB1",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 3980.8287500000006,
+      "modelDurationMs": 3980.6768750000047,
+      "clientEndToEndMs": null,
+      "inputTokens": 605,
+      "cachedInputTokens": 0,
+      "outputTokens": 135,
+      "reasoningTokens": 53,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.07083399999828544,
+          "endMs": 3980.747709000003,
+          "durationMs": 3980.6768750000047,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 605,
+            "cachedInputTokens": 0,
+            "outputTokens": 135,
+            "reasoningTokens": 53,
+            "totalTokens": 740
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 3980.7683749999997,
+          "endMs": 3980.799834000005,
+          "durationMs": 0.031459000005270354,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 605,
+            "cachedInputTokens": 0,
+            "outputTokens": 135,
+            "reasoningTokens": 53,
+            "totalTokens": 740
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 3980.807084,
+          "endMs": 3980.812334000002,
+          "durationMs": 0.0052500000019790605
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "complex-multisystem-case",
+      "iteration": 2,
+      "requestId": "BECQUEREL-LATENCY-F20155",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 3697.7832500000077,
+      "modelDurationMs": 3697.6549169999926,
+      "clientEndToEndMs": null,
+      "inputTokens": 605,
+      "cachedInputTokens": 0,
+      "outputTokens": 101,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.08466600000974722,
+          "endMs": 3697.7395830000023,
+          "durationMs": 3697.6549169999926,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 605,
+            "cachedInputTokens": 0,
+            "outputTokens": 101,
+            "reasoningTokens": 0,
+            "totalTokens": 706
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 3697.751166000002,
+          "endMs": 3697.76400000001,
+          "durationMs": 0.012834000008297153,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 605,
+            "cachedInputTokens": 0,
+            "outputTokens": 101,
+            "reasoningTokens": 0,
+            "totalTokens": 706
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 3697.768624999997,
+          "endMs": 3697.7722080000094,
+          "durationMs": 0.003583000012440607
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "complex-multisystem-case",
+      "iteration": 3,
+      "requestId": "BECQUEREL-LATENCY-237536",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 4178.022500000006,
+      "modelDurationMs": 4177.886207999996,
+      "clientEndToEndMs": null,
+      "inputTokens": 605,
+      "cachedInputTokens": 0,
+      "outputTokens": 141,
+      "reasoningTokens": 67,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.06695900000340771,
+          "endMs": 4177.953167,
+          "durationMs": 4177.886207999996,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 605,
+            "cachedInputTokens": 0,
+            "outputTokens": 141,
+            "reasoningTokens": 67,
+            "totalTokens": 746
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 4177.970291999998,
+          "endMs": 4177.993917,
+          "durationMs": 0.023625000001629815,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 605,
+            "cachedInputTokens": 0,
+            "outputTokens": 141,
+            "reasoningTokens": 67,
+            "totalTokens": 746
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 4178.001917000001,
+          "endMs": 4178.007167000003,
+          "durationMs": 0.0052500000019790605
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "complex-multisystem-case",
+      "iteration": 4,
+      "requestId": "BECQUEREL-LATENCY-460587",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2604.795624999999,
+      "modelDurationMs": 2604.6601250000094,
+      "clientEndToEndMs": null,
+      "inputTokens": 605,
+      "cachedInputTokens": 0,
+      "outputTokens": 76,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.07762499999080319,
+          "endMs": 2604.7377500000002,
+          "durationMs": 2604.6601250000094,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 605,
+            "cachedInputTokens": 0,
+            "outputTokens": 76,
+            "reasoningTokens": 0,
+            "totalTokens": 681
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2604.7527919999993,
+          "endMs": 2604.770875000002,
+          "durationMs": 0.01808300000266172,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 605,
+            "cachedInputTokens": 0,
+            "outputTokens": 76,
+            "reasoningTokens": 0,
+            "totalTokens": 681
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2604.777457999997,
+          "endMs": 2604.782582999993,
+          "durationMs": 0.005124999996041879
+        }
+      ],
+      "error": null
+    },
+    {
+      "fixtureId": "complex-multisystem-case",
+      "iteration": 5,
+      "requestId": "BECQUEREL-LATENCY-2383E2",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "serverDurationMs": 2619.5546669999894,
+      "modelDurationMs": 2619.4342920000054,
+      "clientEndToEndMs": null,
+      "inputTokens": 605,
+      "cachedInputTokens": 0,
+      "outputTokens": 76,
+      "reasoningTokens": 0,
+      "events": [
+        {
+          "stage": "impression.model_api_and_sdk_parse",
+          "category": "model",
+          "startMs": 0.05049999999755528,
+          "endMs": 2619.484792000003,
+          "durationMs": 2619.4342920000054,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 605,
+            "cachedInputTokens": 0,
+            "outputTokens": 76,
+            "reasoningTokens": 0,
+            "totalTokens": 681
+          }
+        },
+        {
+          "stage": "impression.schema_validation",
+          "category": "parsing",
+          "startMs": 2619.5026249999937,
+          "endMs": 2619.526041999983,
+          "durationMs": 0.023416999989422038,
+          "metadata": {
+            "callNumber": 1,
+            "model": "gpt-6.1-sol",
+            "reasoningEffort": "medium",
+            "dependsOn": "impression.request_parse",
+            "inputTokens": 605,
+            "cachedInputTokens": 0,
+            "outputTokens": 76,
+            "reasoningTokens": 0,
+            "totalTokens": 681
+          }
+        },
+        {
+          "stage": "impression.postprocessing",
+          "category": "server",
+          "startMs": 2619.5327079999843,
+          "endMs": 2619.539583000005,
+          "durationMs": 0.006875000020954758
+        }
+      ],
+      "error": null
+    }
+  ]
+}

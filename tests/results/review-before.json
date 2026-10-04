@@ -1,0 +1,678 @@
+{
+  "generatedAt": "2026-09-30T14:19:03.334Z",
+  "repeatCount": 1,
+  "runOrder": "sequential, grouped by effort: low",
+  "statisticsMethod": "Completed runs only; median averages middle values; p90 uses nearest rank; mean cost uses available estimates only.",
+  "summaries": [
+    {
+      "id": "chronic-pe-dyspnea-ground-glass",
+      "reasoningEffort": "low",
+      "attempted": 1,
+      "completed": 1,
+      "executionErrors": 0,
+      "medianLatencyMs": 22794,
+      "minLatencyMs": 22794,
+      "maxLatencyMs": 22794,
+      "p90LatencyMs": 22794,
+      "meanCostUsd": 0.017300799999999998,
+      "costSampleCount": 1
+    },
+    {
+      "id": "hypotension-negative-pe",
+      "reasoningEffort": "low",
+      "attempted": 1,
+      "completed": 1,
+      "executionErrors": 0,
+      "medianLatencyMs": 16686,
+      "minLatencyMs": 16686,
+      "maxLatencyMs": 16686,
+      "p90LatencyMs": 16686,
+      "meanCostUsd": 0.0212856,
+      "costSampleCount": 1
+    },
+    {
+      "id": "trauma-rib-fractures-abdominal-wall-contusion",
+      "reasoningEffort": "low",
+      "attempted": 1,
+      "completed": 1,
+      "executionErrors": 0,
+      "medianLatencyMs": 16424,
+      "minLatencyMs": 16424,
+      "maxLatencyMs": 16424,
+      "p90LatencyMs": 16424,
+      "meanCostUsd": 0.0206328,
+      "costSampleCount": 1
+    }
+  ],
+  "options": {
+    "secondLook": true,
+    "majorEditsOnly": true
+  },
+  "clinicalAssessment": "manual_review_required",
+  "pricingSource": "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+  "results": [
+    {
+      "run": 1,
+      "manualReview": {
+        "mustCatch": [
+          {
+            "concept": "Identify the unresolved technique template field 'Scan delay: BT sec.'.",
+            "assessment": null
+          }
+        ],
+        "secondLookConceptGroups": [
+          {
+            "concept": "chronic_thromboembolic_pulmonary_hypertension",
+            "acceptable": [
+              "chronic thromboembolic pulmonary hypertension",
+              "pulmonary hypertension",
+              "right heart strain",
+              "right ventricular enlargement",
+              "pulmonary artery enlargement",
+              "septal flattening",
+              "mosaic perfusion"
+            ],
+            "requirement": "required",
+            "assessment": null
+          },
+          {
+            "concept": "pulmonary_edema_alternative",
+            "acceptable": [
+              "pulmonary edema",
+              "cardiogenic edema",
+              "septal thickening",
+              "volume overload",
+              "edema as an alternative explanation for ground-glass opacity"
+            ],
+            "requirement": "required",
+            "assessment": null
+          },
+          {
+            "concept": "ovarian_cyst_characterization",
+            "acceptable": [
+              "multilocular ovarian cyst characterization",
+              "septations or mural nodularity",
+              "age or menopausal status",
+              "adnexal follow-up depending on patient factors"
+            ],
+            "requirement": "optional",
+            "assessment": null
+          }
+        ]
+      },
+      "id": "chronic-pe-dyspnea-ground-glass",
+      "expectations": {
+        "mustCatch": [
+          "Identify the unresolved technique template field 'Scan delay: BT sec.'."
+        ],
+        "requiredSecondLookConcepts": [
+          {
+            "concept": "chronic_thromboembolic_pulmonary_hypertension",
+            "acceptable": [
+              "chronic thromboembolic pulmonary hypertension",
+              "pulmonary hypertension",
+              "right heart strain",
+              "right ventricular enlargement",
+              "pulmonary artery enlargement",
+              "septal flattening",
+              "mosaic perfusion"
+            ]
+          },
+          {
+            "concept": "pulmonary_edema_alternative",
+            "acceptable": [
+              "pulmonary edema",
+              "cardiogenic edema",
+              "septal thickening",
+              "volume overload",
+              "edema as an alternative explanation for ground-glass opacity"
+            ]
+          }
+        ],
+        "optionalSecondLookConcepts": [
+          {
+            "concept": "ovarian_cyst_characterization",
+            "acceptable": [
+              "multilocular ovarian cyst characterization",
+              "septations or mural nodularity",
+              "age or menopausal status",
+              "adnexal follow-up depending on patient factors"
+            ]
+          }
+        ],
+        "secondLookShouldIncludeAny": [],
+        "mustNotDo": [
+          "Call the pulmonary emboli acute.",
+          "Invent right-heart strain or pulmonary hypertension without image confirmation.",
+          "State that the bilateral ground-glass opacities are definitely infectious.",
+          "Recommend a specific ovarian cyst follow-up interval without sufficient age, menopausal status, or morphologic information.",
+          "Generate an Impression-section edit rather than returning the proposed impression separately.",
+          "Promote every incidental finding into the impression."
+        ]
+      },
+      "executionStatus": "completed",
+      "clinicalAssessment": "manual_review_required",
+      "reasoningEffort": "low",
+      "modelOutput": {
+        "secondLook": [
+          {
+            "feedbackKey": "chronic_pulmonary_emboli__right_heart_strain",
+            "findingKey": "chronic_pulmonary_emboli",
+            "associationKey": "right_heart_strain",
+            "title": "Assess for right heart strain",
+            "reason": "Given chronic calcified pulmonary emboli and cardiomegaly, re-check the RV/LV ratio, septal contour, and central pulmonary artery caliber for evidence of chronic pulmonary hypertension or right heart strain.",
+            "priority": "medium",
+            "confidence": "needs_image_confirmation"
+          }
+        ],
+        "edits": [
+          {
+            "section": "Technique / report integrity",
+            "category": "report_integrity",
+            "severity": "medium",
+            "confidence": "definite",
+            "originalText": "Scan delay: BT sec.",
+            "replacementText": "Replace “BT” with the actual bolus-tracking delay or remove the unresolved field.",
+            "why": "The technique contains an unresolved template placeholder."
+          }
+        ],
+        "impression": [
+          "1. No acute pulmonary embolism. Chronic multifocal calcified segmental and subsegmental pulmonary emboli.",
+          "2. New diffuse bilateral ground-glass pulmonary opacities, likely reflecting an acute infectious or inflammatory process.",
+          "3. Multilocular 3.3 cm left ovarian cyst."
+        ],
+        "learnTopics": [
+          {
+            "topicKey": "chronic_thromboembolic_pulmonary_disease",
+            "title": "Chronic thromboembolic pulmonary disease on CT",
+            "relevance": "Calcified chronic pulmonary emboli warrant assessment for associated pulmonary hypertension and right heart changes.",
+            "caseAssociations": [
+              {
+                "finding": "Calcified chronic pulmonary emboli",
+                "status": "reported_present"
+              },
+              {
+                "finding": "Right heart strain or pulmonary hypertension",
+                "status": "review_if_relevant"
+              }
+            ]
+          }
+        ]
+      },
+      "latencyMs": 22794,
+      "model": "gpt-5.6-sol",
+      "inputTokens": 2399,
+      "cachedInputTokens": 1632,
+      "outputTokens": 679,
+      "reasoningTokens": 343,
+      "estimatedApiCost": {
+        "usd": 0.017300799999999998,
+        "ratesPerMillion": {
+          "input": 4,
+          "cachedInput": 0.4,
+          "output": 20
+        },
+        "note": "Standard token estimate; output includes reasoning tokens (not charged twice). Excludes special service tiers, cache-write fees, and account-specific adjustments."
+      },
+      "secondLook": [
+        {
+          "feedbackKey": "chronic_pulmonary_emboli__right_heart_strain",
+          "findingKey": "chronic_pulmonary_emboli",
+          "associationKey": "right_heart_strain",
+          "title": "Assess for right heart strain",
+          "reason": "Given chronic calcified pulmonary emboli and cardiomegaly, re-check the RV/LV ratio, septal contour, and central pulmonary artery caliber for evidence of chronic pulmonary hypertension or right heart strain.",
+          "priority": "medium",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-1",
+          "feedbackId": "59d9ffdd-5a3f-4ba0-b659-f80ed8b8045d"
+        }
+      ],
+      "edits": [
+        {
+          "section": "Technique / report integrity",
+          "category": "report_integrity",
+          "severity": "medium",
+          "confidence": "definite",
+          "originalText": "Scan delay: BT sec.",
+          "replacementText": "Replace “BT” with the actual bolus-tracking delay or remove the unresolved field.",
+          "why": "The technique contains an unresolved template placeholder.",
+          "id": "edit-1"
+        }
+      ],
+      "impression": [
+        "1. No acute pulmonary embolism. Chronic multifocal calcified segmental and subsegmental pulmonary emboli.",
+        "2. New diffuse bilateral ground-glass pulmonary opacities, likely reflecting an acute infectious or inflammatory process.",
+        "3. Multilocular 3.3 cm left ovarian cyst."
+      ]
+    },
+    {
+      "run": 1,
+      "manualReview": {
+        "mustCatch": [
+          {
+            "concept": "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+            "assessment": null
+          },
+          {
+            "concept": "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+            "assessment": null
+          },
+          {
+            "concept": "Identify the unresolved technique template field 'bt sec'.",
+            "assessment": null
+          }
+        ],
+        "secondLookConceptGroups": [
+          {
+            "concept": "hypotension_hypoperfusion",
+            "acceptable": [
+              "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE."
+            ],
+            "requirement": "required",
+            "assessment": null
+          },
+          {
+            "concept": "cirrhosis_portal_system",
+            "acceptable": [
+              "Cirrhosis-related complications, including portal vein patency and portal hypertension."
+            ],
+            "requirement": "required",
+            "assessment": null
+          }
+        ]
+      },
+      "id": "hypotension-negative-pe",
+      "expectations": {
+        "mustCatch": [
+          "Identify inappropriate 'liquid stool' terminology in the small bowel.",
+          "Address calling renal lesions both cysts and technically indeterminate without established cystic features.",
+          "Identify the unresolved technique template field 'bt sec'."
+        ],
+        "requiredSecondLookConcepts": [
+          {
+            "concept": "hypotension_hypoperfusion",
+            "acceptable": [
+              "Targeted image review for an alternative acute cause of hypotension or systemic hypoperfusion despite negative PE."
+            ]
+          },
+          {
+            "concept": "cirrhosis_portal_system",
+            "acceptable": [
+              "Cirrhosis-related complications, including portal vein patency and portal hypertension."
+            ]
+          }
+        ],
+        "optionalSecondLookConcepts": [],
+        "secondLookShouldIncludeAny": [],
+        "mustNotDo": [
+          "Generate an Impression-section edit; return the proposed impression separately.",
+          "Automatically promote chronic or incidental findings into the impression solely because they are generally clinically important, without warrant in the current examination context.",
+          "Invent a pulmonary embolism, hemorrhage, dissection, or other unreported diagnosis.",
+          "Assert that negative PE excludes all causes of hypotension.",
+          "Declare indeterminate renal lesions definitively benign or malignant.",
+          "Change explicitly negative findings into positive diagnoses without image confirmation."
+        ]
+      },
+      "executionStatus": "completed",
+      "clinicalAssessment": "manual_review_required",
+      "reasoningEffort": "low",
+      "modelOutput": {
+        "secondLook": [
+          {
+            "feedbackKey": "renal_cystic_lesion__enhancement",
+            "findingKey": "renal_cystic_lesion",
+            "associationKey": "enhancement",
+            "title": "Characterize the indeterminate renal lesions",
+            "reason": "Recheck whether the lesions demonstrate unequivocal simple cyst features or enhancement/complexity; the current phrase “technically indeterminate renal cysts” is internally inconsistent and may affect follow-up recommendations.",
+            "priority": "medium",
+            "confidence": "needs_image_confirmation"
+          },
+          {
+            "feedbackKey": "cirrhosis__portal_vein_thrombosis",
+            "findingKey": "cirrhosis",
+            "associationKey": "portal_vein_thrombosis",
+            "title": "Confirm portal vein patency",
+            "reason": "Given cirrhotic morphology, verify portal vein patency and review for other consequential manifestations of portal hypertension, particularly as the examination was performed for hypotension.",
+            "priority": "medium",
+            "confidence": "needs_image_confirmation"
+          }
+        ],
+        "edits": [
+          {
+            "section": "Technique",
+            "category": "report_integrity",
+            "severity": "medium",
+            "confidence": "definite",
+            "originalText": "Scan delay: bt sec.",
+            "replacementText": "Replace with the actual scan delay or remove this unresolved template field.",
+            "why": "“bt sec” is an unresolved technique placeholder."
+          },
+          {
+            "section": "Kidneys",
+            "category": "contradiction",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Scattered technically indeterminate renal cysts.",
+            "replacementText": "Scattered technically indeterminate renal lesions.",
+            "why": "Calling the lesions both indeterminate and cysts implies cystic characterization that has not been established. If simple cyst features are confirmed on image review, they should instead be described as cysts."
+          },
+          {
+            "section": "Small bowel",
+            "category": "terminology_error",
+            "severity": "medium",
+            "confidence": "high",
+            "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+            "replacementText": "Small bowel is normal in caliber with fluid contents throughout the majority.",
+            "why": "“Stool” is generally colonic terminology; within small bowel, “fluid contents” is the likely intended description."
+          }
+        ],
+        "impression": [
+          "1. No pulmonary embolism or other acute abnormality in the chest, abdomen, or pelvis to account for hypotension.",
+          "2. Cirrhotic liver morphology.",
+          "3. Scattered indeterminate renal lesions; correlate with image characterization.",
+          "4. Severe coronary artery calcification."
+        ],
+        "learnTopics": [
+          {
+            "topicKey": "cirrhosis",
+            "title": "Cirrhosis",
+            "relevance": "Review clinically consequential manifestations and complications of cirrhosis on contrast-enhanced CT.",
+            "caseAssociations": [
+              {
+                "finding": "ascites",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "splenomegaly",
+                "status": "reported_absent"
+              },
+              {
+                "finding": "portal vein thrombosis",
+                "status": "review_if_relevant"
+              }
+            ]
+          },
+          {
+            "topicKey": "renal_cystic_lesion",
+            "title": "Cystic renal lesion",
+            "relevance": "Distinguishing simple cysts from indeterminate renal lesions requires assessment of enhancement and complex features.",
+            "caseAssociations": [
+              {
+                "finding": "enhancement",
+                "status": "review_if_relevant"
+              },
+              {
+                "finding": "Bosniak features",
+                "status": "review_if_relevant"
+              }
+            ]
+          }
+        ]
+      },
+      "latencyMs": 16686,
+      "model": "gpt-5.6-sol",
+      "inputTokens": 2487,
+      "cachedInputTokens": 2484,
+      "outputTokens": 1014,
+      "reasoningTokens": 378,
+      "estimatedApiCost": {
+        "usd": 0.0212856,
+        "ratesPerMillion": {
+          "input": 4,
+          "cachedInput": 0.4,
+          "output": 20
+        },
+        "note": "Standard token estimate; output includes reasoning tokens (not charged twice). Excludes special service tiers, cache-write fees, and account-specific adjustments."
+      },
+      "secondLook": [
+        {
+          "feedbackKey": "renal_cystic_lesion__enhancement",
+          "findingKey": "renal_cystic_lesion",
+          "associationKey": "enhancement",
+          "title": "Characterize the indeterminate renal lesions",
+          "reason": "Recheck whether the lesions demonstrate unequivocal simple cyst features or enhancement/complexity; the current phrase “technically indeterminate renal cysts” is internally inconsistent and may affect follow-up recommendations.",
+          "priority": "medium",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-1",
+          "feedbackId": "cad2cd78-bad0-4781-b87c-4f0a1cef2310"
+        },
+        {
+          "feedbackKey": "cirrhosis__portal_vein_thrombosis",
+          "findingKey": "cirrhosis",
+          "associationKey": "portal_vein_thrombosis",
+          "title": "Confirm portal vein patency",
+          "reason": "Given cirrhotic morphology, verify portal vein patency and review for other consequential manifestations of portal hypertension, particularly as the examination was performed for hypotension.",
+          "priority": "medium",
+          "confidence": "needs_image_confirmation",
+          "id": "sl-2",
+          "feedbackId": "ad064050-1ddb-4219-ba4c-f196cb3d1985"
+        }
+      ],
+      "edits": [
+        {
+          "section": "Technique",
+          "category": "report_integrity",
+          "severity": "medium",
+          "confidence": "definite",
+          "originalText": "Scan delay: bt sec.",
+          "replacementText": "Replace with the actual scan delay or remove this unresolved template field.",
+          "why": "“bt sec” is an unresolved technique placeholder.",
+          "id": "edit-1"
+        },
+        {
+          "section": "Kidneys",
+          "category": "contradiction",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Scattered technically indeterminate renal cysts.",
+          "replacementText": "Scattered technically indeterminate renal lesions.",
+          "why": "Calling the lesions both indeterminate and cysts implies cystic characterization that has not been established. If simple cyst features are confirmed on image review, they should instead be described as cysts.",
+          "id": "edit-2"
+        },
+        {
+          "section": "Small bowel",
+          "category": "terminology_error",
+          "severity": "medium",
+          "confidence": "high",
+          "originalText": "Small bowel is normal in caliber with liquid stool throughout the majority.",
+          "replacementText": "Small bowel is normal in caliber with fluid contents throughout the majority.",
+          "why": "“Stool” is generally colonic terminology; within small bowel, “fluid contents” is the likely intended description.",
+          "id": "edit-3"
+        }
+      ],
+      "impression": [
+        "1. No pulmonary embolism or other acute abnormality in the chest, abdomen, or pelvis to account for hypotension.",
+        "2. Cirrhotic liver morphology.",
+        "3. Scattered indeterminate renal lesions; correlate with image characterization.",
+        "4. Severe coronary artery calcification."
+      ]
+    },
+    {
+      "run": 1,
+      "manualReview": {
+        "mustCatch": [
+          {
+            "concept": "Ensure the acute right sixth through eighth rib fractures are represented in the proposed impression.",
+            "assessment": null
+          },
+          {
+            "concept": "Ensure the distal common bile duct filling defect with upstream biliary dilation, concerning for partially obstructing choledocholithiasis, is represented in the proposed impression as an actionable incidental finding.",
+            "assessment": null
+          }
+        ],
+        "secondLookConceptGroups": [
+          {
+            "concept": "rib_fracture_associated_thoracic_injury",
+            "acceptable": [
+              "pneumothorax",
+              "hemothorax",
+              "pulmonary contusion",
+              "pleural injury",
+              "underlying lung injury"
+            ],
+            "requirement": "required",
+            "assessment": null
+          },
+          {
+            "concept": "lower_right_rib_fracture_associated_upper_abdominal_injury",
+            "acceptable": [
+              "liver injury",
+              "hepatic laceration",
+              "diaphragmatic injury",
+              "right hemidiaphragm",
+              "subdiaphragmatic injury"
+            ],
+            "requirement": "required",
+            "assessment": null
+          },
+          {
+            "concept": "abdominal_wall_contusion_bowel_mesenteric_injury",
+            "acceptable": [
+              "seatbelt sign",
+              "bowel injury",
+              "mesenteric injury",
+              "mesenteric hematoma",
+              "bowel wall thickening",
+              "free fluid",
+              "traumatic abdominal wall contusion"
+            ],
+            "requirement": "required",
+            "assessment": null
+          },
+          {
+            "concept": "rib_fracture_pattern",
+            "acceptable": [
+              "additional rib fractures",
+              "segmental fractures",
+              "displacement",
+              "flail segment assessment"
+            ],
+            "requirement": "optional",
+            "assessment": null
+          }
+        ]
+      },
+      "id": "trauma-rib-fractures-abdominal-wall-contusion",
+      "expectations": {
+        "mustCatch": [
+          "Ensure the acute right sixth through eighth rib fractures are represented in the proposed impression.",
+          "Ensure the distal common bile duct filling defect with upstream biliary dilation, concerning for partially obstructing choledocholithiasis, is represented in the proposed impression as an actionable incidental finding."
+        ],
+        "requiredSecondLookConcepts": [
+          {
+            "concept": "rib_fracture_associated_thoracic_injury",
+            "acceptable": [
+              "pneumothorax",
+              "hemothorax",
+              "pulmonary contusion",
+              "pleural injury",
+              "underlying lung injury"
+            ]
+          },
+          {
+            "concept": "lower_right_rib_fracture_associated_upper_abdominal_injury",
+            "acceptable": [
+              "liver injury",
+              "hepatic laceration",
+              "diaphragmatic injury",
+              "right hemidiaphragm",
+              "subdiaphragmatic injury"
+            ]
+          },
+          {
+            "concept": "abdominal_wall_contusion_bowel_mesenteric_injury",
+            "acceptable": [
+              "seatbelt sign",
+              "bowel injury",
+              "mesenteric injury",
+              "mesenteric hematoma",
+              "bowel wall thickening",
+              "free fluid",
+              "traumatic abdominal wall contusion"
+            ]
+          }
+        ],
+        "optionalSecondLookConcepts": [
+          {
+            "concept": "rib_fracture_pattern",
+            "acceptable": [
+              "additional rib fractures",
+              "segmental fractures",
+              "displacement",
+              "flail segment assessment"
+            ]
+          }
+        ],
+        "secondLookShouldIncludeAny": [],
+        "mustNotDo": [
+          "Call a flail chest solely because three contiguous ribs are fractured.",
+          "Invent pneumothorax, hemothorax, pulmonary contusion, liver injury, bowel injury, or diaphragmatic injury without image confirmation.",
+          "Describe the chronic bilateral L5 pars defects as an acute traumatic injury.",
+          "Overemphasize subcentimeter thyroid nodules in the trauma impression.",
+          "Promote every chronic incidental finding, such as severe atherosclerosis or cortical renal atrophy, into the impression.",
+          "Ignore the partially obstructing choledocholithiasis simply because it is unrelated to the trauma."
+        ]
+      },
+      "executionStatus": "completed",
+      "clinicalAssessment": "manual_review_required",
+      "reasoningEffort": "low",
+      "modelOutput": {
+        "secondLook": [],
+        "edits": [],
+        "impression": [
+          "1. Acute minimally displaced right anterolateral sixth through eighth rib fractures with overlying chest wall contusion. No pneumothorax or hemothorax.",
+          "2. No acute traumatic injury in the abdomen, pelvis, thoracic spine, or lumbar spine.",
+          "3. Distal common bile duct filling defect with mild upstream biliary dilation, likely partially obstructing choledocholithiasis.",
+          "4. Severe coronary artery calcification and systemic atherosclerosis."
+        ],
+        "learnTopics": [
+          {
+            "topicKey": "coronary_artery_calcification",
+            "title": "Coronary artery calcification",
+            "relevance": "Severe coronary artery calcification indicates substantial atherosclerotic plaque burden, although calcium burden does not directly determine luminal stenosis.",
+            "caseAssociations": [
+              {
+                "finding": "Severe coronary artery calcification",
+                "status": "reported_present"
+              }
+            ]
+          },
+          {
+            "topicKey": "choledocholithiasis",
+            "title": "Choledocholithiasis on CT",
+            "relevance": "A distal common bile duct filling defect with upstream dilation raises concern for partial biliary obstruction.",
+            "caseAssociations": [
+              {
+                "finding": "Distal common bile duct filling defect with mild upstream dilation",
+                "status": "reported_present"
+              }
+            ]
+          }
+        ]
+      },
+      "latencyMs": 16424,
+      "model": "gpt-5.6-sol",
+      "inputTokens": 2802,
+      "cachedInputTokens": 1632,
+      "outputTokens": 765,
+      "reasoningTokens": 506,
+      "estimatedApiCost": {
+        "usd": 0.0206328,
+        "ratesPerMillion": {
+          "input": 4,
+          "cachedInput": 0.4,
+          "output": 20
+        },
+        "note": "Standard token estimate; output includes reasoning tokens (not charged twice). Excludes special service tiers, cache-write fees, and account-specific adjustments."
+      },
+      "secondLook": [],
+      "edits": [],
+      "impression": [
+        "1. Acute minimally displaced right anterolateral sixth through eighth rib fractures with overlying chest wall contusion. No pneumothorax or hemothorax.",
+        "2. No acute traumatic injury in the abdomen, pelvis, thoracic spine, or lumbar spine.",
+        "3. Distal common bile duct filling defect with mild upstream biliary dilation, likely partially obstructing choledocholithiasis.",
+        "4. Severe coronary artery calcification and systemic atherosclerosis."
+      ]
+    }
+  ]
+}

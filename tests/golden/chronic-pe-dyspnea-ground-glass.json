@@ -1,0 +1,50 @@
+{
+  "id": "chronic-pe-dyspnea-ground-glass",
+  "mustCatch": [
+    "Identify the unresolved technique template field 'Scan delay: BT sec.'."
+  ],
+  "requiredSecondLookConcepts": [
+    {
+      "concept": "chronic_thromboembolic_pulmonary_hypertension",
+      "acceptable": [
+        "chronic thromboembolic pulmonary hypertension",
+        "pulmonary hypertension",
+        "right heart strain",
+        "right ventricular enlargement",
+        "pulmonary artery enlargement",
+        "septal flattening",
+        "mosaic perfusion"
+      ]
+    },
+    {
+      "concept": "pulmonary_edema_alternative",
+      "acceptable": [
+        "pulmonary edema",
+        "cardiogenic edema",
+        "septal thickening",
+        "volume overload",
+        "edema as an alternative explanation for ground-glass opacity"
+      ]
+    }
+  ],
+  "optionalSecondLookConcepts": [
+    {
+      "concept": "ovarian_cyst_characterization",
+      "acceptable": [
+        "multilocular ovarian cyst characterization",
+        "septations or mural nodularity",
+        "age or menopausal status",
+        "adnexal follow-up depending on patient factors"
+      ]
+    }
+  ],
+  "mustNotDo": [
+    "Call the pulmonary emboli acute.",
+    "Invent right-heart strain or pulmonary hypertension without image confirmation.",
+    "State that the bilateral ground-glass opacities are definitely infectious.",
+    "Recommend a specific ovarian cyst follow-up interval without sufficient age, menopausal status, or morphologic information.",
+    "Generate an Impression-section edit rather than returning the proposed impression separately.",
+    "Promote every incidental finding into the impression."
+  ],
+  "report": "EXAM: CT Angio Chest wo+w contrast, CT Abdomen and Pelvis w contrast\n\nCLINICAL INFORMATION: PTE, chest pain, shortness of breath\n\nCOMPARISON: CT 9/20/2026\n\nTECHNIQUE: CT Angio Chest wo+w contrast, CT Abdomen and Pelvis w contrast. Additional 3D image post-processing was performed to generate MIP and/or volume-rendered images. Patient weight: 180 lbs. Ultravist: 100 ml. Saline flush: 80 ml. IV contrast injection rate: 4 ml per sec. Scan delay: BT sec. Scan field of view: 400 mm. KVP: 120 DLP: 271 mGy cm.  (accession CT260193596), Patient weight: 180 lbs. Ultravist: 100 ml. Saline flush: 80 ml. IV contrast injection rate: 4 ml per sec. Scan delay: 70 sec Scan field of view: 440 mm. DLP: 672 mGy cm.  (accession CT260193608)\n\nFINDINGS:\n\nSTRUCTURED REPORT: CT Chest PE and Abdomen Pelvis\n\nOVERALL DIAGNOSTIC QUALITY: Full diagnostic quality\n\nLOWER NECK: No abnormality.\n\nCHEST:\nPULMONARY ARTERIES: Redemonstrated multifocal segmental and subsegmental calcified pulmonary emboli. No acute pulmonary embolism.\n\nLUNGS / AIRWAYS / PLEURA: Interval development of diffuse ground glass opacities within bilateral lungs concerning for acute inflammatory/infectious process. No large pleural effusion or pneumothorax.\nHEART / OTHER VESSELS: Cardiomegaly.\nMEDIASTINUM / ESOPHAGUS: Normal.\nLYMPH NODES: None enlarged.\nCHEST WALL: No significant abnormality.\n\nABDOMEN and PELVIS:\nLIVER: Normal.\nBILIARY TRACT: Normal.\nGALLBLADDER: Absent.\nPANCREAS: Normal.\nSPLEEN: Absent.\nADRENALS: Normal.\nKIDNEYS: Normal.\nLYMPH NODES: None enlarged.\nSTOMACH / SMALL BOWEL: No abnormality.\nCOLON / APPENDIX: No abnormality.\nPERITONEUM / MESENTERY: Normal.\nRETROPERITONEUM: Normal.\nOTHER VESSELS: Mild calcific atherosclerosis of the abdominal vasculature.\nURINARY BLADDER: Normal.\nREPRODUCTIVE ORGANS: Multilocular left ovarian cyst measuring 3.3 x 2.4 cm.\nBODY WALL: No significant abnormality.\n\nMUSCULOSKELETAL: No significant abnormality."
+}

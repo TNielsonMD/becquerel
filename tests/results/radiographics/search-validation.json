@@ -1,0 +1,1143 @@
+{
+  "generatedAt": "2026-10-02T14:56:01.656Z",
+  "results": [
+    {
+      "query": "adrenal incidentaloma",
+      "results": [
+        {
+          "articleId": "e2a37d0e-7e8b-45e9-a88c-d617b81648be",
+          "title": "Adrenal Neoplasms: Lessons from Adrenal Multidisciplinary Tumor Boards",
+          "authors": [
+            "Ryan Chung",
+            "Joanie Garratt",
+            "Erick M Remer",
+            "Patrick Navin",
+            "Michael A Blake",
+            "Myles T Taffel",
+            "Caitlin E Hackett",
+            "Kedar G Sharbidre",
+            "Wendy Tu",
+            "Gavin Low",
+            "Meredith Bara",
+            "Benjamin W Carney",
+            "Michael T Corwin",
+            "Michael J Campbell",
+            "James T Lee",
+            "Cortney Y Lee",
+            "Julie C Dueber",
+            "Mostafa A Shehata",
+            "Elaine M Caoili",
+            "Nicola Schieda",
+            "Khaled M Elsayes"
+          ],
+          "publicationDate": "2023-06-22",
+          "doi": "10.1148/rg.220191",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.220191",
+          "summary": "This review presents adrenal neoplasms discussed in multidisciplinary tumor boards, emphasizing imaging overlap between benign and malignant lesions and the risk of misdiagnosis. It highlights atypical features of adrenal adenomas and uncommon tumors that can mimic adrenocortical carcinoma, metastases, or pheochromocytoma, with particular attention to nonenhanced CT attenuation and enhancement washout.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.16896,
+          "semanticScore": 0.563199,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "14b8454a-5c14-451e-81e0-36a89871050d",
+          "title": "From the Radiologic Pathology Archives: Adrenal Tumors and Tumor-like Conditions in the Adult: Radiologic-Pathologic Correlation",
+          "authors": [
+            "Grant E Lattin",
+            "Eric D Sturgill",
+            "Charles A Tujo",
+            "Jamie Marko",
+            "Katherine W Sanchez-Maldonado",
+            "William D Craig",
+            "Ernest E Lack"
+          ],
+          "publicationDate": "2014-05-01",
+          "doi": "10.1148/rg.343130127",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.343130127",
+          "summary": "This radiologic-pathologic review classifies adult adrenal tumors and tumor-like conditions by predominantly benign or malignant behavior and summarizes their clinical context and imaging evaluation. It addresses functional tumors, incidental adrenal lesions, nonneoplastic mimics, diagnostic differentials, and a practical workup approach.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.160488,
+          "semanticScore": 0.534962,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "954416de-8511-4da6-8c14-e3b10c3e43c7",
+          "title": "Technical and Interpretive Pitfalls in Adrenal Imaging",
+          "authors": [
+            "Gurinder Nandra",
+            "Oliver Duxbury",
+            "Pawan Patel",
+            "Jaymin H Patel",
+            "Nirav Patel",
+            "Ioannis Vlahos"
+          ],
+          "publicationDate": "2020-07-01",
+          "doi": "10.1148/rg.2020190080",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.2020190080",
+          "summary": "This review addresses technical and interpretive pitfalls in CT and MRI characterization of adrenal lesions, including region-of-interest placement, tube voltage, contrast timing, chemical-shift technique, and reference-tissue selection. It emphasizes that adrenal washout must be interpreted with lesion size, attenuation, fat, calcification, and atypical features, and that assessment should also consider endocrine activity and the potential role of imaging in guiding venous sampling.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.157772,
+          "semanticScore": 0.525908,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "9c60286c-2d4d-44ac-ae85-9271245c2241",
+          "title": "Integrated PET-CT for the Characterization of Adrenal Gland Lesions in Cancer Patients: Diagnostic Efficacy and Interpretation Pitfalls",
+          "authors": [
+            "Semin Chong",
+            "Kyung Soo Lee",
+            "Ha Young Kim",
+            "Yoon Kyung Kim",
+            "Byung-Tae Kim",
+            "Myung Jin Chung",
+            "Chin A Yi",
+            "Ghee Young Kwon"
+          ],
+          "publicationDate": "2006-11-01",
+          "doi": "10.1148/rg.266065057",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.266065057",
+          "summary": "This article reviews integrated fluorine-18 fluorodeoxyglucose PET/CT for characterizing adrenal lesions in patients with cancer, emphasizing differentiation of adrenal metastases from benign and nonneoplastic abnormalities. It focuses on interpretation pitfalls, including false-positive uptake in adenomas, endothelial cysts, inflammatory or infectious lesions, and false-negative results with hemorrhagic or necrotic metastases, small metastases, and certain tumor histologies.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.155253,
+          "semanticScore": 0.517509,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "026459e0-687f-4fee-8ed4-c86d0c6499df",
+          "title": "Imaging of Nonmalignant Adrenal Lesions in Children",
+          "authors": [
+            "Kiran M Sargar",
+            "Geetika Khanna",
+            "Rebecca Hulett Bowling"
+          ],
+          "publicationDate": "2017-10-11",
+          "doi": "10.1148/rg.2017170043",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.2017170043",
+          "summary": "This review describes multimodality imaging of nonmalignant adrenal lesions in children, organizing them by congenital, vascular or traumatic, infectious, enzyme deficiency–related, benign neoplastic, and mass-mimicking causes. Correlation of characteristic morphologic and functional imaging findings with clinical features helps distinguish these lesions from malignant adrenal neoplasms and assess their extent and relationship to adjacent structures.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.147538,
+          "semanticScore": 0.491795,
+          "conceptScore": 0
+        }
+      ]
+    },
+    {
+      "query": "pancreatic cyst",
+      "results": [
+        {
+          "articleId": "4e39d9f3-f729-42f3-bad6-681f51380c3c",
+          "title": "Pancreatic Cystic Lesions and Malignancy: Assessment, Guidelines, and the Field Defect",
+          "authors": [
+            "Frank H Miller",
+            "Camila Lopes Vendrami",
+            "Hannah S Recht",
+            "Cecil G Wood",
+            "Pardeep Mittal",
+            "Rajesh N Keswani",
+            "Helena Gabriel",
+            "Amir A Borhani",
+            "Paul Nikolaidis",
+            "Nancy A Hammond"
+          ],
+          "publicationDate": "2021-12-02",
+          "doi": "10.1148/rg.210056",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.210056",
+          "summary": "This article reviews the imaging assessment of pancreatic cystic lesions, emphasizing the overlap among small branch-duct intraductal papillary mucinous neoplasms and other lesions, malignancy-risk features, and the evolving surveillance guidelines. It also discusses the pancreatic field-defect concept, standardized reporting, and the radiologist’s role in detecting associated pancreatic cancer and guiding follow-up.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.152042,
+          "semanticScore": 0.506808,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "9e5dbb8b-f228-4fdd-b38c-2b21ee9c207c",
+          "title": "Heterotopic Pancreas: Histopathologic Features, Imaging Findings, and Complications",
+          "authors": [
+            "Maryam Rezvani",
+            "Christine Menias",
+            "Kumaresan Sandrasegaran",
+            "Jeffrey D Olpin",
+            "Khaled M Elsayes",
+            "Akram M Shaaban"
+          ],
+          "publicationDate": "2017-03-13",
+          "doi": "10.1148/rg.2017160091",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.2017160091",
+          "summary": "This gastrointestinal radiology review describes the histopathologic composition, typical CT and MRI appearance, anatomic distribution, and complications of heterotopic pancreas. Recognition of its characteristic intramural morphology, enhancement patterns, and central umbilication can help distinguish it from malignancy and prevent unnecessary surgery.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.140135,
+          "semanticScore": 0.467118,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "ed21c97e-2cdc-4dec-bd89-91c1b77ea0f5",
+          "title": "Imaging after Pancreatic Surgery: Expected Findings and Postoperative Complications",
+          "authors": [
+            "Ayman H Gaballah",
+            "Irfan A Kazi",
+            "Atif Zaheer",
+            "Peter S Liu",
+            "Mohamed Badawy",
+            "Mariam Moshiri",
+            "Mohamed K Ibrahim",
+            "Moataz Soliman",
+            "Eric Kimchi",
+            "Khaled M Elsayes"
+          ],
+          "publicationDate": "2023-12-07",
+          "doi": "10.1148/rg.230061",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.230061",
+          "summary": "This review describes expected postoperative imaging appearances and complications after pancreatic surgery, emphasizing CT as the primary modality and MRI and angiography as ancillary tools. It focuses on distinguishing normal surgical-site changes from complications such as anastomotic leak, abscess, hemorrhage, and vascular, biliary, or enteric abnormalities.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.132208,
+          "semanticScore": 0.440693,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "bfd270a8-c8e8-4814-8e3f-3c84fe33d4b7",
+          "title": "Pancreatic Trauma: Imaging Review and Management Update",
+          "authors": [
+            "Andres R Ayoob",
+            "James T Lee",
+            "Keith Herr",
+            "Christina A LeBedis",
+            "Ashwin Jain",
+            "Jorge A Soto",
+            "Jihoon Lim",
+            "Gayatri Joshi",
+            "Joseph Graves",
+            "Carrie Hoff",
+            "Tarek N Hanna"
+          ],
+          "publicationDate": "2020-11-27",
+          "doi": "10.1148/rg.2021200077",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.2021200077",
+          "summary": "This review addresses imaging diagnosis and management of traumatic pancreatic injury, emphasizing the limitations of CT for detecting main pancreatic duct disruption and the complementary roles of MR cholangiopancreatography and endoscopic retrograde cholangiopancreatography. Injury grade, duct integrity, vascular or associated organ injury, mechanism, and hemodynamic status are key determinants of management and outcomes.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.129483,
+          "semanticScore": 0.431609,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "0c6e2f15-3043-428b-81fc-2462c69a8337",
+          "title": "“Biliary Diseases with Pancreatic Counterparts”: Cross-sectional Imaging Findings",
+          "authors": [
+            "Venkata S Katabathina",
+            "Erin M Flaherty",
+            "Anil K Dasyam",
+            "Christine O Menias",
+            "Nicole D Riddle",
+            "Narayan Lath",
+            "Kazuto Kozaka",
+            "Osamu Matsui",
+            "Yasuni Nakanuma",
+            "Srinivasa R Prasad"
+          ],
+          "publicationDate": "2016-02-01",
+          "doi": "10.1148/rg.2016150071",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.2016150071",
+          "summary": "This gastrointestinal radiology review presents the concept of paired biliary and pancreatic diseases with overlapping histopathologic, biologic, and cross-sectional imaging features. It discusses inflammatory, fibrotic, and neoplastic counterparts, including IgG4-related disease, alcohol-associated fibrosis, and related ductal and cystic neoplasms.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.128331,
+          "semanticScore": 0.427772,
+          "conceptScore": 0
+        }
+      ]
+    },
+    {
+      "query": "pancreatic ductal adenocarcinoma staging",
+      "results": [
+        {
+          "articleId": "34a260c3-663d-4c9a-bbbf-7e8dcf724b5d",
+          "title": "Pancreatic Cancer and Its Mimics",
+          "authors": [
+            "Frank H Miller",
+            "Camila Lopes Vendrami",
+            "Nancy A Hammond",
+            "Pardeep K Mittal",
+            "Paul Nikolaidis",
+            "Anugayathri Jawahar"
+          ],
+          "publicationDate": "2023-10-12",
+          "doi": "10.1148/rg.230054",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.230054",
+          "summary": "This review describes typical and atypical imaging appearances of pancreatic ductal adenocarcinoma (PDAC) and discusses neoplastic and inflammatory conditions that can mimic it on CT and MRI. It emphasizes imaging features that may aid differentiation, the potentially helpful but nonspecific role of diffusion-weighted MRI, and the occasional need for biopsy.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.15088,
+          "semanticScore": 0.502933,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "4e39d9f3-f729-42f3-bad6-681f51380c3c",
+          "title": "Pancreatic Cystic Lesions and Malignancy: Assessment, Guidelines, and the Field Defect",
+          "authors": [
+            "Frank H Miller",
+            "Camila Lopes Vendrami",
+            "Hannah S Recht",
+            "Cecil G Wood",
+            "Pardeep Mittal",
+            "Rajesh N Keswani",
+            "Helena Gabriel",
+            "Amir A Borhani",
+            "Paul Nikolaidis",
+            "Nancy A Hammond"
+          ],
+          "publicationDate": "2021-12-02",
+          "doi": "10.1148/rg.210056",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.210056",
+          "summary": "This article reviews the imaging assessment of pancreatic cystic lesions, emphasizing the overlap among small branch-duct intraductal papillary mucinous neoplasms and other lesions, malignancy-risk features, and the evolving surveillance guidelines. It also discusses the pancreatic field-defect concept, standardized reporting, and the radiologist’s role in detecting associated pancreatic cancer and guiding follow-up.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.145667,
+          "semanticScore": 0.485557,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "d67da54b-92b8-410c-92aa-8255ede9d3fa",
+          "title": "Pancreatic Neuroendocrine Neoplasms: 2020 Update on Pathologic and Imaging Findings and Classification",
+          "authors": [
+            "Lokesh Khanna",
+            "Srinivasa R Prasad",
+            "Abhijit Sunnapwar",
+            "Sainath Kondapaneni",
+            "Anil Dasyam",
+            "Varaha S Tammisetti",
+            "Umber Salman",
+            "Alia Nazarullah",
+            "Venkata S Katabathina"
+          ],
+          "publicationDate": "2020-08-14",
+          "doi": "10.1148/rg.2020200025",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.2020200025",
+          "summary": "This review updates the pathologic classification, molecular heterogeneity, staging, and imaging evaluation of pancreatic neuroendocrine neoplasms (panNENs). It distinguishes well-differentiated pancreatic neuroendocrine tumors, including high-grade tumors, from poorly differentiated pancreatic neuroendocrine carcinomas and discusses multimodality assessment with CT, MRI, endoscopic ultrasound, somatostatin receptor scintigraphy, and fluorine 18 fluorodeoxyglucose PET/CT.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.145024,
+          "semanticScore": 0.483413,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "9f44b7e4-6408-4420-b717-275347dfbcc9",
+          "title": "New TNM Staging System for Esophageal Cancer: What Chest Radiologists Need to Know",
+          "authors": [
+            "Su Jin Hong",
+            "Tae Jung Kim",
+            "Kyung Bum Nam",
+            "In Sun Lee",
+            "Hee Chul Yang",
+            "Sukki Cho",
+            "Kwhanmien Kim",
+            "Sanghoon Jheon",
+            "Kyung Won Lee"
+          ],
+          "publicationDate": "2014-10-13",
+          "doi": "10.1148/rg.346130079",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.346130079",
+          "summary": "This article reviews the seventh-edition AJCC-UICC TNM staging system for esophageal and esophagogastric junction cancer, including revised anatomic categories and incorporation of histopathologic characteristics. It emphasizes pretreatment staging with CT, endoscopic ultrasonography, and PET/CT to assess operability and guide multimodality treatment planning.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.136212,
+          "semanticScore": 0.454041,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "7a74212e-d2b1-46f0-aae9-0bad392969ad",
+          "title": "CT and PET in Stomach Cancer: Preoperative Staging and Monitoring of Response to Therapy",
+          "authors": [
+            "Joon Seok Lim",
+            "Mi Jin Yun",
+            "Myeong-Jin Kim",
+            "Woo Jin Hyung",
+            "Mi-Suk Park",
+            "Jin-Young Choi",
+            "Tae-Sung Kim",
+            "Jong Doo Lee",
+            "Sung Hoon Noh",
+            "Ki Whang Kim"
+          ],
+          "publicationDate": "2006-01-01",
+          "doi": "10.1148/rg.261055078",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.261055078",
+          "summary": "This article reviews the complementary roles of contrast-enhanced CT and FDG PET for preoperative staging and treatment-response assessment in gastric cancer. CT is emphasized for primary tumor evaluation and staging, while FDG PET may help detect selected distant metastases and identify early response to chemotherapy, with limitations for nodal and peritoneal disease.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.134663,
+          "semanticScore": 0.448876,
+          "conceptScore": 0
+        }
+      ]
+    },
+    {
+      "query": "HCC portal vein tumor thrombus",
+      "results": [
+        {
+          "articleId": "ea22ebff-7616-453a-ae1d-1bb39f19628d",
+          "title": "Portal Interventions in the Setting of Venous Thrombosis or Occlusion",
+          "authors": [
+            "Aliaksei Salei",
+            "Husameddin El Khudari",
+            "Benjamin J McCafferty",
+            "Rakesh K Varma"
+          ],
+          "publicationDate": "2022-10-03",
+          "doi": "10.1148/rg.220020",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.220020",
+          "summary": "This review addresses the imaging evaluation and endovascular management of acute and chronic portal vein thrombosis or occlusion, particularly in patients with cirrhosis and portal hypertension. It emphasizes portal venous anatomy during recanalization, treatment considerations when bowel ischemia is threatened, and the impact of chronic occlusion on liver transplantation candidacy.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.164076,
+          "semanticScore": 0.54692,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "ab5cb43d-6ef9-49c7-9be7-342435fadfca",
+          "title": "Chemoembolization of Hepatocellular Carcinoma with Extrahepatic Collateral Blood Supply: Anatomic and Technical Considerations",
+          "authors": [
+            "Amr Soliman Moustafa",
+            "Ahmed Kamel Abdel Aal",
+            "Nathan Ertel",
+            "Nael Saad",
+            "Derek DuBay",
+            "Souheil Saddekni"
+          ],
+          "publicationDate": "2017-03-31",
+          "doi": "10.1148/rg.2017160122",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.2017160122",
+          "summary": "This article reviews extrahepatic collateral arterial supply to hepatocellular carcinoma and its effect on transarterial chemoembolization efficacy. It presents a location-based approach to predicting collateral supply and discusses technical considerations for embolization through these vessels and avoidance of procedure-related complications.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.159849,
+          "semanticScore": 0.532829,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "6657f061-5600-432d-b5e8-b9863edfc9aa",
+          "title": "The Portal Vein: A Comprehensive Review",
+          "authors": [
+            "Benjamin M Layton",
+            "Snehal K Lapsia"
+          ],
+          "publicationDate": "2023-10-19",
+          "doi": "10.1148/rg.230058",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.230058",
+          "summary": "Comprehensive imaging review of normal and variant portal venous anatomy and congenital or acquired disorders affecting portal vein function. It emphasizes CT, MRI, and Ultrasound assessment of portal vein thrombosis, pylephlebitis, portal hypertension and its sequelae, portosinusoidal vascular disorder, portal biliopathy, cavernous transformation, and congenital or acquired portosystemic shunts including Abernethy malformations.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.155954,
+          "semanticScore": 0.519848,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "95e04193-9dbc-4c6a-a027-871fb51a99d6",
+          "title": "A Comprehensive Approach to Hepatic Vascular Disease",
+          "authors": [
+            "Khaled M Elsayes",
+            "Akram M Shaaban",
+            "Sarah M Rothan",
+            "Sanaz Javadi",
+            "Beatrice L Madrazo",
+            "Rosa P Castillo",
+            "Victor J Casillas",
+            "Christine O Menias"
+          ],
+          "publicationDate": "2017-04-21",
+          "doi": "10.1148/rg.2017160161",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.2017160161",
+          "summary": "This review presents a structured imaging approach to hepatic vascular variants and diseases involving portal venous inflow, hepatic arterial supply, hepatic venous and inferior vena caval outflow, and intrahepatic or extrahepatic vascular shunts. It emphasizes recognizing perfusion-related enhancement abnormalities and vascular complications that can mimic focal liver disease or alter patient management.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.152776,
+          "semanticScore": 0.509253,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "4996bcb3-19f7-4596-b3e5-d00871bd9b07",
+          "title": "Image-guided Intervention in Management of Complications of Portal Hypertension: More than TIPS for Success",
+          "authors": [
+            "John Martin Kirby",
+            "Kyung J Cho",
+            "Mehran Midia"
+          ],
+          "publicationDate": "2013-09-04",
+          "doi": "10.1148/rg.335125166",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.335125166",
+          "summary": "This review describes image-guided management of clinically significant complications of portal hypertension, emphasizing transjugular intrahepatic portosystemic shunt (TIPS) placement and alternative interventions tailored to vascular anatomy, hepatic reserve, and flow dynamics. It also discusses CT or MRI evaluation of ectopic varices, portal or hepatic venous recanalization, splenic artery embolization, balloon-occluded retrograde transvenous obliteration (BRTO), and maintenance of surgically created portosystemic shunts.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.149089,
+          "semanticScore": 0.496964,
+          "conceptScore": 0
+        }
+      ]
+    },
+    {
+      "query": "Crohn disease",
+      "results": [
+        {
+          "articleId": "815edce8-920c-4d61-8489-bcb36c01750a",
+          "title": "CT and MR Enterography in Children and Adolescents with Inflammatory Bowel Disease",
+          "authors": [
+            "Alexander J Towbin",
+            "John Sullivan",
+            "Lee A Denson",
+            "Daniel B Wallihan",
+            "Daniel J Podberesky"
+          ],
+          "publicationDate": "2013-11-01",
+          "doi": "10.1148/rg.337105140",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.337105140",
+          "summary": "This review addresses CT enterography and MR enterography for evaluating inflammatory bowel disease in children and adolescents. It compares their advantages, limitations, protocols, and imaging roles, including assessment of intestinal disease and extraintestinal complications, with emphasis on the radiation-free benefits and functional capabilities of MR enterography.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.132065,
+          "semanticScore": 0.440217,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "e8dd8d2e-9815-40a9-800c-a03578a9b2f9",
+          "title": "Pediatric Small Bowel Crohn Disease: Correlation of US and MR Enterography",
+          "authors": [
+            "Jonathan R Dillman",
+            "Ethan A Smith",
+            "Ramon J Sanchez",
+            "Michael A DiPietro",
+            "Vera DeMatos-Maillard",
+            "Peter J Strouse",
+            "Kassa Darge"
+          ],
+          "publicationDate": "2015-04-03",
+          "doi": "10.1148/rg.2015140002",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.2015140002",
+          "summary": "This article reviews the role of Ultrasound for screening and follow-up of small bowel Crohn disease in children and adolescents, emphasizing its correlation with MR enterography findings. It highlights Ultrasound as a nonionizing, well-tolerated, contrast-free, and rapid alternative for assessing bowel and mesenteric manifestations.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.131674,
+          "semanticScore": 0.438912,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "6d9e3c0d-0171-45df-b1dd-fec3f9962bc5",
+          "title": "Small Bowel Crohn Disease at CT and MR Enterography: Imaging Atlas and Glossary of Terms",
+          "authors": [
+            "Flavius F Guglielmo",
+            "Sudha A Anupindi",
+            "Joel G Fletcher",
+            "Mahmoud M Al-Hawary",
+            "Jonathan R Dillman",
+            "David J Grand",
+            "David H Bruining",
+            "Manjil Chatterji",
+            "Kassa Darge",
+            "Jeff L Fidler",
+            "Namita S Gandhi",
+            "Michael S Gee",
+            "Joseph R Grajo",
+            "Chenchan Huang",
+            "Tracy A Jaffe",
+            "Seong Ho Park",
+            "Jordi Rimola",
+            "Jorge A Soto",
+            "Bachir Taouli",
+            "Stuart A Taylor",
+            "Mark E Baker"
+          ],
+          "publicationDate": "2020-01-17",
+          "doi": "10.1148/rg.2020190091",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.2020190091",
+          "summary": "This imaging atlas presents consensus terminology and reporting guidance for evaluating small bowel Crohn disease with CT enterography and MR enterography. It illustrates bowel wall, penetrating disease, and mesenteric findings and provides standardized impression statements intended to support clinical and surgical management.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.129539,
+          "semanticScore": 0.431798,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "faebe6de-e603-42f9-9a0a-39456ae24892",
+          "title": "Beyond the Bowel: Extraintestinal Manifestations of Inflammatory Bowel Disease",
+          "authors": [
+            "Jeffrey D Olpin",
+            "Brett P Sjoberg",
+            "Sarah E Stilwill",
+            "Leif E Jensen",
+            "Maryam Rezvani",
+            "Akram M Shaaban"
+          ],
+          "publicationDate": "2017-05-26",
+          "doi": "10.1148/rg.2017160121",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.2017160121",
+          "summary": "This review describes imaging manifestations of inflammatory bowel disease (IBD) outside the intestine, including hepatobiliary, pancreatic, genitourinary, musculoskeletal, pulmonary, cardiac, ocular, and dermatologic involvement. It emphasizes the roles and limitations of CT and MR enterography for detecting these findings and the need for additional imaging or clinical evaluation for thoracic and musculoskeletal disease.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.129273,
+          "semanticScore": 0.43091,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "a92bed53-3f0d-4eda-9ec9-10d515db9c9a",
+          "title": "MR Enterography in Ulcerative Colitis: Beyond Endoscopy",
+          "authors": [
+            "Amir Reza Radmard",
+            "Mehrnam Amouei",
+            "Ala Torabi",
+            "Ali Reza Sima",
+            "Hiva Saffar",
+            "Amine Geahchan",
+            "Amir H Davarpanah",
+            "Bachir Taouli"
+          ],
+          "publicationDate": "2023-12-21",
+          "doi": "10.1148/rg.230131",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.230131",
+          "summary": "This review examines the role of MR enterography in ulcerative colitis beyond endoscopic assessment, including evaluation of mural and extramural disease, inaccessible bowel, disease activity, chronicity, and complications. It also highlights the use of MR enterography to identify superimposed conditions and exclude Crohn disease in refractory or postproctocolectomy cases.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.126069,
+          "semanticScore": 0.420231,
+          "conceptScore": 0
+        }
+      ]
+    },
+    {
+      "query": "interstitial lung disease pulmonary fibrosis",
+      "results": [
+        {
+          "articleId": "9396156e-5e41-4be7-a7e7-6bcb455ce223",
+          "title": "Central Role of CT in Management of Pulmonary Fibrosis",
+          "authors": [
+            "Kum Ju Chae",
+            "Hye Jeon Hwang",
+            "Rosane Duarte Achcar",
+            "Joseph C Cooley",
+            "Stephen M Humphries",
+            "Seth Kligerman",
+            "David A Lynch"
+          ],
+          "publicationDate": "2024-05-16",
+          "doi": "10.1148/rg.230165",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.230165",
+          "summary": "This review emphasizes CT as central to diagnosing and managing pulmonary fibrosis, including recognition of usual interstitial pneumonia (UIP) and probable UIP patterns that may support diagnosis without surgical biopsy. It also addresses overlap with nonspecific interstitial pneumonia and fibrotic hypersensitivity pneumonitis, common diagnostic pitfalls, and CT recognition of complications such as pulmonary hypertension, acute exacerbation, infection, and lung cancer.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.16589,
+          "semanticScore": 0.552968,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "cd32b85a-2905-4fe6-b884-ffc256aa2f07",
+          "title": "Smoking-related Interstitial Lung Disease: Radiologic-Clinical-Pathologic Correlation",
+          "authors": [
+            "Anil K Attili",
+            "Ella A Kazerooni",
+            "Barry H Gross",
+            "Kevin R Flaherty",
+            "Jeffrey L Myers",
+            "Fernando J Martinez"
+          ],
+          "publicationDate": "2008-09-01",
+          "doi": "10.1148/rg.285075223",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.285075223",
+          "summary": "This review correlates clinical, high-resolution CT, and histopathologic features of smoking-related interstitial lung diseases, including respiratory bronchiolitis–associated interstitial lung disease, desquamative interstitial pneumonia, and pulmonary Langerhans cell histiocytosis. It emphasizes overlapping and mixed patterns, including centrilobular ground-glass opacity in respiratory bronchiolitis–associated interstitial lung disease, diffuse ground-glass opacity in desquamative interstitial pneumonia, and upper-lung nodules with cysts in pulmonary Langerhans cell histiocytosis, as well as the association of smoking with idiopathic pulmonary fibrosis and combined pulmonary fibrosis and emphysema.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.158104,
+          "semanticScore": 0.527012,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "67083637-6d34-46e5-87d4-cc9ac7375a6f",
+          "title": "Interstitial Lung Abnormalities at CT: Subtypes, Clinical Significance, and Associations with Lung Cancer",
+          "authors": [
+            "Akinori Hata",
+            "Takuya Hino",
+            "Masahiro Yanagawa",
+            "Mizuki Nishino",
+            "Tomoyuki Hida",
+            "Gary M Hunninghake",
+            "Noriyuki Tomiyama",
+            "David C Christiani",
+            "Hiroto Hatabu"
+          ],
+          "publicationDate": "2022-09-09",
+          "doi": "10.1148/rg.220073",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.220073",
+          "summary": "This review describes incidental interstitial lung abnormalities (ILAs) on CT, their nonsubpleural and subpleural nonfibrotic or fibrotic subtypes, clinical significance, progression risk factors, and imaging pitfalls that can mimic ILA. It also examines the association of ILA with lung cancer incidence, prognosis, and treatment-related pulmonary complications, emphasizing recognition of clinically significant interstitial lung disease and surveillance in at-risk individuals.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.14416,
+          "semanticScore": 0.480535,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "534e623d-83c7-4c58-9e27-92c99a428d05",
+          "title": "Pneumoconiosis: Comparison of Imaging and Pathologic Findings",
+          "authors": [
+            "Semin Chong",
+            "Kyung Soo Lee",
+            "Myung Jin Chung",
+            "Joungho Han",
+            "O Jung Kwon",
+            "Tae Sung Kim"
+          ],
+          "publicationDate": "2006-01-01",
+          "doi": "10.1148/rg.261055070",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.261055070",
+          "summary": "This thoracic imaging review compares radiographic, CT, MRI, and histopathologic features of fibrotic and nonfibrotic pneumoconioses. It emphasizes exposure-related patterns, including perilymphatic nodules and eggshell calcification in silicosis or coal worker pneumoconiosis, asbestos bodies in asbestosis, and characteristic CT appearances of hard-metal disease, berylliosis, talcosis, and siderosis.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.136701,
+          "semanticScore": 0.45567,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "b07f6579-9e7c-44d9-a753-49b28668ddc0",
+          "title": "Pediatric Diffuse Lung Disease in Infants: Imaging Findings and Histopathologic Correlation",
+          "authors": [
+            "Karen I Ramirez-Suarez",
+            "Santiago Martinez-Correa",
+            "Luis O Tierradentro-Garcia",
+            "Ammie M White",
+            "Mariangeles Medina Perez",
+            "Hansel J Otero",
+            "David M Biko",
+            "Lisa R Young",
+            "Jennifer Pogoriler",
+            "John P Lichtenberger",
+            "Jordan B Rapp"
+          ],
+          "publicationDate": "2024-10-17",
+          "doi": "10.1148/rg.240022",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.240022",
+          "summary": "This article presents a systematic diagnostic approach to childhood interstitial and diffuse lung diseases in infants, integrating clinical presentation with CT and histopathologic findings. It emphasizes recognition of characteristic imaging patterns to narrow the differential diagnosis and guide genetic testing while potentially avoiding unnecessary biopsy.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.136283,
+          "semanticScore": 0.454278,
+          "conceptScore": 0
+        }
+      ]
+    },
+    {
+      "query": "renal mass",
+      "results": [
+        {
+          "articleId": "4a2ad804-2ed3-439d-a5d0-b99aa22e14b4",
+          "title": "Mesenchymal Neoplasms of the Kidney in Adults: Imaging Spectrum with Radiologic-Pathologic Correlation",
+          "authors": [
+            "Venkata S Katabathina",
+            "Raghunandan Vikram",
+            "Arpit M Nagar",
+            "Pheroze Tamboli",
+            "Christine O Menias",
+            "Srinivasa R Prasad"
+          ],
+          "publicationDate": "2010-10-06",
+          "doi": "10.1148/rg.306105517",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.306105517",
+          "summary": "This review describes the imaging spectrum and radiologic-pathologic correlations of benign and malignant mesenchymal neoplasms of the adult kidney. It emphasizes characteristic features such as macroscopic fat, cystic appearance, phleboliths, cortical buckling, and ossification, while noting that many renal sarcomas mimic renal cell carcinoma and require biopsy for definitive diagnosis.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.13739,
+          "semanticScore": 0.457967,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "42e28c15-bb94-4fbf-b39d-7cfde8839aa8",
+          "title": "Differentiation of Solid Renal Tumors with Multiparametric MR Imaging",
+          "authors": [
+            "Camila Lopes Vendrami",
+            "Carolina Parada Villavicencio",
+            "Todd J DeJulio",
+            "Argha Chatterjee",
+            "David D Casalino",
+            "Jeanne M Horowitz",
+            "Daniel T Oberlin",
+            "Guang-Yu Yang",
+            "Paul Nikolaidis",
+            "Frank H Miller"
+          ],
+          "publicationDate": "2017-11-13",
+          "doi": "10.1148/rg.2017170039",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.2017170039",
+          "summary": "This review describes a multiparametric MRI approach for characterizing solid renal masses, emphasizing differentiation of benign lesions from renal cell carcinoma and its subtypes. It also addresses imaging assessment relevant to histologic grade, active surveillance, and post-treatment follow-up.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.137162,
+          "semanticScore": 0.457208,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "1c48cfb7-ea4a-42e8-b5de-128e8b9810d9",
+          "title": "Infiltrative Renal Malignancies: Imaging Features, Prognostic Implications, and Mimics",
+          "authors": [
+            "David E Sweet",
+            "Ryan D Ward",
+            "Yanbo Wang",
+            "Hajime Tanaka",
+            "Steven C Campbell",
+            "Erick M Remer"
+          ],
+          "publicationDate": "2021-01-15",
+          "doi": "10.1148/rg.2021200123",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.2021200123",
+          "summary": "This review addresses infiltrative renal masses characterized by a poorly defined interface with the renal parenchyma and generally more aggressive behavior than typical renal malignancies. It surveys malignant renal cortical, medullary, and pelvic tumors, lymphoproliferative disease, metastases, and infectious, inflammatory, immune-mediated, and vascular mimics, emphasizing integration of imaging with clinical and laboratory context.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.129585,
+          "semanticScore": 0.43195,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "ed8a90ac-81ca-45d2-a799-6e2b6000398c",
+          "title": "Neoplastic and Non-neoplastic Proliferative Disorders of the Perirenal Space: Cross-sectional Imaging Findings",
+          "authors": [
+            "Venkateswar R Surabhi",
+            "Christine Menias",
+            "Srinivasa R Prasad",
+            "Ankitkumar H Patel",
+            "Arpit Nagar",
+            "Neal C Dalrymple"
+          ],
+          "publicationDate": "2008-07-01",
+          "doi": "10.1148/rg.284075157",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.284075157",
+          "summary": "This article presents a pattern-based cross-sectional imaging approach to neoplastic and non-neoplastic proliferative lesions of the perirenal space. Lesions are categorized as solitary soft-tissue masses, rindlike lesions, macroscopic-fat-containing masses, or multifocal masses, while emphasizing that histopathology is often required for definitive diagnosis.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.125674,
+          "semanticScore": 0.418913,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "2f6ea7ab-33f1-4344-a205-f2a71dc9b7b3",
+          "title": "Renal Mass Imaging with MRI Clear Cell Likelihood Score: A User’s Guide",
+          "authors": [
+            "Anup S Shetty",
+            "Tyler J Fraum",
+            "David H Ballard",
+            "Mark J Hoegger",
+            "Malak Itani",
+            "Mohamed Z Rajput",
+            "Michael H Lanier",
+            "Brian M Cusworth",
+            "Amanda L Mehrsheikh",
+            "Jorge A Cabrera-Lebron",
+            "Jia Chu",
+            "Christopher R Cunningham",
+            "Ryan S Hirschi",
+            "Mahati Mokkarala",
+            "Jackson G Unteriner",
+            "Eric H Kim",
+            "Cary L Siegel",
+            "Daniel R Ludwig"
+          ],
+          "publicationDate": "2023-06-15",
+          "doi": "10.1148/rg.220209",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.220209",
+          "summary": "This review presents the MRI-based clear cell likelihood score (ccLS), a standardized Likert scale for estimating the probability that a small solid renal mass is clear cell renal cell carcinoma. It explains the major and ancillary MRI features used for scoring, patient selection and imaging considerations, potential alternative diagnoses, and the possible role of ccLS in biopsy and management discussions.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.122633,
+          "semanticScore": 0.408775,
+          "conceptScore": 0
+        }
+      ]
+    },
+    {
+      "query": "prostate MRI",
+      "results": [
+        {
+          "articleId": "8527be87-f06a-4843-a45b-c07f8aa1329b",
+          "title": "Imaging-guided Prostate Biopsy: Conventional and Emerging Techniques",
+          "authors": [
+            "Joseph H Yacoub",
+            "Sadhna Verma",
+            "Jonathan S Moulton",
+            "Scott Eggener",
+            "Oto Aytekin"
+          ],
+          "publicationDate": "2012-05-05",
+          "doi": "10.1148/rg.323115053",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.323115053",
+          "summary": "This article reviews conventional and emerging image-guided techniques for prostate biopsy. It contrasts standard transrectal Ultrasound-guided systematic biopsy with MRI-targeted, real-time MRI-guided, MRI–Ultrasound fusion-guided, and robotic-assisted approaches, emphasizing improved lesion targeting and cancer detection after prior negative biopsy, balanced against procedural complexity and prostate deformation.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.177142,
+          "semanticScore": 0.590472,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "07eed1ad-aac8-490e-b241-3f5cc8fa2d1c",
+          "title": "PI-RADS Version 2: A Pictorial Update",
+          "authors": [
+            "Andrei S Purysko",
+            "Andrew B Rosenkrantz",
+            "Jelle O Barentsz",
+            "Jeffrey C Weinreb",
+            "Katarzyna J Macura"
+          ],
+          "publicationDate": "2016-07-29",
+          "doi": "10.1148/rg.2016150234",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.2016150234",
+          "summary": "This pictorial review presents PI-RADS version 2 for standardized interpretation and reporting of prostate multiparametric MRI to assess the likelihood of clinically significant prostate cancer. It emphasizes diffusion-weighted imaging and apparent diffusion coefficient maps for peripheral-zone assessment, T2-weighted imaging for transition-zone assessment, and a simplified ancillary role for dynamic contrast-enhanced MRI.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.171586,
+          "semanticScore": 0.571953,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "5408e818-4273-400f-bab5-3b3302d98cb5",
+          "title": "MRI of the Male Pelvic Floor",
+          "authors": [
+            "Janesh Lakhoo",
+            "Gaurav Khatri",
+            "Rania F Elsayed",
+            "Victoria Chernyak",
+            "Jeffrey Olpin",
+            "Ari Steiner",
+            "Varaha S Tammisetti",
+            "Karthik M Sundaram",
+            "Sandeep S Arora"
+          ],
+          "publicationDate": "2019-11-07",
+          "doi": "10.1148/rg.2019190064",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.2019190064",
+          "summary": "This review describes sex-specific male pelvic floor anatomy and MRI techniques for evaluating pelvic floor dysfunction. It covers anorectal disorders assessed with MRI and MR defecography, postprostatectomy urinary incontinence evaluated with dynamic voiding MR cystourethrography, and pelvic floor hypertonicity associated with chronic pain and sexual dysfunction.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.167014,
+          "semanticScore": 0.556714,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "8ffe66b1-6e7d-4f15-909b-bca69a283570",
+          "title": "Prostate Imaging for Recurrence Reporting: User Guide",
+          "authors": [
+            "Anup S Shetty",
+            "Tyler J Fraum",
+            "Joseph E Ippolito",
+            "Mohamed Z Rajput",
+            "Mark J Hoegger",
+            "David H Ballard",
+            "Richard Tsai",
+            "Cary L Siegel",
+            "Chelsea Schmitt",
+            "Syed Ma Shah",
+            "Daniel R Ludwig"
+          ],
+          "publicationDate": "2025-07-31",
+          "doi": "10.1148/rg.240145",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.240145",
+          "summary": "This article presents the Prostate Imaging for Recurrence Reporting (PI-RR) system for standardized pelvic MRI assessment of suspected recurrent prostate cancer after radical prostatectomy or radiation therapy. It reviews technical and reporting standards, emphasizing dynamic contrast-enhanced MRI for focal early enhancement and diffusion-weighted imaging for marked restriction, while contrasting posttreatment assessment with pretherapy PI-RADS interpretation.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.166208,
+          "semanticScore": 0.554026,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "44cb8929-279b-46b8-814b-8f5ae1a5b908",
+          "title": "MRI and PSMA PET/CT of Biochemical Recurrence of Prostate Cancer",
+          "authors": [
+            "Muhammad O Awiwi",
+            "Migena Gjoni",
+            "Raghunandan Vikram",
+            "Emre Altinmakas",
+            "Hakan Dogan",
+            "Tharakeswara K Bathala",
+            "Sagar Naik",
+            "Gregory Ravizzini",
+            "Sedat Giray Kandemirli",
+            "Khaled M Elsayes",
+            "Usama I Salem"
+          ],
+          "publicationDate": "2023-11-24",
+          "doi": "10.1148/rg.230112",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.230112",
+          "summary": "This article reviews the complementary roles of MRI and PSMA PET/CT for localizing prostate cancer biochemical recurrence after prostatectomy or radiation therapy. MRI is particularly useful for the prostatectomy bed, whereas PSMA PET/CT is advantageous for nodal and osseous recurrence, with interpretation limited by urinary tracer activity and potential false-positive or false-negative findings.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.166046,
+          "semanticScore": 0.553488,
+          "conceptScore": 0
+        }
+      ]
+    },
+    {
+      "query": "temporal bone trauma",
+      "results": [
+        {
+          "articleId": "5921ea62-2c7c-457a-b2c4-8f99cb9fd69e",
+          "title": "Temporal Bone Trauma: Typical CT and MRI Appearances and Important Points for Evaluation",
+          "authors": [
+            "Yoshiko Y Kurihara",
+            "Astuko Fujikawa",
+            "Natsuki Tachizawa",
+            "Mamiko Takaya",
+            "Hirotaka Ikeda",
+            "Jay Starkey"
+          ],
+          "publicationDate": "2020-05-22",
+          "doi": "10.1148/rg.2020190023",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.2020190023",
+          "summary": "This review describes CT and MRI evaluation of temporal bone trauma, emphasizing thin-section multiplanar imaging, recognition of fractures versus normal fissures and canals, and systematic assessment of associated injuries. It highlights clinically important complications involving the auditory, vestibular, facial nerve, cerebrospinal fluid, intracranial, and vascular structures.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.183097,
+          "semanticScore": 0.610323,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "9832b7c7-64f5-4a4f-8fb5-62eb7bba60be",
+          "title": "Imaging of Nontraumatic Temporal Bone Emergencies: Keys to Diagnosis",
+          "authors": [
+            "Rafael Maffei Loureiro",
+            "Rodrigo Marques Carneiro",
+            "Daniel Vaccaro Sumi",
+            "Regina Lucia Elia Gomes",
+            "Mohit Agarwal",
+            "Gul Moonis",
+            "Carolina Ribeiro Soares"
+          ],
+          "publicationDate": "2024-03-14",
+          "doi": "10.1148/rg.230120",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.230120",
+          "summary": "A neuroradiology review focused on imaging evaluation of nontraumatic temporal bone emergencies and the diagnostic considerations relevant to these presentations.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.155785,
+          "semanticScore": 0.519282,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "c2e48aaf-ce07-4168-9042-674c80cec7be",
+          "title": "Postoperative Imaging of the Temporal Bone",
+          "authors": [
+            "Hugo L V C Tames",
+            "Mario Padula",
+            "Maíra O Sarpi",
+            "Regina L E Gomes",
+            "Carlos Toyama",
+            "Rodrigo W Murakoshi",
+            "Bruno C Olivetti",
+            "Eloísa M M S Gebrim"
+          ],
+          "publicationDate": "2021-03-19",
+          "doi": "10.1148/rg.2021200126",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.2021200126",
+          "summary": "This review describes CT and MRI evaluation after temporal bone surgery, including tympanoplasty, ossicular reconstruction, mastoidectomy, and cerebellopontine angle or internal auditory canal approaches. CT assesses reconstructed conductive mechanisms, surgical-cavity aeration, and bony integrity, while contrast-enhanced fat-suppressed MRI and non-echo-planar diffusion-weighted imaging evaluate postoperative soft tissue and residual or recurrent cholesteatoma.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.14712,
+          "semanticScore": 0.4904,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "98237845-5a76-424c-93fe-9f13defbe348",
+          "title": "Spectrum of Critical Imaging Findings in Complex Facial Skeletal Trauma",
+          "authors": [
+            "Blair A Winegar",
+            "Horacio Murillo",
+            "Bundhit Tantiwongkosi"
+          ],
+          "publicationDate": "2013-01-01",
+          "doi": "10.1148/rg.331125080",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.331125080",
+          "summary": "This review describes multidetector CT assessment of complex facial skeletal trauma using the facial buttress framework to characterize fracture patterns and guide urgent care and surgical planning. It emphasizes clinically important complications of Le Fort, naso-orbitoethmoid, zygomaticomaxillary complex, orbital blowout, alveolar process, and posterior frontal sinus fractures.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.143166,
+          "semanticScore": 0.477219,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "28c16de1-cd5d-4030-a03a-64fecf461634",
+          "title": "Diagnosis of Midface Fractures with CT: What the Surgeon Needs to Know",
+          "authors": [
+            "Richard A Hopper",
+            "Shahram Salemy",
+            "Raymond W Sze"
+          ],
+          "publicationDate": "2006-05-01",
+          "doi": "10.1148/rg.263045710",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.263045710",
+          "summary": "This article reviews CT assessment of midface fractures with emphasis on craniofacial buttresses and surgically important fracture patterns. It addresses naso-orbitoethmoid, zygomaticomaxillary complex, orbital, and Le Fort injuries, including findings relevant to orbital muscle entrapment, visual compromise, frontal sinus mucocele prevention, and operative exposure.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.135743,
+          "semanticScore": 0.452476,
+          "conceptScore": 0
+        }
+      ]
+    },
+    {
+      "query": "ovarian torsion",
+      "results": [
+        {
+          "articleId": "6748fb5b-643a-4fed-9753-3c9ffaf92b25",
+          "title": "Pearls and Pitfalls in Imaging of Pelvic Adnexal Torsion: Seven Tips to Tell It’s Twisted",
+          "authors": [
+            "Lori M Strachowski",
+            "Hailey H Choi",
+            "Dorothy J Shum",
+            "Mindy M Horrow"
+          ],
+          "publicationDate": "2021-03-01",
+          "doi": "10.1148/rg.2021200122",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.2021200122",
+          "summary": "This emergency imaging review presents practical clinical and imaging clues for pelvic adnexal torsion involving the ovary, fallopian tube, or paraovarian cyst. It emphasizes ovarian edema patterns, twisted vascular pedicle, abnormal adnexal position, and the limitation of preserved Doppler flow or enhancement in excluding torsion, including isolated tubal or paraovarian cyst torsion.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.193579,
+          "semanticScore": 0.645265,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "2266f056-40a2-4f69-a43c-dfc59f8a7109",
+          "title": "Adnexal Torsion: Review of Radiologic Appearances",
+          "authors": [
+            "M Taufiq Dawood",
+            "Mitesh Naik",
+            "Nishat Bharwani",
+            "Siham A Sudderuddin",
+            "Andrea G Rockall",
+            "Victoria R Stewart"
+          ],
+          "publicationDate": "2021-02-12",
+          "doi": "10.1148/rg.2021200118",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.2021200118",
+          "summary": "This review describes the clinical presentation and multimodality imaging features of adnexal torsion, emphasizing ultrasound and the roles of CT and MRI when the diagnosis is not initially suspected. Key findings include an enlarged edematous ovary with peripheral follicles, abnormal ovarian position, a lead mass, free fluid or inflammatory change, and imaging evidence of hemorrhage or infarction; prompt surgical detorsion is important for ovarian preservation.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.189167,
+          "semanticScore": 0.630555,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "173dd388-6f55-470e-9b4d-6a38eb02272d",
+          "title": "Pediatric Ovarian Torsion: Spectrum of Imaging Findings",
+          "authors": [
+            "Akosua Sintim-Damoa",
+            "Anand Shyamcharan Majmudar",
+            "Harris L Cohen",
+            "Louis Swig Parvey"
+          ],
+          "publicationDate": "2017-10-11",
+          "doi": "10.1148/rg.2017170026",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.2017170026",
+          "summary": "This review describes the clinical and imaging spectrum of ovarian torsion from the fetal period through adolescence, emphasizing diagnostic challenges in pediatric patients and the importance of preserving ovarian function. Findings vary with age and duration of torsion, ranging from ovarian enlargement with peripheral follicles to complex cystic masses associated with necrosis, with or without an underlying ovarian mass.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.187139,
+          "semanticScore": 0.623796,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "5bb08b92-c18d-413c-aae9-b16195b2f785",
+          "title": "Imaging Features of Uncommon Entities That Manifest with Torsion",
+          "authors": [
+            "Akihiro Nakamata",
+            "Mitsuru Matsuki",
+            "Yuriko Watanabe",
+            "Ryoma Kobayashi",
+            "Nana Fujii",
+            "Naoki Kunitomo",
+            "Yuko Otake",
+            "Hiroyuki Fujii",
+            "Kohei Hamamoto",
+            "Harushi Mori"
+          ],
+          "publicationDate": "2024-06-13",
+          "doi": "10.1148/rg.230101",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.230101",
+          "summary": "This review describes imaging evaluation of uncommon torsion involving organs and tumors, emphasizing the twisted pedicle (whirlpool sign), enlargement, altered perfusion, internal heterogeneity, and surrounding reactive changes. It correlates these findings with progressive venous congestion, hemorrhagic infarction, arterial ischemia, necrosis, and the potential need for urgent surgery across ultrasound, radiography, CT, and MRI.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.157101,
+          "semanticScore": 0.523672,
+          "conceptScore": 0
+        },
+        {
+          "articleId": "7db60ab7-70c8-411d-a150-e6a7ce42e547",
+          "title": "Emergent Complications of Assisted Reproduction: Expecting the Unexpected",
+          "authors": [
+            "Keren Tuvia Baron",
+            "Kemi T Babagbemi",
+            "Elizabeth K Arleo",
+            "Ashwin V Asrani",
+            "Robert N Troiano"
+          ],
+          "publicationDate": "2013-01-01",
+          "doi": "10.1148/rg.331125011",
+          "rsnaUrl": "https://pubs.rsna.org/doi/10.1148/rg.331125011",
+          "summary": "This review addresses emergency complications of assisted reproductive technology, focusing on ovarian hyperstimulation syndrome, ovarian torsion, and ectopic or heterotopic pregnancy. It emphasizes Ultrasound as the first-line modality and the need for careful adnexal evaluation even after an intrauterine pregnancy is identified.",
+          "matchedConcepts": [],
+          "relevanceScore": 0.130843,
+          "semanticScore": 0.436143,
+          "conceptScore": 0
+        }
+      ]
+    }
+  ]
+}

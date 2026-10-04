@@ -1,0 +1,115 @@
+import type { CanonicalLearnTopic } from "@/lib/types";
+
+export const SEED_TOPICS: Record<string, CanonicalLearnTopic> = {
+  cirrhosis: {
+    topicKey: "cirrhosis",
+    title: "Cirrhosis",
+    associations: ["Portal hypertension", "Ascites", "Portosystemic varices", "Splenomegaly", "Portal vein thrombosis", "Hepatocellular carcinoma"],
+    imagingPearls: [
+      "Once cirrhosis is identified, actively review for complications rather than treating cirrhotic morphology as an isolated finding.",
+      "Portal hypertension may be present even when ascites and splenomegaly are absent.",
+      "Portal vein patency and portosystemic collateral pathways are high-yield secondary checks.",
+    ],
+    mimics: ["Pseudocirrhosis", "Congestive hepatopathy", "Treated hepatic metastases with capsular retraction"],
+    managementImplications: ["Suspicious focal hepatic observations may require dedicated liver imaging and LI-RADS characterization in an at-risk patient."],
+    boardPearl: "A nodular liver contour plus signs of portal hypertension strongly supports cirrhosis, but the absence of splenomegaly or ascites does not exclude portal hypertension.",
+  },
+  renal_cystic_lesion: {
+    topicKey: "renal_cystic_lesion",
+    title: "Cystic renal lesion",
+    associations: ["Measurable enhancement", "Septations", "Wall thickening", "Mural nodularity", "Calcification", "Bosniak features"],
+    imagingPearls: [
+      "Use 'cyst' only when simple cystic features are established; otherwise 'indeterminate renal lesion' is safer and more precise.",
+      "Enhancing soft tissue, especially a mural nodule, is more concerning than calcification alone.",
+      "Bosniak classification applies to cystic renal masses characterized with appropriate contrast-enhanced CT or MRI technique.",
+    ],
+    mimics: ["Hyperdense benign cyst", "Pseudoenhancement", "Necrotic solid renal mass"],
+    managementImplications: ["Indeterminate lesions may need renal-protocol CT, MRI, or ultrasound depending on size, attenuation, and enhancement characteristics."],
+    boardPearl: "The most important concerning feature in a cystic renal mass is enhancing soft tissue, particularly an enhancing mural nodule.",
+  },
+  coronary_artery_calcification: {
+    topicKey: "coronary_artery_calcification",
+    title: "Coronary artery calcification",
+    associations: ["Coronary atherosclerotic plaque burden", "Cardiovascular risk", "Prior coronary intervention", "Luminal stenosis not directly determined by calcium burden"],
+    imagingPearls: [
+      "Nongated chest CT can reliably identify substantial coronary calcification even though it is not a formal calcium-score examination.",
+      "Visual calcium burden reflects atherosclerotic plaque burden but does not establish the severity of a specific luminal stenosis.",
+    ],
+    mimics: ["Aortic root calcification", "Mitral annular calcification", "Coronary stent material"],
+    managementImplications: ["Incidental coronary calcification can be clinically relevant for cardiovascular risk assessment, depending on local reporting practice and patient context."],
+    boardPearl: "Coronary calcium indicates coronary atherosclerosis, but heavy calcification alone does not prove that a particular lesion is hemodynamically significant.",
+  },
+  rib_fractures: {
+    topicKey: "rib_fractures",
+    title: "Rib fractures",
+    associations: ["Pneumothorax", "Hemothorax", "Pulmonary contusion", "Flail chest", "Diaphragmatic injury", "Adjacent solid-organ injury"],
+    imagingPearls: [
+      "CT detects more rib fractures and associated intrathoracic injuries than radiography.",
+      "Lower rib fractures should prompt review of the diaphragm and adjacent liver or spleen.",
+      "Multiple segmental fractures can create a flail segment even when displacement is subtle on a single image.",
+    ],
+    mimics: ["Old healed fracture", "Motion artifact", "Normal costochondral irregularity"],
+    managementImplications: ["The burden of associated thoracic injury often matters more than the fracture count alone."],
+    boardPearl: "Rib fractures, pneumothorax or hemothorax, and pulmonary contusion commonly coexist after blunt thoracic trauma.",
+  },
+  pulmonary_contusion: {
+    topicKey: "pulmonary_contusion",
+    title: "Pulmonary contusion",
+    associations: ["Rib fractures", "Pneumothorax", "Hemothorax", "Lung laceration", "Respiratory compromise"],
+    imagingPearls: [
+      "Pulmonary contusions are nonsegmental areas of airspace opacity related to alveolar hemorrhage and edema.",
+      "They may become more conspicuous during the first 24–48 hours after trauma.",
+    ],
+    mimics: ["Aspiration", "Dependent atelectasis", "Infection"],
+    managementImplications: ["Clinical course and respiratory status guide management; imaging progression alone does not determine intervention."],
+    boardPearl: "A peripheral nonsegmental opacity adjacent to a traumatic chest-wall injury is a classic pattern for pulmonary contusion.",
+  },
+  pneumothorax: {
+    topicKey: "pneumothorax",
+    title: "Pneumothorax",
+    associations: ["Rib fractures", "Hemothorax", "Pulmonary contusion", "Lung laceration", "Tension physiology"],
+    imagingPearls: [
+      "On supine trauma CT or radiography, pleural gas may collect anteriorly and basally rather than at the apex.",
+      "Look for associated hemothorax and pulmonary injury when pneumothorax is traumatic.",
+    ],
+    mimics: ["Skin fold on radiograph", "Giant bulla", "Postoperative pleural space"],
+    managementImplications: ["Management depends on size, symptoms, respiratory support, and clinical stability rather than imaging size alone."],
+    boardPearl: "Tension pneumothorax is a clinical diagnosis; imaging signs can support it but should not delay treatment in an unstable patient.",
+  },
+  blunt_aortic_injury: {
+    topicKey: "blunt_aortic_injury",
+    title: "Blunt thoracic aortic injury",
+    associations: ["Mediastinal hematoma", "Intimal flap", "Pseudoaneurysm", "Aortic contour abnormality", "Periaortic hematoma"],
+    imagingPearls: [
+      "Direct aortic signs are more specific than mediastinal hematoma alone.",
+      "The aortic isthmus is the classic site of blunt traumatic aortic injury.",
+    ],
+    mimics: ["Ductus diverticulum", "Motion artifact at the aortic root", "Atherosclerotic ulcer"],
+    managementImplications: ["Confirmed injury requires urgent trauma and vascular/cardiothoracic coordination; grading influences management."],
+    boardPearl: "A smooth obtuse-angle ductus diverticulum is a classic mimic of traumatic pseudoaneurysm at the aortic isthmus.",
+  },
+  pancreatitis: {
+    topicKey: "pancreatitis",
+    title: "Acute pancreatitis",
+    associations: ["Pancreatic necrosis", "Acute peripancreatic collection", "Pseudoaneurysm", "Splenic vein thrombosis", "Portal vein thrombosis"],
+    imagingPearls: [
+      "Interstitial edematous pancreatitis typically preserves pancreatic enhancement; necrotizing pancreatitis contains nonenhancing pancreatic or peripancreatic tissue.",
+      "Actively inspect the splenic and portal venous system and nearby arteries for vascular complications.",
+    ],
+    mimics: ["Duodenitis", "Mesenteric edema", "Groove pancreatitis"],
+    managementImplications: ["Complication type and timing determine whether follow-up imaging or intervention is useful."],
+    boardPearl: "Pancreatic or peripancreatic necrosis should not be labeled as a walled-off collection until it has matured and developed a defined wall, usually after several weeks.",
+  },
+  tips: {
+    topicKey: "tips",
+    title: "TIPS",
+    associations: ["Shunt velocities", "Portal vein velocity", "Portal flow direction", "Ascites", "Varices"],
+    imagingPearls: [
+      "TIPS Doppler interpretation relies on the shunt velocity profile plus portal venous flow patterns rather than a single isolated velocity.",
+      "Changes from prior Doppler measurements can be more meaningful than a borderline absolute value.",
+    ],
+    mimics: ["Technical Doppler angle error", "Transient hemodynamic variation"],
+    managementImplications: ["Suspicion for shunt dysfunction may prompt interventional radiology evaluation and venography depending on clinical context."],
+    boardPearl: "A technically adequate TIPS study should assess the proximal, mid, and distal shunt as well as portal venous flow direction and relevant complications such as ascites.",
+  },
+};
