@@ -26,6 +26,7 @@
     "benchmark:review-tail": "node --conditions=react-server --env-file=.env.local --import tsx scripts/benchmark-review-tail.ts",
     "experiment:review-reasoning": "node --conditions=react-server --env-file=.env.local --import tsx scripts/experiment-review-reasoning.ts",
     "radiographics:ingest-manifest": "node --import tsx scripts/radiographics.ts ingest-manifest data/radiographics/radiographics_rgteam_top10_manifest.json",
+    "test:developer-console": "node --conditions=react-server --import tsx --test tests/developer-console/*.test.ts",
     "test:learn-cache": "node --conditions=react-server --import tsx --test tests/learn-cache/*.test.ts",
     "test:member-analytics": "node --conditions=react-server --import tsx --test tests/member-analytics/*.test.ts"
   },

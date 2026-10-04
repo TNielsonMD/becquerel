@@ -45,3 +45,11 @@ export function periodStart(now: string, period: string) {
   if (period==='Last 6 months' || period==='Last 12 months') { const originalDay=date.getUTCDate(); date.setUTCDate(1); date.setUTCMonth(date.getUTCMonth()-(period==='Last 6 months'?6:12)); date.setUTCDate(Math.min(originalDay,new Date(Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+1,0)).getUTCDate())); return date.toISOString().slice(0,10); }
   date.setUTCDate(date.getUTCDate()-(period==='Last 90 days'?89:period==='Last 7 days'?6:29)); return date.toISOString().slice(0,10);
 }
+
+// Shared product-activity definition. Passive views, settings, exposures and mode selections do not qualify.
+export function qualifyingActivity(data:AnalyticsData,userId:string|null) {
+ if(!userId)return [] as string[];
+ return [...requestsFor(data,userId).filter(r=>r.outcome==='success'&&!r.is_mock).map(r=>r.started_at),
+  ...data.interactions.filter(i=>i.user_id===userId&&['learn_open','second_look_rating_edit'].includes(i.action)).map(i=>i.created_at),
+  ...data.feedback.filter(f=>f.user_id===userId).map(f=>f.created_at)];
+}

@@ -18,7 +18,8 @@ export async function trackRequest(userId: string, feature: 'review' | 'impressi
     } catch { return false; }
     })();
     let outcome = 'failed';
-    try { const result = await operation(); outcome = result.ok ? 'success' : 'failed'; return result; }
+    let httpStatus: number | null = null;
+    try { const result = await operation(); httpStatus = result.status; outcome = result.ok ? 'success' : 'failed'; return result; }
     finally {
       const finished = Date.now();
       const retries = currentLatencyTrace()?.diagnostics.sdkRetries ?? 0;
@@ -26,7 +27,7 @@ export async function trackRequest(userId: string, feature: 'review' | 'impressi
       try {
         const startedRecorded = await startRecording;
         const db = createAdminClient();
-        const row = { id, user_id: userId, feature, started_at: new Date(started).toISOString(), finished_at: new Date(finished).toISOString(), duration_ms: finished - started, outcome, is_mock: useMockAI(), sdk_retries: retries, model_calls: state.attempts };
+        const row = { id, user_id: userId, feature, started_at: new Date(started).toISOString(), finished_at: new Date(finished).toISOString(), duration_ms: finished - started, outcome, is_mock: useMockAI(), sdk_retries: retries, model_calls: state.attempts, http_status: httpStatus, failure_category: outcome === 'failed' ? httpStatus === 401 ? 'authentication' : httpStatus === 403 ? 'authorization' : httpStatus === 429 ? 'rate_limit' : 'unknown' : null };
         const { error } = startedRecorded ? await db.from('member_api_requests').update(row).eq('id', id) : await db.from('member_api_requests').insert(row);
         if (error) throw error;
         const rows = [];

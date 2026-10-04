@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { AnalyticsChart } from './AnalyticsChart';
 import type { AnalyticsData, Member } from '@/lib/member-analytics/types';
-import { costFor, requestsFor, reviewsFor, lastActivity, interactionStats, engagement, percentile, periodStart, dayKey, DAY, TIMEZONE } from '@/lib/member-analytics/metrics';
+import { costFor, requestsFor, reviewsFor, lastActivity, interactionStats, engagement, percentile, periodStart, dayKey, DAY, TIMEZONE, qualifyingActivity } from '@/lib/member-analytics/metrics';
 const money=(n:number)=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:4}).format(n);
 const percent=(n:number|null)=>n==null?'Not available':`${(n*100).toFixed(1)}%`;
 const date=(s:string|null)=>s?new Intl.DateTimeFormat('en-US',{timeZone:TIMEZONE,dateStyle:'medium',timeStyle:'short'}).format(new Date(s)):'Not recorded';
@@ -28,6 +28,7 @@ export function MemberAnalytics({data,member}:{data:AnalyticsData;member:Member}
   const gaps=activeDates.map((d,i)=>i?Math.max(0,(Date.parse(d)-Date.parse(activeDates[i-1]))/DAY-1):Math.max(0,(Date.parse(d+'T12:00:00Z')-startMs)/DAY));
   gaps.push(activeDates.length?Math.max(0,(endMs-Date.parse(activeDates.at(-1)!+'T12:00:00Z'))/DAY):elapsedDays);
   const last=lastActivity(data,member);
+  const productActivity=qualifyingActivity(data,member.userId);
   const events=data.interactions.filter(i=>i.user_id===member.userId);
   const conceptLabel=(id:string)=>data.concepts.find(c=>c.id===id)?.display_name??'Unlisted concept';
   function counts(ids:string[]){const counts=new Map<string,number>();ids.forEach(id=>counts.set(id,(counts.get(id)??0)+1));return [...counts].map(([id,count])=>({label:conceptLabel(id),count})).sort((a,b)=>b.count-a.count);}
@@ -59,7 +60,7 @@ export function MemberAnalytics({data,member}:{data:AnalyticsData;member:Member}
     </dl><p className="analytics-muted">First observed sign-in is recorded from tracking launch; an earlier first sign-in is unknown. Access active means permission to sign in, not recent usage.</p><details><summary>Preferences and account identifier</summary><p>Account ID: {member.userId??'Not created'}</p><pre>{JSON.stringify(member.preferences,null,2)}</pre></details></details>
     <div className="analytics-kpis">
       <Stat label="API requests" value={requestDataAvailable?requests.length:'Not tracked'} note={`${requests.filter(r=>r.outcome==='failed').length} failed · ${requests.filter(r=>r.outcome==='pending').length} unfinished`}/><Stat label="Reviews generated" value={requestDataAvailable?reviews.length:'Not tracked'} note="Successful, non-demo requests"/><Stat label="Full / Impression Only" value={requestDataAvailable?`${full} / ${impression}`:'Not tracked'}/><Stat label="Reviews · last 7 days" value={requestDataAvailable?reviews.filter(r=>Date.parse(r.started_at)>=Date.parse(data.now)-7*DAY).length:'Not tracked'}/><Stat label="Reviews · last 30 days" value={requestDataAvailable?engaged.recent:'Not tracked'}/>
-      <Stat label="Reviews per active day" value={!requestDataAvailable?'Not tracked':engaged.activeDays?(reviews.length/engaged.activeDays).toFixed(1):'—'}/><Stat label="Review active days" value={requestDataAvailable?engaged.activeDays:'Not tracked'}/><Stat label="Current review streak" value={requestDataAvailable?`${engaged.streak} days`:'Not tracked'} note="May include yesterday if today is quiet"/><Stat label="Last product activity" value={last?dayKey(last):'Not recorded'}/>
+      <Stat label="Reviews per active day" value={!requestDataAvailable?'Not tracked':engaged.activeDays?(reviews.length/engaged.activeDays).toFixed(1):'—'}/><Stat label="Product active days" value={new Set(productActivity.map(dayKey)).size} note="Review, Learn or explicit Second Look action"/><Stat label="Product active · last 30 days" value={productActivity.some(at=>Date.parse(at)>=Date.parse(data.now)-30*DAY)?'Yes':'No'}/><Stat label="Review active days" value={requestDataAvailable?engaged.activeDays:'Not tracked'}/><Stat label="Current review streak" value={requestDataAvailable?`${engaged.streak} days`:'Not tracked'} note="May include yesterday if today is quiet"/><Stat label="Last product activity" value={last?dayKey(last):'Not recorded'}/>
       <Stat label="Second Look suggestions" value={stats.exposures.length}/><Stat label="Suggestions interacted with" value={stats.touched}/><Stat label="Second Look interaction rate" value={percent(stats.rate)} note="Feedback or rating editor opened"/><Stat label="Feedback events" value={stats.feedback.length}/>
       <Stat label="Recorded history API cost" value={!costsAvailable?'Not available':allCost.unknown?`${money(allCost.known)} + unknown`:money(allCost.known)}/><Stat label="API cost · this month" value={!costsAvailable?'Not available':month.unknown?`${money(month.known)} + unknown`:money(month.known)}/>
     </div>
