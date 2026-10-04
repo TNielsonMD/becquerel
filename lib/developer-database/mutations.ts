@@ -2,103 +2,129 @@ import { z } from "zod";
 import { normalizeKey } from "@/lib/radiographics/normalize";
 import {
   normalizeRadiopaediaTopic,
+  normalizeRadiopaediaUrl,
   radiopaediaUrlFromSlug,
 } from "@/lib/radiopaedia/normalize";
 import type { createAdminClient } from "@/lib/supabase/admin";
 const uuid = z.string().uuid();
 const version = z.string().datetime({ offset: true });
 const label = z.string().trim().min(2).max(180);
-export const MutationSchema = z.discriminatedUnion("action", [
-  z
-    .object({
-      action: z.literal("mapping_save"),
-      id: uuid.optional(),
-      topic: label,
-      slug: z
-        .string()
-        .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
-        .max(180),
-      expectedUpdated: version.optional(),
-      confirmed: z.boolean().optional(),
-    })
-    .strict(),
-  z
-    .object({
-      action: z.literal("mapping_verify"),
-      id: uuid,
-      expectedUpdated: version,
-    })
-    .strict(),
-  z
-    .object({
-      action: z.literal("mapping_remove"),
-      id: uuid,
-      expectedUpdated: version,
-      confirmed: z.literal(true),
-    })
-    .strict(),
-  z
-    .object({
-      action: z.literal("concept_edit"),
-      source: z.enum(["literature", "second-look"]),
-      id: uuid,
-      name: label,
-      description: z.string().trim().max(1000).optional(),
-      expectedUpdated: version,
-    })
-    .strict(),
-  z
-    .object({
-      action: z.literal("alias_add"),
-      source: z.enum(["literature", "second-look"]),
-      id: uuid,
-      alias: z.string().trim().min(2).max(120),
-    })
-    .strict(),
-  z
-    .object({
-      action: z.literal("alias_remove"),
-      source: z.enum(["literature", "second-look"]),
-      id: uuid,
-      alias: z.string().trim().min(2).max(120),
-      confirmed: z.literal(true),
-    })
-    .strict(),
-  z
-    .object({
-      action: z.literal("concept_status"),
-      id: uuid,
-      status: z.enum(["candidate", "deprecated"]),
-      expectedUpdated: version,
-      confirmed: z.literal(true),
-    })
-    .strict(),
-  z
-    .object({
-      action: z.literal("classification_edit"),
-      id: uuid,
-      name: label,
-      description: z.string().trim().max(1000),
-      expectedUpdated: version,
-    })
-    .strict(),
-  z
-    .object({
-      action: z.literal("classification_status"),
-      id: uuid,
-      status: z.enum(["active", "deprecated"]),
-      expectedUpdated: version,
-      confirmed: z.literal(true),
-    })
-    .strict(),
-  z
-    .object({
-      action: z.literal("classification_alias"),
-      id: uuid,
-      alias: z.string().regex(/^[a-z][a-z0-9_]{1,119}$/),
-    })
-    .strict(),
-]);
+export const MutationSchema = z
+  .discriminatedUnion("action", [
+    z
+      .object({
+        action: z.literal("mapping_save"),
+        id: uuid.optional(),
+        topic: label,
+        slug: z
+          .string()
+          .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+          .max(180)
+          .optional(),
+        url: z
+          .string()
+          .trim()
+          .max(2048)
+          .refine((value) => {
+            try {
+              normalizeRadiopaediaUrl(value);
+              return true;
+            } catch {
+              return false;
+            }
+          }, "Enter a valid HTTPS Radiopaedia article URL.")
+          .optional(),
+        expectedUpdated: version.optional(),
+        confirmed: z.boolean().optional(),
+      })
+      .strict(),
+    z
+      .object({
+        action: z.literal("mapping_verify"),
+        id: uuid,
+        expectedUpdated: version,
+      })
+      .strict(),
+    z
+      .object({
+        action: z.literal("mapping_remove"),
+        id: uuid,
+        expectedUpdated: version,
+        confirmed: z.literal(true),
+      })
+      .strict(),
+    z
+      .object({
+        action: z.literal("concept_edit"),
+        source: z.enum(["literature", "second-look"]),
+        id: uuid,
+        name: label,
+        description: z.string().trim().max(1000).optional(),
+        expectedUpdated: version,
+      })
+      .strict(),
+    z
+      .object({
+        action: z.literal("alias_add"),
+        source: z.enum(["literature", "second-look"]),
+        id: uuid,
+        alias: z.string().trim().min(2).max(120),
+      })
+      .strict(),
+    z
+      .object({
+        action: z.literal("alias_remove"),
+        source: z.enum(["literature", "second-look"]),
+        id: uuid,
+        alias: z.string().trim().min(2).max(120),
+        confirmed: z.literal(true),
+      })
+      .strict(),
+    z
+      .object({
+        action: z.literal("concept_status"),
+        id: uuid,
+        status: z.enum(["candidate", "deprecated"]),
+        expectedUpdated: version,
+        confirmed: z.literal(true),
+      })
+      .strict(),
+    z
+      .object({
+        action: z.literal("classification_edit"),
+        id: uuid,
+        name: label,
+        description: z.string().trim().max(1000),
+        expectedUpdated: version,
+      })
+      .strict(),
+    z
+      .object({
+        action: z.literal("classification_status"),
+        id: uuid,
+        status: z.enum(["active", "deprecated"]),
+        expectedUpdated: version,
+        confirmed: z.literal(true),
+      })
+      .strict(),
+    z
+      .object({
+        action: z.literal("classification_alias"),
+        id: uuid,
+        alias: z.string().regex(/^[a-z][a-z0-9_]{1,119}$/),
+      })
+      .strict(),
+  ])
+  .superRefine((input, ctx) => {
+    if (
+      input.action === "mapping_save" &&
+      Boolean(input.slug) === Boolean(input.url)
+    )
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Provide either an article URL or a slug.",
+      });
+  });
 export type Mutation = z.infer<typeof MutationSchema>;
 export const isMappingMutation = (
   input: Mutation,
@@ -126,14 +152,22 @@ export async function mutateDatabase(
   now = new Date().toISOString(),
 ) {
   if (isMappingMutation(input)) {
+    const mappingSlug =
+      input.action === "mapping_save"
+        ? input.url
+          ? normalizeRadiopaediaUrl(input.url).slug
+          : input.slug
+        : undefined;
+    if (input.action === "mapping_save" && !mappingSlug)
+      throw new Error("A Radiopaedia article URL or slug is required.");
     if (input.action === "mapping_save" && !input.id) {
       const normalized = normalizeRadiopaediaTopic(input.topic);
       await checked(
         db.from("radiopaedia_topic_mappings").insert({
           canonical_topic: input.topic,
           normalized_topic: normalized,
-          radiopaedia_slug: input.slug,
-          radiopaedia_url: radiopaediaUrlFromSlug(input.slug),
+          radiopaedia_slug: mappingSlug!,
+          radiopaedia_url: radiopaediaUrlFromSlug(mappingSlug!),
           status: "candidate",
           source: "human_corrected",
         }),
@@ -178,8 +212,8 @@ export async function mutateDatabase(
               verified_by: null,
             }
           : {
-              radiopaedia_slug: input.slug,
-              radiopaedia_url: radiopaediaUrlFromSlug(input.slug),
+              radiopaedia_slug: mappingSlug!,
+              radiopaedia_url: radiopaediaUrlFromSlug(mappingSlug!),
               status: "candidate",
               source: "human_corrected",
               verified_at: null,

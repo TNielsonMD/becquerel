@@ -122,6 +122,57 @@ test("editing a verified mapping requires confirmation and resets verification",
     "https://radiopaedia.org/articles/portal-vein-thrombosis",
   );
 });
+test("URL edits persist a matching slug and canonical article URL and reset verification", async () => {
+  const input = MutationSchema.parse({
+    action: "mapping_save",
+    id,
+    topic: "Portal vein thrombosis",
+    url: "https://www.radiopaedia.org/articles/portal-vein-thrombosis-2?lang=us",
+    expectedUpdated: timestamp,
+    confirmed: true,
+  });
+  const db = fakeDb({
+    id,
+    status: "verified",
+    updated_at: timestamp,
+    verified_at: timestamp,
+    verified_by: actor,
+  });
+  await mutateDatabase(db as any, input, actor, timestamp);
+  assert.equal(db.row.radiopaedia_slug, "portal-vein-thrombosis-2");
+  assert.equal(
+    db.row.radiopaedia_url,
+    "https://radiopaedia.org/articles/portal-vein-thrombosis-2",
+  );
+  assert.equal(db.row.status, "candidate");
+  assert.equal(db.row.verified_at, null);
+  assert.equal(db.row.verified_by, null);
+});
+test("URL edits reject unsafe destinations and ambiguous URL/slug payloads", () => {
+  const base = {
+    action: "mapping_save",
+    id,
+    topic: "Portal vein thrombosis",
+    expectedUpdated: timestamp,
+  };
+  for (const url of [
+    "http://radiopaedia.org/articles/hcc",
+    "https://example.com/articles/hcc",
+    "https://radiopaedia.org.evil.com/articles/hcc",
+    "https://radiopaedia.org/search",
+    "invalid",
+  ])
+    assert.equal(MutationSchema.safeParse({ ...base, url }).success, false);
+  assert.equal(MutationSchema.safeParse(base).success, false);
+  assert.equal(
+    MutationSchema.safeParse({
+      ...base,
+      slug: "hcc",
+      url: "https://radiopaedia.org/articles/hcc",
+    }).success,
+    false,
+  );
+});
 test("remove retains concept and rejected mapping to prevent automatic recreation", async () => {
   const db = fakeDb({ id, status: "verified", updated_at: timestamp });
   assert.equal(

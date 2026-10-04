@@ -1413,6 +1413,14 @@ html[data-theme="monochromatic"] .primary-button { color: #111; }
 .database-edit-form button:disabled { opacity:.5; cursor:not-allowed; }
 .database-edit-form .database-confirm { display:flex; align-items:center; flex-basis:100%; }
 .database-edit-form [role=status] { font-size:12px; }
+.database-row-actions { width:260px; }
+.database-row-actions > .database-edit-form { padding:0 0 8px; border:0; }
+.database-row-actions summary { cursor:pointer; color:var(--accent-strong); }
+.database-row-actions details[open] { width:100%; }
+.database-row-actions details label { width:100%; min-width:0; }
+.database-row-actions details input[type=url] { box-sizing:border-box; width:100%; min-width:0; }
+.database-row-actions .database-confirm { align-items:start; white-space:normal; }
+.database-row-actions .database-confirm span { flex:1; min-width:0; overflow-wrap:anywhere; }
 @media(max-width:800px) { .developer-navigation-group { min-width:0; } .developer-navigation { display:block; } .developer-navigation-group a small { display:block; } .developer-navigation-group a { justify-content:start; } .database-detail dl { grid-template-columns:1fr; } }
 @media(max-width:800px) {
   .developer-navigation-group { grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }
