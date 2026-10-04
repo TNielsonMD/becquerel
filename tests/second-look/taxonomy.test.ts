@@ -113,7 +113,7 @@ test("taxonomy 16 candidate study types can map to an active canonical study", (
 
 test("taxonomy 17 candidate context tags use the same controlled mapping workflow", () => {
   assert.match(taxonomyRuntime, /dimension: "context_tag"/);
-  assert.match(ui, /Map candidate/);
+  assert.match(ui, /Match to existing concept/);
   assert.match(ui, /targets = taxonomy\.options\.filter\(option => option\.dimension === candidate\.dimension\)/);
 });
 
@@ -140,4 +140,5 @@ test("taxonomy 21 taxonomy resolution persists no report text or PHI", () => {
   assert.match(taxonomyRuntime, /PHI-free Review finding key/);
   assert.doesNotMatch(taxonomyRuntime, /insert\([^)]*report/i);
 });
+
 
