@@ -1,12 +1,14 @@
 "use client";
 
+import { useAnalyticsView } from "@/lib/member-analytics/view";
 import { FilePenLine } from "lucide-react";
 import type { ReportEdit } from "@/lib/types";
 import { ReviewSkeleton } from "./LoadingSkeleton";
 
 export function EditsCard({ edits, loading, onApply }: { edits: ReportEdit[]; loading: boolean; onApply: (edit: ReportEdit) => void }) {
+  const viewRef = useAnalyticsView("edits_view", edits, !loading && edits.length > 0);
   return (
-    <section className="card edits-card" aria-busy={loading}>
+    <section ref={viewRef} className="card edits-card" aria-busy={loading}>
       <div className="card-header">
         <div className="card-title"><FilePenLine size={17} /> Edits <span className="count-pill">{edits.length} edits</span></div>
       </div>

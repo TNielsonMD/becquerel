@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { trackRequest } from "@/lib/member-analytics/tracking";
+import { after, NextResponse } from "next/server";
 import { z } from "zod";
 import { authErrorResponse, requireAuthorizedUser } from "@/lib/auth/authorized-user";
 import { generateImpressionOnly } from "@/lib/impression/service";
@@ -12,7 +13,8 @@ const RequestSchema = z.object({ report: z.string().min(20).max(100_000) }).stri
 export async function POST(request: Request) {
   const trace = createLatencyTrace("impression", request.headers.get("x-becquerel-trace-id") ?? request.headers.get("x-r-aid-trace-id") ?? undefined);
   return withLatencyTrace(trace, async () => {
-    try { await traceStage("impression.authorization", "server", requireAuthorizedUser); } catch (error) { return authErrorResponse(error); }
+    let authorized; try { authorized = await traceStage("impression.authorization", "server", requireAuthorizedUser); } catch (error) { return authErrorResponse(error); }
+    return trackRequest(authorized.authUser.id, "impression", async () => {
     try {
       const input = await traceStage("impression.request_parse", "parsing", async () => RequestSchema.parse(await request.json()));
       const response = await traceStage("impression.service_total", "server", () => generateImpressionOnly(input.report));
@@ -24,5 +26,6 @@ export async function POST(request: Request) {
       if (latencyDiagnosticsEnabled()) { result.headers.set("Server-Timing", serverTimingHeader(trace)); result.headers.set("X-Becquerel-Trace-ID", trace.requestId); }
       return result;
     }
+    }, after);
   });
 }

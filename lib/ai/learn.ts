@@ -1,3 +1,4 @@
+import { recordModelUsage, recordModelAttempt } from "@/lib/member-analytics/context";
 import { zodTextFormat } from "openai/helpers/zod";
 import { getOpenAIClient } from "./client";
 import { LEARN_PROMPT } from "./prompts/learnPrompt";
@@ -17,6 +18,7 @@ export async function runLearnModel(topics: LearnTopicDescriptor[]): Promise<Lea
 
   const callNumber = (currentLatencyTrace()?.events.filter(event => event.category === "model").length ?? 0) + 1;
   const modelTimingMetadata = { callNumber, model, reasoningEffort: "low", dependsOn: "learn.cache_recheck", inputTokens: null as number | null, cachedInputTokens: null as number | null, outputTokens: null as number | null, reasoningTokens: null as number | null, totalTokens: null as number | null };
+  recordModelAttempt();
   const response = await traceStage("learn.model_api_and_sdk_parse", "model", () => openai.responses.parse({
     model,
     reasoning: { effort: "low" },
@@ -29,6 +31,7 @@ export async function runLearnModel(topics: LearnTopicDescriptor[]): Promise<Lea
       format: zodTextFormat(LearnModelSchema, "canonical_radiology_learning_topics"),
     },
   }), modelTimingMetadata);
+  recordModelUsage(response);
   modelTimingMetadata.inputTokens = response.usage?.input_tokens ?? null;
   modelTimingMetadata.cachedInputTokens = response.usage?.input_tokens_details?.cached_tokens ?? null;
   modelTimingMetadata.outputTokens = response.usage?.output_tokens ?? null;

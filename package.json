@@ -25,7 +25,8 @@
     "benchmark:latency": "node --conditions=react-server --env-file=.env.local --import tsx scripts/benchmark-latency.ts",
     "benchmark:review-tail": "node --conditions=react-server --env-file=.env.local --import tsx scripts/benchmark-review-tail.ts",
     "experiment:review-reasoning": "node --conditions=react-server --env-file=.env.local --import tsx scripts/experiment-review-reasoning.ts",
-    "radiographics:ingest-manifest": "node --import tsx scripts/radiographics.ts ingest-manifest data/radiographics/radiographics_rgteam_top10_manifest.json"
+    "radiographics:ingest-manifest": "node --import tsx scripts/radiographics.ts ingest-manifest data/radiographics/radiographics_rgteam_top10_manifest.json",
+    "test:member-analytics": "node --conditions=react-server --import tsx --test tests/member-analytics/*.test.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { trackRequest } from "@/lib/member-analytics/tracking";
+import { after, NextResponse } from "next/server";
 import { z } from "zod";
 import { reviewReport } from "@/lib/review/service";
 import { authErrorResponse, requireAuthorizedUser } from "@/lib/auth/authorized-user";
@@ -21,6 +22,7 @@ export async function POST(request: Request) {
   return withLatencyTrace(trace, async () => {
     let authorized;
     try { authorized = await traceStage("review.authorization", "server", requireAuthorizedUser); } catch (error) { return authErrorResponse(error); }
+    return trackRequest(authorized.authUser.id, "review", async () => {
     try {
       const input = await traceStage("review.request_parse", "parsing", async () => RequestSchema.parse(await request.json()));
       const clinicalResponse = await traceStage("review.service_total", "server", () => reviewReport(input));
@@ -37,5 +39,6 @@ export async function POST(request: Request) {
       if (latencyDiagnosticsEnabled()) { result.headers.set("Server-Timing", serverTimingHeader(trace)); result.headers.set("X-Becquerel-Trace-ID", trace.requestId); }
       return result;
     }
+    }, after);
   });
 }

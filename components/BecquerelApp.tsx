@@ -1,5 +1,6 @@
 "use client";
 
+import { trackInteraction } from "@/lib/member-analytics/client";
 import { useEffect, useRef, useState } from "react";
 import { Header } from "@/components/Header";
 import { ReportEditor } from "@/components/ReportEditor";
@@ -239,6 +240,7 @@ export function BecquerelApp({ displayName, initialTheme, initialOptions, initia
   }
 
   function applyEdit(edit: ReportEdit) {
+    trackInteraction("edit_apply");
     if (!edit.originalText || edit.originalText.startsWith("Duplicated acquisition")) return;
     setReport((current) => current.includes(edit.originalText)
       ? current.replace(edit.originalText, edit.replacementText)
@@ -246,6 +248,7 @@ export function BecquerelApp({ displayName, initialTheme, initialOptions, initia
   }
 
   function applyAll() {
+    trackInteraction("impression_apply");
     if (reviewMode === "impression_only") {
       if (impressionOnly?.impression.length) setReport(current => replaceImpression(current, impressionOnly.impression));
       return;

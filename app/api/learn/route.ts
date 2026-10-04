@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { trackRequest } from "@/lib/member-analytics/tracking";
+import { after, NextResponse } from "next/server";
 import { LearnRequestSchema, resolveLearnTopics } from "@/lib/learn/service";
 import { authErrorResponse, requireAuthorizedUser } from "@/lib/auth/authorized-user";
 import { getSuggestedReading } from "@/lib/learn/suggestedReading";
@@ -12,6 +13,7 @@ export async function POST(request: Request) {
   const trace = createLatencyTrace("learn", request.headers.get("x-becquerel-trace-id") ?? request.headers.get("x-r-aid-trace-id") ?? undefined);
   return withLatencyTrace(trace, async () => {
     let user; try { user = await traceStage("learn.authorization", "server", requireAuthorizedUser); } catch (error) { return authErrorResponse(error); }
+    return trackRequest(user.authUser.id, "learn", async () => {
     try {
       const input = await traceStage("learn.request_parse", "parsing", async () => LearnRequestSchema.parse(await request.json()));
       const response = await traceStage("learn.topic_resolution_total", "server", () => resolveLearnTopics(input.topicKeys));
@@ -25,5 +27,6 @@ export async function POST(request: Request) {
       if (latencyDiagnosticsEnabled()) { result.headers.set("Server-Timing", serverTimingHeader(trace)); result.headers.set("X-Becquerel-Trace-ID", trace.requestId); }
       return result;
     }
+    }, after);
   });
 }

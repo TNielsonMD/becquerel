@@ -1,3 +1,4 @@
+import { recordModelUsage, recordModelAttempt } from "@/lib/member-analytics/context";
 import { zodTextFormat } from "openai/helpers/zod";
 import { getOpenAIClient } from "./client";
 import { IMPRESSION_ONLY_PROMPT } from "./prompts/impressionPrompt";
@@ -30,6 +31,7 @@ export async function runImpressionModel(report: string, onTelemetry?: (value: I
   const { model, reasoningEffort } = impressionConfiguration(config);
   const callNumber = (currentLatencyTrace()?.events.filter(event => event.category === "model").length ?? 0) + 1;
   const metadata = { callNumber, model, reasoningEffort, dependsOn: "impression.request_parse", inputTokens: null as number | null, cachedInputTokens: null as number | null, outputTokens: null as number | null, reasoningTokens: null as number | null, totalTokens: null as number | null };
+  recordModelAttempt();
   const response = await traceStage("impression.model_api_and_sdk_parse", "model", () => openai.responses.parse({
     model,
     reasoning: { effort: reasoningEffort },
@@ -40,6 +42,7 @@ export async function runImpressionModel(report: string, onTelemetry?: (value: I
     ],
     text: { format: zodTextFormat(ImpressionOnlyModelSchema, "radiology_impression_only") },
   }), metadata);
+  recordModelUsage(response);
   metadata.inputTokens = response.usage?.input_tokens ?? null;
   metadata.cachedInputTokens = response.usage?.input_tokens_details?.cached_tokens ?? null;
   metadata.outputTokens = response.usage?.output_tokens ?? null;

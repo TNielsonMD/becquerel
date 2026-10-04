@@ -1,6 +1,8 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { FormEvent, type ReactNode, useMemo, useState } from "react";
 import { Check, ShieldCheck, UserPlus, Users } from "lucide-react";
 
 export type DeveloperMember = {
@@ -15,10 +17,12 @@ export type DeveloperMember = {
 
 type Notice = { tone: "success" | "error"; text: string } | null;
 
-export function MemberManagement({ initialMembers, currentUserEmail }: Readonly<{
+export function MemberManagement({ initialMembers, currentUserEmail, children }: Readonly<{
   initialMembers: DeveloperMember[];
   currentUserEmail: string;
+  children?: ReactNode;
 }>) {
+  const router = useRouter();
   const [members, setMembers] = useState(initialMembers);
   const [form, setForm] = useState({ firstName: "", lastName: "", email: "" });
   const [saving, setSaving] = useState(false);
@@ -40,6 +44,7 @@ export function MemberManagement({ initialMembers, currentUserEmail }: Readonly<
       if (!response.ok || !payload.member) throw new Error(payload.error ?? "Member could not be added.");
       setMembers(current => [payload.member!, ...current]);
       setForm({ firstName: "", lastName: "", email: "" });
+      router.refresh();
       setNotice({ tone: "success", text: `${payload.member.firstName} can now sign in with Google using ${payload.member.email}.` });
     } catch (error) {
       setNotice({ tone: "error", text: error instanceof Error ? error.message : "Member could not be added." });
@@ -60,6 +65,7 @@ export function MemberManagement({ initialMembers, currentUserEmail }: Readonly<
       const payload = await readMemberResponse(response);
       if (!response.ok || !payload.member) throw new Error(payload.error ?? "Member access could not be updated.");
       setMembers(current => current.map(item => item.id === payload.member!.id ? payload.member! : item));
+      router.refresh();
       setNotice({
         tone: "success",
         text: payload.member.isActive
@@ -88,6 +94,7 @@ export function MemberManagement({ initialMembers, currentUserEmail }: Readonly<
         </div>
       ) : null}
 
+      {children}
       <div className="member-management-grid">
         <form className="member-add-card" onSubmit={addMember}>
           <div className="member-card-heading">
@@ -162,7 +169,7 @@ export function MemberManagement({ initialMembers, currentUserEmail }: Readonly<
                   <span className="member-avatar" aria-hidden="true">{member.firstName.charAt(0)}{member.lastName.charAt(0)}</span>
                   <div className="member-identity">
                     <div>
-                      <strong>{member.firstName} {member.lastName}</strong>
+                      <Link href={`/developer/members/${member.id}`}><strong>{member.firstName} {member.lastName}</strong></Link>
                       {isCurrentUser ? <small>You</small> : null}
                       {member.isDeveloper ? <small className="developer-badge"><ShieldCheck size={12} aria-hidden="true" /> Developer</small> : null}
                     </div>

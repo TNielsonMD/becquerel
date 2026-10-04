@@ -1,10 +1,13 @@
+"use client";
+import { useAnalyticsView } from "@/lib/member-analytics/view";
 import { AlertTriangle, ClipboardList } from "lucide-react";
 import { stripImpressionNumber } from "@/lib/impression";
 import { ReviewSkeleton } from "./LoadingSkeleton";
 
 export function ImpressionCard({ impression, loading, onApplyAll, reconciliationAlerts = [], error = "" }: { impression: string[]; loading: boolean; onApplyAll: () => void; reconciliationAlerts?: Array<{ message: string }>; error?: string }) {
+  const viewRef = useAnalyticsView("impression_view", impression, !loading && impression.length > 0);
   return (
-    <section className="card impression-card" aria-busy={loading}>
+    <section ref={viewRef} className="card impression-card" aria-busy={loading}>
       <div className="card-header">
         <div className="card-title"><ClipboardList size={17} /> Impression <span className="count-pill">{impression.length}</span></div>
         <button className="primary-button compact" disabled={!impression.length || loading} onClick={onApplyAll}>Apply All</button>

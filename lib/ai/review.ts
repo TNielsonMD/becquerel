@@ -1,3 +1,4 @@
+import { recordModelUsage, recordModelAttempt } from "@/lib/member-analytics/context";
 import { zodTextFormat } from "openai/helpers/zod";
 import { getOpenAIClient } from "./client";
 import { REVIEW_PROMPT } from "./prompts/reviewPrompt";
@@ -53,6 +54,7 @@ export async function runReviewModel(input: {
 
   const callNumber = (currentLatencyTrace()?.events.filter(event => event.category === "model").length ?? 0) + 1;
   const modelTimingMetadata = { callNumber, model, reasoningEffort, dependsOn: "review.preprocessing", inputTokens: null as number | null, cachedInputTokens: null as number | null, outputTokens: null as number | null, reasoningTokens: null as number | null, totalTokens: null as number | null };
+  recordModelAttempt();
   const response = await traceStage("review.sol_api_and_sdk_parse", "model", () => openai.responses.parse({
     model,
     reasoning: { effort: reasoningEffort },
@@ -65,6 +67,7 @@ export async function runReviewModel(input: {
       format: zodTextFormat(ReviewModelSchema, "radiology_review"),
     },
   }), modelTimingMetadata);
+  recordModelUsage(response);
   modelTimingMetadata.inputTokens = response.usage?.input_tokens ?? null;
   modelTimingMetadata.cachedInputTokens = response.usage?.input_tokens_details?.cached_tokens ?? null;
   modelTimingMetadata.outputTokens = response.usage?.output_tokens ?? null;

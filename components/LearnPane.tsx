@@ -1,5 +1,6 @@
 "use client";
 
+import { trackInteraction } from "@/lib/member-analytics/client";
 import { useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { BookOpen, Bookmark, BookmarkCheck, CheckCircle2, ChevronDown, ExternalLink, GraduationCap, Lightbulb, Network, Search } from "lucide-react";
 import type { LearnResponse, LearnTopic, SuggestedReadingResource } from "@/lib/types";
@@ -62,7 +63,7 @@ function CaseLinkedTopics({ topics, saved, onToggleTopic }: { topics: LearnTopic
   return <section className="learn-card case-topics-card"><SectionHeader icon={<BookOpen size={18} />} title="Case-linked Topics" subtitle="Key learning topics from this case. Review high-yield concepts and related findings." />
     <div className="learn-topic-list">{topics.map((topic, index) => { const expanded = openTopic === topic.id; const description = topic.imagingPearls[0] ?? topic.associations[0]?.finding ?? null;
       return <article className="learn-topic" key={topic.id}><div className="learn-number">{index + 1}</div><div className="learn-topic-copy"><h3>{topic.title}</h3>{description && <p>{description}</p>}{expanded && <div className="topic-expanded">{topic.mimics.length > 0 && <p><strong>Important mimics:</strong> {topic.mimics.join("; ")}</p>}{topic.managementImplications.length > 0 && <p><strong>Management relevance:</strong> {topic.managementImplications.join("; ")}</p>}</div>}</div>
-        <div className="learn-row-actions"><button className="secondary-button" type="button" aria-expanded={expanded} onClick={() => setOpenTopic(expanded ? null : topic.id)}>Open <ChevronDown size={14} /></button><SaveButton isSaved={saved.has(topic.topicKey)} title={topic.title} onToggle={() => onToggleTopic(topic)} /></div></article>; })}</div></section>;
+        <div className="learn-row-actions"><button className="secondary-button" type="button" aria-expanded={expanded} onClick={() => { if (!expanded) trackInteraction("learn_open", undefined, topic.topicKey); setOpenTopic(expanded ? null : topic.id); }}>Open <ChevronDown size={14} /></button><SaveButton isSaved={saved.has(topic.topicKey)} title={topic.title} onToggle={() => onToggleTopic(topic)} /></div></article>; })}</div></section>;
 }
 
 function SuggestedReading({ resources, saved, onToggleArticle }: { resources: SuggestedReadingResource[]; saved: Set<string>; onToggleArticle: Props["onToggleArticle"] }) {

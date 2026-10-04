@@ -1,5 +1,6 @@
 "use client";
 
+import { trackInteraction } from "@/lib/member-analytics/client";
 import { ArrowDown, ArrowUp, CheckCircle2, Search } from "lucide-react";
 import { useState } from "react";
 import type { SecondLookFeedbackValue, SecondLookItem } from "@/lib/types";
@@ -44,7 +45,7 @@ export function SecondLookCard({
                   <div className="second-look-status">
                     <span className={`severity ${item.priority}`}>{item.priority}</span>
                   </div>
-                  {priorRating && !editingRating ? <button type="button" className="feedback-recorded" title="Change rating" onClick={() => setEditingRatings(current => new Set(current).add(item.feedbackId))}>Rated {effectiveRating === "useful" ? "useful" : "not useful"}</button> : <div className="usefulness-controls" role="group" aria-label={`Was this Second Look suggestion useful: ${item.title}`}>
+                  {priorRating && !editingRating ? <button type="button" className="feedback-recorded" title="Change rating" onClick={() => { trackInteraction("second_look_rating_edit", item.feedbackId); setEditingRatings(current => new Set(current).add(item.feedbackId)); }}>Rated {effectiveRating === "useful" ? "useful" : "not useful"}</button> : <div className="usefulness-controls" role="group" aria-label={`Was this Second Look suggestion useful: ${item.title}`}>
                     <button
                       type="button"
                       className={`feedback-button ${effectiveRating === "useful" ? "selected" : ""}`}
