@@ -154,6 +154,7 @@ html[data-theme="monochromatic"] .tab.active { color: #111; background: #b0b0b0;
 .report-footer { min-height: 54px; border-top: 1px solid var(--border); padding: 9px 11px; display: flex; align-items: center; justify-content: flex-end; gap: 12px; background: var(--surface-2); }
 .results-pane, .results-column { overflow: auto; padding-right: 2px; }
 .report-actions { display: flex; align-items: center; gap: 10px; }
+.clipboard-status { min-width: 0; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
 .report-editor, .results-pane, .results-column { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--text) 30%, transparent) var(--surface); }
 .report-editor::-webkit-scrollbar, .results-pane::-webkit-scrollbar, .results-column::-webkit-scrollbar { width: 10px; height: 10px; }
 .report-editor::-webkit-scrollbar-track, .results-pane::-webkit-scrollbar-track, .results-column::-webkit-scrollbar-track,
