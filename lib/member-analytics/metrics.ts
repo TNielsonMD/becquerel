@@ -3,7 +3,7 @@ export const DAY = 86400000;
 export const TIMEZONE = 'America/Chicago';
 export const dayKey = (date: string | Date) => new Intl.DateTimeFormat('en-CA', { timeZone: TIMEZONE, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(date));
 export function requestsFor(data: AnalyticsData, userId: string | null) { return userId ? data.requests.filter(r => r.user_id === userId) : []; }
-export function reviewsFor(requests: ApiRequest[]) { return requests.filter(r => r.outcome === 'success' && r.feature !== 'learn' && !r.is_mock); }
+export function reviewsFor(requests: ApiRequest[]) { return requests.filter(r => r.outcome === 'success' && (r.feature === 'review' || r.feature === 'impression') && !r.is_mock); }
 export function lastActivity(data: AnalyticsData, member: Member) {
   return [...requestsFor(data, member.userId).map(r => r.started_at), ...data.interactions.filter(r => r.user_id === member.userId).map(r => r.created_at), ...data.feedback.filter(r => r.user_id === member.userId).map(r => r.created_at), ...data.exposures.filter(r => r.user_id === member.userId).map(r => r.shown_at), ...data.topics.filter(r => r.user_id === member.userId).map(r => r.saved_at), ...data.articles.filter(r => r.user_id === member.userId).map(r => r.created_at)].sort().at(-1) ?? null;
 }

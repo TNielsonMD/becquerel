@@ -8,6 +8,7 @@ import type { ReviewMode } from "@/lib/types";
 type Props = {
   value: string;
   onChange: (value: string) => void;
+  onNewReport?: () => void;
   onReview: () => void;
   onRemove: () => void;
   reviewing: boolean;
@@ -16,7 +17,7 @@ type Props = {
   onReviewModeChange: (mode: ReviewMode) => void;
 };
 
-export function ReportEditor({ value, onChange, onReview, onRemove, reviewing, reviewed, reviewMode, onReviewModeChange }: Props) {
+export function ReportEditor({ value, onChange, onNewReport, onReview, onRemove, reviewing, reviewed, reviewMode, onReviewModeChange }: Props) {
   const editorRef = useRef<HTMLTextAreaElement>(null);
   return (
     <section className="report-pane">
@@ -26,6 +27,10 @@ export function ReportEditor({ value, onChange, onReview, onRemove, reviewing, r
           className="report-editor"
           value={value}
           onChange={(e) => onChange(e.target.value)}
+          onPaste={(event) => {
+            const editor = event.currentTarget;
+            if (!value.trim() || (editor.selectionStart === 0 && editor.selectionEnd === value.length)) onNewReport?.();
+          }}
           spellCheck={false}
           placeholder="Paste radiology report…"
           aria-label="Radiology report"

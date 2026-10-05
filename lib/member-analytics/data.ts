@@ -18,7 +18,7 @@ export async function loadMemberAnalytics(): Promise<AnalyticsData> {
     rows('allowed_users','id,email,first_name,last_name,is_active,can_manage_second_look_catalog,created_at'),
     rows('profiles','user_id,email,display_name,first_signed_in_at','user_id'),
     rows('user_preferences','user_id,theme,review_mode,second_look_enabled,major_edits_only,learn_enabled,font_family,font_size'),
-    rows('member_api_requests','id,user_id,feature,started_at,finished_at,outcome,duration_ms,is_mock,sdk_retries,model_calls'),
+    rows('member_api_requests','id,user_id,feature,started_at,finished_at,outcome,duration_ms,is_mock,sdk_retries,model_calls,has_case_context,conversation_turn_number,conversation_session_id,web_search_used'),
     rows('member_model_usage','id,request_id,model,input_tokens,cached_input_tokens,output_tokens,reasoning_tokens,estimated_cost_usd'),
     rows('member_interactions','id,user_id,action,topic_key,exposure_id,created_at'),
     rows('second_look_exposures','id,user_id,review_event_id,second_look_concept_id,canonical_study_type,modality,body_region,context_tags,shown_at'),
