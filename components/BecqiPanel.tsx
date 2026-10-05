@@ -1,6 +1,8 @@
 "use client";
-import { useEffect, useRef, useState } from 'react';
-import { MessageSquare, Send, Square, Trash2 } from 'lucide-react';
+import { memo, useEffect, useRef, useState } from 'react';
+import { ArrowUp, Maximize2, Minimize2, Square, Trash2 } from 'lucide-react';
+import Image from 'next/image';
+import becqiHead from '@/public/images/becqi-head.png';
 import type { ReviewMode } from '@/lib/types';
 import type { ActiveCaseContext } from '@/lib/case-context/types';
 import type { BecqiMessage } from '@/lib/becqi/types';
@@ -8,8 +10,8 @@ import { clearBecqiSession, freshSession, persistBecqiSession, readBecqiSession,
 import { readBecqiStream } from '@/lib/becqi/stream-client';
 import { BecqiMarkdown, safeLink } from './BecqiMarkdown';
 
-type Props = { caseContext: ActiveCaseContext | null; userId: string; reviewMode: ReviewMode };
-export function BecqiPanel({ caseContext, userId, reviewMode }: Props) {
+type Props = { caseContext: ActiveCaseContext | null; userId: string; reviewMode: ReviewMode; focused?: boolean; onToggleFocus?: () => void };
+export const BecqiPanel = memo(function BecqiPanel({ caseContext, userId, reviewMode, focused = false, onToggleFocus }: Props) {
   const [session, setSession] = useState<BecqiSession | null>(null);
   const [storedUserId, setStoredUserId] = useState<string | null>(null);
   const [draft, setDraft] = useState(''), [busy, setBusy] = useState(false), [error, setError] = useState(''), [storageWarning, setStorageWarning] = useState('');
@@ -23,6 +25,12 @@ export function BecqiPanel({ caseContext, userId, reviewMode }: Props) {
     catch { setStorageWarning('Chat is available on this page, but could not be kept through refresh.'); }
   }, [session, userId, storedUserId]);
   useEffect(() => { if (atBottom.current && scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight; }, [session]);
+  useEffect(() => {
+    const input = inputRef.current;
+    if (!input) return;
+    input.style.height = '0px';
+    input.style.height = `${Math.max(24, Math.min(140, input.scrollHeight))}px`;
+  }, [draft]);
   function updateMessage(id: string, change: Partial<BecqiMessage> | ((message: BecqiMessage) => Partial<BecqiMessage>)) {
     setSession(current => current && { ...current, messages: current.messages.map(m => m.id === id ? { ...m, ...(typeof change === 'function' ? change(m) : change) } : m) });
   }
@@ -67,12 +75,15 @@ export function BecqiPanel({ caseContext, userId, reviewMode }: Props) {
   const prompts = caseContext ? ['What am I missing?', 'Differential?', 'Explain this case', 'Teach me'] : ['Give me a primer on O-RADS MRI', 'Differential for tree-in-bud nodules', 'Bosniak IIF versus III'];
   const lastQuestion = [...(session?.messages ?? [])].reverse().find(m => m.role === 'user')?.content;
   return <section className="card becqi-card" aria-labelledby="becqi-title">
-    <div className="card-header"><div className="card-title" id="becqi-title"><MessageSquare size={17}/> Becqi</div><button type="button" className="secondary-button compact" onClick={clearChat} disabled={busy || !session?.messages.length} aria-label="Clear Becqi chat"><Trash2 size={13}/> Clear chat</button></div>
+    <div className="card-header"><div className="card-title" id="becqi-title"><Image className="becqi-avatar" src={becqiHead} width={30} height={30} alt="" sizes="30px"/> Becqi</div><div className="panel-actions">
+      {onToggleFocus && <button type="button" className="panel-icon-button" onClick={onToggleFocus} aria-label={focused ? 'Restore split view' : 'Focus Becqi'} title={focused ? 'Restore split view' : 'Focus Becqi'} aria-pressed={focused}>{focused ? <Minimize2 size={16}/> : <Maximize2 size={16}/>}</button>}
+      <button type="button" className="panel-icon-button" onClick={clearChat} disabled={busy || !session?.messages.length} aria-label="Clear Becqi chat" title="Clear chat"><Trash2 size={15}/></button>
+    </div></div>
     <p className="becqi-context">{caseContext ? 'Current case context available' : 'General radiology conversation'}</p>
     <div className="becqi-transcript" ref={scrollRef} tabIndex={0} aria-label="Becqi conversation" onScroll={() => { const el = scrollRef.current; if (el) atBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 48; }}>
       {!session?.messages.length && <div className="becqi-empty"><p>Ask Becqi anything about radiology or the current case.</p><div className="becqi-prompts">{prompts.map(p => <button className="secondary-button" type="button" key={p} onClick={() => void submit(p)} disabled={!session}>{p}</button>)}</div></div>}
       {session?.messages.map(message => <article className={`becqi-message ${message.role}`} key={message.id}>
-        <span className="becqi-role">{message.role === 'user' ? 'You' : 'Becqi'}</span>
+        {message.role === 'user' && <span className="becqi-role">You</span>}
         {message.content ? <BecqiMarkdown content={message.content}/> : message.status === 'streaming' ? <p role="status">Thinking…</p> : null}
         {(message.status === 'interrupted' || message.status === 'failed') && <small>Response {message.status === 'failed' ? 'incomplete' : 'stopped'}.</small>}
         {message.topics?.map(topic => <div className="becqi-source" key={topic.topicKey}><strong>{topic.title}</strong><button type="button" className="secondary-button" disabled={saved.has(topic.topicKey) || saving.has(topic.topicKey)} onClick={() => void saveReference(topic.topicKey, '/api/saved-topics', { topicKey: topic.topicKey, source: 'becqi' })}>{saved.has(topic.topicKey) ? 'Saved' : saving.has(topic.topicKey) ? 'Saving…' : 'Save to Library'}</button></div>)}
@@ -82,9 +93,9 @@ export function BecqiPanel({ caseContext, userId, reviewMode }: Props) {
     {error && <div className="becqi-error" role="alert">{error} {lastQuestion && <button type="button" className="secondary-button" disabled={busy} onClick={() => void submit(lastQuestion)}>Retry</button>}</div>}
     {storageWarning && <p className="becqi-context">{storageWarning}</p>}
     <form className="becqi-composer" onSubmit={e => { e.preventDefault(); void submit(); }}>
-      <textarea ref={inputRef} aria-label="Ask Becqi" placeholder="Ask Becqi…" value={draft} maxLength={12_000} rows={2} onChange={e => setDraft(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void submit(); } }}/>
-      {busy ? <button type="button" className="secondary-button" aria-label="Stop Becqi response" onClick={() => controller.current?.abort()}><Square size={15}/> Stop</button> : <button type="submit" className="primary-button compact" disabled={!session || !draft.trim()} aria-label="Send to Becqi"><Send size={15}/></button>}
+      <textarea ref={inputRef} aria-label="Ask Becqi" placeholder="Ask Becqi…" value={draft} maxLength={12_000} rows={1} onChange={e => setDraft(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void submit(); } }}/>
+      {busy ? <button type="button" className="composer-action" aria-label="Stop Becqi response" title="Stop response" onClick={() => controller.current?.abort()}><Square size={15} fill="currentColor"/></button> : <button type="submit" className="composer-action" disabled={!session || !draft.trim()} aria-label="Send to Becqi" title="Send"><ArrowUp size={19}/></button>}
     </form>
     <span className="sr-only" role="status">{busy ? 'Becqi is responding.' : 'Becqi is ready.'}</span>
   </section>;
-}
+});

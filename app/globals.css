@@ -1380,36 +1380,71 @@ html[data-theme="monochromatic"] .primary-button { color: #111; }
 .console-pagination a,.analytics-ranking a { color:var(--accent-strong); text-decoration:none; }
 .analytics-ranking small { display:block; margin-top:5px; font-size:10px; color:var(--faint); }
 
-/* Becqi shares the Impression column; each panel keeps a usable independent viewport. */
+/* Revisions: a bounded, resizable Impression above an independently scrolling chat. */
 .workspace[hidden] { display: none; }
-.impression-column.has-becqi { display: flex; flex-direction: column; gap: 12px; }
-.impression-column.has-becqi > .impression-card { flex: 0 0 auto; min-height: 200px; max-height: 48vh; overflow: auto; }
-.impression-column.has-becqi > .becqi-card { min-height: 360px; flex: 1 0 360px; }
-.becqi-card { display: flex; flex-direction: column; overflow: hidden; }
-.becqi-context { margin: 8px 16px; color: var(--muted); font-size: 11px; }
-.becqi-transcript { overflow: auto; min-height: 150px; max-height: 48vh; flex: 1; padding: 8px 16px 16px; scrollbar-width: thin; overflow-wrap: anywhere; }
-.becqi-empty { color: var(--muted); font-size: 13px; line-height: 1.6; }
+.adaptive-right-column { min-width: 0; min-height: 520px; height: 100%; display: grid; grid-template-rows: var(--impression-size) 12px minmax(300px, 1fr); }
+.adaptive-right-column > .card { min-height: 0; }
+.adaptive-right-column .card-header { min-height: 56px; height: 56px; flex: 0 0 56px; padding: 8px 12px; gap: 8px; }
+.adaptive-right-column .card-title { white-space: nowrap; }
+.adaptive-right-column .impression-card { display: flex; flex-direction: column; }
+.impression-content { min-height: 0; overflow: auto; scrollbar-width: thin; }
+.impression-content[hidden] { display: none; }
+.panel-actions { display: flex; align-items: center; gap: 4px; }
+.panel-icon-button { width: 30px; height: 30px; padding: 0; display: inline-grid; place-items: center; border: 0; border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; flex: 0 0 auto; }
+.panel-icon-button:hover:not(:disabled) { background: var(--surface-3); color: var(--text); }
+.panel-icon-button:disabled { opacity: .35; cursor: default; }
+.panel-icon-button:focus-visible, .right-column-divider:focus-visible, .second-look-toggle:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: -2px; }
+.right-column-divider { display: flex; align-items: center; justify-content: center; color: var(--faint); cursor: row-resize; touch-action: none; user-select: none; border-radius: 4px; }
+.right-column-divider:hover, .right-column-divider:focus-visible { color: var(--accent-strong); background: var(--accent-soft); }
+.impression-collapsed .right-column-divider { visibility: hidden; cursor: default; }
+.becqi-card { display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
+.becqi-avatar { width: 30px; height: 30px; object-fit: contain; flex: 0 0 auto; }
+.becqi-context { margin: 7px 16px; color: var(--muted); font-size: 11px; flex: 0 0 auto; }
+.becqi-transcript { overflow: auto; min-height: 0; flex: 1 1 0; padding: 6px 16px 12px; scrollbar-width: thin; overflow-wrap: anywhere; overscroll-behavior: contain; }
+.becqi-empty { color: var(--muted); font-size: 14px; line-height: 1.6; }
 .becqi-prompts { display: flex; flex-wrap: wrap; gap: 7px; }
 .becqi-prompts button { text-align: left; font-size: 11px; }
-.becqi-message { padding: 12px 0; font-size: calc(13px * var(--becquerel-font-scale)); line-height: 1.6; border-bottom: 1px solid var(--border); }
-.becqi-message.user { background: var(--surface-2); border-radius: 8px; padding: 10px 12px; margin-top: 8px; }
-.becqi-role { font-size: 10px; font-weight: 700; color: var(--muted); }
-.becqi-markdown p { margin: 6px 0; white-space: pre-wrap; }
-.becqi-markdown ul, .becqi-markdown ol { padding-left: 22px; margin: 8px 0; }
+.becqi-message { padding: 10px 0; font-size: calc(15px * var(--becquerel-font-scale)); line-height: 1.6; font-weight: 400; }
+.becqi-message.user { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; margin: 8px 0 4px auto; width: fit-content; max-width: 94%; }
+.becqi-role { display: block; font-size: 10px; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
+.becqi-markdown p { margin: 0 0 12px; white-space: pre-wrap; }
+.becqi-markdown > :last-child { margin-bottom: 0; }
+.becqi-markdown ul, .becqi-markdown ol { padding-left: 24px; margin: 12px 0; }
+.becqi-markdown li { padding-left: 2px; margin: 5px 0; }
+.becqi-markdown strong { font-weight: 650; }
+.becqi-markdown h2 { font-size: 19px; }
+.becqi-markdown h3 { font-size: 17px; }
+.becqi-markdown h4, .becqi-markdown h5, .becqi-markdown h6 { font-size: 16px; }
+.becqi-markdown h2, .becqi-markdown h3, .becqi-markdown h4, .becqi-markdown h5, .becqi-markdown h6 { font-weight: 650; line-height: 1.4; margin: 16px 0 8px; }
+.becqi-markdown > :first-child { margin-top: 0; }
 .becqi-markdown a, .becqi-source a { color: var(--accent-strong); }
-.becqi-markdown code { background: var(--surface-2); border-radius: 4px; padding: 1px 4px; }
+.becqi-markdown code { background: var(--surface-2); border-radius: 4px; padding: 1px 4px; font-size: .9em; }
 .becqi-message small { color: var(--muted); }
-.becqi-source { border: 1px solid var(--border); border-radius: 8px; padding: 10px; display: grid; gap: 7px; margin-top: 10px; font-size: 11px; }
+.becqi-source { border: 1px solid var(--border); border-radius: 8px; padding: 10px; display: grid; gap: 7px; margin-top: 10px; font-size: 12px; }
 .becqi-source > div { display: flex; gap: 12px; align-items: center; }
-.becqi-source button { justify-self: start; font-size: 10px; }
-.becqi-composer { margin: 10px 12px 12px; display: flex; align-items: flex-end; gap: 8px; }
-.becqi-composer textarea { min-width: 0; flex: 1; resize: vertical; min-height: 50px; max-height: 180px; padding: 10px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font: inherit; font-size: 12px; }
-.becqi-composer textarea:focus-visible { outline: 2px solid var(--accent-strong); }
-.becqi-error { margin: 6px 12px; color: var(--danger); font-size: 12px; }
-@media (max-width: 900px) {
-  .impression-column.has-becqi > .impression-card { max-height: none; min-height: 0; }
-  .impression-column.has-becqi > .becqi-card { min-height: 400px; flex-basis: auto; }
-  .becqi-transcript { max-height: 55dvh; }
+.becqi-source button { justify-self: start; font-size: 11px; }
+.becqi-composer { margin: 8px 12px 12px; display: flex; align-items: flex-end; gap: 8px; padding: 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; flex: 0 0 auto; }
+.becqi-composer:focus-within { border-color: var(--accent-strong); }
+.becqi-composer textarea { box-sizing: border-box; min-width: 0; flex: 1; resize: none; min-height: 24px; max-height: 140px; height: 24px; line-height: 24px; overflow-y: auto; padding: 0 3px; border: 0; outline: none; background: transparent; color: var(--text); font-family: inherit; font-size: 15px; scrollbar-width: thin; }
+.composer-action { display: grid; place-items: center; width: 30px; height: 30px; flex: 0 0 30px; padding: 0; border: 0; border-radius: 50%; color: white; background: var(--accent); cursor: pointer; }
+.composer-action:disabled { opacity: .4; cursor: default; }
+.composer-action:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 3px; }
+.becqi-error { margin: 6px 12px; color: var(--danger); font-size: 12px; flex: 0 0 auto; }
+.second-look-toggle { display: flex; align-items: flex-start; gap: 6px; width: 100%; text-align: left; padding: 0; background: none; border: 0; color: inherit; font: inherit; font-weight: 620; cursor: pointer; }
+.second-look-toggle svg { flex: 0 0 auto; margin-top: 3px; color: var(--faint); }
+.row-detail[hidden] { display: none; }
+.collapse-all { white-space: nowrap; }
+.report-copy { margin-right: auto; flex: 0 0 auto; }
+@media (max-width: 1180px) {
+  .adaptive-right-column { height: auto; min-height: 0; grid-template-rows: auto 12px auto; }
+  .right-column-divider { visibility: hidden; pointer-events: none; }
+  .adaptive-right-column.impression-compact .impression-content { max-height: 210px; }
+  .adaptive-right-column.impression-expanded .impression-content { max-height: 420px; }
+  .adaptive-right-column > .becqi-card { height: max(440px, 65dvh); }
+  .adaptive-right-column.becqi-focused > .becqi-card { height: max(480px, 80dvh); }
+  .becqi-message.user { max-width: 96%; }
+  .report-footer { gap: 8px; }
+  .clipboard-status { font-size: 11px; }
 }
 
 /* Protected knowledge browser: compact, domain-specific, read-heavy admin views. */
