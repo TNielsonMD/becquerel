@@ -105,9 +105,11 @@ export function SecondLookCorpusReview({ initialRows, coverageTarget, initialTax
   ), [rows, filter, sort, coverageTarget, duplicateNames]);
 
   async function mutate(row: SecondLookCorpusRow, action: string) {
+    if (action === "deprecate" && !window.confirm("Retire this concept from future use without deleting historical relationships?")) return;
     let payload: Record<string, unknown> = { action, conceptId: row.conceptId };
     if (action === "merge") {
       const targetConceptId = window.prompt("Canonical target concept ID"); if (!targetConceptId) return;
+      if (!window.confirm("Merge this concept and remap its aliases to the selected existing concept? This changes catalog relationships.")) return;
       payload = { ...payload, targetConceptId };
     } else if (action === "alias") {
       const aliasKey = window.prompt("Alias key (lowercase_with_underscores)"); if (!aliasKey) return;
@@ -194,6 +196,8 @@ export function SecondLookCorpusReview({ initialRows, coverageTarget, initialTax
   }
 
   async function mutateCandidate(candidate: CanonicalTaxonomyOption, action: "taxonomy_activate" | "taxonomy_deprecate" | "taxonomy_map" | "taxonomy_edit" | "taxonomy_alias") {
+    if (action === "taxonomy_deprecate" && !window.confirm("Retire this classification without deleting historical relationships?")) return;
+    if (action === "taxonomy_map" && !window.confirm("Match this candidate to an existing concept and remap its existing relationships?")) return;
     const draft = candidateDraft(candidate);
     let payload: Record<string, unknown> = { action, valueId: candidate.id };
     if (action === "taxonomy_map") {
@@ -316,11 +320,11 @@ export function SecondLookCorpusReview({ initialRows, coverageTarget, initialTax
             </div>
             <div className="taxonomy-map-row">
               <label className="catalog-field"><span>Map to existing canonical value</span><select value={draft.targetValueId} onChange={event => updateCandidateDraft(candidate, { targetValueId: event.target.value })}><option value="">Choose a {dimensionLabel(candidate.dimension).toLowerCase()}…</option>{targets.map(option => <option value={option.id} key={option.id}>{option.label} · {option.key}</option>)}</select></label>
-              <button type="button" disabled={busy === candidate.id || !draft.targetValueId} onClick={() => mutateCandidate(candidate, "taxonomy_map")}>Map candidate</button>
+              <button type="button" disabled={busy === candidate.id || !draft.targetValueId} onClick={() => mutateCandidate(candidate, "taxonomy_map")}>Match to existing concept</button>
             </div>
             <div className="taxonomy-candidate-actions">
               <button type="button" disabled={busy === candidate.id} onClick={() => mutateCandidate(candidate, "taxonomy_edit")}>Save details</button>
-              <button type="button" disabled={busy === candidate.id} onClick={() => mutateCandidate(candidate, "taxonomy_activate")}>Activate as canonical</button>
+              <button type="button" disabled={busy === candidate.id} onClick={() => mutateCandidate(candidate, "taxonomy_activate")} title="Creates this as a new canonical concept.">Approve as new concept</button>
               <button type="button" disabled={busy === candidate.id} onClick={() => mutateCandidate(candidate, "taxonomy_alias")}>Add alias</button>
               <button type="button" className="danger" disabled={busy === candidate.id} onClick={() => mutateCandidate(candidate, "taxonomy_deprecate")}>Deprecate</button>
             </div>
@@ -517,3 +521,4 @@ function normalizeName(value: string) { return value.toLowerCase().replace(/[^a-
 function formatPercent(value: number) { return new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 1 }).format(value); }
 function formatDate(value: string | null) { return value ? new Date(value).toLocaleDateString() : "—"; }
 function formatDateTime(value: string) { return new Date(value).toLocaleString(); }
+

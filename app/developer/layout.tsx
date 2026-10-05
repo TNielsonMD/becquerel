@@ -22,7 +22,7 @@ export default async function DeveloperLayout({ children }: Readonly<{ children:
   return (
     <div className="developer-shell">
       <aside className="developer-sidebar">
-        <Link className="developer-brand" href="/developer/second-look">
+        <Link className="developer-brand" href="/developer/database/overview">
           <Image src="/brand/becquerel-mark.png" width={30} height={30} alt="" priority />
           <span><strong>BECQUEREL</strong><small>Developer</small></span>
         </Link>
@@ -36,3 +36,4 @@ export default async function DeveloperLayout({ children }: Readonly<{ children:
     </div>
   );
 }
+
