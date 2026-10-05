@@ -8,6 +8,7 @@ import type { ReviewMode } from "@/lib/types";
 type Props = {
   value: string;
   onChange: (value: string) => void;
+  onNewReport?: () => void;
   onReview: () => void;
   onRemove: () => void;
   reviewing: boolean;
@@ -16,7 +17,7 @@ type Props = {
   onReviewModeChange: (mode: ReviewMode) => void;
 };
 
-export function ReportEditor({ value, onChange, onReview, onRemove, reviewing, reviewed, reviewMode, onReviewModeChange }: Props) {
+export function ReportEditor({ value, onChange, onNewReport, onReview, onRemove, reviewing, reviewed, reviewMode, onReviewModeChange }: Props) {
   const editorRef = useRef<HTMLTextAreaElement>(null);
   const [clipboardMessage, setClipboardMessage] = useState("");
   const pastePending = useRef(false);
@@ -44,7 +45,10 @@ export function ReportEditor({ value, onChange, onReview, onRemove, reviewing, r
       // Read only from this explicit button click; never on mount or editor focus.
       const text = await navigator.clipboard.readText();
       if (!canApply()) return;
-      if (text.trim()) changeReport(text);
+      if (text.trim()) {
+        onNewReport?.();
+        changeReport(text);
+      }
       else setClipboardMessage("No text found on the clipboard.");
       editorRef.current?.focus();
     } catch {
@@ -73,6 +77,10 @@ export function ReportEditor({ value, onChange, onReview, onRemove, reviewing, r
           className="report-editor"
           value={value}
           onChange={(e) => changeReport(e.target.value)}
+          onPaste={(event) => {
+            const editor = event.currentTarget;
+            if (!value.trim() || (editor.selectionStart === 0 && editor.selectionEnd === value.length)) onNewReport?.();
+          }}
           spellCheck={false}
           placeholder="Paste radiology report…"
           aria-label="Radiology report"

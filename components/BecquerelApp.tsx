@@ -1,5 +1,7 @@
 "use client";
 
+import { BecqiPanel } from "@/components/BecqiPanel";
+import { useActiveCaseContext } from "@/lib/case-context/use-active-case";
 import { trackInteraction } from "@/lib/member-analytics/client";
 import { useEffect, useRef, useState } from "react";
 import { Header } from "@/components/Header";
@@ -26,6 +28,7 @@ import type {
 } from "@/lib/types";
 
 type Props = {
+  userId: string;
   displayName: string;
   initialTheme: ThemeName;
   initialOptions: ReviewOptions;
@@ -38,8 +41,10 @@ type Props = {
   initialTypography: TypographyPreferences;
 };
 
-export function BecquerelApp({ displayName, initialTheme, initialOptions, initialLearnEnabled, initialReviewMode, initialActiveTab, initialSavedTopics, initialSavedArticles, initialLearn = null, initialTypography }: Props) {
+export function BecquerelApp({ userId, displayName, initialTheme, initialOptions, initialLearnEnabled, initialReviewMode, initialActiveTab, initialSavedTopics, initialSavedArticles, initialLearn = null, initialTypography }: Props) {
   const [report, setReport] = useState("");
+  const [originalReport, setOriginalReport] = useState("");
+  const [caseGeneration, setCaseGeneration] = useState(0);
   const [review, setReview] = useState<ReviewResponse | null>(null);
   const [impressionOnly, setImpressionOnly] = useState<ImpressionOnlyResponse | null>(null);
   const [learn, setLearn] = useState<LearnResponse | null>(initialLearn);
@@ -59,6 +64,8 @@ export function BecquerelApp({ displayName, initialTheme, initialOptions, initia
   const reviewTrace = useRef<ClientLatencyTrace | null>(null);
   const learnTrace = useRef<ClientLatencyTrace | null>(null);
   const requestGeneration = useRef(0);
+
+  const caseContext = useActiveCaseContext({ report, original: originalReport, review, impressionOnly, reviewMode }, caseGeneration);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -126,6 +133,8 @@ export function BecquerelApp({ displayName, initialTheme, initialOptions, initia
   function resetWorkspaceForModeChange() {
     requestGeneration.current++;
     setReport("");
+    setOriginalReport("");
+    setCaseGeneration(current => current + 1);
     setReview(null);
     setImpressionOnly(null);
     setLearn(null);
@@ -169,9 +178,23 @@ export function BecquerelApp({ displayName, initialTheme, initialOptions, initia
     void savePreferences(theme, options, next).catch(() => setTypography(previous));
   }
 
+  function startNewReport() {
+    requestGeneration.current++;
+    setOriginalReport("");
+    setCaseGeneration(current => current + 1);
+    setReview(null); setImpressionOnly(null); setLearn(null);
+    setReviewing(false); setLearning(false); setReviewError(""); setSecondLookFeedback({});
+  }
+
+  function changeReport(next: string) {
+    if (report.trim() && !next.trim()) startNewReport();
+    setReport(next);
+  }
+
   async function reviewReport() {
     if (report.trim().length < 20 || reviewing) return;
 
+    if (!originalReport) setOriginalReport(report);
     const generation = requestGeneration.current;
     const trace = createClientTrace(reviewMode === "impression_only" ? "impression" : "review");
     reviewTrace.current = trace;
@@ -267,6 +290,8 @@ export function BecquerelApp({ displayName, initialTheme, initialOptions, initia
   function clearSession() {
     requestGeneration.current++;
     setReport("");
+    setOriginalReport("");
+    setCaseGeneration(current => current + 1);
     setReview(null);
     setImpressionOnly(null);
     setLearn(null);
@@ -349,28 +374,15 @@ export function BecquerelApp({ displayName, initialTheme, initialOptions, initia
         onTypographyChange={changeTypography}
         onClear={clearSession}
       />
-      <div className={`workspace ${activeTab === "revisions" ? `revisions-workspace ${reviewMode === "impression_only" ? "impression-only" : !options.secondLook && !options.majorEditsOnly ? "impression-focused" : ""}` : "learn-workspace"}`}>
-        {activeTab === "revisions"
-            ? <><ReportEditor value={report} onChange={setReport} onReview={reviewReport} onRemove={clearSession} reviewing={reviewing} reviewed={Boolean(review || impressionOnly)} reviewMode={reviewMode} onReviewModeChange={changeReviewMode} />{reviewMode === "full" ? <RevisionsPane
-                review={review}
-                options={options}
-                loading={reviewing}
-                onApplyEdit={applyEdit}
-                onApplyAll={applyAll}
-                secondLookFeedback={secondLookFeedback}
-                onSecondLookFeedback={voteSecondLook}
-              /> : <section className="impression-column results-column"><ImpressionCard impression={impressionOnly?.impression ?? []} reconciliationAlerts={impressionOnly?.reconciliationAlerts ?? []} loading={reviewing} error={reviewError} onApplyAll={applyAll} /></section>}</>
-            : <section className="results-pane learn-results"><LearnPane
-                learn={learn}
-                loading={learning}
-                hasReview={Boolean(review) || Boolean(learn)}
-                hasTopics={Boolean(review && learnTopicKeys(review).length) || Boolean(learn?.topics.length)}
-                savedTopics={savedTopics}
-                savedArticles={savedArticles}
-                onToggleTopic={toggleSaveTopic}
-                onToggleArticle={toggleSaveArticle}
-              /></section>}
+      <div hidden={!(activeTab === "revisions")} className={`workspace revisions-workspace ${reviewMode === "impression_only" ? "impression-only" : !options.secondLook && !options.majorEditsOnly ? "impression-focused" : ""}`}>
+        <ReportEditor value={report} onChange={changeReport} onNewReport={startNewReport} onReview={reviewReport} onRemove={clearSession} reviewing={reviewing} reviewed={Boolean(review || impressionOnly)} reviewMode={reviewMode} onReviewModeChange={changeReviewMode} />
+        {reviewMode === "full" && <RevisionsPane review={review} options={options} loading={reviewing} onApplyEdit={applyEdit} onApplyAll={applyAll} secondLookFeedback={secondLookFeedback} onSecondLookFeedback={voteSecondLook} />}
+        <section className="impression-column results-column has-becqi">
+          <ImpressionCard impression={(reviewMode === "full" ? review : impressionOnly)?.impression ?? []} reconciliationAlerts={reviewMode === "impression_only" ? impressionOnly?.reconciliationAlerts ?? [] : []} loading={reviewing} error={reviewError} onApplyAll={applyAll}/>
+          <BecqiPanel reviewMode={reviewMode} caseContext={caseContext} userId={userId}/>
+        </section>
       </div>
+      {activeTab === "learn" && <div className="workspace learn-workspace"><section className="results-pane learn-results"><LearnPane learn={learn} loading={learning} hasReview={Boolean(review) || Boolean(learn)} hasTopics={Boolean(review && learnTopicKeys(review).length) || Boolean(learn?.topics.length)} savedTopics={savedTopics} savedArticles={savedArticles} onToggleTopic={toggleSaveTopic} onToggleArticle={toggleSaveArticle}/></section></div>}
       {pendingFeature && <ExitImpressionOnlyDialog feature={pendingFeature} onCancel={() => setPendingFeature(null)} onContinue={continueFeatureIntent} />}
     </main>
   );

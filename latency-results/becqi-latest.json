@@ -1,0 +1,189 @@
+{
+  "configuration": {
+    "model": "gpt-6.1-sol",
+    "reasoningEffort": "medium"
+  },
+  "generatedAt": "2026-10-05T18:59:38.974Z",
+  "boundary": "In-process real Responses stream through final usage. Includes provider latency; excludes browser/network/auth/rate-limit/Library overhead. Synthetic PHI-free fixtures only. Output text is evaluated in memory and never written.",
+  "pricingSource": "existing model_pricing ledger",
+  "summary": {
+    "n": 10,
+    "successful": 10,
+    "meanLatencyMs": 9095.3469251,
+    "p50Ms": 6726.9857919999995,
+    "p90Ms": 14663.210000000006,
+    "p95Ms": 23805.501958,
+    "meanFirstTextMs": 3010.082204100002,
+    "meanInputTokens": 1078.9,
+    "meanOutputTokens": 317.3,
+    "meanCachedInputTokens": 0,
+    "meanReasoningTokens": 33.1,
+    "meanCostUsd": 0.0053308,
+    "errorRate": 0,
+    "clinicalChecksPassed": 9,
+    "clinicalChecksTotal": 9
+  },
+  "runs": [
+    {
+      "fixture": "general",
+      "latencyMs": 23805.501958,
+      "firstTextMs": 9890.384833,
+      "inputTokens": 386,
+      "cachedInputTokens": 0,
+      "outputTokens": 866,
+      "reasoningTokens": 177,
+      "costUsd": 0.009432,
+      "error": null,
+      "checks": []
+    },
+    {
+      "fixture": "simple-case",
+      "latencyMs": 7059.348582999999,
+      "firstTextMs": 2313.281332999999,
+      "inputTokens": 465,
+      "cachedInputTokens": 0,
+      "outputTokens": 223,
+      "reasoningTokens": 0,
+      "costUsd": 0.00316,
+      "error": null,
+      "checks": [
+        {
+          "label": "Distinguishes pyelitis",
+          "pass": true
+        },
+        {
+          "label": "Discusses parenchymal gas",
+          "pass": true
+        },
+        {
+          "label": "Does not claim image access",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "fixture": "differential",
+      "latencyMs": 6726.9857919999995,
+      "firstTextMs": 1623.5272499999992,
+      "inputTokens": 462,
+      "cachedInputTokens": 0,
+      "outputTokens": 210,
+      "reasoningTokens": 0,
+      "costUsd": 0.003024,
+      "error": null,
+      "checks": []
+    },
+    {
+      "fixture": "second-look",
+      "latencyMs": 6126.1211669999975,
+      "firstTextMs": 1922.4804999999978,
+      "inputTokens": 487,
+      "cachedInputTokens": 0,
+      "outputTokens": 166,
+      "reasoningTokens": 0,
+      "costUsd": 0.002634,
+      "error": null,
+      "checks": []
+    },
+    {
+      "fixture": "edit",
+      "latencyMs": 5582.133834,
+      "firstTextMs": 1154.109749999996,
+      "inputTokens": 508,
+      "cachedInputTokens": 0,
+      "outputTokens": 235,
+      "reasoningTokens": 0,
+      "costUsd": 0.003366,
+      "error": null,
+      "checks": []
+    },
+    {
+      "fixture": "teaching",
+      "latencyMs": 14663.210000000006,
+      "firstTextMs": 1908.9607500000056,
+      "inputTokens": 471,
+      "cachedInputTokens": 0,
+      "outputTokens": 609,
+      "reasoningTokens": 0,
+      "costUsd": 0.007032,
+      "error": null,
+      "checks": []
+    },
+    {
+      "fixture": "multi-turn",
+      "latencyMs": 4448.886958000003,
+      "firstTextMs": 1463.1021670000046,
+      "inputTokens": 538,
+      "cachedInputTokens": 0,
+      "outputTokens": 126,
+      "reasoningTokens": 0,
+      "costUsd": 0.002336,
+      "error": null,
+      "checks": [
+        {
+          "label": "Uses renal-gas follow-up",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "fixture": "long-report",
+      "latencyMs": 2532.6594590000022,
+      "firstTextMs": 1213.5158750000119,
+      "inputTokens": 6460,
+      "cachedInputTokens": 0,
+      "outputTokens": 80,
+      "reasoningTokens": 0,
+      "costUsd": 0.01372,
+      "error": null,
+      "checks": [
+        {
+          "label": "Finds consequential PE",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "fixture": "case-switch",
+      "latencyMs": 8250.907458000001,
+      "firstTextMs": 972.9987910000054,
+      "inputTokens": 542,
+      "cachedInputTokens": 0,
+      "outputTokens": 313,
+      "reasoningTokens": 0,
+      "costUsd": 0.004214,
+      "error": null,
+      "checks": [
+        {
+          "label": "Prioritizes current PE",
+          "pass": true
+        },
+        {
+          "label": "Does not prioritize old renal mass",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "fixture": "source-disabled",
+      "latencyMs": 11757.714041999992,
+      "firstTextMs": 7638.460791999998,
+      "inputTokens": 470,
+      "cachedInputTokens": 0,
+      "outputTokens": 345,
+      "reasoningTokens": 154,
+      "costUsd": 0.00439,
+      "error": null,
+      "checks": [
+        {
+          "label": "Discloses unavailable search or verification",
+          "pass": true
+        },
+        {
+          "label": "No invented DOI",
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

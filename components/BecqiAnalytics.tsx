@@ -1,0 +1,19 @@
+import type { BecqiMetrics } from '@/lib/developer-console/types';
+import { dollars, duration, percentage, safeRatio } from '@/lib/developer-console/metrics';
+import { ConsolePanel, ConsoleStat, KnownCost } from './DeveloperConsoleShared';
+export function BecqiAnalytics({ metrics: b }: { metrics?: BecqiMetrics }) {
+  if (!b) return <ConsolePanel title="Becqi"><p>Becqi metrics require the Becqi console migration.</p></ConsolePanel>;
+  const tokens = (value: number | null) => b.tokens_incomplete ? 'Incomplete' : value?.toLocaleString() ?? (b.requests ? 'Not available' : '0');
+  return <ConsolePanel title="Becqi"><p className="analytics-muted">Selected period and population · non-demo requests. Session counts use an anonymous, session-local conversation ID. Latencies include the full stream; no clinical content is retained.</p><div className="analytics-kpis compact">
+    {[
+      ['Requests', b.requests], ['Unique users', b.users], ['Active users', b.active_users], ['Conversations', b.sessions],
+      ['Questions / user', safeRatio(b.requests,b.users)?.toFixed(2) ?? 'Not available'], ['Questions / active user', safeRatio(b.requests,b.active_users)?.toFixed(2) ?? 'Not available'], ['Average turns / conversation', b.average_turns_per_session?.toFixed(2) ?? 'Not available'],
+      ['Average turn depth', b.average_turn_depth?.toFixed(2) ?? 'Not available'], ['With current case', percentage(safeRatio(b.context_requests,b.context_requests+b.general_requests))], ['General questions', percentage(safeRatio(b.general_requests,b.context_requests+b.general_requests))], ['Resource searches', b.search_requests], ['Rate-limit responses', b.rate_limited],
+      ['Input tokens', tokens(b.input_tokens)], ['Cached input tokens', tokens(b.cached_input_tokens)], ['Output tokens', tokens(b.output_tokens)], ['Reasoning subset', tokens(b.reasoning_tokens)], ['Total tokens', tokens(b.input_tokens == null || b.output_tokens == null ? null : b.input_tokens+b.output_tokens)],
+      ['Average input / model request', b.tokens_incomplete ? 'Incomplete' : safeRatio(b.input_tokens??0,b.usage_requests)?.toFixed(0) ?? 'Not available'], ['Average output / model request', b.tokens_incomplete ? 'Incomplete' : safeRatio(b.output_tokens??0,b.usage_requests)?.toFixed(0) ?? 'Not available'],
+      ['Average latency',duration(b.average_latency)], ['P50 latency',duration(b.p50_latency)], ['P90 latency',duration(b.p90_latency)], ['P95 latency',duration(b.p95_latency)], ['Success rate',percentage(safeRatio(b.success,b.success+b.failed))], ['Error rate',percentage(safeRatio(b.failed,b.success+b.failed))], ['Unfinished',b.pending],
+      ['Known Becqi spend',dollars(b.cost)+(b.unknown?' + unknown':'')], ['Average cost / request',dollars(b.unknown?null:safeRatio(b.cost,b.requests))], ['Average cost / active user',dollars(b.unknown?null:safeRatio(b.cost,b.active_users))], ['Monthly Becqi cost / active user',dollars(b.monthly_cost_per_user)], ['Share of known AI spend',percentage(b.spend_share)],
+    ].map(([label,value]) => <ConsoleStat key={String(label)} label={String(label)} value={value as string|number}/>)}
+  </div><p className="analytics-muted">Monthly cost/user requires a complete, priced 30-day observation window. Cached and reasoning tokens are subsets, not additional charges. Case shares exclude malformed requests with no validated context metadata.</p>
+  <details open><summary>Becqi usage over time</summary><div className="analytics-table-wrap"><table className="analytics-table"><thead><tr><th>Period</th><th>Requests</th><th>Active users</th><th>Cost</th><th>Average latency</th></tr></thead><tbody>{b.series.map(row => <tr key={row.bucket}><td>{row.bucket.slice(0,16).replace('T',' ')}</td><td>{row.requests}</td><td>{row.users}</td><td><KnownCost cost={row.cost} unknown={row.unknown}/></td><td>{duration(row.latency)}</td></tr>)}</tbody></table></div>{!b.series.length&&<p>No recorded Becqi usage yet.</p>}</details></ConsolePanel>;
+}

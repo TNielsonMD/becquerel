@@ -3,7 +3,6 @@
 import type { ReportEdit, ReviewOptions, ReviewResponse, SecondLookFeedbackValue, SecondLookItem } from "@/lib/types";
 import { SecondLookCard } from "./SecondLookCard";
 import { EditsCard } from "./EditsCard";
-import { ImpressionCard } from "./ImpressionCard";
 
 export function RevisionsPane({ review, options, loading, onApplyEdit, onApplyAll, secondLookFeedback, onSecondLookFeedback }: {
   review: ReviewResponse | null;
@@ -27,9 +26,6 @@ export function RevisionsPane({ review, options, loading, onApplyEdit, onApplyAl
           {options.majorEditsOnly && <EditsCard edits={review?.edits ?? []} loading={loading} onApply={onApplyEdit} />}
         </div>
       </section>}
-      <section className="impression-column results-column">
-        <ImpressionCard impression={review?.impression ?? []} loading={loading} onApplyAll={onApplyAll} />
-      </section>
     </>
   );
 }

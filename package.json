@@ -29,7 +29,9 @@
     "test:developer-database": "node --conditions=react-server --import tsx --test tests/developer-database/*.test.ts",
     "test:developer-console": "node --conditions=react-server --import tsx --test tests/developer-console/*.test.ts",
     "test:learn-cache": "node --conditions=react-server --import tsx --test tests/learn-cache/*.test.ts",
-    "test:member-analytics": "node --conditions=react-server --import tsx --test tests/member-analytics/*.test.ts"
+    "test:member-analytics": "node --conditions=react-server --import tsx --test tests/member-analytics/*.test.ts",
+    "test:becqi": "node --conditions=react-server --import tsx --test tests/becqi/*.test.ts",
+    "benchmark:becqi": "node --conditions=react-server --env-file=.env.local --import tsx scripts/benchmark-becqi.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -43,6 +45,7 @@
     "zod": "^3.24.0"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.5.8",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

@@ -9,6 +9,6 @@ export async function loadConsole(query:Record<string,string|string[]|undefined>
  const user=await requireAuthorizedUser();
  if(!await canManageSecondLookCatalog(user.profile.email))notFound();
  const filters=filtersFrom(query,kind);
- const {data,error}=await createAdminClient().rpc('developer_console_snapshot',{p_scope:filters.scope,p_range:filters.range,p_grain:filters.grain,p_page:filters.page,p_sort:filters.sort,p_workflow:kind==='system'?filters.workflow:'all'});
+ const {data,error}=await createAdminClient().rpc('developer_console_snapshot',{p_scope:filters.scope,p_range:filters.range,p_grain:filters.grain,p_page:filters.page,p_sort:filters.sort,p_workflow:filters.workflow});
  return {filters,data:error?null:data as ConsoleData|null};
 }

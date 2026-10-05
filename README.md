@@ -301,3 +301,15 @@ with long-context multipliers above 272K input. Reasoning tokens are already
 included in output. Estimates exclude special tiers, cache-write fees, and account
 adjustments. Update rates in scripts/eval-golden.ts when prices change.
 Source: https://developers.openai.com/api/docs/models/gpt-5.6-luna
+
+## Becqi v1
+
+Becqi is a read-only, streaming radiology conversation below Impression on `/revisions`. It works without a report and automatically consumes the reusable active Case Context when present. A new case preserves the chat. History is held in user-scoped `sessionStorage` for the current browser tab; clinical case data is never stored in Supabase.
+
+Apply `20261005100000_becqi.sql` and `20261005101000_becqi_console.sql` before deploying this feature. The migrations extend the existing usage ledger, Library, and privileged developer aggregate; they add no conversation tables. Existing `gpt-6.1-sol` centralized pricing is reused.
+
+Configure `OPENAI_BECQI_MODEL` (default `gpt-6.1-sol`), `OPENAI_BECQI_REASONING` (default `medium`), and `BECQI_RATE_LIMIT_PER_MINUTE/HOUR/DAY` (defaults `10/100/500`). The server enforces one generation per user using an atomic database lease. `BECQI_WEB_SEARCH_MODE` defaults to `disabled`; `cache_only` and `live` are reserved and remain disabled until an approved provider is implemented. Changing the setting alone does not enable hosted web search.
+
+Library saves accept canonical topic keys or a public PubMed identifier and resolve metadata on the server. Becqi answers, questions, and report text never enter Library persistence.
+
+Run `npm run test:becqi` for request, context, streaming, privacy, session, Library, and isolated PostgreSQL migration tests. PGlite is a development-only dependency. Run `npm run benchmark:becqi` with the existing `.env.local` OpenAI and pricing-ledger configuration for ten synthetic baseline categories; generated answers remain in memory. Full implementation and validation details are in [the completion report](docs/becqi-v1-implementation.md).
