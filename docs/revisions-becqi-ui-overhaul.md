@@ -1,5 +1,7 @@
 # Revisions / Becqi UI completion report
 
+Historical report: the subsequent [resource, chat-lifecycle, and streaming refinement](becqi-resources-and-chat-lifecycle.md) supersedes the retention behavior, initial chat state, and minimized Impression sizing described below.
+
 1. **Changes.** Becqi now uses the provided transparent head at 30×30px, compact user bubbles, assistant text on the panel background, restrained markdown, an auto-growing composer, compact Send/Stop, and Focus. Impression has bounded scrolling, presentation modes, and a desktop divider. Second Look has individual/all collapse controls. Original Report has Copy.
 2. **Modified files.** `app/globals.css`, `components/BecquerelApp.tsx`, `components/BecqiPanel.tsx`, `components/BecqiMarkdown.tsx`, `components/ImpressionCard.tsx`, `components/SecondLookCard.tsx`, `components/ReportEditor.tsx`, and `package.json`.
 3. **New files.** `components/RevisionsRightColumn.tsx`, `lib/ui/right-column.ts`, `lib/ui/copy-report.ts`, `tests/ui/revisions.test.tsx`, `public/images/becqi-head.png`, this report, and the two screenshots below. RevisionsRightColumn is the only new React component; the two helpers contain sizing and clipboard behavior.

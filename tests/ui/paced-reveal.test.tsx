@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createPacedReveal } from '../../lib/ui/paced-reveal';
 import { minimizedImpressionHeight } from '../../lib/ui/right-column';
+import { readFileSync } from 'node:fs';
 
 function clock() {
   const callbacks = new Map<number, () => void>(); let id = 0;
@@ -59,4 +60,9 @@ test('minimized Impression uses 53% even when full-height report leaves extra ro
     assert.ok(minimizedImpressionHeight(height, 'expanded') <= height - 96);
     assert.equal(minimizedImpressionHeight(height, 'collapsed'), 56);
   }
+});
+test('Thinking shimmer provides a static reduced-motion fallback', () => {
+  const css = readFileSync('app/globals.css', 'utf8');
+  assert.match(css, /\.becqi-thinking[^}]*becqi-thinking-shimmer/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{ \.becqi-thinking \{ animation: none/);
 });

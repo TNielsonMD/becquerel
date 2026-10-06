@@ -52,3 +52,14 @@ test('running request keeps Case A snapshot; next question gets Case B',async()=
 test('rate limiter fails closed when its database is unavailable',async()=>{const saved=process.env.SUPABASE_URL,other=process.env.NEXT_PUBLIC_SUPABASE_URL;delete process.env.SUPABASE_URL;delete process.env.NEXT_PUBLIC_SUPABASE_URL;try{await assert.rejects(acquireBecqiGeneration(id,id));}finally{if(saved)process.env.SUPABASE_URL=saved;if(other)process.env.NEXT_PUBLIC_SUPABASE_URL=other;}});
 
 test('timeout errors are categorized without leaking provider text',()=>{const signal=new AbortController();signal.abort('timeout');const error=becqiError(new Error('Synthetic private provider detail'),signal.signal);assert.equal(error.code,'timeout');assert.equal(error.status,504);assert.doesNotMatch(error.message,/private provider/);});
+
+test('resource discovery precedes answering, streams verified cards, and cannot fabricate a model citation',async()=>{
+ let lookups=0,generated=0;
+ const resource={id:'verified-catalog-id',type:'radiographics_article' as const,title:'Verified catalog title',relevanceScore:3,canonicalConceptKeys:['torsion'],matchedConcepts:['Torsion'],saveable:true};
+ const deps={authorize,acquire:async()=>async()=>{},lookup:async()=>{lookups++;return{requested:true,available:true,resources:[resource]};},generate:async function*(){generated++;yield 'Fabricated citation';}};
+ const response=await handleBecqi(req({...input,message:'Any suggested readings for this case?'}),()=>{},deps);
+ const events=(await response.text()).trim().split('\n').map(line=>JSON.parse(line));
+ assert.equal(lookups,1);assert.equal(generated,0);assert.equal(events[1].type,'resources');assert.deepEqual(events[1].resources,[resource]);assert.equal(events.at(-1).type,'done');assert.doesNotMatch(JSON.stringify(events),/Fabricated|don.t have access/);
+ const empty=await handleBecqi(req({...input,message:'Does Becquerel have anything I can save?'}),()=>{},{...deps,lookup:async()=>({requested:true,available:true,resources:[]})});
+ assert.match(await empty.text(),/strong matching resource/);assert.equal(generated,0);
+});

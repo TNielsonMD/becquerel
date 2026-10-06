@@ -6,11 +6,12 @@ import becqiHead from '@/public/images/becqi-head.png';
 import type { ReviewMode } from '@/lib/types';
 import type { ActiveCaseContext } from '@/lib/case-context/types';
 import type { BecqiMessage } from '@/lib/becqi/types';
-import { clearBecqiSession, freshSession, persistBecqiSession, readBecqiSession, type BecqiSession } from '@/lib/becqi/session';
+import { clearBecqiSession, freshSession, type BecqiSession } from '@/lib/becqi/session';
 import { readBecqiStream } from '@/lib/becqi/stream-client';
 import { BecqiMarkdown, safeLink } from './BecqiMarkdown';
 import { createPacedReveal } from '@/lib/ui/paced-reveal';
 import type { BecqiDisplayState } from '@/lib/ui/right-column';
+import { resourceSaveTarget } from '@/lib/ui/resource-save';
 
 type Props = { caseContext: ActiveCaseContext | null; userId: string; reviewMode: ReviewMode; displayState?: BecqiDisplayState; onDisplayChange?: (state: BecqiDisplayState) => void };
 export const BecqiPanel = memo(function BecqiPanel({ caseContext, userId, reviewMode, displayState = 'minimized', onDisplayChange }: Props) {
@@ -21,16 +22,33 @@ export const BecqiPanel = memo(function BecqiPanel({ caseContext, userId, review
   const providerComplete = useRef(false);
   const [session, setSession] = useState<BecqiSession | null>(null);
   const [storedUserId, setStoredUserId] = useState<string | null>(null);
-  const [draft, setDraft] = useState(''), [busy, setBusy] = useState(false), [error, setError] = useState(''), [storageWarning, setStorageWarning] = useState('');
+  const [draft, setDraft] = useState(''), [busy, setBusy] = useState(false), [error, setError] = useState('');
   const [saved, setSaved] = useState<Set<string>>(new Set()), [saving, setSaving] = useState<Set<string>>(new Set());
   const controller = useRef<AbortController | null>(null), generating = useRef(false), atBottom = useRef(true);
   const scrollRef = useRef<HTMLDivElement>(null), inputRef = useRef<HTMLTextAreaElement>(null);
-  useEffect(() => { setBusy(false); setReveal(null); revealQueue.current = null; try { setSession(readBecqiSession(window.sessionStorage, userId)); } catch { setSession(freshSession()); setStorageWarning('Chat cannot be kept through refresh in this browser.'); } setStoredUserId(userId); return () => { controller.current?.abort(); controller.current = null; revealQueue.current?.dispose(); generating.current = false; }; }, [userId]);
   useEffect(() => {
-    if (!session || storedUserId !== userId) return;
-    try { persistBecqiSession(window.sessionStorage, userId, session); }
-    catch { setStorageWarning('Chat is available on this page, but could not be kept through refresh.'); }
-  }, [session, userId, storedUserId]);
+    setBusy(false); setReveal(null); setSaved(new Set()); setSaving(new Set()); revealQueue.current = null;
+    try { setSession(clearBecqiSession(window.sessionStorage, userId)); } catch { setSession(freshSession()); }
+    setStoredUserId(userId);
+    return () => { controller.current?.abort(); controller.current = null; revealQueue.current?.dispose(); generating.current = false; };
+  }, [userId]);
+  const hasResources = Boolean(session?.messages.some(m => m.resources?.length || m.sources?.length || m.topics?.length));
+  useEffect(() => {
+    if (!hasResources) return;
+    const abort = new AbortController();
+    void Promise.allSettled([fetch('/api/saved-topics', { signal: abort.signal }), fetch('/api/saved-articles', { signal: abort.signal })]).then(async results => {
+      const keys: string[] = [];
+      for (let i = 0; i < results.length; i++) {
+        const result = results[i];
+        if (result.status === 'fulfilled' && result.value.ok) {
+          const data = await result.value.json().catch(() => ({}));
+          keys.push(...(i === 0 ? data.topicKeys ?? [] : data.articleKeys ?? []));
+        }
+      }
+      if (!abort.signal.aborted) setSaved(current => new Set([...current, ...keys]));
+    });
+    return () => abort.abort();
+  }, [hasResources, userId]);
   useEffect(() => { if (!minimized && atBottom.current && scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight; }, [session, reveal, minimized]);
   useEffect(() => {
     const input = inputRef.current;
@@ -66,7 +84,7 @@ export const BecqiPanel = memo(function BecqiPanel({ caseContext, userId, review
       await readBecqiStream(response, event => {
         if (abort.signal.aborted) return;
         if (event.type === 'delta') { updateMessage(assistantId, m => ({ content: m.content + event.text })); queue.append(event.text); }
-        if (event.type === 'resources') updateMessage(assistantId, { sources: event.sources, topics: event.topics });
+        if (event.type === 'resources') updateMessage(assistantId, { sources: event.sources, topics: event.topics, resources: event.resources });
         if (event.type === 'done') { providerComplete.current = true; updateMessage(assistantId, { status: 'complete' }); }
       });
       await queue.finish();
@@ -112,12 +130,23 @@ export const BecqiPanel = memo(function BecqiPanel({ caseContext, userId, review
         {message.role === 'user' && <span className="becqi-role">You</span>}
         {content ? <BecqiMarkdown content={content}/> : message.status === 'streaming' || (busy && reveal?.id === message.id) ? <p className="becqi-thinking" role="status">Thinking…</p> : null}
         {(message.status === 'interrupted' || message.status === 'failed') && <small>Response {message.status === 'failed' ? 'incomplete' : 'stopped'}.</small>}
+        {message.resources?.map(resource => {
+          const target = resourceSaveTarget(resource);
+          const key = resource.type === 'learn_topic' ? resource.id : `${resource.type === 'radiographics_article' ? 'radiographics' : resource.type}:${resource.id}`;
+          const href = safeLink(resource.url || (resource.doi ? `https://doi.org/${resource.doi}` : ''));
+          const label = resource.type === 'radiographics_article' ? 'RadioGraphics' : resource.type === 'radiopaedia' ? 'Radiopaedia' : resource.type === 'learn_topic' ? 'Becquerel Learn' : 'Paper';
+          return <div className="becqi-source" key={key}><small>{label}</small><strong>{resource.title}</strong>
+            {(resource.journal || resource.publicationYear) && <small>{[resource.journal, resource.publicationYear].filter(Boolean).join(' · ')}</small>}
+            {resource.doi && <small>DOI: {resource.doi}</small>}{resource.pmid && <small>PMID: {resource.pmid}</small>}
+            {!!resource.matchedConcepts.length && <small>Relevant to: {resource.matchedConcepts.join(' · ')}</small>}
+            <div>{href && <a href={href} target="_blank" rel="noreferrer">Open</a>}{target && <button type="button" className="secondary-button" disabled={saved.has(key) || saving.has(key)} onClick={() => void saveReference(target.key, target.endpoint, target.body)}>{saved.has(key) ? 'Saved' : saving.has(key) ? 'Saving…' : 'Save to Library'}</button>}</div>
+          </div>;
+        })}
         {message.topics?.map(topic => <div className="becqi-source" key={topic.topicKey}><strong>{topic.title}</strong><button type="button" className="secondary-button" disabled={saved.has(topic.topicKey) || saving.has(topic.topicKey)} onClick={() => void saveReference(topic.topicKey, '/api/saved-topics', { topicKey: topic.topicKey, source: 'becqi' })}>{saved.has(topic.topicKey) ? 'Saved' : saving.has(topic.topicKey) ? 'Saving…' : 'Save to Library'}</button></div>)}
         {message.sources?.map(source => { const href = source.url && safeLink(source.url); const key = `${source.librarySource}:${source.sourceId}`; return <div className="becqi-source" key={key}><strong>{source.title}</strong>{source.journal && <small>{source.journal}</small>}{source.doi && <small>DOI: {source.doi}</small>}<div>{href && <a href={href} target="_blank" rel="noreferrer">Open</a>}{source.librarySource === 'paper' && source.sourceId && <button type="button" className="secondary-button" disabled={saved.has(key) || saving.has(key)} onClick={() => void saveReference(key, '/api/saved-articles', { sourceType: 'paper', sourceId: source.sourceId })}>{saved.has(key) ? 'Saved' : saving.has(key) ? 'Saving…' : 'Save paper'}</button>}</div></div>; })}
       </article>; })}
     </div>
     {error && <div className="becqi-error" hidden={minimized} role="alert">{error} {lastQuestion && <button type="button" className="secondary-button" disabled={busy} onClick={() => void submit(lastQuestion)}>Retry</button>}</div>}
-    {storageWarning && <p className="becqi-context">{storageWarning}</p>}
     <form className="becqi-composer" aria-label={minimized ? 'Becqi compact composer' : 'Becqi composer'} onSubmit={e => { e.preventDefault(); void submit(); }}>
       {minimized && <button type="button" className={`becqi-open-button ${busy ? 'is-responding' : ''}`} aria-label="Open Becqi" title={busy ? 'Open Becqi — responding' : 'Open Becqi'} onClick={() => onDisplayChange?.('open')}><Image className="becqi-avatar" src={becqiHead} width={30} height={30} alt="" sizes="30px"/><ChevronUp size={10}/></button>}
       <textarea ref={inputRef} aria-label="Ask Becqi" placeholder="Ask Becqi…" value={draft} maxLength={12_000} rows={1} onChange={e => setDraft(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void submit(); } }}/>

@@ -6,7 +6,7 @@ import { BecqiRequestSchema, buildConversationInput, type BecqiRequest } from '.
 import { becqiConfiguration } from './config';
 import { acquireBecqiGeneration, BecqiRateLimitError } from './rate-limit';
 import { streamBecqi } from './service';
-import { becqiLibraryResources } from './resources';
+import { lookupBecqiResources, internalResourceReply, type InternalResourceLookup } from './internal-resources';
 import type { BecqiStreamEvent } from './types';
 
 export const BECQI_TIMEOUT_MS = 240_000;
@@ -21,10 +21,10 @@ export function becqiError(error: unknown, signal?: AbortSignal) {
 type Dependencies = {
   authorize: typeof requireAuthorizedUser;
   acquire: typeof acquireBecqiGeneration;
-  resources?: typeof becqiLibraryResources;
+  lookup?: typeof lookupBecqiResources;
   generate: (input: BecqiRequest, signal: AbortSignal) => AsyncIterable<string>;
 };
-const defaults: Dependencies = { authorize: requireAuthorizedUser, acquire: acquireBecqiGeneration, generate: streamBecqi, resources: becqiLibraryResources };
+const defaults: Dependencies = { authorize: requireAuthorizedUser, acquire: acquireBecqiGeneration, generate: streamBecqi, lookup: lookupBecqiResources };
 export async function handleBecqi(request: Request, schedule: (work: () => Promise<void>) => void, dependencies: Dependencies = defaults) {
   let user;
   try { user = await dependencies.authorize(); } catch (error) { return authErrorResponse(error); }
@@ -54,16 +54,19 @@ export async function handleBecqi(request: Request, schedule: (work: () => Promi
           const emit = (event: BecqiStreamEvent) => { if (!cancelled) controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`)); };
           let result: RequestCompletion = { outcome: 'failed', httpStatus: 502, failureCategory: 'model_error' };
           try {
-            let answer = '';
-            for await (const text of dependencies.generate(input, abort.signal)) { answer += text; emit({ type: 'delta', text }); }
-            if (dependencies.resources) {
-              let resourceTimer: ReturnType<typeof setTimeout> | undefined;
-              try {
-                const resources = await Promise.race([dependencies.resources(input, answer), new Promise<null>(resolve => { resourceTimer = setTimeout(() => resolve(null), 5_000); })]);
-                if (resources && (resources.sources.length || resources.topics.length)) emit({ type: 'resources', ...resources });
-              } catch { /* Optional Library lookup must not block chat. */ }
-              finally { clearTimeout(resourceTimer); }
+            let lookup: InternalResourceLookup | undefined;
+            if (dependencies.lookup) {
+              let timer: ReturnType<typeof setTimeout> | undefined;
+              try { lookup = await Promise.race([dependencies.lookup(input), new Promise<InternalResourceLookup>(resolve => { timer = setTimeout(() => resolve({ requested: true, available: false, resources: [] }), 5000); })]); }
+              finally { clearTimeout(timer); }
             }
+            abort.signal.throwIfAborted();
+            if (lookup?.requested) {
+              // Resource discovery answers are derived directly from retrieved metadata, not
+              // freehand model citations. This guarantees every catalog claim is verified.
+              emit({ type: 'delta', text: internalResourceReply(lookup) });
+              if (lookup.resources.length) emit({ type: 'resources', sources: [], topics: [], resources: lookup.resources });
+            } else for await (const text of dependencies.generate(input, abort.signal)) emit({ type: 'delta', text });
             abort.signal.throwIfAborted();
             emit({ type: 'done' });
             result = { outcome: 'success', httpStatus: 200 };
