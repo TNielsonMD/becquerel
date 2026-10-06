@@ -5,7 +5,8 @@ import { AuthorizationError, type AuthorizedUser } from '../../lib/auth/authoriz
 import { BecqiRateLimitError, acquireBecqiGeneration } from '../../lib/becqi/rate-limit';
 import { recordModelAttempt,recordModelUsage,context } from '../../lib/member-analytics/context';
 import { streamBecqi } from '../../lib/becqi/service';
-import { BecqiRequestSchema } from '../../lib/becqi/context';
+import { BecqiRequestSchema, buildConversationInput } from '../../lib/becqi/context';
+import { internalResourceReply } from '../../lib/becqi/internal-resources';
 import { advanceCaseContext } from '../../lib/case-context/derive';
 const id='00000000-0000-4000-8000-000000000001';
 const input={message:'Synthetic question',sessionId:id,turnNumber:1};
@@ -52,3 +53,15 @@ test('running request keeps Case A snapshot; next question gets Case B',async()=
 test('rate limiter fails closed when its database is unavailable',async()=>{const saved=process.env.SUPABASE_URL,other=process.env.NEXT_PUBLIC_SUPABASE_URL;delete process.env.SUPABASE_URL;delete process.env.NEXT_PUBLIC_SUPABASE_URL;try{await assert.rejects(acquireBecqiGeneration(id,id));}finally{if(saved)process.env.SUPABASE_URL=saved;if(other)process.env.NEXT_PUBLIC_SUPABASE_URL=other;}});
 
 test('timeout errors are categorized without leaking provider text',()=>{const signal=new AbortController();signal.abort('timeout');const error=becqiError(new Error('Synthetic private provider detail'),signal.signal);assert.equal(error.code,'timeout');assert.equal(error.status,504);assert.doesNotMatch(error.message,/private provider/);});
+
+test('resource discovery precedes answering, streams verified cards, and cannot fabricate a model citation',async()=>{
+ let lookups=0,generated=0;
+ const resource={id:'verified-catalog-id',type:'radiographics_article' as const,title:'Verified catalog title',relevanceScore:3,canonicalConceptKeys:['torsion'],matchedConcepts:['Torsion'],saveable:true};
+ const deps={authorize,acquire:async()=>async()=>{},lookup:async()=>{lookups++;return{requested:true,available:true,resources:[resource]};},generate:async function*(){generated++;yield 'Fabricated citation';}};
+ const response=await handleBecqi(req({...input,message:'Any suggested readings for this case?'}),()=>{},deps);
+ const events=(await response.text()).trim().split('\n').map(line=>JSON.parse(line));
+ assert.equal(lookups,1);assert.equal(generated,0);const deltas=events.filter(e=>e.type==='delta');assert.ok(deltas.length>1);assert.equal(deltas.map(e=>e.text).join(''),internalResourceReply({requested:true,available:true,resources:[resource]}));assert.deepEqual(events.find(e=>e.type==='resources').resources,[resource]);assert.equal(events.at(-1).type,'done');assert.doesNotMatch(JSON.stringify(events),/Fabricated|don.t have access/);
+ const empty=await handleBecqi(req({...input,message:'Does Becquerel have anything I can save?'}),()=>{},{...deps,lookup:async()=>({requested:true,available:true,resources:[]})});
+ const emptyEvents=(await empty.text()).trim().split('\n').map(line=>JSON.parse(line));
+ assert.match(emptyEvents.filter(e=>e.type==='delta').map(e=>e.text).join(''),/strong matching resource/);assert.equal(generated,0);
+});

@@ -31,7 +31,8 @@
     "test:learn-cache": "node --conditions=react-server --import tsx --test tests/learn-cache/*.test.ts",
     "test:member-analytics": "node --conditions=react-server --import tsx --test tests/member-analytics/*.test.ts",
     "test:becqi": "node --conditions=react-server --import tsx --test tests/becqi/*.test.ts",
-    "benchmark:becqi": "node --conditions=react-server --env-file=.env.local --import tsx scripts/benchmark-becqi.ts"
+    "benchmark:becqi": "node --conditions=react-server --env-file=.env.local --import tsx scripts/benchmark-becqi.ts",
+    "test:revisions-ui": "node --import tsx --test tests/ui/*.test.tsx"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -53,4 +54,3 @@
     "typescript": "^5.7.0"
   }
 }
-

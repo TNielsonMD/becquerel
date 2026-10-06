@@ -2,6 +2,7 @@ import { resolvePubMedPaper } from "@/lib/becqi/resources";
 import { z } from "zod";
 import { authErrorResponse, requireAuthorizedUser } from "@/lib/auth/authorized-user";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { saveCatalogArticle } from '@/lib/library/save-catalog-article';
 
 const SourceSchema = z.enum(["radiographics", "radiopaedia", "acr", "paper"]);
 const KeySchema = z.object({ sourceType: SourceSchema, sourceId: z.string().min(1).max(500) }).strict();
@@ -30,15 +31,17 @@ export async function POST(request: Request) {
       if (!paper?.url) throw new Error("Paper unavailable.");
       input = { ...ref, title: paper.title, summary: null, publicationYear: paper.publicationYear ?? null, url: paper.url };
       paperMetadata = { external_doi: paper.doi ?? null, external_journal: paper.journal ?? null };
+    } else if (raw.sourceType === 'radiographics') {
+      // Resolve catalog identifiers server-side; client titles/answers are never persisted.
+      const ref = KeySchema.parse({ sourceType: raw.sourceType, sourceId: raw.sourceId });
+      input = { ...ref, title: '', summary: null, publicationYear: null, url: '' };
     } else input = SaveSchema.parse(raw);
     const db = createAdminClient();
     if (input.sourceType === "radiographics") {
-      const { data: article, error: articleError } = await db.from("radiographics_articles").select("id").eq("id", input.sourceId).maybeSingle();
-      if (articleError || !article) return Response.json({ error: "RadioGraphics article was not found." }, { status: 400 });
+      await saveCatalogArticle(user.authUser.id, input.sourceId, db);
+      return Response.json({ ok: true });
     }
-    const result = input.sourceType === "radiographics"
-      ? await db.from("saved_articles").upsert({ user_id: user.authUser.id, source_type: input.sourceType, source_id: input.sourceId, radiographics_article_id: input.sourceId, external_title: null, external_summary: null, external_publication_year: null, external_url: null }, { onConflict: "user_id,source_type,source_id" })
-      : await db.from("saved_articles").upsert({ user_id: user.authUser.id, source_type: input.sourceType, source_id: input.sourceId, radiographics_article_id: null, external_title: input.title, external_summary: input.summary, external_publication_year: input.publicationYear, external_url: input.url, ...(input.sourceType === "paper" ? paperMetadata : {}) }, { onConflict: "user_id,source_type,source_id" });
+    const result = await db.from("saved_articles").upsert({ user_id: user.authUser.id, source_type: input.sourceType, source_id: input.sourceId, radiographics_article_id: null, external_title: input.title, external_summary: input.summary, external_publication_year: input.publicationYear, external_url: input.url, ...(input.sourceType === "paper" ? paperMetadata : {}) }, { onConflict: "user_id,source_type,source_id" });
     const { error } = result;
     if (error) throw error;
     return Response.json({ ok: true });

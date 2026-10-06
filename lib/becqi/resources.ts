@@ -1,8 +1,5 @@
 import 'server-only';
-import { getCanonicalTopics } from '@/lib/learn/topicRepository';
-import { SEED_TOPICS } from '@/lib/learn/seedRepository';
-import type { BecqiRequest } from './context';
-import type { BecqiSource, BecqiTopic } from './types';
+import type { BecqiSource } from './types';
 
 /** Public resource identifier only. This fetch never receives a question, report, or case. */
 export async function resolvePubMedPaper(pmid: string): Promise<BecqiSource | null> {
@@ -18,16 +15,4 @@ export async function resolvePubMedPaper(pmid: string): Promise<BecqiSource | nu
     const year = Number(String(article.pubdate ?? '').slice(0, 4));
     return { ...(journal ? { journal } : {}), ...(year >= 1900 && year <= 2200 ? { publicationYear: year } : {}), title: article.title.slice(0, 500), url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`, ...(typeof doi === 'string' ? { doi: doi.slice(0, 200) } : {}), sourceType: 'paper', librarySource: 'paper', sourceId: pmid };
   } catch { return null; }
-}
-export async function becqiLibraryResources(input: BecqiRequest, answer: string): Promise<{ sources: BecqiSource[]; topics: BecqiTopic[] }> {
-  // Existing canonical topic lookup only; never generate Learn content or save generated answers.
-  const normalizedQuestion = input.message.toLowerCase().replace(/[^a-z0-9]+/g, ' ');
-  const seedKeys = Object.values(SEED_TOPICS).filter(t => normalizedQuestion.includes(t.title.toLowerCase()) || normalizedQuestion.includes(t.topicKey.replaceAll('_', ' '))).map(t => t.topicKey);
-  const keys = [...new Set([...seedKeys, ...(input.caseContext?.review?.topics?.map(t => t.topicKey) ?? [])])].slice(0, 4);
-  const canonical = await getCanonicalTopics(keys);
-  const topics = [...canonical.found.values()].map(t => ({ topicKey: t.topicKey, title: t.title }));
-  // Only verified public metadata becomes a source card. No model-authored title is saved.
-  const pmids = [...new Set([...`${input.message}\n${answer}`.matchAll(/https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/(\d{1,9})\/?/g)].map(m => m[1]))].slice(0, 3);
-  const papers = await Promise.all(pmids.map(resolvePubMedPaper));
-  return { topics, sources: papers.filter((p): p is BecqiSource => p !== null) };
 }

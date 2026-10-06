@@ -1,0 +1,26 @@
+# Becqi five UX fixes
+
+This patch supersedes the earlier resource report's reset-on-navigation/background behavior. It changes only chat lifecycle, recommendation count/follow-ups, resource prose delivery, Becqi typography/insets, and Thinking animation.
+
+## Behavior
+
+1. **Working-session conversation.** Becqi stays mounted across case changes, review reruns, Full Review/Impression Only changes, Learn/Revisions navigation, minimize, and Focus/Restore. Visibility, pagehide, blur, and focus no longer trigger resets. Resource links retain their new-tab behavior. A genuine reload/new app instance creates an empty minimized chat; manual Clear also clears it. No transcript persistence/rehydration was restored. Every new request still snapshots the current Case Context; older visible history remains explicitly historical and current context remains authoritative.
+2. **At most two recommendations.** The existing search now defaults to two and caps larger requested limits at two. Existing relevance thresholds and ranking are unchanged; one qualifying result stays one. Explicit “another article”/“anything else” resource follow-ups can exclude previously shown verified IDs before selecting the next two. IDs remain bounded request metadata, with no Library/schema/analytics changes. An ordinary clinical “Anything else?” after a clinical question continues through normal clinical chat rather than accidentally becoming resource search. Older-case search text is not reused when a new case is active.
+3. **Progressive resource prose.** Verified metadata still determines resource replies. Prose is emitted as ordinary text deltas, received immediately, and displayed by the same paced queue as model output. The queue uses smaller phrase increments for concise answers while retaining adaptive catch-up. Structured cards remain separate stream events and can appear before prose finishes. Stop and reduced-motion behavior remain intact; no model configuration changed.
+4. **Compact text without assistant bubbles.** Body is 14 px at default typography, line height 1.52, regular weight. Headings are 17/16/15 px semibold; bold is 600. Paragraph/list spacing is tighter. Assistant messages have an 8 px vertical / 12 px horizontal inset on the existing transparent panel background. User bubbles retain their styling. Existing user typography scaling remains available.
+5. **Seamless Thinking sweep.** A 300%-wide horizontal gradient moves linearly over 2.2 seconds. The highlight occupies 40–60% of the oversized background: at each loop endpoint the entire highlight lies outside the word, leaving the same base color on both sides of the reset. Reduced motion remains static.
+
+## Verification
+
+- 39 Becqi tests (including resource search, Library saves, transport, and context) and 15 Revisions UI tests passed. Tests cover five strong candidates capped at two, a single candidate, additional results excluding shown IDs, current-case priority over prior resource questions, progressive concise prose with exact final text, Stop/cleanup/reduced motion, and absence of background reset triggers.
+- Review architecture/auth script checks, seven Impression tests, and 71 Second Look tests passed: 132 node tests in this patch's verification run. Typecheck, production build, and whitespace checks passed after the final code change.
+- Synthetic browser QA used actual components, the actual Becqi request handler and lookup adapter, verified catalog metadata from the previous read-only catalog QA, and isolated model/Library substitutes. Resource prose was visibly partial while two cards were already displayed. “Another article” returned two different catalog cards. Save changed a card to Saved.
+- Case A discussion remained through Case B report replacement, Full Review, Impression Only, Learn/Revisions navigation, and minimize/focus transitions. A subsequent Case B request returned pancreatic resources while the scrotal discussion remained visible. Activating an Open link retained the transcript; code checks confirm no visibility/blur/focus reset listeners remain. Native browser hidden-state transitions were not instrumented.
+- Manual Clear removed all messages while preserving the current report. Reload returned an empty minimized composer. A completed long burst grew from 2,134 visible text characters / six headings to 4,584 / twelve headings after Stop, without an interrupted label.
+- Desktop computed text measured 14 px / 21.28 px line height, 17 px major headings, regular prose, transparent background, and 8×12 px inset. Long teaching/list text and resource responses were inspected. At 390×844, document width stayed 390 px. Fourteen shimmer observations over approximately eight seconds covered three resets; highlight samples remained smooth and loop endpoints were outside the word.
+
+No database migration or production data change was needed. Production authentication/Library saves and physical-device keyboards were not exercised by this isolated QA. The existing development server remains running at http://localhost:3000. Changes remain on the review branch.
+
+![Compact teaching answer](screenshots/becqi-five-fixes/teaching.jpg)
+![Two resource recommendations](screenshots/becqi-five-fixes/resources.jpg)
+![Mobile resource layout](screenshots/becqi-five-fixes/mobile.jpg)

@@ -1,8 +1,8 @@
 "use client";
 
 import { trackInteraction } from "@/lib/member-analytics/client";
-import { ArrowDown, ArrowUp, CheckCircle2, Search } from "lucide-react";
-import { useState } from "react";
+import { ArrowDown, ArrowUp, CheckCircle2, ChevronDown, ChevronUp, Search } from "lucide-react";
+import { useEffect, useId, useState } from "react";
 import type { SecondLookFeedbackValue, SecondLookItem } from "@/lib/types";
 import { ReviewSkeleton } from "./LoadingSkeleton";
 
@@ -18,6 +18,10 @@ export function SecondLookCard({
   onFeedback: (item: SecondLookItem, value: SecondLookFeedbackValue) => void;
 }) {
   const [editingRatings, setEditingRatings] = useState<Set<string>>(() => new Set());
+  const [collapsed, setCollapsed] = useState<Set<string>>(() => new Set());
+  const detailsId = useId();
+  useEffect(() => { setCollapsed(new Set()); }, [items]);
+  const allCollapsed = items.length > 0 && items.every(item => collapsed.has(item.id));
   function submit(item: SecondLookItem, value: SecondLookFeedbackValue) {
     onFeedback(item, value);
     setEditingRatings(current => { const next = new Set(current); next.delete(item.feedbackId); return next; });
@@ -26,6 +30,7 @@ export function SecondLookCard({
     <section className="card" aria-busy={loading}>
       <div className="card-header">
         <div className="card-title"><Search size={17} /> Second Look <span className="count-pill">{items.length} prioritized</span></div>
+        {!!items.length && !loading && <button type="button" className="secondary-button compact collapse-all" onClick={() => setCollapsed(allCollapsed ? new Set() : new Set(items.map(item => item.id)))}>{allCollapsed ? 'Expand all' : 'Collapse all'}</button>}
       </div>
       {loading ? <ReviewSkeleton rows={3} /> : items.length ? (
         <div className="stack-list content-arrival">
@@ -38,8 +43,8 @@ export function SecondLookCard({
               <div className="review-row" key={item.id}>
                 <div className="number-chip">{index + 1}</div>
                 <div className="row-copy">
-                  <div className="row-title">{item.title}</div>
-                  <div className="row-detail">{item.reason}</div>
+                  <button type="button" className="second-look-toggle row-title" aria-expanded={!collapsed.has(item.id)} aria-controls={`${detailsId}-${index}`} aria-label={`${collapsed.has(item.id) ? 'Expand' : 'Collapse'} Second Look item: ${item.title}`} onClick={() => setCollapsed(current => { const next = new Set(current); if (next.has(item.id)) next.delete(item.id); else next.add(item.id); return next; })}>{item.title}{collapsed.has(item.id) ? <ChevronDown size={14}/> : <ChevronUp size={14}/>}</button>
+                  <div className="row-detail" id={`${detailsId}-${index}`} hidden={collapsed.has(item.id)}>{item.reason}</div>
                 </div>
                 <div className="row-meta second-look-meta">
                   <div className="second-look-status">

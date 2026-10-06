@@ -1,6 +1,6 @@
 "use client";
 
-import { BecqiPanel } from "@/components/BecqiPanel";
+import { RevisionsRightColumn } from "@/components/RevisionsRightColumn";
 import { useActiveCaseContext } from "@/lib/case-context/use-active-case";
 import { trackInteraction } from "@/lib/member-analytics/client";
 import { useEffect, useRef, useState } from "react";
@@ -8,7 +8,6 @@ import { Header } from "@/components/Header";
 import { ReportEditor } from "@/components/ReportEditor";
 import { RevisionsPane } from "@/components/RevisionsPane";
 import { LearnPane } from "@/components/LearnPane";
-import { ImpressionCard } from "@/components/ImpressionCard";
 import { ExitImpressionOnlyDialog } from "@/components/ExitImpressionOnlyDialog";
 import { stripImpressionNumber } from "@/lib/impression";
 import { DEFAULT_TYPOGRAPHY } from "@/lib/types";
@@ -377,10 +376,7 @@ export function BecquerelApp({ userId, displayName, initialTheme, initialOptions
       <div hidden={!(activeTab === "revisions")} className={`workspace revisions-workspace ${reviewMode === "impression_only" ? "impression-only" : !options.secondLook && !options.majorEditsOnly ? "impression-focused" : ""}`}>
         <ReportEditor value={report} onChange={changeReport} onNewReport={startNewReport} onReview={reviewReport} onRemove={clearSession} reviewing={reviewing} reviewed={Boolean(review || impressionOnly)} reviewMode={reviewMode} onReviewModeChange={changeReviewMode} />
         {reviewMode === "full" && <RevisionsPane review={review} options={options} loading={reviewing} onApplyEdit={applyEdit} onApplyAll={applyAll} secondLookFeedback={secondLookFeedback} onSecondLookFeedback={voteSecondLook} />}
-        <section className="impression-column results-column has-becqi">
-          <ImpressionCard impression={(reviewMode === "full" ? review : impressionOnly)?.impression ?? []} reconciliationAlerts={reviewMode === "impression_only" ? impressionOnly?.reconciliationAlerts ?? [] : []} loading={reviewing} error={reviewError} onApplyAll={applyAll}/>
-          <BecqiPanel reviewMode={reviewMode} caseContext={caseContext} userId={userId}/>
-        </section>
+        <RevisionsRightColumn impressionProps={{ impression: (reviewMode === "full" ? review : impressionOnly)?.impression ?? [], reconciliationAlerts: reviewMode === "impression_only" ? impressionOnly?.reconciliationAlerts ?? [] : [], loading: reviewing, error: reviewError, onApplyAll: applyAll }} becqiProps={{ reviewMode, caseContext, userId }}/>
       </div>
       {activeTab === "learn" && <div className="workspace learn-workspace"><section className="results-pane learn-results"><LearnPane learn={learn} loading={learning} hasReview={Boolean(review) || Boolean(learn)} hasTopics={Boolean(review && learnTopicKeys(review).length) || Boolean(learn?.topics.length)} savedTopics={savedTopics} savedArticles={savedArticles} onToggleTopic={toggleSaveTopic} onToggleArticle={toggleSaveArticle}/></section></div>}
       {pendingFeature && <ExitImpressionOnlyDialog feature={pendingFeature} onCancel={() => setPendingFeature(null)} onContinue={continueFeatureIntent} />}

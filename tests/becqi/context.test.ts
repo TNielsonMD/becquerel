@@ -35,3 +35,15 @@ test('configuration is independent and Responses parameters use medium and store
 });
 test('search defaults disabled and future settings fail closed without a provider',()=>{const saved=process.env.BECQI_WEB_SEARCH_MODE;try{delete process.env.BECQI_WEB_SEARCH_MODE;assert.equal(resourceSearchConfiguration().available,false);process.env.BECQI_WEB_SEARCH_MODE='live';assert.equal(resourceSearchConfiguration().effectiveMode,'disabled');}finally{saved===undefined?delete process.env.BECQI_WEB_SEARCH_MODE:process.env.BECQI_WEB_SEARCH_MODE=saved;}});
 test('telemetry allowlist excludes clinical fields even if supplied accidentally',()=>{const safe=operationalMetadata({model:'model',has_case_context:true,report:state.report,message:'sensitive',response:'clinical'} as Parameters<typeof operationalMetadata>[0]);assert.doesNotMatch(JSON.stringify(safe),/sensitive|clinical|collecting|report|message|response/);});
+
+test('shift conversation retains prior case turns while the next request uses the new authoritative case',()=>{
+ const a=advanceCaseContext(null,state,false,now,()=>id)!;
+ const b=advanceCaseContext(a,{...state,report:'CTA chest: acute pulmonary embolism.',original:'CTA chest: acute pulmonary embolism.'},true,now,()=>id.replace(/1$/,'2'))!;
+ const history=[{role:'user' as const,content:'Discuss collecting system gas.',caseContextId:a.id,caseContextVersion:a.version},{role:'assistant' as const,content:'Prior visible discussion of pyelitis.',caseContextId:a.id,caseContextVersion:a.version}];
+ const conversation=buildConversationInput({...request(),history,caseContext:b});
+ assert.match(conversation[1].content,/Discuss collecting system gas/);
+ assert.match(conversation[2].content,/Prior visible discussion/);
+ assert.match(conversation.at(-1)!.content,/acute pulmonary embolism/);
+ assert.doesNotMatch(conversation.at(-1)!.content,/collecting system gas|pyelitis/);
+ assert.match(conversation[0].content,/supersedes clinical details/);
+});

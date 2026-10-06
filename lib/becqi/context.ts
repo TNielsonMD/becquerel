@@ -4,7 +4,7 @@ import type { ActiveCaseContext } from "@/lib/case-context/types";
 import { RequestPreparationError } from "@/lib/privacy/prepare";
 import { BECQI_PROMPT } from "./prompt";
 export const HistorySchema = z.object({ role: z.enum(["user", "assistant"]), content: z.string().max(24_000), caseContextId: z.string().uuid().optional(), caseContextVersion: z.number().int().positive().optional() }).strict();
-export const BecqiRequestSchema = z.object({ message: z.string().trim().min(1).max(12_000), reviewMode: z.enum(["full", "impression_only"]).default("full"), history: z.array(HistorySchema).max(20).default([]), caseContext: ActiveCaseContextSchema.nullable().optional(), sessionId: z.string().uuid(), turnNumber: z.number().int().min(1).max(100_000) }).strict();
+export const BecqiRequestSchema = z.object({ message: z.string().trim().min(1).max(12_000), reviewMode: z.enum(["full", "impression_only"]).default("full"), history: z.array(HistorySchema).max(20).default([]), shownResourceIds: z.array(z.string().min(1).max(200)).max(100).optional(), caseContext: ActiveCaseContextSchema.nullable().optional(), sessionId: z.string().uuid(), turnNumber: z.number().int().min(1).max(100_000) }).strict();
 export type BecqiRequest = z.infer<typeof BecqiRequestSchema>;
 export const MAX_INPUT_CHARACTERS = 160_000;
 export const MAX_HISTORY_CHARACTERS = 32_000;
