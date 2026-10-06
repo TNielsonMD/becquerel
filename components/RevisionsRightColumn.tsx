@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState, type ComponentProps, type CSS
 import { GripHorizontal } from 'lucide-react';
 import { BecqiPanel } from './BecqiPanel';
 import { ImpressionCard } from './ImpressionCard';
-import { boundedImpressionHeight, impressionHeight, IMPRESSION_MIN, BECQI_MIN, SPLIT_DIVIDER, type ImpressionPresentation } from '@/lib/ui/right-column';
+import { boundedImpressionHeight, impressionHeight, minimizedImpressionHeight, IMPRESSION_MIN, BECQI_MIN, SPLIT_DIVIDER, type ImpressionPresentation, type BecqiDisplayState } from '@/lib/ui/right-column';
 
 export function RevisionsRightColumn({ impressionProps, becqiProps }: {
   impressionProps: ComponentProps<typeof ImpressionCard>;
@@ -11,8 +11,12 @@ export function RevisionsRightColumn({ impressionProps, becqiProps }: {
 }) {
   const [mode, setMode] = useState<ImpressionPresentation>('compact');
   const [ratio, setRatio] = useState<number | null>(null);
-  const [focused, setFocused] = useState(false);
-  const toggleFocus = useCallback(() => setFocused(current => !current), []);
+  const [displayState, setDisplayState] = useState<BecqiDisplayState>('minimized');
+  const [compactMode, setCompactMode] = useState<ImpressionPresentation>('compact');
+  const changeDisplay = useCallback((next: BecqiDisplayState) => {
+    if (next === 'minimized') setCompactMode('compact');
+    setDisplayState(next);
+  }, []);
   const [height, setHeight] = useState(700);
   const column = useRef<HTMLElement>(null);
   const drag = useRef<{ top: number; height: number } | null>(null);
@@ -23,21 +27,25 @@ export function RevisionsRightColumn({ impressionProps, becqiProps }: {
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
-  const presentation = focused ? 'collapsed' : mode;
-  const size = impressionHeight(height, presentation, ratio);
-  function changePresentation(next: ImpressionPresentation) { setFocused(false); setMode(next); setRatio(null); }
+  const focused = displayState === 'focus', minimized = displayState === 'minimized';
+  const presentation = focused ? 'collapsed' : minimized ? compactMode : mode;
+  const size = minimized ? minimizedImpressionHeight(height, presentation) : impressionHeight(height, presentation, ratio);
+  function changePresentation(next: ImpressionPresentation) {
+    if (minimized) setCompactMode(next);
+    else { setDisplayState('open'); setMode(next); setRatio(null); }
+  }
   function resize(pixels: number, available = height) {
     setRatio(boundedImpressionHeight(pixels, available) / available);
   }
-  return <section ref={column} className={`impression-column adaptive-right-column ${focused ? 'becqi-focused' : ''} impression-${presentation}`}
+  return <section ref={column} className={`impression-column adaptive-right-column becqi-${displayState} ${focused ? 'becqi-focused' : ''} impression-${presentation}`}
     style={{ '--impression-size': `${size}px` } as CSSProperties} aria-label="Impression and Becqi workspace">
     <ImpressionCard {...impressionProps} presentation={presentation} onPresentationChange={changePresentation}/>
     <div className="right-column-divider" role="separator" aria-label="Resize Impression and Becqi" aria-orientation="horizontal"
-      aria-hidden={presentation === 'collapsed'}
+      aria-hidden={presentation === 'collapsed' || minimized}
       aria-controls="impression-content" aria-valuemin={IMPRESSION_MIN} aria-valuemax={Math.max(IMPRESSION_MIN, height - BECQI_MIN - SPLIT_DIVIDER)}
-      aria-valuenow={Math.round(size)} aria-valuetext={`${Math.round(size)} pixels for Impression`} tabIndex={presentation === 'collapsed' ? -1 : 0}
+      aria-valuenow={Math.round(size)} aria-valuetext={`${Math.round(size)} pixels for Impression`} tabIndex={presentation === 'collapsed' || minimized ? -1 : 0}
       onPointerDown={event => {
-        if (presentation === 'collapsed' || event.button !== 0 || !column.current) return;
+        if (presentation === 'collapsed' || minimized || event.button !== 0 || !column.current) return;
         const rect = column.current.getBoundingClientRect(); drag.current = { top: rect.top, height: rect.height };
         event.currentTarget.setPointerCapture(event.pointerId); event.preventDefault();
       }}
@@ -48,6 +56,6 @@ export function RevisionsRightColumn({ impressionProps, becqiProps }: {
         const target = event.key === 'ArrowUp' ? size - 24 : event.key === 'ArrowDown' ? size + 24 : event.key === 'Home' ? IMPRESSION_MIN : event.key === 'End' ? height : null;
         if (target !== null) { event.preventDefault(); resize(target); }
       }}><GripHorizontal size={18} aria-hidden="true"/></div>
-    <BecqiPanel {...becqiProps} focused={focused} onToggleFocus={toggleFocus}/>
+    <BecqiPanel {...becqiProps} displayState={displayState} onDisplayChange={changeDisplay}/>
   </section>;
 }

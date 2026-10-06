@@ -1384,6 +1384,17 @@ html[data-theme="monochromatic"] .primary-button { color: #111; }
 .workspace[hidden] { display: none; }
 .adaptive-right-column { min-width: 0; min-height: 520px; height: 100%; display: grid; grid-template-rows: var(--impression-size) 12px minmax(300px, 1fr); }
 .adaptive-right-column > .card { min-height: 0; }
+.adaptive-right-column.becqi-minimized { grid-template-rows: var(--impression-size) minmax(12px, 1fr) auto; }
+.becqi-minimized .right-column-divider { visibility: hidden; pointer-events: none; }
+.adaptive-right-column .becqi-card > [hidden] { display: none; }
+.becqi-compact .becqi-composer { margin: 0; border: 0; border-radius: inherit; background: transparent; }
+.becqi-open-button { position: relative; display: grid; place-items: center; padding: 0; width: 34px; height: 30px; flex: 0 0 34px; color: var(--muted); background: none; border: 0; border-radius: 6px; cursor: pointer; }
+.becqi-open-button > svg { position: absolute; bottom: -2px; right: 0; }
+.becqi-open-button:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 1px; }
+.becqi-open-button.is-responding { box-shadow: 0 0 0 1px var(--accent-strong); }
+.becqi-thinking { width: fit-content; margin: 0; color: var(--muted); background: linear-gradient(100deg, var(--muted) 25%, var(--accent-strong) 48%, var(--text) 52%, var(--muted) 75%); background-size: 240% 100%; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: becqi-thinking-shimmer 1.8s ease-in-out infinite; }
+@keyframes becqi-thinking-shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+@media (prefers-reduced-motion: reduce) { .becqi-thinking { animation: none; background: none; -webkit-text-fill-color: currentColor; } }
 .adaptive-right-column .card-header { min-height: 56px; height: 56px; flex: 0 0 56px; padding: 8px 12px; gap: 8px; }
 .adaptive-right-column .card-title { white-space: nowrap; }
 .adaptive-right-column .impression-card { display: flex; flex-direction: column; }
@@ -1437,6 +1448,8 @@ html[data-theme="monochromatic"] .primary-button { color: #111; }
 .report-copy { margin-right: auto; flex: 0 0 auto; }
 @media (max-width: 1180px) {
   .adaptive-right-column { height: auto; min-height: 0; grid-template-rows: auto 12px auto; }
+  .adaptive-right-column.becqi-minimized { grid-template-rows: auto 12px auto; }
+  .adaptive-right-column.becqi-minimized > .becqi-card { height: auto; }
   .right-column-divider { visibility: hidden; pointer-events: none; }
   .adaptive-right-column.impression-compact .impression-content { max-height: 210px; }
   .adaptive-right-column.impression-expanded .impression-content { max-height: 420px; }
