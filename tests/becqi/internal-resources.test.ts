@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { searchBecquerelResources, type CatalogEntry, type ArticleMatch } from '../../lib/resources/search';
-import { resourceIntent, internalResourceReply } from '../../lib/becqi/internal-resources';
+import { resourceIntent, internalResourceReply, asksForMoreResources, lookupBecqiResources } from '../../lib/becqi/internal-resources';
 import { resourceSaveTarget } from '../../lib/ui/resource-save';
 import type { BecquerelResource } from '../../lib/resources/types';
+import { BecqiRequestSchema } from '../../lib/becqi/context';
+import { advanceCaseContext } from '../../lib/case-context/derive';
 import { BECQI_PROMPT } from '../../lib/becqi/prompt';
 const catalog: CatalogEntry[] = [
   { id:'torsion',key:'testicular_torsion',title:'Testicular torsion',aliases:['torsion preserved flow','spermatic cord whirlpool sign'],kind:'concept',clinical:true },
@@ -23,7 +25,7 @@ const relations: ArticleMatch[] = [
 let requestedIds: string[] = [];
 const repo = { catalog:async()=>catalog, articles:async(ids:string[])=>{requestedIds=ids;return relations.filter(r=>ids.includes(r.conceptId));} };
 test('canonical case/synonym matching surfaces only real strong relationships, above explicit unrelated question',async()=>{
- const result=await searchBecquerelResources({query:'Any papers on IPMN?',concepts:['testicular_torsion','genitourinary'],caseText:'epididymo-orchitis'},repo);
+ const result=await searchBecquerelResources({query:'Any papers on IPMN?',types:['radiographics_article'],concepts:['testicular_torsion','genitourinary'],caseText:'epididymo-orchitis'},repo);
  assert.equal(result[0].id,'scrotal');assert.ok(result.some(r=>r.id==='pancreatic'));assert.ok(!result.some(r=>['weak','generic'].includes(r.id)));
  assert.equal(result[0].doi,'10.1148/fixture');assert.deepEqual(result[0].matchedConcepts,['Testicular torsion']);assert.ok(!requestedIds.includes('gu'));
 });
@@ -55,7 +57,7 @@ test('raw clinical text never reaches repository queries and broad aliases canno
 });
 test('discovery replies are metadata-derived, never model-authored catalog citations/disclaimers',async()=>{
  const resources=await searchBecquerelResources({query:'testicular torsion'},repo);
- const reply=internalResourceReply({requested:true,available:true,resources});assert.match(reply,/I found/);assert.doesNotMatch(reply,/don't have access|can’t verify|Verified scrotal fixture/);
+ const reply=internalResourceReply({requested:true,available:true,resources});assert.match(reply,/I’d start with/);assert.doesNotMatch(reply,/don't have access|can’t verify|Verified scrotal fixture/);
  const empty=internalResourceReply({requested:true,available:true,resources:[]});assert.match(empty,/strong matching resource/);assert.doesNotMatch(empty,/DOI|PMID|access/);
  assert.match(BECQI_PROMPT,/Never invent an internal article/);assert.doesNotMatch(BECQI_PROMPT,/Resource search is unavailable/);
 });
@@ -65,4 +67,31 @@ test('Library targets contain verified keys only; supported saves deduplicate by
  assert.deepEqual(resourceSaveTarget({...base,type:'learn_topic'})?.body,{topicKey:'verified-id',source:'becqi'});
  assert.deepEqual(resourceSaveTarget({...base,type:'paper'})?.body,{sourceType:'paper',sourceId:'verified-id'});
  assert.equal(resourceSaveTarget({...base,type:'radiopaedia',saveable:false}),null);assert.doesNotMatch(JSON.stringify(rg.body),/Verified title|summary|report|answer/);
+});
+
+test('five strong matches are capped at two, a single match is kept, and further requests exclude shown items',async()=>{
+ const strong=Array.from({length:5},(_,i)=>({conceptId:'torsion',importance:'primary',relevance:.99-i*.03,article:article(`match-${i}`,`Strong match ${i}`)}));
+ const repository={catalog:async()=>catalog,articles:async()=>strong};
+ const input={concepts:['testicular_torsion'],types:['radiographics_article'] as const};
+ const first=await searchBecquerelResources({...input,types:[...input.types],limit:5},repository);
+ assert.deepEqual(first.map(r=>r.id),['match-0','match-1']);
+ const next=await searchBecquerelResources({...input,types:[...input.types],excludeIds:first.map(r=>r.id)},repository);
+ assert.deepEqual(next.map(r=>r.id),['match-2','match-3']);
+ const single=await searchBecquerelResources({...input,types:[...input.types]},{...repository,articles:async()=>strong.slice(0,1)});
+ assert.equal(single.length,1);
+});
+test('another/anything else retrieves new resources using visible context, with current case authoritative',async()=>{
+ const id='00000000-0000-4000-8000-000000000001';
+ for(const message of ['Give me another article.','Anything else?']){
+  assert.equal(asksForMoreResources(message),true);
+  const input=BecqiRequestSchema.parse({message,sessionId:id,turnNumber:2,shownResourceIds:['scrotal'],history:[{role:'user',content:'Any RadioGraphics articles on testicular torsion?'}]});
+  let searched=false;
+  const result=await lookupBecqiResources(input,async query=>{searched=true;assert.equal(query.limit,2);assert.deepEqual(query.excludeIds,['scrotal']);assert.match(query.query!,/testicular torsion/);return[];});
+  assert.equal(result.requested,true);assert.equal(searched,true);
+  const caseContext=advanceCaseContext(null,{report:'Pancreatic cystic lesion.',original:'Pancreatic cystic lesion.',review:null,impressionOnly:null,reviewMode:'full'})!;
+  await lookupBecqiResources({...input,caseContext},async query=>{assert.doesNotMatch(query.query!,/testicular torsion/);assert.match(query.caseText!,/Pancreatic cystic lesion/);return[];});
+ }
+ const normal=BecqiRequestSchema.parse({message:'Anything else?',sessionId:id,turnNumber:4,shownResourceIds:['scrotal'],history:[{role:'user',content:'Any articles on torsion?'},{role:'user',content:'What is the differential for pancreatic cysts?'}]});
+ const result=await lookupBecqiResources(normal,async()=>{assert.fail('A normal clinical follow-up must not become a resource request.');});
+ assert.equal(result.requested,false);
 });

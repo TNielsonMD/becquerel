@@ -1,5 +1,7 @@
 # Becqi resources, chat lifecycle, and streaming completion
 
+Historical report: the subsequent [five UX fixes](becqi-five-ux-fixes.md) supersede reset-on-navigation/background behavior, the five-resource cap, typography, and Thinking animation below. Chat now lasts through the working session and clears on reload/fresh app session or manual Clear.
+
 Becqi now searches existing Becquerel metadata before returning resource cards. Refreshing, leaving Revisions, hiding the browser tab, or leaving the page starts a fresh minimized chat with empty model history. Intentional Library saves remain separate and persistent. This report supersedes the earlier UI report's chat-retention and default-layout descriptions.
 
 ## Internal discovery

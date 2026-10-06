@@ -66,3 +66,12 @@ test('Thinking shimmer provides a static reduced-motion fallback', () => {
   assert.match(css, /\.becqi-thinking[^}]*becqi-thinking-shimmer/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{ \.becqi-thinking \{ animation: none/);
 });
+
+test('concise resource prose reveals progressively through the ordinary queue and drains verbatim',async()=>{
+ const timer=clock(),output:string[]=[];
+ const text='I’d start with these two resources in Becquerel for testicular torsion.\n\nOpen them below, or use Save to Library to keep a supported item for later.';
+ const reveal=createPacedReveal(value=>output.push(value),timer.scheduler);
+ for(const chunk of text.match(/.{1,32}(?:\s|$)|\S+/gs)??[])reveal.append(chunk);
+ const done=reveal.finish();timer.tick();assert.ok(output[0].length>0&&output[0].length<text.length);
+ while(timer.pending)timer.tick();await done;assert.ok(output.length>2);assert.equal(output.at(-1),text);
+});

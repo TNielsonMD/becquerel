@@ -1392,8 +1392,8 @@ html[data-theme="monochromatic"] .primary-button { color: #111; }
 .becqi-open-button > svg { position: absolute; bottom: -2px; right: 0; }
 .becqi-open-button:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 1px; }
 .becqi-open-button.is-responding { box-shadow: 0 0 0 1px var(--accent-strong); }
-.becqi-thinking { width: fit-content; margin: 0; color: var(--muted); background: linear-gradient(100deg, var(--muted) 25%, var(--accent-strong) 48%, var(--text) 52%, var(--muted) 75%); background-size: 240% 100%; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: becqi-thinking-shimmer 1.8s ease-in-out infinite; }
-@keyframes becqi-thinking-shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+.becqi-thinking { width: fit-content; margin: 0; color: var(--muted); background: linear-gradient(90deg, var(--muted) 40%, var(--accent-strong) 48%, var(--text) 50%, var(--accent-strong) 52%, var(--muted) 60%); background-size: 300% 100%; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: becqi-thinking-shimmer 2.2s linear infinite; }
+@keyframes becqi-thinking-shimmer { from { background-position: 100% 0; } to { background-position: 0% 0; } }
 @media (prefers-reduced-motion: reduce) { .becqi-thinking { animation: none; background: none; -webkit-text-fill-color: currentColor; } }
 .adaptive-right-column .card-header { min-height: 56px; height: 56px; flex: 0 0 56px; padding: 8px 12px; gap: 8px; }
 .adaptive-right-column .card-title { white-space: nowrap; }
@@ -1415,18 +1415,19 @@ html[data-theme="monochromatic"] .primary-button { color: #111; }
 .becqi-empty { color: var(--muted); font-size: 14px; line-height: 1.6; }
 .becqi-prompts { display: flex; flex-wrap: wrap; gap: 7px; }
 .becqi-prompts button { text-align: left; font-size: 11px; }
-.becqi-message { padding: 10px 0; font-size: calc(15px * var(--becquerel-font-scale)); line-height: 1.6; font-weight: 400; }
+.becqi-message { padding: 10px 0; font-size: calc(14px * var(--becquerel-font-scale)); line-height: 1.52; font-weight: 400; }
+.becqi-message.assistant { padding: 8px 12px; }
 .becqi-message.user { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; margin: 8px 0 4px auto; width: fit-content; max-width: 94%; }
 .becqi-role { display: block; font-size: 10px; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
-.becqi-markdown p { margin: 0 0 12px; white-space: pre-wrap; }
+.becqi-markdown p { margin: 0 0 9px; white-space: pre-wrap; }
 .becqi-markdown > :last-child { margin-bottom: 0; }
-.becqi-markdown ul, .becqi-markdown ol { padding-left: 24px; margin: 12px 0; }
-.becqi-markdown li { padding-left: 2px; margin: 5px 0; }
-.becqi-markdown strong { font-weight: 650; }
-.becqi-markdown h2 { font-size: 19px; }
-.becqi-markdown h3 { font-size: 17px; }
-.becqi-markdown h4, .becqi-markdown h5, .becqi-markdown h6 { font-size: 16px; }
-.becqi-markdown h2, .becqi-markdown h3, .becqi-markdown h4, .becqi-markdown h5, .becqi-markdown h6 { font-weight: 650; line-height: 1.4; margin: 16px 0 8px; }
+.becqi-markdown ul, .becqi-markdown ol { padding-left: 20px; margin: 9px 0; }
+.becqi-markdown li { padding-left: 2px; margin: 3px 0; }
+.becqi-markdown strong { font-weight: 600; }
+.becqi-markdown h2 { font-size: 17px; }
+.becqi-markdown h3 { font-size: 16px; }
+.becqi-markdown h4, .becqi-markdown h5, .becqi-markdown h6 { font-size: 15px; }
+.becqi-markdown h2, .becqi-markdown h3, .becqi-markdown h4, .becqi-markdown h5, .becqi-markdown h6 { font-weight: 600; line-height: 1.4; margin: 12px 0 6px; }
 .becqi-markdown > :first-child { margin-top: 0; }
 .becqi-markdown a, .becqi-source a { color: var(--accent-strong); }
 .becqi-markdown code { background: var(--surface-2); border-radius: 4px; padding: 1px 4px; font-size: .9em; }

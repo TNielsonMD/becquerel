@@ -76,6 +76,7 @@ export const BecqiPanel = memo(function BecqiPanel({ caseContext, userId, review
     const turnNumber = session.turnNumber + 1;
     const messages: BecqiMessage[] = [...session.messages, { id: crypto.randomUUID(), role: 'user', content: question.trim(), createdAt: timestamp, ...caseMeta }, { id: assistantId, role: 'assistant', content: '', createdAt: timestamp, status: 'streaming', ...caseMeta }];
     const body = JSON.stringify({ message: question.trim(), reviewMode, caseContext: snapshot, sessionId: session.sessionId, turnNumber,
+      shownResourceIds: [...new Set(session.messages.flatMap(m => m.resources?.map(r => r.id) ?? []))].slice(-100),
       history: session.messages.filter(m => m.content && m.status !== 'failed' && m.status !== 'interrupted').slice(-20).map(m => ({ role: m.role, content: m.content.slice(0, 24_000), ...(m.caseContextId ? { caseContextId: m.caseContextId, caseContextVersion: m.caseContextVersion } : {}) })) });
     setSession({ ...session, turnNumber, messages });
     try {

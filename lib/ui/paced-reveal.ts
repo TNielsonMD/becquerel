@@ -15,10 +15,10 @@ export function createPacedReveal(onReveal: (text: string) => void, scheduler: S
     if (disposed) return;
     const pending = received.length - visible;
     // Phrase-sized groups, with progressive catch-up for a burst/long queue.
-    const target = Math.min(received.length, visible + Math.max(48, Math.ceil(pending / 12)));
+    const target = Math.min(received.length, visible + Math.max(24, Math.ceil(pending / 12)));
     let end = target;
     if (target < received.length) {
-      const boundary = received.slice(target, target + 32).search(/\s/);
+      const boundary = received.slice(target, target + 16).search(/\s/);
       if (boundary >= 0) end += boundary + 1;
       // Never split a UTF-16 surrogate pair when a very long word has no boundary.
       else if (/[\uD800-\uDBFF]/.test(received[end - 1])) end++;

@@ -6,5 +6,5 @@ export type BecquerelResource = {
 };
 export type ResourceSearchInput = {
   query?: string; concepts?: string[]; caseText?: string; modality?: string; studyType?: string;
-  bodyRegions?: string[]; contextTags?: string[]; types?: ResourceType[]; limit?: number;
+  bodyRegions?: string[]; contextTags?: string[]; types?: ResourceType[]; limit?: number; excludeIds?: string[];
 };

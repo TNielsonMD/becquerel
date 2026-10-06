@@ -102,5 +102,6 @@ export async function searchBecquerelResources(input: ResourceSearchInput, repo:
     if (entry.kind === 'learn_topic' && allowed('learn_topic')) resources.set(`topic:${entry.id}`, { id: entry.id, type: 'learn_topic', title: entry.title, relevanceScore: score * .8, canonicalConceptKeys: [entry.key], matchedConcepts: [entry.title], saveable: true });
     if (entry.kind === 'radiopaedia' && allowed('radiopaedia') && entry.url) resources.set(`radiopaedia:${entry.id}`, { id: entry.id, type: 'radiopaedia', title: entry.title, url: entry.url, relevanceScore: score * .8, canonicalConceptKeys: [entry.key], matchedConcepts: [entry.title], saveable: false });
   }
-  return [...resources.values()].sort((a, b) => b.relevanceScore - a.relevanceScore || a.title.localeCompare(b.title)).slice(0, Math.min(5, Math.max(1, input.limit ?? 5)));
+  const excluded = new Set(input.excludeIds ?? []);
+  return [...resources.values()].filter(resource => !excluded.has(resource.id)).sort((a, b) => b.relevanceScore - a.relevanceScore || a.title.localeCompare(b.title)).slice(0, Math.min(2, Math.max(1, input.limit ?? 2)));
 }

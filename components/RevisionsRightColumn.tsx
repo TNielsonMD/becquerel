@@ -5,8 +5,7 @@ import { BecqiPanel } from './BecqiPanel';
 import { ImpressionCard } from './ImpressionCard';
 import { boundedImpressionHeight, impressionHeight, minimizedImpressionHeight, IMPRESSION_MIN, BECQI_MIN, SPLIT_DIVIDER, type ImpressionPresentation, type BecqiDisplayState } from '@/lib/ui/right-column';
 
-export function RevisionsRightColumn({ impressionProps, becqiProps, active = true }: {
-  active?: boolean;
+export function RevisionsRightColumn({ impressionProps, becqiProps }: {
   impressionProps: ComponentProps<typeof ImpressionCard>;
   becqiProps: ComponentProps<typeof BecqiPanel>;
 }) {
@@ -14,15 +13,6 @@ export function RevisionsRightColumn({ impressionProps, becqiProps, active = tru
   const [ratio, setRatio] = useState<number | null>(null);
   const [displayState, setDisplayState] = useState<BecqiDisplayState>('minimized');
   const [compactMode, setCompactMode] = useState<ImpressionPresentation>('compact');
-  const [viewEpoch, setViewEpoch] = useState(0);
-  useEffect(() => {
-    function leaveView() { setDisplayState('minimized'); setCompactMode('compact'); setViewEpoch(value => value + 1); }
-    if (!active) leaveView();
-    const hidden = () => { if (document.visibilityState === 'hidden') leaveView(); };
-    document.addEventListener('visibilitychange', hidden);
-    window.addEventListener('pagehide', leaveView);
-    return () => { document.removeEventListener('visibilitychange', hidden); window.removeEventListener('pagehide', leaveView); };
-  }, [active]);
   const changeDisplay = useCallback((next: BecqiDisplayState) => {
     if (next === 'minimized') setCompactMode('compact');
     setDisplayState(next);
@@ -66,6 +56,6 @@ export function RevisionsRightColumn({ impressionProps, becqiProps, active = tru
         const target = event.key === 'ArrowUp' ? size - 24 : event.key === 'ArrowDown' ? size + 24 : event.key === 'Home' ? IMPRESSION_MIN : event.key === 'End' ? height : null;
         if (target !== null) { event.preventDefault(); resize(target); }
       }}><GripHorizontal size={18} aria-hidden="true"/></div>
-    {active && <BecqiPanel key={viewEpoch} {...becqiProps} displayState={displayState} onDisplayChange={changeDisplay}/>}
+    <BecqiPanel {...becqiProps} displayState={displayState} onDisplayChange={changeDisplay}/>
   </section>;
 }

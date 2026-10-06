@@ -64,7 +64,11 @@ export async function handleBecqi(request: Request, schedule: (work: () => Promi
             if (lookup?.requested) {
               // Resource discovery answers are derived directly from retrieved metadata, not
               // freehand model citations. This guarantees every catalog claim is verified.
-              emit({ type: 'delta', text: internalResourceReply(lookup) });
+              // Use the same delta transport and client reveal queue as model responses.
+              for (const text of internalResourceReply(lookup).match(/.{1,32}(?:\s|$)|\S+/gs) ?? []) {
+                abort.signal.throwIfAborted();
+                emit({ type: 'delta', text });
+              }
               if (lookup.resources.length) emit({ type: 'resources', sources: [], topics: [], resources: lookup.resources });
             } else for await (const text of dependencies.generate(input, abort.signal)) emit({ type: 'delta', text });
             abort.signal.throwIfAborted();
