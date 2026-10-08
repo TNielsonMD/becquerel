@@ -1,3 +1,4 @@
+import { normalizeTechnicalNames } from "@/lib/ui/editorial";
 import { z } from "zod";
 import { CanonicalTopicSchema } from "@/lib/ai/schemas/learn";
 import { useMockAI } from "@/lib/ai/client";
@@ -17,7 +18,7 @@ function descriptorFor(input: string): LearnTopicDescriptor {
   const topicKey = normalizeTopicKey(input);
   if (!/^[a-z]+(?:_[a-z]+)*$/.test(topicKey)) throw new Error("Invalid canonical topic key.");
   // Titles come from canonical keys, never client-supplied case prose.
-  return { topicKey, title: topicKey.replaceAll("_", " ").replace(/\b\w/g, c => c.toUpperCase()) };
+  return { topicKey, title: normalizeTechnicalNames(topicKey.replaceAll("_", " ").replace(/\b\w/g, c => c.toUpperCase())) };
 }
 
 type Dependencies = {

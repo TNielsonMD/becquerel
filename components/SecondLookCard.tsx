@@ -1,19 +1,22 @@
 "use client";
 
 import { trackInteraction } from "@/lib/member-analytics/client";
-import { ArrowDown, ArrowUp, CheckCircle2, ChevronDown, ChevronUp, Search } from "lucide-react";
+import { ThumbsDown, ThumbsUp, CheckCircle2, ChevronDown, ChevronUp, Search } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 import type { SecondLookFeedbackValue, SecondLookItem } from "@/lib/types";
+import { reviewStateMessage, type ReviewState } from '@/lib/ui/review-state';
 import { ReviewSkeleton } from "./LoadingSkeleton";
 
 export function SecondLookCard({
   items,
   loading,
+  reviewState = 'ready',
   feedback,
   onFeedback,
 }: {
   items: SecondLookItem[];
   loading: boolean;
+  reviewState?: ReviewState;
   feedback: Record<string, SecondLookFeedbackValue | undefined>;
   onFeedback: (item: SecondLookItem, value: SecondLookFeedbackValue) => void;
 }) {
@@ -27,9 +30,9 @@ export function SecondLookCard({
     setEditingRatings(current => { const next = new Set(current); next.delete(item.feedbackId); return next; });
   }
   return (
-    <section className="card" aria-busy={loading}>
+    <section className="card" aria-busy={loading} aria-labelledby="second-look-title">
       <div className="card-header">
-        <div className="card-title"><Search size={17} /> Second Look <span className="count-pill">{items.length} prioritized</span></div>
+        <h2 className="card-title" id="second-look-title"><Search size={17} /> Second Look <span className="count-pill">{items.length} prioritized</span></h2>
         {!!items.length && !loading && <button type="button" className="secondary-button compact collapse-all" onClick={() => setCollapsed(allCollapsed ? new Set() : new Set(items.map(item => item.id)))}>{allCollapsed ? 'Expand all' : 'Collapse all'}</button>}
       </div>
       {loading ? <ReviewSkeleton rows={3} /> : items.length ? (
@@ -56,20 +59,20 @@ export function SecondLookCard({
                       className={`feedback-button ${effectiveRating === "useful" ? "selected" : ""}`}
                       aria-pressed={effectiveRating === "useful"}
                       title="Useful"
+                      aria-label="Useful"
                       onClick={() => submit(item, "useful")}
                     >
-                      <ArrowUp size={13} />
-                      <span>Useful</span>
+                      <ThumbsUp size={14} aria-hidden="true" />
                     </button>
                     <button
                       type="button"
                       className={`feedback-button ${effectiveRating === "not_useful" ? "selected" : ""}`}
                       aria-pressed={effectiveRating === "not_useful"}
                       title="Not useful"
+                      aria-label="Not useful"
                       onClick={() => submit(item, "not_useful")}
                     >
-                      <ArrowDown size={13} />
-                      <span>Not useful</span>
+                      <ThumbsDown size={14} aria-hidden="true" />
                     </button>
                   </div>}
                 </div>
@@ -77,7 +80,7 @@ export function SecondLookCard({
             );
           })}
         </div>
-      ) : <div className="empty-state"><CheckCircle2 size={16} /> No additional targeted checks.</div>}
+      ) : <div className="empty-state">{reviewState === 'complete' ? <><CheckCircle2 size={16} /> Review complete. No additional targeted checks.</> : reviewStateMessage(reviewState)}</div>}
     </section>
   );
 }

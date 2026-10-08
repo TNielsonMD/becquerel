@@ -4,7 +4,6 @@ import { redirect } from "next/navigation";
 import {
   BrainCircuit,
   ChevronRight,
-  CirclePlay,
   FileText,
   Menu,
   Search,
@@ -103,8 +102,8 @@ export default async function LandingPage() {
 
           <div className="public-hero-actions">
             <a className="public-secondary-cta" href="#features">
-              <CirclePlay aria-hidden="true" size={27} />
-              Watch demo
+              <Search aria-hidden="true" size={27} />
+              Explore features
             </a>
           </div>
           <p className="public-beta-note" id="beta">Private beta <span aria-hidden="true">·</span> approved users only</p>
@@ -127,6 +126,10 @@ export default async function LandingPage() {
             </article>
           );
         })}
+      </section>
+      <section className="public-workflow" aria-labelledby="public-workflow-title">
+        <div><p className="public-eyebrow">Inside Becquerel</p><h2 id="public-workflow-title">From working report to confirmed wording</h2><p>Paste your report, review Second Look and Edits, resolve uncertain findings against the images, then apply and verify changes. Undo keeps each applied change reversible during your session.</p></div>
+        <figure><Image src="/brand/becquerel-workflow.jpg" width={1252} height={570} alt="Actual Becquerel Review workspace showing a clearly labeled synthetic report beside Second Look, Edits, and a numbered proposed impression." sizes="(max-width: 860px) 100vw, 1100px"/><figcaption>Actual Review workspace using synthetic test data. Suggestions support your review; you confirm the final report wording.</figcaption></figure>
       </section>
     </main>
   );

@@ -51,9 +51,10 @@ test('the report Copy action is available for current text and disabled for an e
   const empty = renderToStaticMarkup(<ReportEditor {...props} value=""/>);
   assert.match(empty, /disabled="" aria-label="Copy current report"/);
 });
-test('collapsed Impression keeps Apply All and content while hiding only its presentation', () => {
+test('collapsed Impression requires inspection before application', () => {
   const html = renderToStaticMarkup(<ImpressionCard impression={['Current clinical result.']} loading={false} onApplyAll={() => {}} presentation="collapsed" onPresentationChange={() => {}}/>);
-  assert.match(html, /Apply All/);
+  assert.match(html, /Inspect impression/);
+  assert.doesNotMatch(html, /Apply impression/);
   assert.match(html, /id="impression-content" hidden=""/);
   assert.match(html, /Current clinical result/);
   assert.match(html, /aria-label="Show Impression"/);
@@ -63,6 +64,24 @@ test('Second Look exposes section and item collapse controls alongside unchanged
   assert.match(html, /Collapse all/);
   assert.match(html, /Collapse Second Look item: Synthetic finding/);
   assert.match(html, /aria-expanded="true"/);
-  assert.match(html, />Useful<\/span>/);
-  assert.match(html, />Not useful<\/span>/);
+  assert.match(html, /aria-label="Useful"/);
+  assert.match(html, /aria-label="Not useful"/);
+});
+test('Becqi quotes and comparison tables render without raw delimiters or unsafe HTML',()=>{
+ const html = renderToStaticMarkup(<BecqiMarkdown content={'> **Confirmed wording**\n\n| Finding | Meaning |\n|---|---|\n| A | <script>test</script> |\n| B | [Unsafe](javascript:alert) |'}/>);
+ assert.match(html, /<blockquote><p><strong>Confirmed wording/);
+ assert.match(html, /<table><thead><tr><th scope="col">Finding/);
+ assert.match(html, /data-label="Meaning"/);
+ assert.doesNotMatch(html, /\|---|<script>|href="javascript:/);
+});
+
+
+import { Header } from '../../components/Header';
+import { DEFAULT_TYPOGRAPHY } from '../../lib/types';
+test('Learn navigation is hidden in Impression Only without losing the Full Review preference', () => {
+  const props = { displayName: 'Synthetic user', activeTab: 'revisions' as const, onTabChange: () => {}, learnEnabled: true, theme: 'light' as const, onThemeChange: () => {}, options: { secondLook: true, majorEditsOnly: true }, onOptionsChange: () => {}, onReviewModeChange: () => {}, onFeatureIntent: () => {}, onLearnEnabledChange: () => {}, typography: DEFAULT_TYPOGRAPHY, onTypographyChange: () => {} };
+  const navigation = (mode: 'full' | 'impression_only', enabled = true) => renderToStaticMarkup(<Header {...props} reviewMode={mode} learnEnabled={enabled}/>).match(/<nav[\s\S]*?<\/nav>/)?.[0] ?? '';
+  assert.match(navigation('full'), />Learn<\/button>/);
+  assert.doesNotMatch(navigation('impression_only'), />Learn<\/button>/);
+  assert.doesNotMatch(navigation('full', false), />Learn<\/button>/);
 });

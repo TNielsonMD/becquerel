@@ -304,7 +304,7 @@ Source: https://developers.openai.com/api/docs/models/gpt-5.6-luna
 
 ## Becqi v1
 
-Becqi is a read-only, streaming radiology conversation below Impression on `/revisions`. It works without a report and automatically consumes the reusable active Case Context when present. A new case preserves the chat. History is held in user-scoped `sessionStorage` for the current browser tab; clinical case data is never stored in Supabase.
+Becqi is a read-only, streaming radiology conversation below Impression on `/revisions`. It works without a report and automatically consumes the reusable active Case Context when present. A new case preserves the chat. Drafts and history are held in user-scoped RAM for the current browser tab across internal navigation; refreshing or closing the tab clears them; clinical case data is never stored in Supabase.
 
 Apply `20261005100000_becqi.sql` and `20261005101000_becqi_console.sql` before deploying this feature. The migrations extend the existing usage ledger, Library, and privileged developer aggregate; they add no conversation tables. Existing `gpt-6.1-sol` centralized pricing is reused.
 

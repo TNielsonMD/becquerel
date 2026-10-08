@@ -22,9 +22,9 @@ export default async function RevisionsPage({ searchParams }: { searchParams: Pr
     db.from("saved_articles").select("source_type,source_id").eq("user_id", authorized.authUser.id),
   ]);
   let initialLearn = null;
-  if (params.tab === "learn" && params.topic && authorized.preferences.learnEnabled) {
+  if (params.tab === "learn" && params.topic && authorized.preferences.learnEnabled && authorized.preferences.reviewMode === "full") {
     const resolved = await resolveLearnTopics([params.topic]);
     initialLearn = { ...resolved, suggestedReading: await getSuggestedReading(resolved.topics, 3, await canManageRadiopaedia(authorized.profile.email)) };
   }
-  return <BecquerelApp userId={authorized.authUser.id} displayName={authorized.profile.displayName} initialTheme={authorized.preferences.theme} initialOptions={authorized.preferences.options} initialLearnEnabled={authorized.preferences.learnEnabled} initialReviewMode={authorized.preferences.reviewMode} initialTypography={authorized.preferences.typography} initialActiveTab={params.tab === "learn" && authorized.preferences.learnEnabled ? "learn" : "revisions"} initialSavedTopics={(topicsResult.data ?? []).map(row => row.topic_key)} initialSavedArticles={(articlesResult.data ?? []).map(row => `${row.source_type}:${row.source_id}`)} initialLearn={initialLearn} />;
+  return <BecquerelApp userId={authorized.authUser.id} displayName={authorized.profile.displayName} initialTheme={authorized.preferences.theme} initialOptions={authorized.preferences.options} initialLearnEnabled={authorized.preferences.learnEnabled} initialReviewMode={authorized.preferences.reviewMode} initialTypography={authorized.preferences.typography} initialActiveTab={params.tab === "learn" && authorized.preferences.learnEnabled && authorized.preferences.reviewMode === "full" ? "learn" : "revisions"} initialSavedTopics={(topicsResult.data ?? []).map(row => row.topic_key)} initialSavedArticles={(articlesResult.data ?? []).map(row => `${row.source_type}:${row.source_id}`)} initialLearn={initialLearn} />;
 }

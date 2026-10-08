@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState, type ComponentProps, type CSSProperties } from 'react';
 import { GripHorizontal } from 'lucide-react';
+import { useWorkspaceMemory } from './WorkspaceMemory';
 import { BecqiPanel } from './BecqiPanel';
 import { ImpressionCard } from './ImpressionCard';
 import { boundedImpressionHeight, impressionHeight, minimizedImpressionHeight, IMPRESSION_MIN, BECQI_MIN, SPLIT_DIVIDER, type ImpressionPresentation, type BecqiDisplayState } from '@/lib/ui/right-column';
@@ -9,10 +10,13 @@ export function RevisionsRightColumn({ impressionProps, becqiProps }: {
   impressionProps: ComponentProps<typeof ImpressionCard>;
   becqiProps: ComponentProps<typeof BecqiPanel>;
 }) {
-  const [mode, setMode] = useState<ImpressionPresentation>('compact');
-  const [ratio, setRatio] = useState<number | null>(null);
-  const [displayState, setDisplayState] = useState<BecqiDisplayState>('minimized');
-  const [compactMode, setCompactMode] = useState<ImpressionPresentation>('compact');
+  const memory = useWorkspaceMemory();
+  const [restored] = useState(() => memory?.read<{mode: ImpressionPresentation; ratio: number | null; displayState: BecqiDisplayState; compactMode: ImpressionPresentation}>(becqiProps.userId, 'right-column'));
+  const [mode, setMode] = useState<ImpressionPresentation>(restored?.mode ?? 'compact');
+  const [ratio, setRatio] = useState<number | null>(restored?.ratio ?? null);
+  const [displayState, setDisplayState] = useState<BecqiDisplayState>(restored?.displayState ?? 'minimized');
+  const [compactMode, setCompactMode] = useState<ImpressionPresentation>(restored?.compactMode ?? 'compact');
+  useEffect(() => { memory?.write(becqiProps.userId, 'right-column', { mode, ratio, displayState, compactMode }); }, [memory, becqiProps.userId, mode, ratio, displayState, compactMode]);
   const changeDisplay = useCallback((next: BecqiDisplayState) => {
     if (next === 'minimized') setCompactMode('compact');
     setDisplayState(next);
@@ -37,8 +41,8 @@ export function RevisionsRightColumn({ impressionProps, becqiProps }: {
   function resize(pixels: number, available = height) {
     setRatio(boundedImpressionHeight(pixels, available) / available);
   }
-  return <section ref={column} className={`impression-column adaptive-right-column becqi-${displayState} ${focused ? 'becqi-focused' : ''} impression-${presentation}`}
-    style={{ '--impression-size': `${size}px` } as CSSProperties} aria-label="Impression and Becqi workspace">
+  return <section id="impression-workspace" ref={column} className={`impression-column adaptive-right-column becqi-${displayState} ${focused ? 'becqi-focused' : ''} impression-${presentation}`}
+    style={{ '--impression-size': `${size}px` } as CSSProperties} aria-label="Impression and Becqi workspace" onKeyDown={event => { if (focused && event.key === "Escape") { event.stopPropagation(); changeDisplay("open"); } }}>
     <ImpressionCard {...impressionProps} presentation={presentation} onPresentationChange={changePresentation}/>
     <div className="right-column-divider" role="separator" aria-label="Resize Impression and Becqi" aria-orientation="horizontal"
       aria-hidden={presentation === 'collapsed' || minimized}

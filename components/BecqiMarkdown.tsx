@@ -15,10 +15,46 @@ function inline(text: string): ReactNode[] {
   }
   parts.push(text.slice(cursor)); return parts;
 }
+function tableCells(line: string): string[] {
+  const cells: string[] = []; let cell = '', code = false;
+  for (let i = 0; i < line.length; i++) {
+    const char = line[i];
+    if (char === '\\' && line[i + 1] === '|') { cell += '|'; i++; }
+    else if (char === '`') { code = !code; cell += char; }
+    else if (char === '|' && !code) { cells.push(cell.trim()); cell = ''; }
+    else cell += char;
+  }
+  cells.push(cell.trim());
+  if (line.trim().startsWith('|')) cells.shift();
+  if (line.trim().endsWith('|')) cells.pop();
+  return cells;
+}
 export function BecqiMarkdown({ content }: { content: string }) {
   const blocks: ReactNode[] = []; let paragraph: string[] = [], list: string[] = [], ordered = false;
+  const lines = content.split('\n');
   function flush() { if (paragraph.length) { blocks.push(<p key={blocks.length}>{inline(paragraph.join('\n'))}</p>); paragraph = []; } if (list.length) { const items = list.map((line, i) => <li key={i}>{inline(line)}</li>); blocks.push(ordered ? <ol key={blocks.length}>{items}</ol> : <ul key={blocks.length}>{items}</ul>); list = []; } }
-  for (const line of content.split('\n')) {
+  for (let index = 0; index < lines.length; index++) {
+    const line = lines[index];
+    const header = tableCells(line);
+    const separator = tableCells(lines[index + 1] ?? '');
+    if (header.length > 1 && separator.length === header.length && separator.every(cell => /^:?-{3,}:?$/.test(cell))) {
+      flush(); index++;
+      const rows: string[][] = [];
+      while (index + 1 < lines.length && lines[index + 1].includes('|') && lines[index + 1].trim()) rows.push(tableCells(lines[++index]));
+      blocks.push(<div className="becqi-table-wrap" key={blocks.length}><table><thead><tr>{header.map((cell, i) => <th scope="col" key={i}>{inline(cell)}</th>)}</tr></thead><tbody>{rows.map((row, r) => <tr key={r}>{header.map((label, c) => <td key={c} data-label={label.replace(/[*`]/g, '')}>{inline(row[c] ?? '')}</td>)}</tr>)}</tbody></table></div>);
+      continue;
+    }
+    if (/^\s*```/.test(line)) {
+      flush(); const code: string[] = [];
+      while (index + 1 < lines.length && !/^\s*```/.test(lines[index + 1])) code.push(lines[++index]);
+      if (index + 1 < lines.length) index++;
+      blocks.push(<pre key={blocks.length}><code>{code.join('\n')}</code></pre>); continue;
+    }
+    if (/^\s*>/.test(line)) {
+      flush(); const quote = [line.replace(/^\s*>\s?/, '')];
+      while (index + 1 < lines.length && /^\s*>/.test(lines[index + 1])) quote.push(lines[++index].replace(/^\s*>\s?/, ''));
+      blocks.push(<blockquote key={blocks.length}><p>{inline(quote.join('\n'))}</p></blockquote>); continue;
+    }
     const bullet = line.match(/^\s*(?:([-*])|\d+[.)])\s+(.+)$/);
     const heading = line.match(/^(#{1,6})\s+(.+)$/);
     if (!line.trim()) flush();

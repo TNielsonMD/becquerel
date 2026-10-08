@@ -28,7 +28,7 @@ export async function POST(request: Request) {
       const canonical = await getCanonicalTopics([topicKey]);
       const topic = canonical.found.get(normalizeTopicKey(topicKey));
       if (!topic) throw new Error("Unknown canonical topic.");
-      input = { topicKey: topic.topicKey, title: topic.title, description: "Saved radiology learning topic.", iconKey: null };
+      input = { topicKey: topic.topicKey, title: topic.title, description: (topic.imagingPearls[0] ?? topic.boardPearl ?? "Saved radiology learning topic.").slice(0, 600), iconKey: null };
     } else input = SaveSchema.parse(raw);
     const { error } = await createAdminClient().from("saved_topics").upsert({ user_id: user.authUser.id, topic_key: normalizeTopicKey(input.topicKey), title: input.title, description: input.description, icon_key: input.iconKey ?? null, source: raw.source === "becqi" ? "becqi" : "learn", updated_at: new Date().toISOString() }, { onConflict: "user_id,topic_key" });
     if (error) throw error;

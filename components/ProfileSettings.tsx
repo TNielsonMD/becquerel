@@ -95,7 +95,7 @@ export function ProfileSettings({ displayName, email, authenticationMethod, init
 
   return (
     <main className="app-shell profile-shell" data-font-family={preferences.typography.fontFamily} data-font-size={preferences.typography.fontSize}>
-      <Header page="profile" learnEnabled={preferences.learnEnabled} displayName={displayName} />
+      <Header page="profile" learnEnabled={preferences.learnEnabled && preferences.reviewMode === "full"} displayName={displayName} />
       <div className="profile-account-layout">
       <ProfileNavigation active="settings" />
       <div className="profile-page compact-settings-page">

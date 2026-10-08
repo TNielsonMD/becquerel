@@ -72,8 +72,8 @@ html[data-theme="warm"] {
   --becquerel-font-family: var(--font-inter), sans-serif;
   --becquerel-font-scale: 1;
   --becquerel-clinical-text: 14px;
-  --becquerel-supporting-text: 12.5px;
-  --becquerel-metadata-text: 10.5px;
+  --becquerel-supporting-text: 14px;
+  --becquerel-metadata-text: 12px;
 }
 
 @property --becquerel-font-scale {
@@ -145,10 +145,11 @@ html[data-theme="monochromatic"] .tab.active { color: #111; background: #b0b0b0;
 .report-pane { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; background: var(--surface); }
 .report-pane-title { min-height: 46px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 13px; border-bottom: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-weight: 650; }
 .review-mode-control { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
-.review-mode-control button { border: 0; border-radius: 5px; padding: 6px 9px; background: transparent; color: var(--muted); cursor: pointer; font-size: 11px; font-weight: 650; }
+.review-mode-control button { border: 0; border-radius: 5px; min-height: 38px; padding: 8px 10px; background: transparent; color: var(--muted); cursor: pointer; font-size: calc(13px * var(--becquerel-font-scale)); font-weight: 650; }
 .review-mode-control button.active { background: var(--accent); color: white; }
 .review-mode-control button:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 1px; }
-.review-mode-control.compact button { padding: 4px 7px; font-size: 9.5px; }
+.review-mode-control.compact button { min-height: 36px; padding: 7px 9px; font-size: calc(12px * var(--becquerel-font-scale)); }
+.report-pane-title { flex-wrap: wrap; }
 .report-editor { width: 100%; flex: 1; resize: none; outline: none; border: 0; background: transparent; color: var(--text); padding: 22px 22px 18px; font-family: inherit; font-size: calc(var(--becquerel-clinical-text) * var(--becquerel-font-scale)); line-height: 1.58; caret-color: var(--accent-strong); }
 .report-editor::placeholder { color: var(--faint); }
 .report-footer { min-height: 54px; border-top: 1px solid var(--border); padding: 9px 11px; display: flex; align-items: center; justify-content: flex-end; gap: 12px; background: var(--surface-2); }
@@ -1506,3 +1507,138 @@ html[data-theme="monochromatic"] .primary-button { color: #111; }
   .developer-navigation-group { grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }
   .developer-navigation-group h2 { grid-column:1 / -1; }
 }
+
+/* Report resolution keeps advisory prose outside the working document. */
+.resolution-dialog { width: min(620px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); overflow: auto; padding: 24px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface, #fff); color: var(--text); }
+.resolution-dialog::backdrop { background: rgb(0 0 0 / .45); }
+.resolution-dialog h2 { margin: 0 0 12px; }
+.resolution-dialog p { white-space: pre-wrap; line-height: 1.5; }
+.resolution-reference { padding: 16px; margin: 16px 0; border: 1px solid var(--border); border-radius: 8px; }
+.resolution-dialog label { display: block; font-weight: 700; margin-bottom: 8px; }
+.resolution-dialog textarea { width: 100%; padding: 12px; font: inherit; background: var(--surface, #fff); color: var(--text); border: 1px solid var(--border); border-radius: 8px; }
+.report-state { margin: 0; padding: 10px 18px; font-size: var(--becquerel-supporting-text); color: var(--muted); border-bottom: 1px solid var(--border); }
+.application-status { padding: 10px 18px; display: flex; gap: 12px; align-items: center; justify-content: space-between; background: var(--accent-soft); font-size: var(--becquerel-supporting-text); }
+.report-editor.report-applied { box-shadow: inset 3px 0 var(--accent); }
+.becqi-context-divider { margin: 8px 0 12px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 12px; color: var(--muted); font-weight: 600; }
+.becqi-markdown { container-type: inline-size; }
+.becqi-markdown blockquote { margin: 12px 0; padding: 2px 12px; border-left: 3px solid var(--accent); color: var(--muted); }
+.becqi-markdown pre { overflow-x: auto; padding: 12px; background: var(--surface-2); border-radius: 6px; }
+.becqi-table-wrap { max-width: 100%; overflow-x: auto; margin: 12px 0; }
+.becqi-table-wrap table { width: 100%; border-collapse: collapse; font-size: inherit; }
+.becqi-table-wrap th, .becqi-table-wrap td { border-bottom: 1px solid var(--border); padding: 10px; text-align: left; vertical-align: top; }
+@container (max-width: 520px) {
+  .becqi-table-wrap thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .becqi-table-wrap table, .becqi-table-wrap tbody, .becqi-table-wrap tr, .becqi-table-wrap td { display: block; }
+  .becqi-table-wrap tr { margin-bottom: 16px; border-bottom: 1px solid var(--border); }
+  .becqi-table-wrap td { border: 0; padding: 6px 0; }
+  .becqi-table-wrap td::before { content: attr(data-label); display: block; font-weight: 700; color: var(--muted); font-size: .9em; }
+}
+
+/* Keep the source alongside results on compact desktops; bound it on phones. */
+.review-section-nav { display: none; }
+@media (min-width: 761px) and (max-width: 1180px) {
+  .revisions-workspace { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; }
+  .revisions-workspace .report-pane { grid-column: 1; grid-row: 1 / span 2; position: sticky; top: 14px; height: calc(100dvh - 92px); min-height: 420px; }
+  .revisions-workspace .revisions-middle, .revisions-workspace .adaptive-right-column { grid-column: 2; }
+  .revisions-workspace.impression-focused, .revisions-workspace.impression-only { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  .report-pane-title { flex-wrap: wrap; }
+}
+@media (max-width: 760px) {
+  .revisions-workspace, .revisions-workspace.impression-focused, .revisions-workspace.impression-only { grid-template-columns: minmax(0, 1fr); }
+  .review-section-nav { display: flex; flex-wrap: wrap; gap: 8px; position: sticky; top: 0; z-index: 5; padding: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+  .review-section-nav a { color: var(--accent-strong); padding: 8px; text-decoration: none; font-size: 13px; }
+  .revisions-workspace .report-pane { min-height: 0; height: clamp(320px, 60dvh, 550px); }
+  #working-report, #review-suggestions, #impression-workspace { scroll-margin-top: 70px; }
+  .report-editor { min-height: 100px; padding: 14px; }
+}
+
+/* Readable floors retain preference scaling for larger text. */
+.app-shell .row-detail, .app-shell .learn-topic-copy > p, .app-shell .reading-copy p { font-size: max(13px, calc(var(--becquerel-supporting-text) * var(--becquerel-font-scale))); }
+.app-shell .confidence-label, .app-shell .severity, .app-shell .source-badge, .app-shell .reading-year,
+.app-shell .edit-summary-text small, .app-shell .edit-detail label, .app-shell .becqi-role,
+.app-shell .becqi-context, .app-shell .becqi-source small, .app-shell .feedback-button,
+.app-shell .feedback-recorded, .app-shell .mode-helper, .app-shell .reading-topic-group > h3,
+.app-shell .association-detail small, .app-shell .card-count { font-size: max(12px, calc(12px * var(--becquerel-font-scale))); line-height: 1.4; }
+.app-shell .secondary-button, .app-shell .becqi-source button, .app-shell .becqi-prompts button { font-size: max(12px, calc(12px * var(--becquerel-font-scale))); }
+.app-shell .review-mode-control button { font-size: max(12px, calc(13px * var(--becquerel-font-scale))); }
+.app-shell .becqi-source, .app-shell .becqi-message, .app-shell .topic-expanded { font-size: max(14px, calc(14px * var(--becquerel-font-scale))); }
+
+.becqi-learning-link { padding: 6px 16px 0; font-size: 12px; }
+.becqi-learning-link a { color: var(--accent-strong); }
+.learn-search-error { color: var(--danger); }
+.search-reset { justify-self: start; }
+
+.report-footer { flex-wrap: wrap; }
+.report-actions { flex-wrap: wrap; justify-content: flex-end; }
+@media(max-width: 520px) { .report-actions { flex: 1 1 100%; } .report-actions .review-button { flex: 1; min-width: 100px; } }
+
+.submitted-report { padding: 8px 13px; border-bottom: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+.submitted-report summary { cursor: pointer; padding: 4px 0; }
+.submitted-report pre { white-space: pre-wrap; font: inherit; line-height: 1.5; max-height: 160px; overflow: auto; color: var(--text); }
+
+.learn-empty-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; padding: 0 16px 20px; }
+
+.review-guide { display: flex; gap: 10px; align-items: flex-start; padding: 10px 13px; background: var(--accent-soft); border-bottom: 1px solid var(--border); }
+.review-guide p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--text); }
+
+/* Compact feedback shares the priority column without adding a full-width row. */
+.review-row:has(.second-look-meta) { grid-template-columns: 30px minmax(0, 1fr) auto; }
+.review-row .second-look-meta { display: flex; grid-column: 3; grid-row: 1; min-width: 0; flex-direction: column; align-items: flex-end; gap: 4px; }
+.second-look-meta .usefulness-controls { gap: 4px; }
+.app-shell .second-look-meta .feedback-button { width: 28px; height: 28px; min-height: 28px; padding: 0; justify-content: center; background: transparent; border-color: transparent; }
+.app-shell .second-look-meta .feedback-button.selected { background: var(--accent-soft); border-color: var(--accent); }
+.app-shell .second-look-meta .feedback-button:hover { color: var(--text); border-color: var(--accent); }
+.second-look-meta .feedback-button:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+.app-shell .second-look-meta .feedback-recorded { min-height: 28px; padding: 4px 0; }
+@media(pointer: coarse) { .app-shell .second-look-meta .feedback-button { width: 44px; height: 44px; min-height: 44px; } }
+
+/* Optional broad reading surface; the compact composer remains the default. */
+.adaptive-right-column.becqi-focused { position: fixed; z-index: 25; top: 78px; right: 14px; bottom: 14px; width: min(850px, calc(100vw - 28px)); height: auto; min-height: 0; padding: 8px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); box-shadow: 0 16px 60px rgba(0,0,0,.3); grid-template-rows: 56px 12px minmax(0, 1fr); }
+.adaptive-right-column.becqi-focused > .becqi-card { height: auto; min-height: 0; }
+.becqi-focused .becqi-transcript { padding-inline: clamp(16px, 4vw, 40px); }
+.becqi-focused .becqi-message { font-size: max(15px, calc(15px * var(--becquerel-font-scale))); line-height: 1.65; }
+
+.answer-copy { margin-top: 6px; }
+.jump-latest { align-self: center; margin: 4px 12px; flex: 0 0 auto; }
+
+.app-shell .edit-summary-text small, .app-shell .edit-detail label, .app-shell .row-meta,
+.app-shell .reading-year, .app-shell .feedback-recorded, .app-shell .mode-helper,
+.app-shell .library-card small { color: var(--muted); }
+
+.app-shell .panel-icon-button { width: 36px; height: 36px; }
+.app-shell .composer-action, .app-shell .becqi-open-button { width: 36px; height: 36px; flex-basis: 36px; }
+.app-shell .feedback-button, .app-shell .secondary-button, .app-shell .feedback-recorded { min-height: 36px; }
+.app-shell .review-mode-control button { min-height: 40px; }
+.adaptive-right-column .card-header { padding: 6px 8px; }
+.becqi-source a { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; }
+@media(pointer: coarse) {
+  .app-shell .panel-icon-button, .app-shell .composer-action, .app-shell .becqi-open-button, .app-shell .header-menu-trigger { width: 44px; height: 44px; }
+  .app-shell .composer-action, .app-shell .becqi-open-button { flex-basis: 44px; }
+  .app-shell .feedback-button, .app-shell .secondary-button, .app-shell .review-mode-control button, .becqi-source a { min-height: 44px; }
+}
+
+.card-title { margin: 0; font-size: max(14px, calc(14px * var(--becquerel-font-scale))); font-weight: 650; }
+.report-pane-title h2 { margin: 0; font-size: inherit; font-weight: inherit; }
+@media(max-width: 760px) { .review-section-nav { top: 64px; } #working-report, #review-suggestions, #impression-workspace { scroll-margin-top: 130px; } }
+
+.library-search { display: grid; gap: 8px; margin: 16px 0 24px; font-size: 14px; font-weight: 600; }
+.library-search input { width: min(100%, 560px); min-height: 44px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; }
+.summary-disclosure { margin-top: 8px; }
+
+.topic-expanded, .reading-abstract { border: 0; border-radius: 0; background: transparent; padding: 4px 0; }
+.association-detail li { border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: transparent; padding: 8px 0; font-size: max(13px, calc(14px * var(--becquerel-font-scale))); }
+.topic-expanded p, .association-detail > p, .search-topic-results p { font-size: max(13px, calc(14px * var(--becquerel-font-scale))); line-height: 1.6; }
+.board-links a { border: 0; background: transparent; border-radius: 0; white-space: normal; min-height: 36px; font-size: 12px; }
+.learn-topic { grid-template-columns: 30px minmax(0, 1fr); }
+.learn-row-actions { grid-column: 2; justify-content: flex-start; }
+
+.becqi-source { border: 0; border-left: 2px solid var(--border); border-radius: 0; padding: 8px 12px; }
+
+.public-landing { grid-template-rows: auto minmax(450px, 1fr) auto auto; }
+.public-workflow { padding: 56px clamp(20px, 5vw, 86px); background: #07101d; border-top: 1px solid #223650; }
+.public-workflow > div, .public-workflow figure { max-width: 1100px; margin-inline: auto; }
+.public-workflow h2 { font-size: clamp(26px, 3vw, 36px); margin: 8px 0 16px; }
+.public-workflow p { max-width: 760px; color: #b5c4d8; line-height: 1.65; }
+.public-workflow figure { margin-top: 28px; margin-bottom: 0; }
+.public-workflow img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #223650; }
+.public-workflow figcaption { margin-top: 12px; font-size: 13px; line-height: 1.5; color: #b5c4d8; }

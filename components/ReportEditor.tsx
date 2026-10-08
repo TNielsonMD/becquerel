@@ -2,33 +2,39 @@
 
 import { Check, Copy, ClipboardPaste, Loader2, Sparkles, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { reviewStateMessage, type ReviewState } from '@/lib/ui/review-state';
 import { ReviewModeControl } from "./ReviewModeControl";
 import type { ReviewMode } from "@/lib/types";
 import { copyCurrentReport } from '@/lib/ui/copy-report';
 
 type Props = {
   value: string;
+  submittedReport?: string;
+  firstUseGuide?: boolean; onDismissGuide?: () => void;
   onChange: (value: string) => void;
   onNewReport?: () => void;
   onReview: () => void;
   onRemove: () => void;
   reviewing: boolean;
   reviewed: boolean;
+  reviewState?: ReviewState;
+  applicationMessage?: string; canUndo?: boolean; onUndo?: () => void;
   reviewMode: ReviewMode;
   onReviewModeChange: (mode: ReviewMode) => void;
 };
 
-export function ReportEditor({ value, onChange, onNewReport, onReview, onRemove, reviewing, reviewed, reviewMode, onReviewModeChange }: Props) {
+export function ReportEditor({ value, submittedReport, firstUseGuide, onDismissGuide, onChange, onNewReport, onReview, onRemove, reviewing, reviewed, reviewState = 'ready', applicationMessage, canUndo, onUndo, reviewMode, onReviewModeChange }: Props) {
   const editorRef = useRef<HTMLTextAreaElement>(null);
   const [clipboardMessage, setClipboardMessage] = useState("");
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
   useEffect(() => { setCopyStatus('idle'); }, [value]);
   useEffect(() => { if (copyStatus === 'copied') { const timer = setTimeout(() => setCopyStatus('idle'), 1800); return () => clearTimeout(timer); } }, [copyStatus]);
+  const [longReview, setLongReview] = useState(false);
+  useEffect(() => { setLongReview(false); if (!reviewing) return; const timer = setTimeout(() => setLongReview(true), 30_000); return () => clearTimeout(timer); }, [reviewing]);
   const pastePending = useRef(false);
   const editorChange = useRef(0);
   const currentContext = useRef({ value, reviewed, reviewing, reviewMode });
   currentContext.current = { value, reviewed, reviewing, reviewMode };
-  const action = reviewed ? "clear" : value.trim() ? "review" : "paste";
   async function copyReport() {
     const text = currentContext.current.value;
     if (!text.trim()) return;
@@ -70,21 +76,16 @@ export function ReportEditor({ value, onChange, onNewReport, onReview, onRemove,
     }
   }
 
-  function primaryAction() {
-    if (action === "paste") void pasteReport();
-    else if (action === "clear") {
-      editorChange.current++;
-      setClipboardMessage("");
-      onRemove();
-      editorRef.current?.focus();
-    } else onReview();
-  }
   return (
-    <section className="report-pane">
-      <div className="report-pane-title"><span>Original Report</span><ReviewModeControl value={reviewMode} onChange={onReviewModeChange} compact /></div>
+    <section id="working-report" className="report-pane" aria-labelledby="working-report-title">
+      <div className="report-pane-title"><h2 id="working-report-title">Working report</h2><ReviewModeControl value={reviewMode} onChange={onReviewModeChange} compact /></div>
+        {firstUseGuide && <aside className="review-guide"><p>Paste a report → Review → resolve uncertain suggestions against the images → apply confirmed changes. Review the final wording before copying.</p><button type="button" className="secondary-button" onClick={onDismissGuide} aria-label="Dismiss review guidance">Dismiss</button></aside>}
+        <p className="report-state" role="status">{reviewing && longReview ? "Review is taking longer than usual. Still waiting for the review service; you can keep this workspace open or clear the report to stop using this request." : reviewStateMessage(reviewState)}</p>
+        {applicationMessage && <div className="application-status"><span role="status">{applicationMessage}</span>{canUndo && <button className="secondary-button" type="button" onClick={onUndo}>Undo</button>}</div>}
+        {submittedReport && <details className="submitted-report"><summary>View last submitted report</summary><pre>{submittedReport}</pre></details>}
         <textarea
           ref={editorRef}
-          className="report-editor"
+          className={`report-editor ${applicationMessage ? "report-applied" : ""}`}
           value={value}
           onChange={(e) => changeReport(e.target.value)}
           onPaste={(event) => {
@@ -97,12 +98,12 @@ export function ReportEditor({ value, onChange, onNewReport, onReview, onRemove,
         />
         <div className="report-footer">
           <button type="button" className="secondary-button report-copy" disabled={!value.trim()} aria-label="Copy current report" onClick={() => void copyReport()}>{copyStatus === 'copied' ? <Check size={15}/> : <Copy size={15}/>} {copyStatus === 'copied' ? 'Copied' : 'Copy'}</button>
-          <span className="clipboard-status" role="status" aria-live="polite" aria-atomic="true">{copyStatus === 'failed' ? "Couldn't copy report" : copyStatus === 'copied' ? 'Report copied' : action === "paste" ? clipboardMessage : ""}</span>
+          <span className="clipboard-status" role="status" aria-live="polite" aria-atomic="true">{copyStatus === 'failed' ? "Couldn't copy report" : copyStatus === 'copied' ? 'Report copied' : clipboardMessage}</span>
           <div className="report-actions">
-            <button type="button" className={`primary-button review-button contextual-action ${action === "clear" ? "clear-state" : ""}`} disabled={reviewing || (action === "review" && value.trim().length < 20)} onClick={primaryAction}>
-              <span className="contextual-action-content">
-                {reviewing ? <><Loader2 size={16} className="spin" aria-hidden="true" /> Reviewing…</> : action === "clear" ? <><Trash2 size={16} aria-hidden="true" /> Clear</> : action === "paste" ? <><ClipboardPaste size={16} aria-hidden="true" /> Paste</> : <><Sparkles size={16} aria-hidden="true" /> Review</>}
-              </span>
+            <button type="button" className="secondary-button" disabled={Boolean(value.trim()) || reviewing} onClick={() => void pasteReport()}><ClipboardPaste size={16} aria-hidden="true" /> Paste</button>
+            <button type="button" className="secondary-button" disabled={!value.trim()} onClick={() => { editorChange.current++; setClipboardMessage(""); onRemove(); editorRef.current?.focus(); }}><Trash2 size={16} aria-hidden="true" /> Clear</button>
+            <button type="button" className="primary-button review-button" disabled={reviewing || value.trim().length < 20} onClick={onReview}>
+              {reviewing ? <><Loader2 size={16} className="spin" aria-hidden="true" /> Reviewing…</> : <><Sparkles size={16} aria-hidden="true" /> Review</>}
             </button>
           </div>
         </div>
