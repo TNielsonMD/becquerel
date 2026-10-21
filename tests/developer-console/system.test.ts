@@ -14,8 +14,11 @@ test('System metadata additions are narrow and privileged RPC cannot be called b
  assert.match(sql,/from public,anon,authenticated/);
  assert.match(sql,/to service_role/);
  const loader=readFileSync('lib/developer-console/data.ts','utf8');
- assert.ok(loader.indexOf('canManageSecondLookCatalog(user.profile.email)')<loader.indexOf('.rpc('));
+ assert.ok(loader.indexOf('canManageSecondLookCatalog(user.profile.email)')<loader.indexOf('return readConsole('));
  assert.match(loader,/import 'server-only'/);
+ const service=readFileSync('lib/developer-console/service.ts','utf8');
+ assert.match(service,/import 'server-only'/);assert.match(service,/rpc\('developer_console_snapshot'/);
+ const backend=readFileSync('backend/src/routes/privileged.ts','utf8');assert.ok(backend.indexOf('requireBearerPermission(user,')<backend.indexOf('await readConsole('));
  const tracker=readFileSync('lib/member-analytics/tracking.ts','utf8');
  assert.match(tracker,/httpStatus = result.status/);
  assert.doesNotMatch(tracker,/result\.(text|json)\(/);

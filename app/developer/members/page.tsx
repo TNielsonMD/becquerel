@@ -1,5 +1,4 @@
-import { loadMemberAnalytics } from "@/lib/member-analytics/data";
-import { MemberAnalyticsList } from "@/components/MemberAnalyticsList";
+import { DeveloperAnalyticsWorkspace } from "@/components/DeveloperAnalyticsWorkspace";
 import { notFound } from "next/navigation";
 import { MemberManagement, type DeveloperMember } from "@/components/MemberManagement";
 import { requireAuthorizedUser } from "@/lib/auth/authorized-user";
@@ -25,6 +24,5 @@ export default async function DeveloperMembersPage() {
     isDeveloper: row.can_manage_second_look_catalog as boolean,
     createdAt: row.created_at as string,
   }));
-  const analytics = await loadMemberAnalytics();
-  return <MemberManagement initialMembers={members} currentUserEmail={user.profile.email}><MemberAnalyticsList data={analytics}/></MemberManagement>;
+  return <MemberManagement initialMembers={members} currentUserEmail={user.profile.email}><DeveloperAnalyticsWorkspace kind="members" refreshKey={JSON.stringify(members)}/></MemberManagement>;
 }

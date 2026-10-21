@@ -5,6 +5,10 @@ import { MutationSchema, isMappingMutation, mutateDatabase } from '../../../lib/
 import { articleQuery, topicQuery, mappingSchema, type PrivilegedOperation } from '../../../lib/developer-database/privileged-contracts';
 import { loadClinicalDatabase, articleDetail, topicDetail } from '../../../lib/developer-database/clinical-data';
 import * as corpus from '../../../lib/developer-database/corpus-operations';
+import { loadMemberAnalytics } from '../../../lib/member-analytics/data';
+import { readConsole } from '../../../lib/developer-console/service';
+import { consoleQuery, memberAnalyticsQuery } from '../../../lib/developer-console/contracts';
+import { ZodError } from 'zod';
 import { normalizeRadiopaediaUrl } from '../../../lib/radiopaedia/normalize';
 import { BodyError, readClinicalJson } from '../clinical/body';
 const headers = { 'Cache-Control': 'no-store' };
@@ -18,6 +22,23 @@ export async function privilegedRoute(request: IncomingMessage, operation: Privi
       const search = new URL(request.url!, 'http://backend.invalid').searchParams;
       if ([...search.keys()].length !== new Set(search.keys()).size) throw new BodyError(400, 'invalid_query');
       const query = Object.fromEntries(search);
+      if (operation === 'memberAnalytics') {
+        const { memberId } = memberAnalyticsQuery.parse(query);
+        const data = await loadMemberAnalytics(signal);
+        if (memberId && !data.members.some(member => member.id === memberId)) {
+          // A failed membership source cannot establish nonexistence.
+          return Response.json({ error: data.warnings.some(w => w.startsWith('allowed_users')) ? 'Analytics unavailable.' : 'Member not found.' }, { status: data.warnings.some(w => w.startsWith('allowed_users')) ? 503 : 404, headers });
+        }
+        const payload = { data, memberId: memberId ?? null };
+        if (Buffer.byteLength(JSON.stringify(payload)) > 32 * 1024 * 1024) throw new Error("Analytics response requires capacity review.");
+        return Response.json(payload, { headers });
+      }
+      if (operation === 'console') {
+        const { kind, ...filters } = consoleQuery.parse(query);
+        const result = await readConsole(filters, kind, signal);
+        if (Buffer.byteLength(JSON.stringify(result)) > 32 * 1024 * 1024) throw new Error("Console response requires capacity review.");
+        return Response.json(result, { status: result.data ? 200 : 503, headers });
+      }
       if (operation === 'article') return Response.json({ article: await articleDetail(articleQuery.parse(query).id, signal) }, { headers });
       if (operation === 'topic') return Response.json({ topic: await topicDetail(topicQuery.parse(query).key, signal) }, { headers });
       if (Object.keys(query).length) throw new BodyError(400, 'unexpected_query');
@@ -54,6 +75,7 @@ export async function privilegedRoute(request: IncomingMessage, operation: Privi
   } catch (error) {
     signal.throwIfAborted();
     if (error instanceof Error && error.name === 'BearerAuthorizationError') throw error;
+    if (operation === 'memberAnalytics' || operation === 'console') return Response.json({ error: 'Analytics data is temporarily unavailable.' }, { status: error instanceof ZodError || error instanceof BodyError ? 400 : 503, headers });
     if (error instanceof BodyError) return Response.json({ error: { code: error.code, message: 'Request unavailable.' } }, { status: error.status, headers });
     return Response.json({ error: operation === 'database' ? failure : operation === 'mapping' ? 'Mapping could not be updated.' : 'Catalog data is temporarily unavailable.' }, { status: 400, headers });
   }

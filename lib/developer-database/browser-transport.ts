@@ -1,4 +1,5 @@
 'use client';
+import { consoleQuery, memberAnalyticsQuery } from '../developer-console/contracts';
 import { createClient } from '../supabase/client';
 import { learnApiOrigin } from '../learn/browser-transport';
 import { privilegedPaths, articleQuery, topicQuery, type PrivilegedOperation } from './privileged-contracts';
@@ -30,6 +31,7 @@ export async function requestPrivileged(operation: PrivilegedOperation, method: 
     let suffix = '';
     if (method === 'GET') {
       if (operation === 'article' || operation === 'topic') { const query = operation === 'article' ? articleQuery.parse(input) : topicQuery.parse(input); suffix = '?' + new URLSearchParams(query).toString(); }
+      else if (operation === 'memberAnalytics' || operation === 'console') { const query = operation === 'memberAnalytics' ? memberAnalyticsQuery.parse(input ?? {}) : consoleQuery.parse(input); suffix = '?' + new URLSearchParams(query as Record<string,string>).toString(); }
       else if (input !== undefined) throw new PrivilegedTransportError('request');
     }
     async function session() {

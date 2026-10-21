@@ -29,7 +29,7 @@ test('AST analysis excludes comments/strings and classifies permitted nonclinica
 });
 
 test('production/configuration fingerprints match preserved historical baselines plus reviewed cancellation delta', () => {
-  assert.match(execFileSync(process.execPath, ['scripts/migration-privileged-fingerprints.mjs'], { encoding: 'utf8' }), /Task 4E\.5 sources match/);
+  assert.match(execFileSync(process.execPath, ['scripts/migration-analytics-fingerprints.mjs'], { encoding: 'utf8' }), /Task 4E\.6 sources match/);
 });
 
 test('offline guard fails closed even when a test catches fetch/TCP/HTTPS exceptions', () => {
@@ -59,7 +59,7 @@ test('Task 3 source comparison rejects unrelated drift, altered auth, deleted an
 });
 
 test('Task 4A source comparison retains backend protection with an explicit cancellation delta', () => {
-  assert.match(execFileSync(process.execPath, ['scripts/migration-privileged-fingerprints.mjs'], { encoding: 'utf8' }), /Task 4E\.5 sources match/);
+  assert.match(execFileSync(process.execPath, ['scripts/migration-analytics-fingerprints.mjs'], { encoding: 'utf8' }), /Task 4E\.6 sources match/);
   const { compareBackendSources } = createRequire(resolve('package.json'))('./scripts/migration-backend-fingerprints.mjs');
   const manifest = JSON.parse(readFileSync('docs/azure-migration/task4a-backend-fingerprints.json', 'utf8'));
   assert.deepEqual(compareBackendSources(manifest, manifest.files), []);
@@ -226,3 +226,5 @@ test('Task 4E.5 rejects unrelated auth/clinical/SQL/legacy changes, missing file
   const missing={...current};delete missing['lib/developer-database/browser-transport.ts'];assert.deepEqual(comparePrivilegedSources(expected,delta,missing),['lib/developer-database/browser-transport.ts']);
   assert.throws(()=>comparePrivilegedSources(expected,{files:{...delta.files,'lib/auth/bearer-user.ts':'hidden'}},current),/exactly twenty-two/);
 });
+
+ test('Task 4E.6 comparison rejects unrelated source drift, deletions and additions',async()=>{const {compareAnalyticsSources}=createRequire(resolve('package.json'))('./scripts/migration-analytics-fingerprints.mjs');const delta=JSON.parse(readFileSync('docs/azure-migration/task4e6-analytics-fingerprints.json','utf8'));const approved={...delta.files,'lib/ai/prompts/reviewPrompt.ts':'frozen'};assert.deepEqual(compareAnalyticsSources(approved,delta,approved),[]);for(const path of ['lib/ai/prompts/reviewPrompt.ts','lib/auth/bearer-user.ts','components/DeveloperAnalyticsWorkspace.tsx'])assert.deepEqual(compareAnalyticsSources(approved,delta,{...approved,[path]:'tampered'}),[path]);const deleted={...approved};delete deleted['components/DeveloperAnalyticsWorkspace.tsx'];assert.deepEqual(compareAnalyticsSources(approved,delta,deleted),['components/DeveloperAnalyticsWorkspace.tsx']);});

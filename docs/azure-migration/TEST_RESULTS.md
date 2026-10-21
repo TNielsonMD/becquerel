@@ -892,3 +892,25 @@ Actual isolated browser testing succeeded: navigation/search, successful catalog
 Initial full validation found two obsolete source-level assertions tied to the old SSR/corpus implementation, corrected without weakening authorization/algorithm checks. Earlier fixture issues involved OR/in parsing, timestamp/JSON normalization, valid operation-ID length, SSR image stubs, CommonJS async entry, copied server-only marker and test-only TypeScript fields. An execution transport disconnection interrupted work; uncommitted files were preserved, access restored and validation resumed. No test was skipped, no network safeguard disabled and no timeout increased to hide a failure. Both final offline runs exited normally without unexpected outbound attempts, unhandled rejections or dangling-work failures.
 
 The Next build is the existing isolated production source build with synthetic public config/fonts and branding placeholders. Real multi-connection PostgreSQL concurrency, large-catalog capacity, actual provider/Supabase behavior, production CORS/CSP and Phase2 PHI controls remain gates. No production service, migration, deployment or main merge occurred.
+
+
+## Task 4E.6 — Developer analytics boundary (newly executed)
+
+Starting commit `c9a758d2bd9b195def9492736844b8db9263074f`. Member overview/detail, Analytics, Costs and System now hydrate through direct developer-bearer backend reads. The permitted allowlist administration stays on Vercel; pricing backfill is explicitly sensitive and remains a future cutover requirement. No complete Vercel clinical-boundary claim. See DEVELOPER_ANALYTICS_BOUNDARY.md and test-results.json.task4e6.
+
+| Command | Passing | Failures/skips/TODOs | Exit |
+|---|---:|---|---:|
+| Targeted analytics backend |64|0/0/0|0|
+| Targeted browser, SSR and parity |34|0/0/0|0|
+| npm run test:backend |554|0/0/0|0|
+| npm run test:migration |898 (344 strict +554 backend)|0/0/0|0|
+| npm run test:offline, run1 |1157 +4 assertion scripts|0/0/0|0|
+| npm run test:offline, run2 |1157 +4 assertion scripts|0/0/0|0|
+| npm run typecheck -- --incremental false |pass|—|0|
+| node node_modules/typescript/bin/tsc -p backend/tsconfig.json |pass|—|0|
+| npm run backend:build |pass|—|0|
+| node scripts/migration-frontend-build.mjs |pass|—|0|
+| node scripts/migration-analytics-fingerprints.mjs |269 paths;14 historical manifests;15 reviewed paths|—|0|
+| git diff --check |pass|—|0|
+
+Five exact baseline/current React HTML comparisons; immutable loader contract scenarios and unchanged metric/SQL/presenter checks; actual listening and copied-distribution HTTP checks. Interactive synthetic browser workflows verified member controls, filters, details, safe failure/retry, cancellation navigation and auth-scope clearing, with zero sensitive frontend API requests and zero unexpected requests. No live services. New totals are newly executed, not copied historical results. Test setup/source-assertion corrections and remaining staging gates are recorded in the focused document and JSON.
