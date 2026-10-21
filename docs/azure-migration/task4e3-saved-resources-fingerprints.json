@@ -1,0 +1,37 @@
+{
+  "task": "4E.3",
+  "baseCommit": "254d216e0ceb4b7dc32b0d6783abd44a043b4739",
+  "historicalManifests": {
+    "source-fingerprints.json": "0b7a099a44e7a99a61e945267383207864ce27d250a15294db80139376d7f5bc",
+    "task3-auth-fingerprints.json": "9907200bb5f9d747ae7e2c4c403b43e497247f1bbbb540a0bc75512bffe8a966",
+    "task4a-backend-fingerprints.json": "ff1d77203e86cc222fed5dccacff4b694c41a0695e6b03fbd264c93fe1a6d18f",
+    "task4a1-cancellation-fingerprints.json": "3c8543e3c8434f757d26f33be6b324cc4ea5942c07b1065c5c97ec24afee3027",
+    "task4b-impression-fingerprints.json": "c765617c8358e2dfcd0a7d605b173f61d3eb5627b01e923134ec8a451193e924",
+    "task4c-review-fingerprints.json": "b5eee5bc3ab836f8bd6b295e7023909e390f83eb875417a068acb95222199544",
+    "task4c1-operation-fingerprints.json": "066bb6bf9325035fee89f2e6d27e6566217092b13b8ba6d0dc2ab384ebd05f70",
+    "task4c2-transaction-fingerprints.json": "f94604914a848d24ecc62249bb70b0d669f5204e2ac0d2cd127ab141a8dd06cd",
+    "task4d-auth-performance-fingerprints.json": "2f80825f8de8d1e3be762c4f30ddb4956e42d100864fb23f22c2bbef382e52ac",
+    "task4e1a-learn-fingerprints.json": "616b9104adf82703ff7c0d36f5648683cd65b6104f88b732bc27046dfa9f4d17",
+    "task4e2-ssr-fingerprints.json": "92745afe200f1725e93a2f1743453deef6247b83cc91f67376f72ced1188267f"
+  },
+  "files": {
+    "app/profile/layout.tsx": "d03a410eb2be284c34e013defa221cb59b415b3497204ce11bb4693ddf674596",
+    "app/revisions/page.tsx": "53830ce51b378e0845d8fc8e911a9d36868a8519b4e3f195e755e9a4e71262cb",
+    "backend/src/app.ts": "94da66d737a61b8154e50a6d1ff491eeb8d2b4a4e4f98ab75e6fde630bedff65",
+    "backend/src/resource-cors.ts": "42ad6fcb17d78bc225c8c36a706f8d5b70ccce21385d468adf3b29736139a380",
+    "backend/src/routes/saved-resources.ts": "0ba335c5ef0a15a02055daecb8bf47ae66d06f0d374f5f21d6d62a6d883e7460",
+    "components/BecqiPanel.tsx": "4919290ea9dcfcb421b2176ee81bcea31c267d2f8d33e47cd4b1b03c8a7c4879",
+    "components/BecquerelApp.tsx": "62f7a93cd0ce44c13c342fad2ed74b9be77cb84f6d7ba2cd538a4eb96474ed65",
+    "components/LearnPane.tsx": "b95cb751c3ae756101bbac4a908f5dffaaf4ae7e89a4943bb2d2d36cc5c00b71",
+    "components/ProfileLibrary.tsx": "9d148f2b2678d54d2748ffb3b026034a33136c4f4d24d30da9d37d9627ef95d7",
+    "components/ProfileWorkspace.tsx": "42062cb3b67d6a4a9bc3b4dcd094cdcdde6b0d3331a534296e500425531189d0",
+    "lib/becqi/resources.ts": "7a6650c0bfc8a177e45a7f2e12cf2708448ee8d7e38007aa7c7c8c8bcfa77a31",
+    "lib/library/browser-state.ts": "d4f842d5e82eb59bc7886ac7da76c91e80e301da498965301acfd258007283a3",
+    "lib/library/browser-transport.ts": "ab703812f0cd6febf0d0a3cf0179935656c7bbdeab0c3b4ae28d77d7ae7049c8",
+    "lib/library/saved-resources.ts": "27872b6a20d2827142555be193a6347da3297b14d234c35ccdedc4d951c3cee9",
+    "lib/library/use-saved-resources.tsx": "a3bcc204a1185775e697139858153c17fd20c2e4c06dc1295a5769fdf67c0908",
+    "lib/ui/resource-save.ts": "78e352f7d7a8022dd0c0c9cf65e9e72af93486ca339867731abfecf6ee631cf4",
+    "scripts/migration-offline.mjs": "92781cbbd7748b7ba3c4d83e20cfd26d2f2695fe7015958cb588397ab925f3a7",
+    "tests/migration/fixtures/known-browser-calls.json": "225d0059b81d86e8e2337b5ac6740e4b31844b7cd4dcd5fc5b65e733a308cb7e"
+  }
+}

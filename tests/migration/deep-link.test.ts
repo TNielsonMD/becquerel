@@ -22,12 +22,11 @@ test('SSR preserves mode/preference gates without educational work', async () =>
   }
   Object.assign(prefs, { learn_enabled: true, review_mode: 'full' }); assert.equal(h.providerCalls.length, 0);
 });
-test('SSR preserves owner-scoped saved identifiers', async () => {
-  h.tables.saved_topics.push({ user_id: USER_A, topic_key: 'cirrhosis' }, { user_id: 'other', topic_key: 'unrelated' });
-  h.tables.saved_articles.push({ user_id: USER_A, source_type: 'radiographics', source_id: 'synthetic' });
+test('SSR never queries or serializes saved resource identifiers', async () => {
+  const before = h.calls.length;
   const props = (await page({ searchParams: Promise.resolve({}) })).props;
-  assert.deepEqual(props.initialSavedTopics, ['cirrhosis']); assert.deepEqual(props.initialSavedArticles, ['radiographics:synthetic']);
-  assert.ok(h.calls.filter(c => /saved_/.test(c.table)).every(c => c.query.includes('user_id=eq.' + USER_A)));
+  assert.equal('initialSavedTopics' in props, false); assert.equal('initialSavedArticles' in props, false);
+  assert.ok(!h.calls.slice(before).some(c => /saved_/.test(c.table)));
 });
 test('SSR unauthenticated redirect is preserved', async () => { h.identity = null; try { await assert.rejects(page({ searchParams: Promise.resolve({ tab: 'learn' }) }), /TEST_REDIRECT:\/login/); } finally { h.member(); } });
 test('SSR unauthorized membership redirect is preserved', async () => { h.tables.allowed_users[0].is_active = false; try { await assert.rejects(page({ searchParams: Promise.resolve({ tab: 'learn' }) }), /TEST_REDIRECT:\/access-denied/); } finally { h.tables.allowed_users[0].is_active = true; } });

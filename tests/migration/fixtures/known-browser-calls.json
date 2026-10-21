@@ -1,33 +1,7 @@
 [
   {
     "file": "components/BecqiPanel.tsx",
-    "line": 48,
-    "caller": "BecqiPanel",
-    "expression": "'/api/saved-topics'",
-    "urls": [
-      "/api/saved-topics"
-    ],
-    "method": "GET",
-    "fingerprint": "1ec705bc3b9554e403b85bffd439eb61677a60fa33b3a016ff58a0ed4fd45a4f",
-    "classification": "clinical-or-dynamic-review-required",
-    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
-  },
-  {
-    "file": "components/BecqiPanel.tsx",
-    "line": 48,
-    "caller": "BecqiPanel",
-    "expression": "'/api/saved-articles'",
-    "urls": [
-      "/api/saved-articles"
-    ],
-    "method": "GET",
-    "fingerprint": "fa1119183400ab9a769cd2be1266140605809826af62225d52d28c2e631153e0",
-    "classification": "clinical-or-dynamic-review-required",
-    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
-  },
-  {
-    "file": "components/BecqiPanel.tsx",
-    "line": 92,
+    "line": 80,
     "caller": "submit",
     "expression": "'/api/becqi'",
     "urls": [
@@ -39,19 +13,8 @@
     "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
   },
   {
-    "file": "components/BecqiPanel.tsx",
-    "line": 119,
-    "caller": "saveReference",
-    "expression": "endpoint",
-    "urls": [],
-    "method": "'POST'",
-    "fingerprint": "44a9d917754b3c363007d14c70869a26d813d27ec3d149b8efabd6c0d84ce596",
-    "classification": "clinical-or-dynamic-review-required",
-    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
-  },
-  {
     "file": "components/BecquerelApp.tsx",
-    "line": 119,
+    "line": 118,
     "caller": "savePreferences",
     "expression": "\"/api/preferences\"",
     "urls": [
@@ -64,7 +27,7 @@
   },
   {
     "file": "components/BecquerelApp.tsx",
-    "line": 229,
+    "line": 228,
     "caller": "reviewReport",
     "expression": "reviewMode === \"impression_only\" ? \"/api/impression\" : \"/api/review\"",
     "urls": [
@@ -78,33 +41,7 @@
   },
   {
     "file": "components/BecquerelApp.tsx",
-    "line": 319,
-    "caller": "toggleSaveTopic",
-    "expression": "\"/api/saved-topics\"",
-    "urls": [
-      "/api/saved-topics"
-    ],
-    "method": "saving ? \"POST\" : \"DELETE\"",
-    "fingerprint": "cc85b7009bd2b36e93de50cc4bb51d41f2028a73a273d147e58efdc94f2b1093",
-    "classification": "clinical-or-dynamic-review-required",
-    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
-  },
-  {
-    "file": "components/BecquerelApp.tsx",
-    "line": 331,
-    "caller": "toggleSaveArticle",
-    "expression": "\"/api/saved-articles\"",
-    "urls": [
-      "/api/saved-articles"
-    ],
-    "method": "saving ? \"POST\" : \"DELETE\"",
-    "fingerprint": "aa3b07e1ee0858ef1a2747869361ed77600b1d3767dff383874b5f432e4f8108",
-    "classification": "clinical-or-dynamic-review-required",
-    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
-  },
-  {
-    "file": "components/BecquerelApp.tsx",
-    "line": 349,
+    "line": 329,
     "caller": "sendSecondLookFeedback",
     "expression": "\"/api/feedback\"",
     "urls": [
@@ -130,7 +67,7 @@
   },
   {
     "file": "components/LearnPane.tsx",
-    "line": 39,
+    "line": 40,
     "caller": "submitSearch",
     "expression": "\"/api/radiographics/search\"",
     "urls": [
@@ -143,7 +80,7 @@
   },
   {
     "file": "components/LearnPane.tsx",
-    "line": 104,
+    "line": 105,
     "caller": "updateMapping",
     "expression": "\"/api/radiopaedia-mappings\"",
     "urls": [
@@ -192,32 +129,6 @@
     "fingerprint": "2da8a5afdabeb9fbc418833a03d9c935c033b0084c8970178428057a4ae7fe15",
     "classification": "permitted-nonclinical",
     "future": "Vercel permitted; Azure consolidation optional"
-  },
-  {
-    "file": "components/ProfileLibrary.tsx",
-    "line": 26,
-    "caller": "removeTopic",
-    "expression": "\"/api/saved-topics\"",
-    "urls": [
-      "/api/saved-topics"
-    ],
-    "method": "\"DELETE\"",
-    "fingerprint": "e55b4baf56a8eb3989ef613cf7d7ebd7692ebc78e676dfce49f0539810fc4c1e",
-    "classification": "clinical-or-dynamic-review-required",
-    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
-  },
-  {
-    "file": "components/ProfileLibrary.tsx",
-    "line": 31,
-    "caller": "removeArticle",
-    "expression": "\"/api/saved-articles\"",
-    "urls": [
-      "/api/saved-articles"
-    ],
-    "method": "\"DELETE\"",
-    "fingerprint": "1edda3c0348b370b158611bf6c5061c2359cb5611d7f921307b89e98bb1b5d4e",
-    "classification": "clinical-or-dynamic-review-required",
-    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
   },
   {
     "file": "components/ProfileSettings.tsx",
@@ -319,8 +230,18 @@
     "method": "'POST'",
     "fingerprint": "7c92b132d5242350d708e1e69ff4acee379cd921e618e7b074d9b62b81b08922",
     "classification": "clinical-or-dynamic-review-required",
-    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover",
-    "migrationNote": "Task 4E.2: explicit backend origin, bearer-only, direct browser Learn; no Vercel relay or fallback. Deployment/browser verification pending."
+    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
+  },
+  {
+    "file": "lib/library/browser-transport.ts",
+    "line": 30,
+    "caller": "requestResource",
+    "expression": "`${origin}${paths[destination]}`",
+    "urls": [],
+    "method": "GET",
+    "fingerprint": "e172ae380789e36c017a58a1557a6d0eb60dca8f54a3fd9bf4c8666ba0b4fb07",
+    "classification": "clinical-or-dynamic-review-required",
+    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
   },
   {
     "file": "lib/member-analytics/client.ts",

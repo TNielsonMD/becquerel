@@ -9,9 +9,10 @@ import { collectInventory, scanSource, newCalls } from '../../scripts/migration-
 test('browser AST guard reports known current calls separately and rejects new/changed fetch sites', () => {
   const known = JSON.parse(readFileSync('tests/migration/fixtures/known-browser-calls.json', 'utf8'));
   const current = collectInventory();
-  assert.ok(current.length >= 26);
+  assert.equal(current.length, 20, 'Seven relative saved-resource fetches replaced by one audited direct transport.');
   assert.deepEqual(newCalls(current, known), [], 'Review additions explicitly; existing allowance is NOT a clean Vercel boundary.');
-  assert.ok(current.some(call => call.expression === 'endpoint'), 'Dynamic save helper requires explicit cutover review.');
+  assert.ok(!current.some(call => call.expression === 'endpoint'), 'Untyped dynamic save endpoints must not return.');
+  assert.equal(current.filter(call => call.file === 'lib/library/browser-transport.ts').length, 1);
   const added = scanSource('components/NewClient.tsx', '"use client"; fetch(mode ? "/api/review" : "/api/impression", { method: "POST", body: JSON.stringify({report}) });');
   assert.deepEqual(added[0].urls, ['/api/impression', '/api/review']);
   assert.equal(newCalls([...current, ...added], known).length, 1);
@@ -26,7 +27,7 @@ test('AST analysis excludes comments/strings and classifies permitted nonclinica
 });
 
 test('production/configuration fingerprints match preserved historical baselines plus reviewed cancellation delta', () => {
-  assert.match(execFileSync(process.execPath, ['scripts/migration-learn-ssr-fingerprints.mjs'], { encoding: 'utf8' }), /Task 4E\.2 sources match/);
+  assert.match(execFileSync(process.execPath, ['scripts/migration-saved-resources-fingerprints.mjs'], { encoding: 'utf8' }), /Task 4E\.3 sources match/);
 });
 
 test('offline guard fails closed even when a test catches fetch/TCP/HTTPS exceptions', () => {
@@ -56,7 +57,7 @@ test('Task 3 source comparison rejects unrelated drift, altered auth, deleted an
 });
 
 test('Task 4A source comparison retains backend protection with an explicit cancellation delta', () => {
-  assert.match(execFileSync(process.execPath, ['scripts/migration-learn-ssr-fingerprints.mjs'], { encoding: 'utf8' }), /Task 4E\.2 sources match/);
+  assert.match(execFileSync(process.execPath, ['scripts/migration-saved-resources-fingerprints.mjs'], { encoding: 'utf8' }), /Task 4E\.3 sources match/);
   const { compareBackendSources } = createRequire(resolve('package.json'))('./scripts/migration-backend-fingerprints.mjs');
   const manifest = JSON.parse(readFileSync('docs/azure-migration/task4a-backend-fingerprints.json', 'utf8'));
   assert.deepEqual(compareBackendSources(manifest, manifest.files), []);
@@ -189,4 +190,15 @@ test('Task 4E.2 delta rejects unrelated changes, missing sources and expanded ex
   for (const path of ['lib/ai/learn.ts','lib/auth/bearer-user.ts','lib/second-look/phase1.ts','backend/src/unreviewed.ts']) assert.deepEqual(compareLearnSsrSources(expected, delta, { ...current, [path]: 'unreviewed' }), [path]);
   const missing = { ...current }; delete missing['lib/learn/browser-transport.ts']; assert.deepEqual(compareLearnSsrSources(expected, delta, missing), ['lib/learn/browser-transport.ts']);
   assert.throws(() => compareLearnSsrSources(expected, { files: { ...delta.files, 'lib/ai/learn.ts': 'hidden' } }, current), /exactly ten/);
+});
+
+
+test('Task 4E.3 additive comparison rejects unrelated changes, missing files and widened exceptions', () => {
+  const { compareSavedResourceSources } = createRequire(resolve('package.json'))('./scripts/migration-saved-resources-fingerprints.mjs');
+  const d = 'docs/azure-migration/', delta = JSON.parse(readFileSync(d + 'task4e3-saved-resources-fingerprints.json', 'utf8'));
+  const expected = Object.assign({}, ...Object.keys(delta.historicalManifests).map(name => JSON.parse(readFileSync(d + name, 'utf8')).files));
+  const current = { ...expected, ...delta.files }; assert.deepEqual(compareSavedResourceSources(expected, delta, current), []);
+  for (const path of ['lib/ai/learn.ts', 'lib/auth/bearer-user.ts', 'app/api/saved-topics/route.ts', 'backend/src/routes/review.ts', 'lib/unreviewed.ts']) assert.deepEqual(compareSavedResourceSources(expected, delta, { ...current, [path]: 'drift' }), [path]);
+  const missing = { ...current }; delete missing['lib/library/saved-resources.ts']; assert.deepEqual(compareSavedResourceSources(expected, delta, missing), ['lib/library/saved-resources.ts']);
+  assert.throws(() => compareSavedResourceSources(expected, { files: { ...delta.files, 'lib/ai/learn.ts': 'hidden' } }, current), /exactly eighteen/);
 });

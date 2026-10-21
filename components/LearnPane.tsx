@@ -1,5 +1,6 @@
 "use client";
 
+import { useOptionalSavedResources } from "@/lib/library/use-saved-resources";
 import { normalizeTechnicalNames } from '@/lib/ui/editorial';
 import Link from "next/link";
 import { trackInteraction } from "@/lib/member-analytics/client";
@@ -114,7 +115,8 @@ function ReadingRow({ resource, saved, onToggleArticle }: { resource: SuggestedR
 }
 
 function SaveButton({ isSaved, title, onToggle }: { isSaved: boolean; title: string; onToggle: () => void }) {
-  return <button className="secondary-button" type="button" disabled={isSaved} aria-label={`${isSaved ? "Saved" : "Save"} ${title}`} onClick={onToggle}>{isSaved ? <BookmarkCheck size={14} /> : <Bookmark size={14} />}{isSaved ? "Saved" : "Save"}</button>;
+  const resources = useOptionalSavedResources();
+  return <button className="secondary-button" type="button" disabled={isSaved || (resources !== null && (resources.status !== 'ready' || resources.pending.size > 0))} aria-label={`${isSaved ? "Saved" : "Save"} ${title}`} onClick={onToggle}>{isSaved ? <BookmarkCheck size={14} /> : <Bookmark size={14} />}{isSaved ? "Saved" : "Save"}</button>;
 }
 
 function CommonAssociations({ topics }: { topics: LearnTopic[] }) {

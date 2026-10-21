@@ -1,3 +1,5 @@
+import { handleResourceCors } from './resource-cors';
+import { resourceRoute } from './routes/saved-resources';
 import { handleLearnCors, learnCorsOrigins } from './learn-cors';
 import type { RequestListener } from 'node:http';
 import { requireBearerAuthorizedUser, type BearerDependencies } from '../../lib/auth/bearer-user';
@@ -12,6 +14,8 @@ export type ApplicationOptions = {
   authenticationDeadlineMs?: number;
   impressionDeadlineMs?: number;
   reviewDeadlineMs?: number;
+  resourceAllowedOrigins?: readonly string[];
+  resourceDeadlineMs?: number;
   learnAllowedOrigins?: readonly string[];
   learnDeadlineMs?: number;
   learnGenerationDeadlineMs?: number;
@@ -35,6 +39,9 @@ export function createApplication(options: ApplicationOptions = {}) {
     if (!Number.isSafeInteger(value) || value < 1 || value > 180_000) throw new Error('Invalid Learn deadline.');
   }
   const learnOrigins = learnCorsOrigins(options.learnAllowedOrigins ?? (process.env.BECQUEREL_LEARN_ALLOWED_ORIGINS?.split(',').map(value => value.trim()).filter(Boolean) ?? []));
+  const resourceOrigins = learnCorsOrigins(options.resourceAllowedOrigins ?? (process.env.BECQUEREL_RESOURCE_ALLOWED_ORIGINS?.split(',').map(value => value.trim()).filter(Boolean) ?? []));
+  const resourceDeadline = options.resourceDeadlineMs ?? 10_000;
+  if (!Number.isSafeInteger(resourceDeadline) || resourceDeadline < 1 || resourceDeadline > 60_000) throw new Error('Invalid saved-resource deadline.');
   const controllers = new Set<AbortController>();
   const work = new Set<Promise<unknown>>();
   let stopping = false;
@@ -47,35 +54,38 @@ export function createApplication(options: ApplicationOptions = {}) {
   const handler: RequestListener = (request, response) => {
     if (stopping) return reject(response, 503, 'shutting_down');
     const path = (request.url ?? '').split('?')[0];
+    const resource = path === '/api/saved-topics' ? 'topics' : path === '/api/saved-articles' ? 'articles' : path === '/api/library' ? 'library' : null;
     const isReview = path === '/api/review';
     const isLearn = path === '/api/learn';
     const clinical = path === '/api/impression' || isReview || isLearn;
     const requestDeadline = isLearn ? learnDeadline : isReview ? reviewDeadline : clinicalDeadline;
-    if (path !== '/health' && path !== '/auth/me' && !clinical) return reject(response, 404, 'not_found');
+    if (path !== '/health' && path !== '/auth/me' && !clinical && !resource) return reject(response, 404, 'not_found');
     if (isLearn && !handleLearnCors(request, response, learnOrigins)) return;
-    const method = clinical ? 'POST' : 'GET';
-    if (request.method !== method) return reject(response, 405, 'method_not_allowed', method);
-    if (!clinical && hasUnexpectedBody(request)) return reject(response, 400, 'unexpected_body');
-    if (clinical) request.pause(); // Authenticate before consuming bounded Node stream buffers.
+    if (resource && !handleResourceCors(request, response, resourceOrigins, resource === 'library')) return;
+    if (resource && (request.url ?? '').includes('?')) return reject(response, 400, 'unexpected_query');
+    const method = resource ? resource === 'library' ? 'GET' : 'GET, POST, DELETE' : clinical ? 'POST' : 'GET';
+    if (!method.split(', ').includes(request.method ?? '')) return reject(response, 405, 'method_not_allowed', method);
+    if (!clinical && (!resource || request.method === 'GET') && hasUnexpectedBody(request)) return reject(response, 400, 'unexpected_body');
+    if (clinical || (resource && request.method !== 'GET')) request.pause(); // Authenticate before consuming bounded Node stream buffers.
     let header: string | null;
     try { header = authorizationHeader(request); }
     catch (error) { authenticationError(response, error, diagnostic); return; }
     if (path === '/health') return json(response, 200, { status: 'ok' });
     // Each admitted clinical request contributes tracked work until accounting ends.
     // Refuse overload before authentication/model effects; no dropped accounting queue.
-    if (clinical && work.size >= 128) return reject(response, 503, 'backend_busy');
+    if ((clinical || resource) && work.size >= 128) return reject(response, 503, 'backend_busy');
 
     const controller = new AbortController();
     controllers.add(controller);
     const authorization = track(requireBearerAuthorizedUser(header, options.authDependencies, controller.signal));
     // Abort supported transports and prevent later policy steps; retain any
     // non-cooperative operation in tracked work until it actually settles.
-    let phase: 'authentication' | 'impression' | 'review' | 'learn' = 'authentication';
+    let phase: 'authentication' | 'impression' | 'review' | 'learn' | 'resource' = 'authentication';
     let expire!: () => void;
     let timer!: ReturnType<typeof setTimeout>;
     let disconnect!: () => void;
     const ended = new Promise<'disconnected' | 'deadline'>(resolve => {
-      expire = () => { resolve('deadline'); controller.abort(phase === 'authentication' ? 'authentication_timeout' : phase === 'learn' ? 'learn_timeout' : phase === 'review' ? 'review_timeout' : 'impression_timeout'); };
+      expire = () => { resolve('deadline'); controller.abort(phase === 'authentication' ? 'authentication_timeout' : phase === 'resource' ? 'resource_timeout' : phase === 'learn' ? 'learn_timeout' : phase === 'review' ? 'review_timeout' : 'impression_timeout'); };
       timer = setTimeout(expire, deadline);
       disconnect = () => { resolve('disconnected'); if (!response.writableEnded) controller.abort('client_disconnect'); };
       response.once('close', disconnect);
@@ -83,7 +93,11 @@ export function createApplication(options: ApplicationOptions = {}) {
     });
     const pipeline = track((async () => {
       const user = await authorization;
-      if (!clinical) return { user };
+      if (!clinical && !resource) return { user };
+      if (resource) {
+        controller.signal.throwIfAborted(); phase = 'resource'; clearTimeout(timer); timer = setTimeout(expire, resourceDeadline);
+        return { result: await resourceRoute(request, resource, user.authUser.id, controller.signal) };
+      }
       controller.signal.throwIfAborted();
       phase = isLearn ? 'learn' : isReview ? 'review' : 'impression'; clearTimeout(timer); timer = setTimeout(expire, requestDeadline);
       if (isReview) {
@@ -106,7 +120,7 @@ export function createApplication(options: ApplicationOptions = {}) {
       try {
         const result = await Promise.race([pipeline, ended]);
         if (result === 'disconnected') return;
-        if (result === 'deadline') return reject(response, phase === 'authentication' ? 503 : 504, phase === 'authentication' ? 'authentication_timeout' : phase === 'learn' ? 'learn_timeout' : phase === 'review' ? 'review_timeout' : 'impression_timeout');
+        if (result === 'deadline') return reject(response, phase === 'authentication' ? 503 : 504, phase === 'authentication' ? 'authentication_timeout' : phase === 'resource' ? 'resource_timeout' : phase === 'learn' ? 'learn_timeout' : phase === 'review' ? 'review_timeout' : 'impression_timeout');
         if (result.result !== undefined) {
           for (const name of ['Server-Timing', 'X-Becquerel-Trace-ID']) {
             const value = result.result.headers.get(name); if (value) response.setHeader(name, value);

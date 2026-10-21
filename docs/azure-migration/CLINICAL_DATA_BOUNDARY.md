@@ -123,3 +123,10 @@ and still reaches Vercel/CDN/edge/history/referrer/possible telemetry pathways.
 Legacy Vercel Learn still accepts old clients; other clinical and saved/search/
 feedback paths remain separate migration work. No PHI scrubber or HIPAA compliance
 claim is made. See LEARN_SSR_BOUNDARY.md for exact configuration and staging gates.
+
+
+## Task 4E.3 — Saved resources/Profile Library (additive)
+
+Saved topics/articles GET/POST/DELETE and full GET `/api/library` now have independent Node bearer-authorized adapters. Profile/Revisions SSR no longer query or hydrate saved resources. Learn/Becqi/Profile controls use the existing explicit backend origin directly; legacy Next saved endpoints remain unchanged for older clients. Scoped exact-origin resource CORS uses `BECQUEREL_RESOURCE_ALLOWED_ORIGINS`; Learn CORS/auth/clinical behavior are unchanged. No schema/deployment change occurred.
+
+See [SAVED_RESOURCES_PROFILE_BACKEND.md](SAVED_RESOURCES_PROFILE_BACKEND.md) for contracts, authorized source deltas, ownership/cancellation, deployment order, the deliberate stricter catalog envelope, validation and outstanding browser/staging gates. `node scripts/migration-saved-resources-fingerprints.mjs` is the current additive check (249 paths, eleven preserved manifests); historical checkers remain historical and may report these approved deltas.

@@ -63,7 +63,7 @@ test('discovery replies are metadata-derived, never model-authored catalog citat
 });
 test('Library targets contain verified keys only; supported saves deduplicate by the same stable key',()=>{
  const base: BecquerelResource={id:'verified-id',type:'radiographics_article',title:'Verified title',relevanceScore:3,canonicalConceptKeys:[],matchedConcepts:[],saveable:true};
- const rg=resourceSaveTarget(base)!;assert.equal(rg.endpoint,'/api/saved-articles');assert.deepEqual(rg.body,{sourceType:'radiographics',sourceId:'verified-id'});assert.deepEqual(resourceSaveTarget(base),rg);
+ const rg=resourceSaveTarget(base)!;assert.equal(rg.collection,'articles');assert.deepEqual(rg.body,{sourceType:'radiographics',sourceId:'verified-id'});assert.deepEqual(resourceSaveTarget(base),rg);
  assert.deepEqual(resourceSaveTarget({...base,type:'learn_topic'})?.body,{topicKey:'verified-id',source:'becqi'});
  assert.deepEqual(resourceSaveTarget({...base,type:'paper'})?.body,{sourceType:'paper',sourceId:'verified-id'});
  assert.equal(resourceSaveTarget({...base,type:'radiopaedia',saveable:false}),null);assert.doesNotMatch(JSON.stringify(rg.body),/Verified title|summary|report|answer/);

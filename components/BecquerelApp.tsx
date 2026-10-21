@@ -1,5 +1,6 @@
 "use client";
 
+import { SavedResourcesProvider, SavedResourceNotice, useWorkspaceSavedResources } from "@/lib/library/use-saved-resources";
 import { useBrowserLearn } from "@/lib/learn/use-browser-learn";
 
 import { RevisionsRightColumn } from "@/components/RevisionsRightColumn";
@@ -41,15 +42,13 @@ type Props = {
   initialLearnEnabled: boolean;
   initialReviewMode: ReviewMode;
   initialActiveTab: "revisions" | "learn";
-  initialSavedTopics: string[];
-  initialSavedArticles: string[];
   initialTypography: TypographyPreferences;
 };
 
 type AppliedChange = { before: string; after: string; label: string; editId?: string; impression?: boolean };
 type WorkspaceSnapshot = { guideDismissed?: boolean; undo?: AppliedChange[]; appliedEdits?: string[]; impressionApplied?: boolean; report: string; originalReport: string; analyzedReport: string; caseGeneration: number; review: ReviewResponse | null; impressionOnly: ImpressionOnlyResponse | null; learn: LearnResponse | null; activeTab: 'revisions' | 'learn'; reviewMode: ReviewMode; secondLookFeedback: Record<string, SecondLookFeedbackValue | undefined>; caseContext: ActiveCaseContext | null; reviewError: string; };
 
-export function BecquerelApp({ userId, displayName, initialTheme, initialOptions, initialLearnEnabled, initialReviewMode, initialActiveTab, initialSavedTopics, initialSavedArticles, initialTypography }: Props) {
+function BecquerelWorkspace({ userId, displayName, initialTheme, initialOptions, initialLearnEnabled, initialReviewMode, initialActiveTab, initialTypography }: Props) {
   const memory = useWorkspaceMemory();
   const [restored] = useState(() => memory?.read<WorkspaceSnapshot>(userId, 'workspace'));
   const compatible = restored?.reviewMode === initialReviewMode;
@@ -68,8 +67,8 @@ export function BecquerelApp({ userId, displayName, initialTheme, initialOptions
   const [learnEnabled, setLearnEnabled] = useState(initialLearnEnabled);
   const [reviewError, setReviewError] = useState(restored?.reviewError ?? "");
   const [pendingFeature, setPendingFeature] = useState<"Second Look" | "Edits" | "Learn" | null>(null);
-  const [savedTopics, setSavedTopics] = useState<Set<string>>(new Set(initialSavedTopics));
-  const [savedArticles, setSavedArticles] = useState<Set<string>>(new Set(initialSavedArticles));
+  const savedResources = useWorkspaceSavedResources();
+  const savedTopics = savedResources.topicKeys, savedArticles = savedResources.articleKeys;
   const [secondLookFeedback, setSecondLookFeedback] = useState<Record<string, SecondLookFeedbackValue | undefined>>(compatible ? restored?.secondLookFeedback ?? {} : {});
   const reviewTrace = useRef<ClientLatencyTrace | null>(null);
   const requestGeneration = useRef(0);
@@ -309,31 +308,12 @@ export function BecquerelApp({ userId, displayName, initialTheme, initialOptions
   }
 
   function toggleSaveTopic(topic: LearnTopic) {
-    const topicKey = topic.topicKey;
-    const saving = !savedTopics.has(topicKey);
-    setSavedTopics((current) => {
-      const next = new Set(current);
-      if (next.has(topicKey)) next.delete(topicKey); else next.add(topicKey);
-      return next;
-    });
-    void fetch("/api/saved-topics", {
-      method: saving ? "POST" : "DELETE",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(saving ? { topicKey, title: topic.title, description: topic.imagingPearls[0] ?? topic.associations[0]?.finding ?? "Saved radiology learning topic.", iconKey: null } : { topicKey }),
-    }).then((response) => { if (!response.ok) throw new Error("Save failed"); })
-      .catch(() => setSavedTopics((current) => { const next = new Set(current); saving ? next.delete(topicKey) : next.add(topicKey); return next; }));
+    const topicKey = topic.topicKey, saving = !savedTopics.has(topicKey);
+    void savedResources.mutate('topics', topicKey, saving ? 'POST' : 'DELETE', saving ? { topicKey, title: topic.title, description: topic.imagingPearls[0] ?? topic.associations[0]?.finding ?? "Saved radiology learning topic.", iconKey: null } : { topicKey });
   }
-
   function toggleSaveArticle(resource: SuggestedReadingResource) {
-    const key = `${resource.source}:${resource.id}`;
-    const saving = !savedArticles.has(key);
-    setSavedArticles((current) => { const next = new Set(current); saving ? next.add(key) : next.delete(key); return next; });
-    void fetch("/api/saved-articles", {
-      method: saving ? "POST" : "DELETE",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(saving ? { sourceType: resource.source, sourceId: resource.id, title: resource.title, summary: resource.summary, publicationYear: resource.publicationYear, url: resource.url } : { sourceType: resource.source, sourceId: resource.id }),
-    }).then((response) => { if (!response.ok) throw new Error("Save failed"); })
-      .catch(() => setSavedArticles((current) => { const next = new Set(current); saving ? next.delete(key) : next.add(key); return next; }));
+    const key = `${resource.source}:${resource.id}`, saving = !savedArticles.has(key);
+    void savedResources.mutate('articles', key, saving ? 'POST' : 'DELETE', saving ? { sourceType: resource.source, sourceId: resource.id, title: resource.title, summary: resource.summary, publicationYear: resource.publicationYear, url: resource.url } : { sourceType: resource.source, sourceId: resource.id });
   }
 
   function voteSecondLook(item: SecondLookItem, value: SecondLookFeedbackValue) {
@@ -385,7 +365,7 @@ export function BecquerelApp({ userId, displayName, initialTheme, initialOptions
         {reviewMode === "full" && <RevisionsPane review={review} report={report} reviewState={reviewState} appliedEdits={appliedEdits} options={options} loading={reviewing} onApplyEdit={applyEdit} onApplyAll={applyAll} secondLookFeedback={secondLookFeedback} onSecondLookFeedback={voteSecondLook} />}
         <RevisionsRightColumn impressionProps={{ impression: (reviewMode === "full" ? review : impressionOnly)?.impression ?? [], reviewState, applied: impressionApplied, reconciliationAlerts: reviewMode === "impression_only" ? impressionOnly?.reconciliationAlerts ?? [] : [], loading: reviewing, error: reviewError, onApplyAll: applyAll }} becqiProps={{ reviewMode, caseContext, userId }}/>
       </div>
-      {workspaceTab === "learn" && <div className="workspace learn-workspace"><section className="results-pane learn-results"><LearnPane onReviewReport={() => changeTab("revisions")} learn={learn} loading={learning} error={learnError} onRetry={retryLearn} hasReview={Boolean(review) || Boolean(learn)} hasTopics={Boolean(review && learnTopicKeys(review).length) || Boolean(learn?.topics.length)} savedTopics={savedTopics} savedArticles={savedArticles} onToggleTopic={toggleSaveTopic} onToggleArticle={toggleSaveArticle}/></section></div>}
+      {workspaceTab === "learn" && <div className="workspace learn-workspace"><section className="results-pane learn-results"><SavedResourceNotice resources={savedResources} /><LearnPane onReviewReport={() => changeTab("revisions")} learn={learn} loading={learning} error={learnError} onRetry={retryLearn} hasReview={Boolean(review) || Boolean(learn)} hasTopics={Boolean(review && learnTopicKeys(review).length) || Boolean(learn?.topics.length)} savedTopics={savedTopics} savedArticles={savedArticles} onToggleTopic={toggleSaveTopic} onToggleArticle={toggleSaveArticle}/></section></div>}
       {pendingFeature && <ExitImpressionOnlyDialog feature={pendingFeature} onCancel={() => setPendingFeature(null)} onContinue={continueFeatureIntent} />}
       {resolution && <ResolveReportDialog title={'edit' in resolution ? 'Resolve finding before applying' : 'Resolve impression before applying'} original={'edit' in resolution ? resolution.edit.originalText : report.match(/IMPRESSION\s*:[\s\S]*$/i)?.[0] ?? 'No existing impression'} advice={'edit' in resolution ? `${resolution.edit.replacementText}\n${resolution.edit.why}` : resolution.impression.join('\n')} onCancel={() => setResolution(null)} onConfirm={confirmResolution}/>}
     </main>
@@ -435,3 +415,5 @@ function learnTopicKeys(review: ReviewResponse) {
     : review.secondLook.map(item => item.findingKey);
   return [...new Set(keys.filter(Boolean))].slice(0, 4);
 }
+
+export function BecquerelApp(props: Props) { return <SavedResourcesProvider userId={props.userId}><BecquerelWorkspace {...props} /></SavedResourcesProvider>; }

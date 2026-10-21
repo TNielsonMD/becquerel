@@ -3,7 +3,7 @@ const { createBackend } = require(process.argv[2]);
 const mode = process.argv[3] || 'normal';
 Object.assign(process.env, { SUPABASE_URL: 'https://compiled-learn.invalid', NEXT_PUBLIC_SUPABASE_URL: 'https://compiled-learn.invalid', NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'synthetic-public', SUPABASE_SERVICE_ROLE_KEY: 'synthetic-service-key', OPENAI_API_KEY: 'synthetic-model-key', OPENAI_LEARN_MODEL: 'synthetic-learn', MOCK_AI: 'false' });
 const users = ['a', 'b'].map((_, i) => ({ id: `00000000-0000-4000-8000-00000000000${i + 1}`, email: `synthetic${i}@example.invalid` }));
-const tables = { allowed_users: users.map(user => ({ email: user.email, first_name: 'Synthetic', last_name: 'Member', is_active: true, can_manage_second_look_catalog: false, can_manage_radiopaedia: false })), profiles: [], user_preferences: [], knowledge_topics: [], radiographics_articles: [], radiopaedia_topic_mappings: [], member_api_requests: [], member_model_usage: [], model_pricing: [] };
+const tables = { allowed_users: users.map(user => ({ email: user.email, first_name: 'Synthetic', last_name: 'Member', is_active: true, can_manage_second_look_catalog: false, can_manage_radiopaedia: false })), saved_topics: [], saved_articles: [], profiles: [], user_preferences: [], knowledge_topics: [], radiographics_articles: [], radiopaedia_topic_mappings: [], member_api_requests: [], member_model_usage: [], model_pricing: [] };
 let modelCalls = 0, unexpectedRequests = 0;
 const held = new Map();
 const send = value => { if (process.connected) process.send(value); };
@@ -39,16 +39,18 @@ globalThis.fetch = async (input, init) => {
       const keys = (url.searchParams.get('on_conflict') || 'id').split(',');
       const old = rows.find(row => keys.every(key => item[key] != null && item[key] === row[key]));
       if (old) { if (!req.headers.get('prefer')?.includes('ignore-duplicates')) Object.assign(old, item); selected.push(old); }
-      else { const row = { id: crypto.randomUUID(), ...item }; rows.push(row); selected.push(row); }
+      else { const row = { id: crypto.randomUUID(), saved_at: new Date().toISOString(), created_at: new Date().toISOString(), ...item }; rows.push(row); selected.push(row); }
     }
   } else if (req.method === 'PATCH') { const body = await req.json(); selected.forEach(row => Object.assign(row, body)); }
+  if (req.method === 'DELETE') tables[name] = rows.filter(row => !matches(row));
+  if (name === 'saved_articles') selected = selected.map(row => ({ ...row, radiographics_articles: row.radiographics_article_id ? tables.radiographics_articles.find(article => article.id === row.radiographics_article_id) ?? null : null }));
   if (req.method === 'HEAD') return new Response(null, { headers: { 'Content-Range': '0-0/' + selected.length } });
   if (req.headers.get('accept')?.includes('vnd.pgrst.object')) return selected.length === 1 ? Response.json(selected[0]) : Response.json({ code: 'PGRST116', details: '0 rows' }, { status: 406 });
   return Response.json(selected);
 };
 const wire = globalThis.fetch;
 globalThis.fetch = async (...args) => { try { return await wire(...args); } catch (error) { unexpectedRequests++; throw error; } };
-const backend = createBackend({ ...(mode === 'http-timeout' ? { learnDeadlineMs: 80, learnGenerationDeadlineMs: 1000 } : mode === 'generation-timeout' ? { learnDeadlineMs: 1000, learnGenerationDeadlineMs: 80 } : {}), learnAllowedOrigins: ['https://compiled-frontend.example.invalid'], shutdownGraceMs: 1000 });
+const backend = createBackend({ ...(mode === 'http-timeout' ? { learnDeadlineMs: 80, learnGenerationDeadlineMs: 1000 } : mode === 'generation-timeout' ? { learnDeadlineMs: 1000, learnGenerationDeadlineMs: 80 } : {}), resourceAllowedOrigins: ['http://localhost:39000'], learnAllowedOrigins: ['https://compiled-frontend.example.invalid'], shutdownGraceMs: 1000 });
 backend.server.on('request', (_req, res) => res.once('close', () => send({ event: 'caller_closed' })));
 process.on('message', async msg => {
   try {

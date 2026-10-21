@@ -803,3 +803,34 @@ enforced CORS, mounted Strict Mode/Next navigation and staging deployment remain
 explicit gates, not passing test claims. Existing prompts/models/schemas/services/
 SQL/auth/pricing are unchanged. See LEARN_SSR_BOUNDARY.md for all source deltas,
 CORS/origin configuration, privacy exposure and rollout requirements.
+
+## Task 4E.3 — Saved resources and Profile Library
+
+Starting authoritative GitHub checkpoint: `254d216e0ceb4b7dc32b0d6783abd44a043b4739`. Newly executed baseline: **661 passing tests plus four standalone assertion scripts**. The initial fresh download omitted a large RadioGraphics manifest; it was restored with a verified Git blob before accepting the baseline. No production assertion was changed to hide that setup failure.
+
+Final source validation on Node v24.21.0:
+
+| Command | Passed | Failed | Skipped / TODO | Exit |
+|---|---:|---:|---:|---:|
+| Targeted resource transport/state, executed SSR and actual SQL (offline-preloaded Node) | 31 | 0 | 0 / 0 | 0 |
+| Targeted resource HTTP, cancellation and compiled artifact (loopback-preloaded Node) | 23 | 0 | 0 / 0 | 0 |
+| `npm run test:backend` | 257 | 0 | 0 / 0 | 0 |
+| `npm run test:migration` | 457 (200 migration + 257 backend) | 0 | 0 / 0 | 0 |
+| `npm run test:offline` — final run 1 | 716 + 4 standalone assertion scripts | 0 | 0 / 0 | 0 |
+| `npm run test:offline` — final run 2 | 716 + 4 standalone assertion scripts | 0 | 0 / 0 | 0 |
+| `npm run typecheck -- --incremental false` | static check | 0 | — | 0 |
+| `node node_modules/typescript/bin/tsc -p backend/tsconfig.json` | static check | 0 | — | 0 |
+| `npm run backend:build` | independent Node 24 bundle | 0 | — | 0 |
+| `node scripts/migration-frontend-build.mjs` | isolated Next 16.3.7 webpack source build | 0 | — | 0 |
+| `node scripts/migration-saved-resources-fingerprints.mjs` | 249 paths, 11 historical manifests, 18 explicit deltas | 0 | — | 0 |
+| `git diff --check` | whitespace check | 0 | — | 0 |
+
+The 55 added tests comprise 23 resource-backend tests (including actual copied-distribution HTTP), 26 browser transport/state tests, four Profile SSR/source tests, one actual historical-SQL/PGlite test and one additive fingerprint adversarial guard. Existing Revisions SSR and resource-target assertions were updated to protect the new boundary without removing their underlying intent. Existing health/auth/Impression/Review/Learn compiled tests remain passing.
+
+Test development exposed SQL-fixture UUID typing and missing fixture auth metadata, corrected only in tests. The browser-call inventory is explicitly reviewed: seven relative saved-resource fetch sites replaced by one direct typed transport, total 26→20. An oversized-upload TCP reset race was removed by testing its over-limit Content-Length before transmitting the rejected body; the original shared HTTP helper remains unchanged. A trial helper change was reverted because it affected an unrelated Learn close-event barrier. None of those trial failures are counted as successful final validation.
+
+Both final offline runs have zero blocked external attempts, unhandled rejections, cancelled tests or dangling process diagnostics. The guard is unchanged and its adversarial self-test still proves unexpected fetch/TCP/HTTPS attempts fail the process even if exceptions are caught. Existing legacy suites remain 259 tests plus four scripts; migration 200 and backend 257 give 716 total.
+
+**Validation limitations:** the connected browser could not reach the executor's test listener (`ERR_CONNECTION_REFUSED`) although an executor HTTP request succeeded. Interactive React/browser CORS validation is not claimed; it remains an explicit staging/manual gate. The manual synthetic frontend fixture now includes Library/Settings and saved-resource controls. PGlite validates actual SQL/RLS/constraints, not deployed PostgREST or multi-connection production behavior. The isolated frontend build uses the existing synthetic config/font and missing-branding substitutions; no visual asset/deployed OAuth validation is implied.
+
+Machine-readable evidence is appended under `task4e3` in `test-results.json`; all prior records/manifests are preserved. See [SAVED_RESOURCES_PROFILE_BACKEND.md](SAVED_RESOURCES_PROFILE_BACKEND.md) for contracts, files, cancellation/uncertain commits, source deltas, CORS/deployment order and remaining PHI boundaries. No production services, migrations or deployment were invoked.

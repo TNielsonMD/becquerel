@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ProfileLibrary, type SavedArticleRow, type SavedTopicRow } from "@/components/ProfileLibrary";
+import { ProfileLibrary } from "@/components/ProfileLibrary";
 import { ProfileSettings } from "@/components/ProfileSettings";
 import type { UserPreferences } from "@/lib/auth/authorized-user";
 
@@ -11,9 +11,7 @@ type Props = {
   email: string;
   authenticationMethod: string | null;
   initialPreferences: UserPreferences;
-  topics: SavedTopicRow[];
-  articles: SavedArticleRow[];
-  loadError: boolean;
+  userId: string;
 };
 
 export function ProfileWorkspace(props: Props) {
@@ -23,7 +21,7 @@ export function ProfileWorkspace(props: Props) {
 
   return <>
     <div hidden={settingsActive}>
-      <ProfileLibrary displayName={props.displayName} preferences={preferences} topics={props.topics} articles={props.articles} loadError={props.loadError} />
+      <ProfileLibrary displayName={props.displayName} preferences={preferences} userId={props.userId} enabled={!settingsActive} />
     </div>
     <div hidden={!settingsActive}>
       <ProfileSettings displayName={props.displayName} email={props.email} authenticationMethod={props.authenticationMethod} initialPreferences={preferences} onPreferencesChange={setPreferences} />
