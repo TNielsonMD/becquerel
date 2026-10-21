@@ -196,3 +196,12 @@ check between stages. No-signal cookie callers retain their existing transport a
 policy. Cancellation yields sanitized authentication_cancelled/503; HTTP deadline
 keeps authentication_timeout/503. Already dispatched mutations may commit and cannot
 be rolled back by abort. See CHECKOUT_AND_AUTH_MAINTENANCE.md for exact limits/tests.
+
+## Task 4B integration status
+
+The new local standalone POST /api/impression now composes this unchanged bearer
+adapter with the existing clinical service. Verified authUser.id alone attributes
+accounting. Existing Vercel handlers still use their unchanged cookie pathway.
+Request cancellation extends through the clinical pipeline using the same controller;
+accounting is tracked separately so disconnect does not erase recorded usage.
+No authentication policy, credential configuration or browser session changed.

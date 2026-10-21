@@ -126,3 +126,16 @@ A standalone cancelled bearer invocation rejects with authentication_cancelled/5
 Shutdown aborts pending auth when grace expires. Operations already dispatched may
 commit; cancellation prevents subsequent stages, not rollback. GET routes, identity
 shape, permissions and clinical endpoint absence remain unchanged.
+
+## Task 4B — independent POST /api/impression
+
+Uses the real bearer adapter and active membership, then strict {report:string}
+validation with unchanged inclusive 20–100000-code-unit bounds. Returns the existing
+complete impression/reconciliation JSON and no-store, max-age=0. Legacy generic 400
+validation/provider/schema errors are preserved, including provider timeout.
+New transport outcomes: 413 body_too_large (1 MiB), 415 unsupported_encoding,
+504 impression_timeout, 503 backend_busy; existing auth/parser errors remain.
+JSON is accepted regardless of Content-Type, preserving legacy behavior. Caller IDs
+and role fields are not accepted. Server trace IDs are generated rather than reflected.
+See IMPRESSION_BACKEND_INTEGRATION.md for the complete compatibility matrix and
+interrupted-request accounting. Other clinical endpoints remain absent.

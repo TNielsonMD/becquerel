@@ -1,5 +1,16 @@
 # Phase 1 / Task 4A — independent Node backend foundation
 
+## Task 4B current status amendment
+
+POST /api/impression now runs locally alongside GET /health and GET /auth/me.
+The historical foundation sections below describe Task 4A/4A.1; their two-route,
+OpenAI-free statements are superseded for the current artifact by
+IMPRESSION_BACKEND_INTEGRATION.md. The artifact now bundles the existing OpenAI SDK
+and Impression Only service. It still excludes Next/React/frontend/test code.
+Use `node scripts/migration-impression-fingerprints.mjs` for the current 234-path
+comparison. No browser routing or deployment changed. Task 4B is included in the user-authorized migration-branch checkpoint.
+
+
 ## Status, source and scope
 
 Local implementation on `codex/azure-migration-auth-boundary`, based on saved

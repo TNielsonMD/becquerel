@@ -153,3 +153,12 @@ Historical manifests remain unchanged. Run
 Task 3/4A overlays. Older comparison commands intentionally report later changes.
 The additional manifest pins all three historical manifest hashes. See
 CHECKOUT_AND_AUTH_MAINTENANCE.md for exact differences and checkout location.
+
+## Task 4B active comparison
+
+Run `node scripts/migration-impression-fingerprints.mjs` for the current state:
+234 paths, exactly ten reviewed integration files, all four historical manifests pinned
+and unchanged. The Task 4A.1 checker now deliberately reports these ten later changes.
+The two modified clinical source files contain optional signal plumbing only; finite
+normalization tests reproduce their original hashes. Prompts/config/schema/pricing and
+unrelated clinical code remain frozen. See IMPRESSION_BACKEND_INTEGRATION.md.

@@ -26,7 +26,8 @@ export function impressionConfiguration(config?: ImpressionRunConfig) {
   return { model, reasoningEffort: configured as ImpressionRunConfig["reasoningEffort"] & string };
 }
 
-export async function runImpressionModel(report: string, onTelemetry?: (value: ImpressionTelemetry) => void, config?: ImpressionRunConfig): Promise<ImpressionOnlyModelOutput> {
+export async function runImpressionModel(report: string, onTelemetry?: (value: ImpressionTelemetry) => void, config?: ImpressionRunConfig, signal?: AbortSignal): Promise<ImpressionOnlyModelOutput> {
+  signal?.throwIfAborted();
   const openai = getOpenAIClient();
   const { model, reasoningEffort } = impressionConfiguration(config);
   const callNumber = (currentLatencyTrace()?.events.filter(event => event.category === "model").length ?? 0) + 1;
@@ -41,7 +42,7 @@ export async function runImpressionModel(report: string, onTelemetry?: (value: I
       { role: "user", content: `REPORT:\n<<<REPORT\n${report}\nREPORT` },
     ],
     text: { format: zodTextFormat(ImpressionOnlyModelSchema, "radiology_impression_only") },
-  }), metadata);
+  }, ...(signal ? [{ signal }] : [])), metadata);
   recordModelUsage(response);
   metadata.inputTokens = response.usage?.input_tokens ?? null;
   metadata.cachedInputTokens = response.usage?.input_tokens_details?.cached_tokens ?? null;

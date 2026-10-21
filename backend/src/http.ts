@@ -7,13 +7,13 @@ export type Diagnostic = { event: 'listening'; port: number } | {
 };
 export type Diagnostics = (event: Diagnostic) => void;
 
-export function json(response: ServerResponse, status: number, body: unknown, allow?: string): void {
+export function json(response: ServerResponse, status: number, body: unknown, allow?: string, cacheControl = 'no-store'): void {
   if (response.destroyed || response.writableEnded) return;
   const content = JSON.stringify(body);
   response.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
     'Content-Length': Buffer.byteLength(content),
-    'Cache-Control': 'no-store',
+    'Cache-Control': cacheControl,
     'X-Content-Type-Options': 'nosniff',
     ...(allow ? { Allow: allow } : {}),
     ...(status >= 400 ? { Connection: 'close' } : {}),

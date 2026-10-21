@@ -87,7 +87,7 @@ export function createBackend(options: BackendOptions = {}) {
         const completed = Promise.all([closed, application.drain()]).then(() => false as const);
         const forced = await Promise.race([completed, expired]);
         clearTimeout(timer!);
-        if (forced) { application.cancelPendingAuthentication(); server.closeAllConnections(); await closed; }
+        if (forced) { application.cancelPendingRequests(); server.closeAllConnections(); await closed; }
         diagnostic({ event: forced ? 'shutdown_forced' : 'shutdown_complete' });
         return { forced };
       })();

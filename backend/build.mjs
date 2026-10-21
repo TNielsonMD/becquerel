@@ -17,7 +17,7 @@ const result = await build({
   metafile: true, legalComments: 'eof', logLevel: 'silent',
 });
 const inputs = Object.keys(result.metafile.inputs);
-if (inputs.some(path => /(^|\/)(next|react|react-dom|openai)(\/|$)|^app\/|^components\/|^tests\//.test(path))) throw new Error('Unexpected frontend/clinical runtime in backend build.');
+if (inputs.some(path => /(^|\/)(next|react|react-dom)(\/|$)|^app\/|^components\/|^tests\//.test(path))) throw new Error('Unexpected frontend/clinical runtime in backend build.');
 for (const item of Object.values(result.metafile.outputs)) {
   for (const imported of item.imports) {
     if (imported.external && imported.path !== 'server-only' && !isBuiltin(imported.path)) throw new Error('Unpackaged runtime dependency.');

@@ -1,7 +1,7 @@
 # Task 2 offline validation results
 
-**Current status after Task 4A.1: 312 passing tests plus four standalone scripts;
-zero failures or TODOs.** Earlier Task 2/2A/3 records remain below. Additive `task4A` and `task4A1`
+**Current status after Task 4B: 352 passing tests plus four standalone scripts;
+zero failures or TODOs.** Earlier Task 2/2A/3 records remain below. Additive `task4A`, `task4A1` and `task4B`
 results preserve that history. All evidence is offline; deployed verification is
 still required. See AUTHENTICATION_BOUNDARY.md.
 
@@ -505,3 +505,19 @@ and deterministic old/new JSON contracts remain required in that future task.
 Exact file-level changes, root cause, tests and remaining SDK limitations are recorded
 in CHECKOUT_AND_AUTH_MAINTENANCE.md. Additive machine record: test-results.json.task4A1.
 The final authorized checkpoint includes Task 4A and 4A.1 only; no main merge or deployment.
+
+## Task 4B — standalone Impression Only
+
+All prior records remain historical. Final results: 352 passing tests plus four
+standalone scripts, twice; 75 migration + 67 backend = 142 in test:migration.
+The seven existing Impression tests also passed independently. Zero failures/skips/TODOs.
+All 312 prior tests retained; 38 new clinical tests, one compiled-SDK abort test and one
+fingerprint mutation test added. Root/backend TypeScript, backend build, copied compiled
+HTTP smoke and diff whitespace pass. Active checker: migration-impression-fingerprints.mjs
+(234 paths); all four historical manifests untouched. Old checks deliberately report
+later approved changes. Task 4B was validated locally before the user authorized its migration-branch
+checkpoint; no deployment or redirect.
+
+See IMPRESSION_BACKEND_INTEGRATION.md for exact commands, legacy/new contracts,
+file inventory, development failures resolved, numeric synthetic timing and limitations.
+Machine results are additive at test-results.json.task4B.

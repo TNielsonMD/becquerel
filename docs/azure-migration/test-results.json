@@ -2746,5 +2746,756 @@
     "realSecretsOrClinicalDataUsed": false,
     "azureResourcesOrDeployments": false,
     "task4BStarted": false
+  },
+  "task4B": {
+    "sourceRevision": "7a262aebba4e6d3b9676a0f5f0a8c915f8c450ad",
+    "branch": "codex/azure-migration-auth-boundary",
+    "authoritativeCheckout": "/Users/Gabimaru/Downloads/R-AID/Initial Repo/.migration-checkout",
+    "startingTree": "clean",
+    "scope": "Local standalone Impression Only HTTP integration; no Full Review or deployment",
+    "runs": {
+      "backend": {
+        "node": "v24.21.0",
+        "mode": "backend",
+        "results": [
+          {
+            "suite": "backend",
+            "command": "node --conditions=react-server --import tests/migration/backend/loopback-preload.mjs --import tsx --test tests/migration/backend.test.ts tests/migration/impression-backend.test.ts",
+            "result": "pass",
+            "tests": 67,
+            "passed": 67,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 2313,
+            "diagnostic": null,
+            "failureDetails": []
+          }
+        ]
+      },
+      "migration": {
+        "node": "v24.21.0",
+        "mode": "migration",
+        "results": [
+          {
+            "suite": "migration",
+            "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/migration/auth-cancellation.test.ts tests/migration/auxiliary-routes.test.ts tests/migration/becqi-streaming.test.ts tests/migration/boundary-guard.test.ts tests/migration/deep-link.test.ts tests/migration/feedback-database.test.ts tests/migration/future-bearer.test.ts tests/migration/primary-routes.test.ts",
+            "result": "pass",
+            "tests": 75,
+            "passed": 75,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 1064,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "backend",
+            "command": "node --conditions=react-server --import tests/migration/backend/loopback-preload.mjs --import tsx --test tests/migration/backend.test.ts tests/migration/impression-backend.test.ts",
+            "result": "pass",
+            "tests": 67,
+            "passed": 67,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 2343,
+            "diagnostic": null,
+            "failureDetails": []
+          }
+        ]
+      },
+      "offlineFirst": {
+        "node": "v24.21.0",
+        "mode": "all",
+        "results": [
+          {
+            "suite": "architecture",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx scripts/test-review-architecture.ts",
+            "result": "pass",
+            "tests": null,
+            "passed": null,
+            "failed": null,
+            "skipped": null,
+            "todo": null,
+            "durationMs": 116,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "auth",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx scripts/test-auth.ts",
+            "result": "pass",
+            "tests": null,
+            "passed": null,
+            "failed": null,
+            "skipped": null,
+            "todo": null,
+            "durationMs": 53,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "learn-workspace",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx scripts/test-learn-workspace.ts",
+            "result": "pass",
+            "tests": null,
+            "passed": null,
+            "failed": null,
+            "skipped": null,
+            "todo": null,
+            "durationMs": 49,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "radiopaedia",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx scripts/test-radiopaedia.ts",
+            "result": "pass",
+            "tests": null,
+            "passed": null,
+            "failed": null,
+            "skipped": null,
+            "todo": null,
+            "durationMs": 49,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "impression",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/impression/impression.test.ts",
+            "result": "pass",
+            "tests": 7,
+            "passed": 7,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 90,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "second-look",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/second-look/phase1.test.ts tests/second-look/purge.test.ts tests/second-look/taxonomy.test.ts",
+            "result": "pass",
+            "tests": 71,
+            "passed": 71,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 97,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "learn-cache",
+            "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/learn-cache/repository.test.ts",
+            "result": "pass",
+            "tests": 2,
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 141,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "becqi",
+            "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/becqi/api.test.ts tests/becqi/catalog-save.test.ts tests/becqi/context.test.ts tests/becqi/database.test.ts tests/becqi/internal-resources.test.ts tests/becqi/resources.test.ts tests/becqi/session.test.ts",
+            "result": "pass",
+            "tests": 39,
+            "passed": 39,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 897,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "member-analytics",
+            "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/member-analytics/metrics.test.ts tests/member-analytics/tracking.test.ts",
+            "result": "pass",
+            "tests": 14,
+            "passed": 14,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 153,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "developer-console",
+            "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/developer-console/analytics.test.ts tests/developer-console/costs.test.ts tests/developer-console/system.test.ts",
+            "result": "pass",
+            "tests": 8,
+            "passed": 8,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 90,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "developer-database",
+            "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/developer-database/catalog.test.ts tests/developer-database/data.test.ts tests/developer-database/mutations.test.ts",
+            "result": "pass",
+            "tests": 19,
+            "passed": 19,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 126,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "radiographics",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/radiographics/enrichment.test.ts tests/radiographics/manifest.test.ts tests/radiographics/metadata.test.ts tests/radiographics/migration.test.ts tests/radiographics/normalize.test.ts tests/radiographics/parser.test.ts tests/radiographics/retrieval.test.ts",
+            "result": "pass",
+            "tests": 28,
+            "passed": 28,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 220,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "ui",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/ui/paced-reveal.test.tsx tests/ui/report-application.test.tsx tests/ui/revisions.test.tsx",
+            "result": "pass",
+            "tests": 22,
+            "passed": 22,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 209,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "migration",
+            "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/migration/auth-cancellation.test.ts tests/migration/auxiliary-routes.test.ts tests/migration/becqi-streaming.test.ts tests/migration/boundary-guard.test.ts tests/migration/deep-link.test.ts tests/migration/feedback-database.test.ts tests/migration/future-bearer.test.ts tests/migration/primary-routes.test.ts",
+            "result": "pass",
+            "tests": 75,
+            "passed": 75,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 1033,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "backend",
+            "command": "node --conditions=react-server --import tests/migration/backend/loopback-preload.mjs --import tsx --test tests/migration/backend.test.ts tests/migration/impression-backend.test.ts",
+            "result": "pass",
+            "tests": 67,
+            "passed": 67,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 2340,
+            "diagnostic": null,
+            "failureDetails": []
+          }
+        ]
+      },
+      "offlineSecond": {
+        "node": "v24.21.0",
+        "mode": "all",
+        "results": [
+          {
+            "suite": "architecture",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx scripts/test-review-architecture.ts",
+            "result": "pass",
+            "tests": null,
+            "passed": null,
+            "failed": null,
+            "skipped": null,
+            "todo": null,
+            "durationMs": 116,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "auth",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx scripts/test-auth.ts",
+            "result": "pass",
+            "tests": null,
+            "passed": null,
+            "failed": null,
+            "skipped": null,
+            "todo": null,
+            "durationMs": 56,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "learn-workspace",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx scripts/test-learn-workspace.ts",
+            "result": "pass",
+            "tests": null,
+            "passed": null,
+            "failed": null,
+            "skipped": null,
+            "todo": null,
+            "durationMs": 48,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "radiopaedia",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx scripts/test-radiopaedia.ts",
+            "result": "pass",
+            "tests": null,
+            "passed": null,
+            "failed": null,
+            "skipped": null,
+            "todo": null,
+            "durationMs": 50,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "impression",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/impression/impression.test.ts",
+            "result": "pass",
+            "tests": 7,
+            "passed": 7,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 88,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "second-look",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/second-look/phase1.test.ts tests/second-look/purge.test.ts tests/second-look/taxonomy.test.ts",
+            "result": "pass",
+            "tests": 71,
+            "passed": 71,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 97,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "learn-cache",
+            "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/learn-cache/repository.test.ts",
+            "result": "pass",
+            "tests": 2,
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 140,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "becqi",
+            "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/becqi/api.test.ts tests/becqi/catalog-save.test.ts tests/becqi/context.test.ts tests/becqi/database.test.ts tests/becqi/internal-resources.test.ts tests/becqi/resources.test.ts tests/becqi/session.test.ts",
+            "result": "pass",
+            "tests": 39,
+            "passed": 39,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 888,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "member-analytics",
+            "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/member-analytics/metrics.test.ts tests/member-analytics/tracking.test.ts",
+            "result": "pass",
+            "tests": 14,
+            "passed": 14,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 150,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "developer-console",
+            "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/developer-console/analytics.test.ts tests/developer-console/costs.test.ts tests/developer-console/system.test.ts",
+            "result": "pass",
+            "tests": 8,
+            "passed": 8,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 91,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "developer-database",
+            "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/developer-database/catalog.test.ts tests/developer-database/data.test.ts tests/developer-database/mutations.test.ts",
+            "result": "pass",
+            "tests": 19,
+            "passed": 19,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 124,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "radiographics",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/radiographics/enrichment.test.ts tests/radiographics/manifest.test.ts tests/radiographics/metadata.test.ts tests/radiographics/migration.test.ts tests/radiographics/normalize.test.ts tests/radiographics/parser.test.ts tests/radiographics/retrieval.test.ts",
+            "result": "pass",
+            "tests": 28,
+            "passed": 28,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 211,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "ui",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/ui/paced-reveal.test.tsx tests/ui/report-application.test.tsx tests/ui/revisions.test.tsx",
+            "result": "pass",
+            "tests": 22,
+            "passed": 22,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 186,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "migration",
+            "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/migration/auth-cancellation.test.ts tests/migration/auxiliary-routes.test.ts tests/migration/becqi-streaming.test.ts tests/migration/boundary-guard.test.ts tests/migration/deep-link.test.ts tests/migration/feedback-database.test.ts tests/migration/future-bearer.test.ts tests/migration/primary-routes.test.ts",
+            "result": "pass",
+            "tests": 75,
+            "passed": 75,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 1041,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "backend",
+            "command": "node --conditions=react-server --import tests/migration/backend/loopback-preload.mjs --import tsx --test tests/migration/backend.test.ts tests/migration/impression-backend.test.ts",
+            "result": "pass",
+            "tests": 67,
+            "passed": 67,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 2330,
+            "diagnostic": null,
+            "failureDetails": []
+          }
+        ]
+      }
+    },
+    "counts": {
+      "backend": 67,
+      "migrationWithoutBackend": 75,
+      "offlineTests": 352,
+      "standaloneScripts": 4,
+      "newClinicalTests": 38,
+      "newCompiledSdkTest": 1,
+      "newGuardTest": 1,
+      "failures": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "targetedExistingImpression": {
+      "command": "env -i PATH=\"$PATH\" NODE_ENV=test node --conditions=react-server --import ./tests/migration/helpers/offline-preload.mjs --import tsx --test tests/impression/impression.test.ts",
+      "passed": 7,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "checks": {
+      "rootTypeScript": {
+        "command": "npm run typecheck -- --incremental false",
+        "exitCode": 0
+      },
+      "backendTypeScript": {
+        "command": "./node_modules/.bin/tsc -p backend/tsconfig.json",
+        "exitCode": 0
+      },
+      "backendBuild": {
+        "command": "npm run backend:build",
+        "exitCode": 0
+      },
+      "compiledSmoke": "actual SDK parse, clinical JSON, ledger/usage, copied dist, real CLI, SIGINT/SIGTERM, and actual SDK fetch abort",
+      "activeFingerprints": "234 paths match; four historical manifests intact; exactly ten reviewed integration paths",
+      "historicalComparisons": [
+        {
+          "command": "npm run baseline:check",
+          "exitCode": 1,
+          "output": "\n> becquerel@0.3.0 baseline:check\n> node scripts/migration-fingerprints.mjs\n\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nBaseline differs:\nlib/ai/impression.ts\nlib/auth/authorized-user.ts\nlib/impression/service.ts\nlib/radiopaedia/topicMapping.ts\nlib/second-look/catalog.ts\nlib/supabase/admin.ts\nlib/auth/authorization-policy.ts\nlib/auth/bearer-user.ts\nlib/auth/cancellation.ts\n"
+        },
+        {
+          "command": "node scripts/migration-auth-fingerprints.mjs",
+          "exitCode": 1,
+          "output": "file:///Users/Gabimaru/Downloads/R-AID/Initial%20Repo/.migration-checkout/scripts/migration-auth-fingerprints.mjs:25\n  if (changed.length) throw new Error('Task 3 source comparison differs:\\n' + changed.join('\\n'));\n                            ^\n\nError: Task 3 source comparison differs:\nlib/ai/impression.ts\nlib/auth/authorization-policy.ts\nlib/auth/bearer-user.ts\nlib/auth/cancellation.ts\nlib/impression/service.ts\nlib/radiopaedia/topicMapping.ts\nlib/second-look/catalog.ts\nlib/supabase/admin.ts\n    at checkTask3Sources (file:///Users/Gabimaru/Downloads/R-AID/Initial%20Repo/.migration-checkout/scripts/migration-auth-fingerprints.mjs:25:29)\n    at file:///Users/Gabimaru/Downloads/R-AID/Initial%20Repo/.migration-checkout/scripts/migration-auth-fingerprints.mjs:29:81\n    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\n    at async node:internal/modules/esm/loader:647:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\n\nNode.js v24.21.0\n"
+        },
+        {
+          "command": "node scripts/migration-backend-fingerprints.mjs",
+          "exitCode": 1,
+          "output": "file:///Users/Gabimaru/Downloads/R-AID/Initial%20Repo/.migration-checkout/scripts/migration-auth-fingerprints.mjs:25\n  if (changed.length) throw new Error('Task 3 source comparison differs:\\n' + changed.join('\\n'));\n                            ^\n\nError: Task 3 source comparison differs:\nlib/ai/impression.ts\nlib/auth/authorization-policy.ts\nlib/auth/bearer-user.ts\nlib/auth/cancellation.ts\nlib/impression/service.ts\nlib/radiopaedia/topicMapping.ts\nlib/second-look/catalog.ts\nlib/supabase/admin.ts\n    at checkTask3Sources (file:///Users/Gabimaru/Downloads/R-AID/Initial%20Repo/.migration-checkout/scripts/migration-auth-fingerprints.mjs:25:29)\n    at checkBackendSources (file:///Users/Gabimaru/Downloads/R-AID/Initial%20Repo/.migration-checkout/scripts/migration-backend-fingerprints.mjs:14:3)\n    at file:///Users/Gabimaru/Downloads/R-AID/Initial%20Repo/.migration-checkout/scripts/migration-backend-fingerprints.mjs:23:81\n    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\n    at async node:internal/modules/esm/loader:647:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\n\nNode.js v24.21.0\n"
+        },
+        {
+          "command": "node scripts/migration-maintenance-fingerprints.mjs",
+          "exitCode": 1,
+          "output": "file:///Users/Gabimaru/Downloads/R-AID/Initial%20Repo/.migration-checkout/scripts/migration-maintenance-fingerprints.mjs:33\n  if (changed.length) throw new Error('Maintenance source comparison differs:\\n' + changed.join('\\n'));\n                            ^\n\nError: Maintenance source comparison differs:\nbackend/build.mjs\nbackend/src/app.ts\nbackend/src/clinical/accounting.ts\nbackend/src/clinical/body.ts\nbackend/src/http.ts\nbackend/src/lifecycle.ts\nbackend/src/routes/impression.ts\nlib/ai/impression.ts\nlib/impression/service.ts\nscripts/migration-offline.mjs\n    at checkMaintenanceSources (file:///Users/Gabimaru/Downloads/R-AID/Initial%20Repo/.migration-checkout/scripts/migration-maintenance-fingerprints.mjs:33:29)\n    at file:///Users/Gabimaru/Downloads/R-AID/Initial%20Repo/.migration-checkout/scripts/migration-maintenance-fingerprints.mjs:36:81\n    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\n    at async node:internal/modules/esm/loader:647:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\n\nNode.js v24.21.0\n"
+        }
+      ],
+      "whitespace": {
+        "command": "git diff --check",
+        "exitCode": 0
+      }
+    },
+    "sourceChanges": [
+      "backend/build.mjs",
+      "backend/src/app.ts",
+      "backend/src/http.ts",
+      "backend/src/lifecycle.ts",
+      "backend/src/clinical/accounting.ts",
+      "backend/src/clinical/body.ts",
+      "backend/src/routes/impression.ts",
+      "lib/ai/impression.ts",
+      "lib/impression/service.ts",
+      "scripts/migration-offline.mjs"
+    ],
+    "transport": {
+      "bodyBytes": 1048576,
+      "reportCodeUnits": [
+        20,
+        100000
+      ],
+      "contentType": "legacy permissive JSON decoding preserved",
+      "authDeadlineMs": 10000,
+      "impressionDeadlineMs": 1920000,
+      "queueAdmissionWorkThreshold": 128,
+      "providerTimeoutAndRetries": "unchanged SDK defaults; Retry-After sleep may outlive abort"
+    },
+    "clinicalBaseline": "Original prompt/model/schema/reconciliation behavior unchanged; two optional signal-only source deltas verified by original digest normalization",
+    "syntheticTiming": {
+      "environment": "macOS Node24 loopback; synthetic identity/provider/REST only",
+      "samples": [
+        {
+          "totalLocalHttpMs": 1.5662079999999605,
+          "verifierDoubleMs": 0.017749999999978172,
+          "providerDoubleMs": 0.003458000000023276,
+          "impression_request_parse_1": 0.1,
+          "impression_model_api_and_sdk_parse_2": 0,
+          "impression_schema_validation_3": 0,
+          "impression_postprocessing_4": 0,
+          "impression_service_total_5": 0.1
+        },
+        {
+          "totalLocalHttpMs": 0.8308749999999918,
+          "verifierDoubleMs": 0.00958299999990686,
+          "providerDoubleMs": 0.0028330000000096334,
+          "impression_request_parse_1": 0.1,
+          "impression_model_api_and_sdk_parse_2": 0,
+          "impression_schema_validation_3": 0,
+          "impression_postprocessing_4": 0,
+          "impression_service_total_5": 0
+        },
+        {
+          "totalLocalHttpMs": 0.7584590000000162,
+          "verifierDoubleMs": 0.008582999999930507,
+          "providerDoubleMs": 0.002459000000044398,
+          "impression_request_parse_1": 0.1,
+          "impression_model_api_and_sdk_parse_2": 0,
+          "impression_schema_validation_3": 0,
+          "impression_postprocessing_4": 0,
+          "impression_service_total_5": 0
+        },
+        {
+          "totalLocalHttpMs": 0.8430420000000822,
+          "verifierDoubleMs": 0.008207999999967797,
+          "providerDoubleMs": 0.0019170000000485743,
+          "impression_request_parse_1": 0,
+          "impression_model_api_and_sdk_parse_2": 0,
+          "impression_schema_validation_3": 0,
+          "impression_postprocessing_4": 0,
+          "impression_service_total_5": 0
+        },
+        {
+          "totalLocalHttpMs": 0.6881250000000136,
+          "verifierDoubleMs": 0.00708400000007714,
+          "providerDoubleMs": 0.0016660000000001673,
+          "impression_request_parse_1": 0,
+          "impression_model_api_and_sdk_parse_2": 0,
+          "impression_schema_validation_3": 0,
+          "impression_postprocessing_4": 0,
+          "impression_service_total_5": 0
+        },
+        {
+          "totalLocalHttpMs": 0.6772499999999582,
+          "verifierDoubleMs": 0.006708000000003267,
+          "providerDoubleMs": 0.0017910000000256332,
+          "impression_request_parse_1": 0,
+          "impression_model_api_and_sdk_parse_2": 0,
+          "impression_schema_validation_3": 0,
+          "impression_postprocessing_4": 0,
+          "impression_service_total_5": 0
+        },
+        {
+          "totalLocalHttpMs": 1.0860000000000127,
+          "verifierDoubleMs": 0.009958000000096945,
+          "providerDoubleMs": 0.0028750000000172804,
+          "impression_request_parse_1": 0.1,
+          "impression_model_api_and_sdk_parse_2": 0,
+          "impression_schema_validation_3": 0,
+          "impression_postprocessing_4": 0,
+          "impression_service_total_5": 0
+        },
+        {
+          "totalLocalHttpMs": 0.9099580000000742,
+          "verifierDoubleMs": 0.012040999999953783,
+          "providerDoubleMs": 0.003459000000020751,
+          "impression_request_parse_1": 0.1,
+          "impression_model_api_and_sdk_parse_2": 0,
+          "impression_schema_validation_3": 0,
+          "impression_postprocessing_4": 0,
+          "impression_service_total_5": 0
+        },
+        {
+          "totalLocalHttpMs": 0.7667079999999942,
+          "verifierDoubleMs": 0.00804100000004837,
+          "providerDoubleMs": 0.0025000000000545697,
+          "impression_request_parse_1": 0.1,
+          "impression_model_api_and_sdk_parse_2": 0,
+          "impression_schema_validation_3": 0,
+          "impression_postprocessing_4": 0,
+          "impression_service_total_5": 0
+        },
+        {
+          "totalLocalHttpMs": 0.7194580000000315,
+          "verifierDoubleMs": 0.008333999999990738,
+          "providerDoubleMs": 0.0027919999999994616,
+          "impression_request_parse_1": 0,
+          "impression_model_api_and_sdk_parse_2": 0,
+          "impression_schema_validation_3": 0,
+          "impression_postprocessing_4": 0,
+          "impression_service_total_5": 0
+        }
+      ]
+    },
+    "syntheticTimingSummaryMs": {
+      "totalLocalHttpMs": {
+        "min": 0.6772499999999582,
+        "median": 0.798791499999993,
+        "max": 1.5662079999999605
+      },
+      "verifierDoubleMs": {
+        "min": 0.006708000000003267,
+        "median": 0.008458499999960623,
+        "max": 0.017749999999978172
+      },
+      "providerDoubleMs": {
+        "min": 0.0016660000000001673,
+        "median": 0.0026460000000270156,
+        "max": 0.003459000000020751
+      },
+      "impression_request_parse_1": {
+        "min": 0,
+        "median": 0.1,
+        "max": 0.1
+      },
+      "impression_model_api_and_sdk_parse_2": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "impression_schema_validation_3": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "impression_postprocessing_4": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "impression_service_total_5": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0.1
+      }
+    },
+    "developmentIssuesResolved": [
+      "Build/input guard originally excluded newly required OpenAI SDK; updated to require SDK and retain frontend exclusion",
+      "Legacy route module retained a prior fixture after scheduler; reload in each fixture",
+      "Socket destroy without error left test response promise waiting; explicitly observe terminal failure",
+      "Noncooperative provider released before server observed close; now await its signal abort gate",
+      "Oversize advertised-length test unnecessarily uploaded entire body during early rejection; now header-only, with separate actual chunked-limit test"
+    ],
+    "limitations": [
+      "No remote rollback or zero-billing guarantee after abort",
+      "Existing SDK Retry-After sleep is not signal-aware and may outlive HTTP budget",
+      "Noncooperative accounting remains tracked; forced CLI exit may leave persistence incomplete",
+      "No deployed Supabase cryptographic or Azure/Linux/ingress validation",
+      "No live-model clinical equivalence established; PHI work remains separate"
+    ],
+    "originalCheckoutMainFrontendLegacyHandlersUnchanged": true,
+    "historicalManifestsPreserved": true,
+    "dependenciesInstalled": false,
+    "productionSecretsOrPatientDataAccessed": false,
+    "azureResourcesProvisioned": false,
+    "deploymentOrCutover": false,
+    "committed": false,
+    "pushed": false,
+    "merged": false,
+    "task4CStarted": false,
+    "allChangedFiles": [
+      "backend/build.mjs",
+      "backend/src/app.ts",
+      "backend/src/clinical/accounting.ts",
+      "backend/src/clinical/body.ts",
+      "backend/src/http.ts",
+      "backend/src/lifecycle.ts",
+      "backend/src/routes/impression.ts",
+      "docs/azure-migration/API_CONTRACTS.md",
+      "docs/azure-migration/AUTHENTICATION_BOUNDARY.md",
+      "docs/azure-migration/BASELINE.md",
+      "docs/azure-migration/IMPRESSION_BACKEND_INTEGRATION.md",
+      "docs/azure-migration/MIGRATION_ACCEPTANCE.md",
+      "docs/azure-migration/NODE_BACKEND_FOUNDATION.md",
+      "docs/azure-migration/TEST_RESULTS.md",
+      "docs/azure-migration/task4b-impression-fingerprints.json",
+      "docs/azure-migration/test-results.json",
+      "lib/ai/impression.ts",
+      "lib/impression/service.ts",
+      "scripts/migration-impression-fingerprints.mjs",
+      "scripts/migration-offline.mjs",
+      "tests/migration/backend.test.ts",
+      "tests/migration/backend/compiled-fixture.cjs",
+      "tests/migration/boundary-guard.test.ts",
+      "tests/migration/impression-backend.test.ts"
+    ],
+    "gitFlagsAsOf": "Validation completion, before the subsequent user-authorized commit/push",
+    "checkpointAuthorization": {
+      "authorized": true,
+      "branch": "codex/azure-migration-auth-boundary",
+      "baseCommit": "7a262aebba4e6d3b9676a0f5f0a8c915f8c450ad",
+      "scope": "Commit and push reviewed Task 4B only; no merge or deployment"
+    }
   }
 }

@@ -1,0 +1,21 @@
+{
+  "algorithm": "sha256",
+  "historicalManifests": {
+    "source-fingerprints.json": "0b7a099a44e7a99a61e945267383207864ce27d250a15294db80139376d7f5bc",
+    "task3-auth-fingerprints.json": "9907200bb5f9d747ae7e2c4c403b43e497247f1bbbb540a0bc75512bffe8a966",
+    "task4a-backend-fingerprints.json": "ff1d77203e86cc222fed5dccacff4b694c41a0695e6b03fbd264c93fe1a6d18f",
+    "task4a1-cancellation-fingerprints.json": "3c8543e3c8434f757d26f33be6b324cc4ea5942c07b1065c5c97ec24afee3027"
+  },
+  "files": {
+    "backend/build.mjs": "1365557d8a6e726587794db17adb9cebb726f945a928a95a2877792fc750bfea",
+    "backend/src/app.ts": "607f916cde28c65dd865083e330ac1711e3690f1fe937cc22c8ff65494bc7810",
+    "backend/src/http.ts": "5525527d4b7057a1c7e66c4e30131c625d2f85cab0f819b9f5a5228a09e89636",
+    "backend/src/lifecycle.ts": "ddd14c073a9bc885b0f5ec51b74a7b019ca30d4ddc8c614542ee9f0966d108d8",
+    "backend/src/clinical/accounting.ts": "455b370ceea61be331307faf8090e85ba8c28aaad58fbe0f6c5610523c10f5dc",
+    "backend/src/clinical/body.ts": "96b6fc3ca8cfeb9c5ea813448706359e81b8915b0b9ff993b941c79ecd1f09a4",
+    "backend/src/routes/impression.ts": "631c2e23445518cf3e542b15cf72b84a07beb72306bb61328af5e570d16e701d",
+    "lib/ai/impression.ts": "ec3e14b1c6ca178a0b452248e8eee10c5607bb07a985fb98b6899bb8e882dcf7",
+    "lib/impression/service.ts": "4a79b83a3c0d52fc3903dd4cfa67eed6d3aeca7151eeed95d781dd953d757500",
+    "scripts/migration-offline.mjs": "a0532e458fd309cc9b81e01302ef2e3d4652d7d25a2726b40b8bfa02cca56c4b"
+  }
+}

@@ -15,8 +15,8 @@ const legacy = [
     !['impression', 'second-look', 'radiographics', 'ui'].includes(name),
   ]),
 ];
-const migration = [['migration', ['--test', ...readdirSync('tests/migration').filter(f => /\.test\.ts$/.test(f) && f !== 'backend.test.ts').sort().map(f => `tests/migration/${f}`)], true]];
-const backend = [['backend', ['--test', 'tests/migration/backend.test.ts'], true]];
+const migration = [['migration', ['--test', ...readdirSync('tests/migration').filter(f => /\.test\.ts$/.test(f) && !['backend.test.ts', 'impression-backend.test.ts'].includes(f)).sort().map(f => `tests/migration/${f}`)], true]];
+const backend = [['backend', ['--test', 'tests/migration/backend.test.ts', 'tests/migration/impression-backend.test.ts'], true]];
 const mode = process.argv[2] ?? 'all';
 if (!['existing', 'migration', 'all', 'backend'].includes(mode)) throw new Error('Use existing, migration, backend, or all.');
 const selected = mode === 'existing' ? legacy : mode === 'migration' ? [...migration, ...backend] : mode === 'backend' ? backend : [...legacy, ...migration, ...backend];

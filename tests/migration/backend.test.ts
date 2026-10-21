@@ -265,7 +265,9 @@ test('Reproducible compiled artifact starts independently; real CLI and controll
   assert.equal(again.status, 0, again.stderr);
   assert.equal(createHash('sha256').update(await readFile('backend/dist/server.cjs')).digest('hex'), before);
   const meta = JSON.parse(await readFile('backend/dist/build-meta.json', 'utf8'));
-  assert.ok(!Object.keys(meta.inputs).some(path => /node_modules\/(next|react|react-dom|openai)\//.test(path)));
+  assert.ok(!Object.keys(meta.inputs).some(path => /node_modules\/(next|react|react-dom)\//.test(path)));
+  assert.ok(Object.keys(meta.inputs).some(path => /lib\/impression\/service\.ts$/.test(path)));
+  assert.ok(Object.keys(meta.inputs).some(path => /node_modules\/openai\//.test(path)));
   const directory = await mkdtemp(join(tmpdir(), 'becquerel-compiled-'));
   await cp('backend/dist', directory, { recursive: true });
   try {
@@ -290,6 +292,13 @@ test('Reproducible compiled artifact starts independently; real CLI and controll
           const response = await request(port, '/auth/me', ['Authorization: Bearer ' + (controlled ? 'synthetic-compiled-token' : 'secret-token')]);
           safe(response, controlled ? 200 : 500);
           if (controlled) assert.deepEqual(response.body, { userId: 'synthetic-compiled-user', approvedMember: true, permissions: { canManageSecondLookCatalog: true, canManageRadiopaedia: false } });
+          const body = JSON.stringify({ report: 'SYNTHETIC compiled CT abdomen and pelvis. No acute abnormality.' });
+          const clinical = await request(port, '/api/impression', ['Content-Type: application/json', 'Content-Length: ' + Buffer.byteLength(body), ...(controlled ? ['Authorization: Bearer synthetic-compiled-token'] : [])], 'POST', body);
+          assert.equal(clinical.status, controlled ? 200 : 401);
+          if (controlled) {
+            assert.deepEqual(clinical.body, { impression: ['Synthetic compiled impression.'], reconciliationAlerts: [] });
+            assert.equal(clinical.headers['cache-control'], 'no-store, max-age=0');
+          }
           child.kill(signal);
           const [code] = await within(exited); assert.equal(code, 0, stderr);
           assert.equal(stderr, ''); assert.doesNotMatch(stdout, /secret-token|sensitive@example|service-role|SQL/);
@@ -407,4 +416,27 @@ test('Forced shutdown aborts cooperative authentication and retains bounded/idem
     assert.deepEqual(await within(closing), { forced: true }); await within(backend.application.drain());
     assert.equal(signal?.aborted, true); assert.equal(h.calls.length, 0); assert.equal(backend.application.pendingWork(), 0);
   } finally { socket.destroy(); await backend.shutdown(); await within(backend.application.drain()); revoke(); await h.close(); }
+});
+
+test('Compiled real OpenAI SDK cancels its intercepted fetch after clinical client disconnect', { timeout: 15000 }, async () => {
+  const build = spawnSync(process.execPath, ['backend/build.mjs'], { env: { PATH: process.env.PATH, NODE_ENV: 'test' }, encoding: 'utf8', timeout: 10000 });
+  assert.equal(build.status, 0, build.stderr);
+  const directory = await mkdtemp(join(tmpdir(), 'becquerel-compiled-abort-')); await cp('backend/dist', directory, { recursive: true });
+  const child = spawn(process.execPath, ['--conditions=react-server', '--import', resolve('tests/migration/helpers/offline-preload.mjs'), resolve('tests/migration/backend/compiled-fixture.cjs'), join(directory, 'backend.cjs'), 'cancel-provider'], { cwd: directory, env: { PATH: process.env.PATH, NODE_ENV: 'production' }, stdio: ['ignore', 'pipe', 'pipe', 'ipc'] });
+  const ready = deferred<number>(), provider = deferred(), cancelled = deferred();
+  let stderr = ''; child.stderr!.on('data', chunk => { stderr += chunk; });
+  child.on('message', (event: any) => { if (event.event === 'ready') ready.resolve(event.port); if (event.event === 'provider_pending') provider.resolve(); if (event.event === 'provider_cancelled') cancelled.resolve(); });
+  const exited = once(child, 'exit'); let revoke = () => {};
+  try {
+    const port = await within(ready.promise); revoke = await allowBackendPort(port);
+    const body = JSON.stringify({ report: 'SYNTHETIC compiled cancellation. No patient information.' });
+    const conn = openHttp(port, `POST /api/impression HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer synthetic-compiled-token\r\nContent-Length: ${Buffer.byteLength(body)}\r\n\r\n${body}`);
+    const observed = conn.response.catch(() => {});
+    await within(provider.promise); conn.socket.destroy(new Error('Synthetic client disconnect')); await observed;
+    await within(cancelled.promise); child.kill('SIGTERM'); const [code] = await within(exited);
+    assert.equal(code, 0, stderr); assert.equal(stderr, '');
+  } finally {
+    revoke(); if (child.exitCode === null) { child.kill('SIGKILL'); await exited; }
+    await rm(directory, { recursive: true, force: true });
+  }
 });

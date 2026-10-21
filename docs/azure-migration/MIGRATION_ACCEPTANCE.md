@@ -169,3 +169,14 @@ four scripts, zero failures/TODOs; root/backend TypeScript and compiled HTTP smo
 Historical manifests are preserved; the additive 231-path comparison passes.
 Ready for separately authorized Impression Only integration; Task 4B has not begun.
 See CHECKOUT_AND_AUTH_MAINTENANCE.md for evidence and residual deployment gates.
+
+## Task 4B local completion
+
+Standalone Impression Only passes real loopback HTTP, twelve exact old/new deterministic
+clinical/accounting parity cases and copied compiled-artifact SDK/ledger/cancellation
+smoke tests. Backend: 67 passing; migration: 75 + 67; full offline twice: 352 + four
+scripts, zero failures/skips/TODOs. Root/backend TypeScript and backend build pass.
+Historical manifests remain intact and the additive 234-path checker passes.
+Vercel remains active; no frontend redirect or Azure deployment exists. No live model,
+real Supabase, clinical equivalence or PHI compliance claim is made. Task 4C is a separate
+Full Review integration gate, not implemented here. Details: IMPRESSION_BACKEND_INTEGRATION.md.
