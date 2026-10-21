@@ -1,0 +1,18 @@
+{
+  "algorithm": "sha256",
+  "historicalManifests": {
+    "source-fingerprints.json": "0b7a099a44e7a99a61e945267383207864ce27d250a15294db80139376d7f5bc",
+    "task3-auth-fingerprints.json": "9907200bb5f9d747ae7e2c4c403b43e497247f1bbbb540a0bc75512bffe8a966",
+    "task4a-backend-fingerprints.json": "ff1d77203e86cc222fed5dccacff4b694c41a0695e6b03fbd264c93fe1a6d18f"
+  },
+  "files": {
+    "lib/auth/bearer-user.ts": "d0cdd898b06fbd5679f7766c6c88c1c972d554f2f7ee27efce859152f0c38e50",
+    "lib/auth/authorization-policy.ts": "74bcfddecbda8f0d1504ba1776f67b94fed0b9ed1664be4066612779f4865f6a",
+    "lib/auth/cancellation.ts": "e7ce4a45f2219585235efe9bd824beb24b820ba838d1016f1f09d2ba19742085",
+    "lib/supabase/admin.ts": "94a3fd8d738ac5b3221a1f66890119178d5f634873858c1999cdaa1a58973d22",
+    "lib/second-look/catalog.ts": "673c173ceb21be5d704132c854459ec3b0a20ae907dbfc008382decf3ea6eb4a",
+    "lib/radiopaedia/topicMapping.ts": "30620b7da15e2dd96c35a869c55e3208c99c41ccde29c21bfb937c9bc727e177",
+    "backend/src/app.ts": "081fde7b9bef12f3d9b2d5a02dc4c3222bc82991d60d9cb09c69e6ac41d8c8c6",
+    "backend/src/lifecycle.ts": "1f3b2a364dcaa571b0ec6dd33a6bc51da9a9389cd8b8ad5d3f109127e68abe4e"
+  }
+}

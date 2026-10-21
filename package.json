@@ -35,7 +35,11 @@
     "test:revisions-ui": "node --import tsx --test tests/ui/*.test.tsx",
     "test:migration": "node scripts/migration-offline.mjs migration",
     "test:offline": "node scripts/migration-offline.mjs all",
-    "baseline:check": "node scripts/migration-fingerprints.mjs"
+    "baseline:check": "node scripts/migration-fingerprints.mjs",
+    "backend:dev": "node --conditions=react-server --import tsx backend/src/server.ts",
+    "backend:build": "tsc -p backend/tsconfig.json && node backend/build.mjs",
+    "backend:start": "node --conditions=react-server backend/dist/server.cjs",
+    "test:backend": "node scripts/migration-offline.mjs backend"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

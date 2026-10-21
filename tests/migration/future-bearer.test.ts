@@ -237,8 +237,17 @@ test('Bearer imports and executes in standalone Node with server-only condition,
   assert.equal(child.status, 0, child.stderr + child.stdout);
 });
 
-test('Extracted membership/provisioning implementation remains byte-identical to pre-Task-3 policy', () => {
+test('Membership/provisioning policy remains byte-identical after removing only reviewed optional cancellation plumbing', () => {
   const source = readFileSync('lib/auth/authorization-policy.ts', 'utf8');
-  const body = source.slice(source.indexOf('export async function ensureAuthorizedProfile'));
+  // Keep the ORIGINAL frozen digest. Only finite Task 4A.1 transport additions
+  // are normalized; membership, identities, defaults, predicates and writes remain frozen.
+  const body = source.slice(source.indexOf('export async function ensureAuthorizedProfile'))
+    .replace('user: User, signal?: AbortSignal', 'user: User')
+    .replaceAll('  checkAuthenticationCancellation(signal);\n', '')
+    .replace('createAdminClient(signal)', 'createAdminClient()')
+    .replaceAll('authenticationQuery(admin', 'admin')
+    .replaceAll(', signal).maybeSingle()', '.maybeSingle()')
+    .replaceAll(', signal).single()', '.single()')
+    .replace('ignoreDuplicates: true }), signal)', 'ignoreDuplicates: true })');
   assert.equal(createHash('sha256').update(body).digest('hex'), '43a9ffe79586684706b07925677e8a29f759386fb07928f51bc6a19bb2abee38');
 });

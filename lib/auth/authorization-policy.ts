@@ -4,6 +4,7 @@ import type { User } from "@supabase/supabase-js";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { DEFAULT_TYPOGRAPHY, type ReviewMode, type ReviewOptions, type ThemeName, type TypographyPreferences } from "@/lib/types";
 import { displayName, normalizeEmail } from "./utils";
+import { authenticationQuery, checkAuthenticationCancellation } from "./cancellation";
 import { traceStage } from "@/lib/latency/trace";
 
 export type UserProfile = { userId: string; email: string; firstName: string; lastName: string; displayName: string };
@@ -19,12 +20,14 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   typography: DEFAULT_TYPOGRAPHY,
 };
 
-export async function ensureAuthorizedProfile(user: User): Promise<AuthorizedUser> {
+export async function ensureAuthorizedProfile(user: User, signal?: AbortSignal): Promise<AuthorizedUser> {
+  checkAuthenticationCancellation(signal);
   if (!user.email) throw new AuthorizationError(401);
-  const admin = createAdminClient();
+  const admin = createAdminClient(signal);
   const email = normalizeEmail(user.email);
-  const { data: allowed, error: allowedError } = await traceStage("auth.db.allowed_user", "database", () => admin
-    .from("allowed_users").select("email,first_name,last_name").eq("email", email).eq("is_active", true).maybeSingle(), { operation: "select", table: "allowed_users" });
+  const { data: allowed, error: allowedError } = await traceStage("auth.db.allowed_user", "database", () => authenticationQuery(admin
+    .from("allowed_users").select("email,first_name,last_name").eq("email", email).eq("is_active", true), signal).maybeSingle(), { operation: "select", table: "allowed_users" });
+  checkAuthenticationCancellation(signal);
   if (allowedError) throw new AuthorizationError(500);
   if (!allowed) throw new AuthorizationError(403);
 
@@ -36,9 +39,10 @@ export async function ensureAuthorizedProfile(user: User): Promise<AuthorizedUse
     display_name: displayName(allowed.first_name, allowed.last_name),
     updated_at: new Date().toISOString(),
   };
-  const { data: profile, error: profileError } = await traceStage("auth.db.profile_upsert", "database", () => admin.from("profiles")
+  const { data: profile, error: profileError } = await traceStage("auth.db.profile_upsert", "database", () => authenticationQuery(admin.from("profiles")
     .upsert(profileRow, { onConflict: "user_id" })
-    .select("user_id,email,first_name,last_name,display_name").single(), { operation: "upsert_select", table: "profiles" });
+    .select("user_id,email,first_name,last_name,display_name"), signal).single(), { operation: "upsert_select", table: "profiles" });
+  checkAuthenticationCancellation(signal);
   if (profileError || !profile) throw new AuthorizationError(500);
 
   const defaults = {
@@ -47,10 +51,12 @@ export async function ensureAuthorizedProfile(user: User): Promise<AuthorizedUse
     review_mode: DEFAULT_PREFERENCES.reviewMode,
     font_family: DEFAULT_PREFERENCES.typography.fontFamily, font_size: DEFAULT_PREFERENCES.typography.fontSize,
   };
-  const { error: insertError } = await traceStage("auth.db.preferences_default", "database", () => admin.from("user_preferences").upsert(defaults, { onConflict: "user_id", ignoreDuplicates: true }), { operation: "upsert", table: "user_preferences" });
+  const { error: insertError } = await traceStage("auth.db.preferences_default", "database", () => authenticationQuery(admin.from("user_preferences").upsert(defaults, { onConflict: "user_id", ignoreDuplicates: true }), signal), { operation: "upsert", table: "user_preferences" });
+  checkAuthenticationCancellation(signal);
   if (insertError) throw new AuthorizationError(500);
-  const { data: preferences, error: preferencesError } = await traceStage("auth.db.preferences_select", "database", () => admin.from("user_preferences")
-    .select("theme,second_look_enabled,major_edits_only,learn_enabled,review_mode,font_family,font_size").eq("user_id", user.id).single(), { operation: "select", table: "user_preferences" });
+  const { data: preferences, error: preferencesError } = await traceStage("auth.db.preferences_select", "database", () => authenticationQuery(admin.from("user_preferences")
+    .select("theme,second_look_enabled,major_edits_only,learn_enabled,review_mode,font_family,font_size").eq("user_id", user.id), signal).single(), { operation: "select", table: "user_preferences" });
+  checkAuthenticationCancellation(signal);
   if (preferencesError || !preferences) throw new AuthorizationError(500);
 
   return {

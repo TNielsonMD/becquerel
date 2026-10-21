@@ -11,3 +11,6 @@ supabase/.temp/
 
 # TypeScript build cache
 *.tsbuildinfo
+
+# Standalone backend build output
+/backend/dist/

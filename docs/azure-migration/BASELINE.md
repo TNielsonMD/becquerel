@@ -122,3 +122,34 @@ one modified authentication helper and two new authentication files. The separat
 217 unchanged original files, the reviewed auth extraction and the two new files.
 It also checks the historical manifest hash and rejects any unrelated source drift.
 No clinical prompt, model, schema, route or database source changed.
+
+
+## Task 4A standalone foundation
+
+The independent Node backend now exists locally with only GET /health and GET
+/auth/me. See NODE_BACKEND_FOUNDATION.md for its commands, artifact, safe contracts,
+branch checkout location and outstanding integration gates. Current Next/Vercel
+routes and frontend remain unchanged; no clinical operation is mounted on Node.
+
+Task 3's original and authorized-delta comparisons retain their previous results.
+Task 4A adds task4a-backend-fingerprints.json and the read-only comparison:
+
+```sh
+node scripts/migration-backend-fingerprints.mjs
+```
+
+It first checks the historical clinical/auth sources, then verifies ten exact
+backend/build/configuration/isolation paths. Neither older manifest was regenerated.
+backend/dist is generated and Git-ignored. backend:build uses only already installed
+TypeScript/esbuild; it does not invoke Next, install dependencies or load env files.
+The backend HTTP child is now included in test:migration and test:offline with a
+separate tightly restricted loopback guard; the original guard is unchanged.
+
+## Task 4A.1 active source comparison
+
+Historical manifests remain unchanged. Run
+`node scripts/migration-maintenance-fingerprints.mjs` for the current reviewed state:
+231 source/configuration paths, exactly eight cancellation changes relative to the
+Task 3/4A overlays. Older comparison commands intentionally report later changes.
+The additional manifest pins all three historical manifest hashes. See
+CHECKOUT_AND_AUTH_MAINTENANCE.md for exact differences and checkout location.

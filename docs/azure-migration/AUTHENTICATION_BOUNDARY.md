@@ -175,3 +175,24 @@ The second command compares every production/configuration path, permits exactly
 three reviewed auth hashes, and detects unrelated modifications, additions and
 deletions. Mutation tests protect its rejection behavior. It does not regenerate
 or replace the historical manifest. Never update the original to hide drift.
+
+
+## Task 4A integration update
+
+The bearer adapter is now used by the independent local Node GET /auth/me endpoint.
+The adapter and shared policy themselves remain unchanged. Raw incoming duplicate
+Authorization fields are rejected before the adapter. The compiled Node artifact
+has been executed without Next or tsx using the documented server-only condition.
+Current Vercel routes still use cookies. No frontend, Azure or deployed Supabase
+validation has changed; see NODE_BACKEND_FOUNDATION.md for the exact HTTP contract,
+authentication deadline and remaining downstream cancellation/integration limits.
+
+## Task 4A.1 cancellation amendment
+
+Bearer authentication now accepts an optional request-scoped AbortSignal. Supabase
+Auth uses a per-client custom fetch; PostgREST uses both transport and query signals
+to cancel requests/retry waits. Shared policy and independent permission helpers
+check between stages. No-signal cookie callers retain their existing transport and
+policy. Cancellation yields sanitized authentication_cancelled/503; HTTP deadline
+keeps authentication_timeout/503. Already dispatched mutations may commit and cannot
+be rolled back by abort. See CHECKOUT_AND_AUTH_MAINTENANCE.md for exact limits/tests.

@@ -98,3 +98,31 @@ loading/error states, refresh, feature gating and authentication in staging.
 - Browser-rendered lifecycle, profile/developer SSR removal, full authorized curation.
 - Provider clinical behavior: canned contradictions protect routing and schema, not
   the model's ability to identify contradictions.
+
+
+## Task 4A independent local HTTP contracts
+
+Only the new standalone backend supports these paths; current Next handlers retain
+cookie authentication and existing destinations. No clinical endpoint moved.
+
+| Method/path | Response | Auth and side effects |
+|---|---|---|
+| GET /health | 200 {"status":"ok"} | Public process liveness; no dependency or provisioning call |
+| GET /auth/me | 200 userId, approvedMember:true, independent permissions flags | Actual Task 3 bearer adapter; existing active membership/provisioning policy |
+
+All application responses are JSON and no-store; no CORS headers. Auth failures
+map stable Task 3 categories to 401/403/500/503; raw duplicate credentials fail before
+verification. No body parser exists; unexpected bodies fail 400 and close the
+connection. Unknown routes are 404; other methods on the two paths are 405 with
+Allow: GET. Node parser failures return sanitized 400/408/431. Full details and
+runtime/shutdown limitations are in NODE_BACKEND_FOUNDATION.md. Listening HTTP
+and copied compiled-artifact tests establish local transport behavior only.
+
+## Task 4A.1 authentication cancellation
+
+HTTP authentication deadline still returns 503 authentication_timeout and now aborts
+the request-local authentication signal. Disconnect aborts without writing a response.
+A standalone cancelled bearer invocation rejects with authentication_cancelled/503.
+Shutdown aborts pending auth when grace expires. Operations already dispatched may
+commit; cancellation prevents subsequent stages, not rollback. GET routes, identity
+shape, permissions and clinical endpoint absence remain unchanged.

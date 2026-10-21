@@ -1,12 +1,13 @@
 import "server-only";
 
 import { createClient, isAuthApiError, isAuthRetryableFetchError, type User, type UserResponse } from "@supabase/supabase-js";
+import { authenticationFetch, checkAuthenticationCancellation } from "./cancellation";
 import { publicSupabaseConfig } from "@/lib/supabase/config";
 import { ensureAuthorizedProfile, AuthorizationError, type AuthorizedUser } from "./authorization-policy";
 import { canManageSecondLookCatalog } from "@/lib/second-look/catalog";
 import { canManageRadiopaedia } from "@/lib/radiopaedia/topicMapping";
 
-export type BearerFailure = "missing_credentials" | "malformed_credentials" | "invalid_token" | "membership_denied" | "permission_denied" | "provider_unavailable" | "authorization_failed";
+export type BearerFailure = "missing_credentials" | "malformed_credentials" | "invalid_token" | "membership_denied" | "permission_denied" | "provider_unavailable" | "authorization_failed" | "authentication_cancelled";
 
 export class BearerAuthorizationError extends Error {
   constructor(public readonly code: BearerFailure, public readonly status: 401 | 403 | 500 | 503) {
@@ -21,10 +22,10 @@ export type BearerAuthorizedUser = AuthorizedUser & {
 
 // Server composition only: dependencies never come from an HTTP request.
 export type BearerDependencies = {
-  verifyToken: (token: string) => Promise<UserResponse>;
-  authorizeUser: (user: User) => Promise<AuthorizedUser>;
-  developerPermission: (email: string) => Promise<boolean>;
-  mappingPermission: (email: string) => Promise<boolean>;
+  verifyToken: (token: string, signal?: AbortSignal) => Promise<UserResponse>;
+  authorizeUser: (user: User, signal?: AbortSignal) => Promise<AuthorizedUser>;
+  developerPermission: (email: string, signal?: AbortSignal) => Promise<boolean>;
+  mappingPermission: (email: string, signal?: AbortSignal) => Promise<boolean>;
 };
 
 export function extractBearerToken(header: string | null): string {
@@ -38,7 +39,8 @@ export function extractBearerToken(header: string | null): string {
 }
 
 /** Explicit getUser(jwt) uses the configured Auth server, never a decoded claim. */
-export async function verifySupabaseAccessToken(token: string): Promise<UserResponse> {
+export async function verifySupabaseAccessToken(token: string, signal?: AbortSignal): Promise<UserResponse> {
+  checkAuthenticationCancellation(signal);
   const { url, key } = publicSupabaseConfig();
   // The admin helper can prefer SUPABASE_URL. Fail closed if that would authorize
   // against a different project from the one verifying the access token.
@@ -47,7 +49,7 @@ export async function verifySupabaseAccessToken(token: string): Promise<UserResp
   }
   const client = createClient(url, key, { auth: {
     persistSession: false, autoRefreshToken: false, detectSessionInUrl: false,
-  } });
+  }, ...(signal ? { global: { fetch: authenticationFetch(signal) } } : {}) });
   return client.auth.getUser(token);
 }
 
@@ -62,15 +64,20 @@ const productionDependencies: BearerDependencies = {
 export async function requireBearerAuthorizedUser(
   authorization: string | null,
   dependencies: BearerDependencies = productionDependencies,
+  signal?: AbortSignal,
 ): Promise<BearerAuthorizedUser> {
+  const active = () => { if (signal?.aborted) throw new BearerAuthorizationError("authentication_cancelled", 503); };
+  active();
   const token = extractBearerToken(authorization);
   let result: UserResponse;
   try {
-    result = await dependencies.verifyToken(token);
+    result = await dependencies.verifyToken(token, signal);
   } catch (error) {
+    active();
     if (isAuthRetryableFetchError(error)) throw new BearerAuthorizationError("provider_unavailable", 503);
     throw new BearerAuthorizationError("authorization_failed", 500);
   }
+  active();
   const error = result?.error;
   if (error) {
     if (isAuthRetryableFetchError(error) || (isAuthApiError(error) && (error.status >= 500 || error.status === 429))) {
@@ -86,13 +93,17 @@ export async function requireBearerAuthorizedUser(
     throw new BearerAuthorizationError("invalid_token", 401);
   }
   try {
-    const authorized = await dependencies.authorizeUser(user);
+    const authorized = await dependencies.authorizeUser(user, signal);
+    active();
     // Finish each lookup before starting the next: a throwing dependency must not
     // leave a sibling privileged operation running after authorization has failed.
-    const developer = await dependencies.developerPermission(authorized.profile.email);
-    const mapping = await dependencies.mappingPermission(authorized.profile.email);
+    const developer = await dependencies.developerPermission(authorized.profile.email, signal);
+    active();
+    const mapping = await dependencies.mappingPermission(authorized.profile.email, signal);
+    active();
     return { ...authorized, permissions: { canManageSecondLookCatalog: developer === true, canManageRadiopaedia: mapping === true } };
   } catch (error) {
+    active();
     if (error instanceof AuthorizationError) {
       throw new BearerAuthorizationError(error.status === 403 ? "membership_denied" : "authorization_failed", error.status === 403 ? 403 : 500);
     }

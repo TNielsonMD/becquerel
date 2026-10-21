@@ -1,0 +1,23 @@
+{
+  "algorithm": "sha256",
+  "roots": [
+    "backend",
+    ".gitignore",
+    "package.json",
+    "scripts/migration-offline.mjs",
+    "tests/migration/backend/loopback-preload.mjs"
+  ],
+  "task3ManifestSha256": "9907200bb5f9d747ae7e2c4c403b43e497247f1bbbb540a0bc75512bffe8a966",
+  "files": {
+    ".gitignore": "fa07df85870ecd1c1142890256301b0b875bddc303dbc3750fb67005cfbb423a",
+    "backend/build.mjs": "f3437d2d262f727deeec65f53699cd10a825ec81abb888f883dfcd28ee3fef47",
+    "backend/src/app.ts": "891775b2b086c6e7c42ac00900be84b37740e9259fec6f8fb3ae3e950fcf68dd",
+    "backend/src/http.ts": "9b15b8657f52795235d0f796dc9baebc077868f092b2aefef75da54539e6371f",
+    "backend/src/lifecycle.ts": "73e477360ae2440a259c0bf92724cef470fb096d3bfd1492f495f33e8c1c4594",
+    "backend/src/server.ts": "e940e9e20dda01b9bc99be1a1d6f0432ec29ae0c60fb01fe0f532ecc74eeece2",
+    "backend/tsconfig.json": "c14c4e4663a234292d9ea824247fcc746402df235c7dbbf498c929712dedafcc",
+    "package.json": "07cc54484ba6cdbfd410e7f0396f201f6b7e33495e64c34f8ff6de8205f9c0d5",
+    "scripts/migration-offline.mjs": "c3489561e4d46f342cce576f0a39a62d3a7e2cc882f74ce0510bc82bcff40d78",
+    "tests/migration/backend/loopback-preload.mjs": "27c1fc212d676fab39acc6a601e4b803a043722ef3d03aff9647dff452383d84"
+  }
+}

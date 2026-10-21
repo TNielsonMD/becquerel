@@ -25,8 +25,8 @@ test('AST analysis excludes comments/strings and classifies permitted nonclinica
   assert.equal(scanSource('components/Test.tsx', 'window.fetch(`/api/${feature}`)')[0].classification, 'clinical-or-dynamic-review-required');
 });
 
-test('production/configuration fingerprints match historical baseline plus explicit Task 3 auth delta', () => {
-  assert.match(execFileSync(process.execPath, ['scripts/migration-auth-fingerprints.mjs'], { encoding: 'utf8' }), /Task 3 sources match/);
+test('production/configuration fingerprints match preserved historical baselines plus reviewed cancellation delta', () => {
+  assert.match(execFileSync(process.execPath, ['scripts/migration-maintenance-fingerprints.mjs'], { encoding: 'utf8' }), /Task 4A.1 sources match/);
 });
 
 test('offline guard fails closed even when a test catches fetch/TCP/HTTPS exceptions', () => {
@@ -53,4 +53,36 @@ test('Task 3 source comparison rejects unrelated drift, altered auth, deleted an
   const deleted = { ...expected }; delete deleted['lib/auth/authorized-user.ts'];
   assert.deepEqual(compareTask3Sources(original, overlay, deleted), ['lib/auth/authorized-user.ts']);
   assert.throws(() => compareTask3Sources(original, { files: { ...overlay.files, 'lib/ai/prompts/reviewPrompt.ts': 'hidden' } }, expected), /exactly the three/);
+});
+
+test('Task 4A source comparison retains backend protection with an explicit cancellation delta', () => {
+  assert.match(execFileSync(process.execPath, ['scripts/migration-maintenance-fingerprints.mjs'], { encoding: 'utf8' }), /Task 4A.1 sources match/);
+  const { compareBackendSources } = createRequire(resolve('package.json'))('./scripts/migration-backend-fingerprints.mjs');
+  const manifest = JSON.parse(readFileSync('docs/azure-migration/task4a-backend-fingerprints.json', 'utf8'));
+  assert.deepEqual(compareBackendSources(manifest, manifest.files), []);
+  for (const path of ['backend/src/app.ts', 'backend/src/unreviewed.ts', 'package.json', 'tests/migration/backend/loopback-preload.mjs']) {
+    assert.deepEqual(compareBackendSources(manifest, { ...manifest.files, [path]: 'unreviewed' }), [path]);
+  }
+  const deleted = { ...manifest.files }; delete deleted['backend/src/server.ts'];
+  assert.deepEqual(compareBackendSources(manifest, deleted), ['backend/src/server.ts']);
+  assert.throws(() => compareBackendSources({ ...manifest, roots: ['backend'] }, manifest.files), /Unexpected/);
+});
+
+
+test('Task 4A.1 comparison rejects auth/backend/clinical drift, extra allowed paths and missing sources', () => {
+  const { compareMaintenanceSources } = createRequire(resolve('package.json'))('./scripts/migration-maintenance-fingerprints.mjs');
+  const directory = 'docs/azure-migration/';
+  const original = JSON.parse(readFileSync(directory + 'source-fingerprints.json', 'utf8'));
+  const task3 = JSON.parse(readFileSync(directory + 'task3-auth-fingerprints.json', 'utf8'));
+  const task4 = JSON.parse(readFileSync(directory + 'task4a-backend-fingerprints.json', 'utf8'));
+  const delta = JSON.parse(readFileSync(directory + 'task4a1-cancellation-fingerprints.json', 'utf8'));
+  const expected = { ...original.files, ...task3.files, ...task4.files };
+  const current = { ...expected, ...delta.files };
+  assert.deepEqual(compareMaintenanceSources(expected, delta, current), []);
+  for (const path of ['lib/auth/bearer-user.ts', 'backend/src/app.ts', 'lib/ai/prompts/reviewPrompt.ts', 'lib/unauthorized.ts']) {
+    assert.deepEqual(compareMaintenanceSources(expected, delta, { ...current, [path]: 'unreviewed' }), [path]);
+  }
+  const missing = { ...current }; delete missing['lib/auth/cancellation.ts'];
+  assert.deepEqual(compareMaintenanceSources(expected, delta, missing), ['lib/auth/cancellation.ts']);
+  assert.throws(() => compareMaintenanceSources(expected, { files: { ...delta.files, 'app/api/review/route.ts': 'hidden' } }, current), /exactly the eight/);
 });

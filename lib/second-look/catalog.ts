@@ -1,5 +1,7 @@
 import "server-only";
 
+import { authenticationQuery, checkAuthenticationCancellation } from "@/lib/auth/cancellation";
+
 import { createAdminClient } from "@/lib/supabase/admin";
 import { phase1CoverageTarget } from "./phase1";
 import type { CanonicalTaxonomyOption, SecondLookTaxonomyCatalog, TaxonomyDimension } from "./taxonomyTypes";
@@ -34,10 +36,12 @@ export type SecondLookCorpusRow = {
   aliasCount: number;
 };
 
-export async function canManageSecondLookCatalog(email: string) {
-  const db = createAdminClient();
-  const { data, error } = await db.from("allowed_users").select("can_manage_second_look_catalog")
-    .eq("email", email.toLowerCase()).eq("is_active", true).maybeSingle();
+export async function canManageSecondLookCatalog(email: string, signal?: AbortSignal) {
+  checkAuthenticationCancellation(signal);
+  const db = createAdminClient(signal);
+  const { data, error } = await authenticationQuery(db.from("allowed_users").select("can_manage_second_look_catalog")
+    .eq("email", email.toLowerCase()).eq("is_active", true), signal).maybeSingle();
+  checkAuthenticationCancellation(signal);
   return !error && data?.can_manage_second_look_catalog === true;
 }
 

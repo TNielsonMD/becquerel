@@ -136,3 +136,36 @@ gates, owner predicates, cancellation/deadlines and offline HTTP tests. Extract
 clinical adapters in separate small tasks while retaining frozen business logic.
 Staging Supabase verification and eventual CORS/ingress/SSR/stale-client data-boundary
 work remain mandatory before production cutover. No Azure resources are present.
+
+
+## Task 4A completion and Task 4B gates
+
+NODE_BACKEND_FOUNDATION.md documents the locally compiled Node 24 foundation.
+Two endpoints, raw-header rejection, request isolation, safe HTTP errors, bounded
+connection handling and shutdown are validated over actual local HTTP. No Vercel
+clinical route, frontend destination, Azure resource or deployment changed.
+
+The next small clinical adaptation should begin with Impression Only, then Full
+Review under a separate validation checkpoint. Reuse generateImpressionOnly(),
+reviewReport(), applySecondLookPhase1Safely() and trackRequest(); preserve every
+clinical prompt/schema/model parameter and old/new deterministic response/side-
+effect contract. The Node work drain must explicitly track analytics scheduling;
+existing Next after() is not a portable lifecycle guarantee. Establish bounded body
+handling, verified-user ownership, cancellation/deadlines and accounting failure
+semantics before mounting clinical JSON routes. Streaming Becqi, CORS/ingress,
+SSR removal, stale clients and live staging verification remain subsequent gates.
+
+The auth-only response deadline and connection-idle settings are foundation defaults,
+not approved clinical route/provider timeout policies. Task 4A originally left underlying operations running; Task 4A.1 adds
+transport cancellation and policy checkpoints, with noncooperative work still tracked. Forced CLI termination is a last-resort bound, not durable processing.
+
+## Task 4A.1 completion gate
+
+Checkout reconciled to `.migration-checkout` on the existing migration branch.
+Request-local cancellation reaches supported Auth/PostgREST transport and retry waits;
+policy checkpoints prevent subsequent effects. Noncooperative work remains observed,
+and already-started mutations may commit. Both complete offline runs: 312 tests plus
+four scripts, zero failures/TODOs; root/backend TypeScript and compiled HTTP smoke pass.
+Historical manifests are preserved; the additive 231-path comparison passes.
+Ready for separately authorized Impression Only integration; Task 4B has not begun.
+See CHECKOUT_AND_AUTH_MAINTENANCE.md for evidence and residual deployment gates.

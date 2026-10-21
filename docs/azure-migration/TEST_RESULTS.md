@@ -1,7 +1,7 @@
 # Task 2 offline validation results
 
-**Current status after Task 3: 269 passing tests plus four standalone scripts;
-zero failures or TODOs.** Task 2 and Task 2A records remain below. Additive `task3`
+**Current status after Task 4A.1: 312 passing tests plus four standalone scripts;
+zero failures or TODOs.** Earlier Task 2/2A/3 records remain below. Additive `task4A` and `task4A1`
 results preserve that history. All evidence is offline; deployed verification is
 still required. See AUTHENTICATION_BOUNDARY.md.
 
@@ -329,3 +329,179 @@ handling, project-origin alignment, error mapping and mandatory staging gates.
 
 Ready for a narrow Task 4 independent Node entry/build and nonclinical authenticated
 endpoint. Existing Vercel routes still use cookies; frontend traffic is unchanged.
+
+
+## Task 4A — standalone Node backend foundation
+
+### Entry state and scope
+
+Based on remote migration commit `e3bdc4a8761df3c6dc452ce1abc9940c65f309ab`,
+branch codex/azure-migration-auth-boundary. Original local checkout still had its
+read-only Git metadata and prior Task 2/3 changes on local main. A separate writable
+checkout now lives in migration-checkout/ under that project. It matches the saved
+migration commit and was clean before Task 4A work. No new commit, push, merge or
+deployment occurred. Both unrelated benchmark artifacts remain in the original
+checkout; original source files were not overwritten.
+
+Original baseline check before work: expected exit 1 for the three Task 3 auth
+paths. Task 3 reviewed-delta check before work: exit 0, 217 original files unchanged,
+one reviewed extraction and two new auth files. Task 4A makes no further change to
+any file under lib, app, components or supabase, or to proxy, Next config, root
+TypeScript config, lockfile or either historical manifest.
+
+### Implementation and changed-file classification
+
+Production backend additions (six): backend/src/app.ts, backend/src/http.ts,
+backend/src/lifecycle.ts, backend/src/server.ts, backend/build.mjs and
+backend/tsconfig.json. Built-in HTTP supports only GET /health and GET /auth/me;
+actual Task 3 bearer composition, duplicate raw-header rejection, minimal identity,
+safe errors, bounded connection/auth lifecycle and idempotent shutdown.
+
+Existing configuration changes: package.json adds four backend commands only;
+.gitignore excludes backend/dist. Dependency ranges and lockfile are unchanged.
+
+Test-only changes: scripts/migration-offline.mjs adds a separate backend child/mode,
+tests/migration/backend.test.ts adds 21 source/compiled HTTP/lifecycle tests,
+tests/migration/backend/raw-http.ts provides bounded raw HTTP transport,
+tests/migration/backend/compiled-fixture.cjs is an explicit isolated composition,
+and tests/migration/backend/loopback-preload.mjs permits only registered loopback
+TCP ports while retaining original network denial. The original offline-preload.mjs
+is byte-identical. boundary-guard.test.ts adds one Task 4A drift-rejection test.
+scripts/migration-backend-fingerprints.mjs chains historical checks with the new exact
+backend/configuration/isolation manifest. All other existing test assertions remain.
+
+Documentation: NODE_BACKEND_FOUNDATION.md and task4a-backend-fingerprints.json are
+new; BASELINE.md, AUTHENTICATION_BOUNDARY.md, API_CONTRACTS.md,
+MIGRATION_ACCEPTANCE.md, TEST_RESULTS.md and additive test-results.json are updated.
+
+### Final validation
+
+| Command | Pass | Fail | TODO/skip | Exit |
+|---|---:|---:|---:|---:|
+| `npm run backend:build` | backend tsc + compiled artifact | 0 | n/a | 0 |
+| `npm run test:backend -- --results /tmp/task4a-backend-final.json` | 21 | 0 | 0 | 0 |
+| `env -i PATH="$PATH" HOME="$HOME" TMPDIR="$TMPDIR" NODE_ENV=test node --conditions=react-server --import ./tests/migration/helpers/offline-preload.mjs --import tsx --test tests/migration/future-bearer.test.ts` | 19 | 0 | 0 | 0 |
+| `npm run test:migration -- --results /tmp/task4a-migration-final.json` | 81 (60 migration + 21 HTTP) | 0 | 0 | 0 |
+| `npm run test:offline -- --results /tmp/task4a-offline-final1.json` | 291 + 4 standalone scripts | 0 | 0 | 0 |
+| `npm run test:offline -- --results /tmp/task4a-offline-final2.json` | 291 + 4 standalone scripts | 0 | 0 | 0 |
+| `npm run typecheck -- --incremental false` | root TypeScript | 0 | n/a | 0 |
+| `npm run baseline:check` | expected Task 3 auth-only diff | n/a | n/a | 1 expected |
+| `node scripts/migration-auth-fingerprints.mjs` | historical clinical/auth sources | 0 | n/a | 0 |
+| `node scripts/migration-backend-fingerprints.mjs` | historical checks + 10 Task 4A hashes | 0 | n/a | 0 |
+| `git diff --check` | clean | 0 | n/a | 0 |
+
+Counts: all 269 previous passing tests retained; one fingerprint mutation test and
+21 backend tests added, totaling 291. Four standalone legacy scripts still have no
+Node counters and are counted separately. All eleven original bearer requirements
+remain executable within 19 bearer tests. Fifteen suite commands in test:offline.
+No TODOs or skips are used to conceal a missing local guarantee.
+
+Both full runs exited normally without unexpected outbound traffic, unhandled
+rejections or dangling test tasks. Deliberate guard-negative subprocesses continued
+failing closed for fetch/HTTPS, unregistered loopback and external TCP. Actual HTTP
+requests use registered ephemeral 127.0.0.1 ports; no production services were used.
+
+### Compiled artifact evidence
+
+Node v24.21.0/npm 11.19.0; already installed esbuild 0.28.2 and TypeScript 5.9.3.
+No installation. backend/dist has server.cjs, backend.cjs, package/build metadata
+and the real server-only package. SDK dependencies are bundled. No Next, React,
+OpenAI, frontend or test fixture inputs are allowed in the build.
+
+The compiled test builds twice in sanitized environments and compares server.cjs
+hashes. It copies dist outside the source repository and executes the real CLI and
+an explicit test-only programmatic composition without tsx, Next or credentials.
+Both SIGTERM and SIGINT smoke passes exercise health, missing credentials, default
+missing-auth-config denial, controlled successful identity and clean process exit.
+Startup command is `node --conditions=react-server server.cjs` from copied dist;
+the condition is deliberate, documented and required by the unmodified marker.
+Invalid PORT fails safely; removing the server condition is expected to fail.
+Generated files are Git-ignored and not staged.
+
+### Development issues corrected
+
+The first backend source test used top-level await, which the current tsx CommonJS
+execution mode rejected. The guard is now imported asynchronously inside its test
+setup. TypeScript then exposed deliberately invalid successful-looking identity
+fixtures and Next's stricter ProcessEnv typing. Those fixtures are explicitly typed
+as malformed test inputs, and child environments now state NODE_ENV. No production
+authentication behavior was changed to accommodate them.
+
+Lifecycle coverage was expanded before final runs to protect startup/shutdown races,
+idle keep-alive close, slow incomplete header timeouts, disconnected clients and a
+pending verifier across forced shutdown. Every gate is released and observed before
+mock restoration. No arbitrary sleeps or permissive exception handlers were added.
+
+### Remaining gates
+
+Underlying Task 3 Supabase operations do not accept abort signals. A closed/expired
+response stops waiting while authorization remains tracked for bounded drain; it
+may still provision before completion. Forced CLI shutdown exits 1, rather than
+claiming cancellation or durable analytics completion. No post-response analytics
+replacement, clinical route, NDJSON transport, CORS, Azure ingress/TLS/timeout policy,
+readiness probe or real Supabase cryptographic/revocation verification is implemented.
+
+The Node 24 build is validated on local macOS, not Azure/Linux. Future deployment
+must supply reviewed runtime secrets, PORT/HOST and ingress/startup configuration.
+Clinical integration must revisit socket inactivity and route-specific provider
+cancellation/deadlines. Ready for a narrowly scoped Impression Only JSON adapter,
+followed by Full Review/Second Look parity; Task 4B is not implemented.
+
+The original checkout also passed `npm run typecheck -- --incremental false` after
+the separate branch checkout was created; its source fingerprint comparison still
+passes. No original application/configuration file was changed by that check.
+
+## Task 4A.1 — checkout and cancellation maintenance
+
+All earlier Task 4A results and limitations above are historical. The timeout limitation
+is now reduced by request-local cancellation through real SDK transports/query retry
+waits and policy checkpoints. Already-dispatched writes may commit; noncooperative
+work is tracked until completion and forced CLI shutdown remains bounded.
+
+The original metadata restriction is session filesystem policy. The authoritative
+standalone clone is now `.migration-checkout`, renamed after proving 262 nested files
+were contaminating the outer TypeScript compilation. Branch/HEAD/status and 396 hashes
+were preserved; original working changes and unrelated benchmarks remain untouched.
+
+## Validation and fingerprints
+
+Node v24.21.0; no live credentials, clinical content, provider/database requests or
+Azure resources used. Actual HTTP tests permit only registered ephemeral loopback
+ports in their isolated child; original legacy/migration network blocking is unchanged.
+Explicit negative tests continue rejecting unexpected fetch/HTTPS/TCP destinations.
+
+| Command | Result |
+|---|---|
+| npm run backend:build | pass; backend tsc and compiled artifact |
+| npm run test:backend -- --results /tmp/task4a1-backend-final.json | 28 pass, zero fail/skip/TODO |
+| npm run test:migration -- --results /tmp/task4a1-migration-final.json | 74 migration + 28 backend pass |
+| npm run test:offline -- --results /tmp/task4a1-offline-final1.json | 312 pass + four scripts; exit 0 |
+| npm run test:offline -- --results /tmp/task4a1-offline-final2.json | 312 pass + four scripts; exit 0 |
+| npm run typecheck -- --incremental false | pass in authoritative and original checkout |
+| ./node_modules/.bin/tsc -p backend/tsconfig.json | pass |
+| node scripts/migration-maintenance-fingerprints.mjs | 231 paths match; historical manifests preserved |
+| git diff --check | pass |
+
+The compiled smoke is executable within test:backend: build twice, compare hashes,
+copy dist outside this repository and run real Node CLI plus controlled composition
+without Next/tsx/credentials; both SIGINT/SIGTERM and auth/health contracts run.
+
+Historical comparison commands are also run without changing their meaning:
+npm run baseline:check exits 1 for exactly seven paths (the original Task 3 cookie
+wrapper, current policy/bearer/admin/permission files, and new cancellation helper).
+The Task 3 auth checker exits 1 for six cancellation-related lib paths; Task 4A's
+checker exits 1 at that same historical gate. Its backend snapshot additionally has
+two reviewed changes, app.ts/lifecycle.ts. The new overlay accounts for exactly these
+eight current changes. All three historical manifests are byte-identical. No baseline
+was regenerated to hide changes. The 218 original entries remain historical evidence;
+214 are still byte-identical, with four existing covered authentication/permission
+paths intentionally changed across Task 3 and 4A.1. New files are separately listed.
+
+The backend foundation is ready for a separately authorized Impression Only adapter
+phase. No clinical endpoint has been mounted, no frontend redirected, and Task 4B has
+not begun. Clinical provider cancellation, request-body limits, accounting/drain parity
+and deterministic old/new JSON contracts remain required in that future task.
+
+Exact file-level changes, root cause, tests and remaining SDK limitations are recorded
+in CHECKOUT_AND_AUTH_MAINTENANCE.md. Additive machine record: test-results.json.task4A1.
+The final authorized checkpoint includes Task 4A and 4A.1 only; no main merge or deployment.

@@ -1,5 +1,7 @@
 import "server-only";
 
+import { authenticationQuery, checkAuthenticationCancellation } from "@/lib/auth/cancellation";
+
 import { randomUUID } from "node:crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { LearnTopic, RadiopaediaMapping } from "@/lib/types";
@@ -28,8 +30,10 @@ export async function resolveRadiopaediaMappings(topics: LearnTopic[]): Promise<
   return existing;
 }
 
-export async function canManageRadiopaedia(email: string) {
-  const db = createAdminClient();
-  const { data, error } = await traceStage("learn.db.radiopaedia_permission", "database", () => db.from("allowed_users").select("can_manage_radiopaedia").eq("email", email.toLowerCase()).eq("is_active", true).maybeSingle(), { operation: "select", table: "allowed_users" });
+export async function canManageRadiopaedia(email: string, signal?: AbortSignal) {
+  checkAuthenticationCancellation(signal);
+  const db = createAdminClient(signal);
+  const { data, error } = await traceStage("learn.db.radiopaedia_permission", "database", () => authenticationQuery(db.from("allowed_users").select("can_manage_radiopaedia").eq("email", email.toLowerCase()).eq("is_active", true), signal).maybeSingle(), { operation: "select", table: "allowed_users" });
+  checkAuthenticationCancellation(signal);
   return !error && data?.can_manage_radiopaedia === true;
 }
