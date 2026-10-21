@@ -111,3 +111,15 @@ After cutover: retired endpoints perform no body parsing/model/database clinical
 work; no model secrets remain there. Validate fresh and intentionally stale tabs.
 Rollback stays on Azure (previous backend/frontend artifact with direct routing),
 or disables clinical operation. Never restore an old Vercel clinical implementation.
+
+
+## Task 4E.2 boundary progress and residual exposure
+
+Revisions SSR no longer resolves Learn, generates topics, retrieves readings or
+serializes educational content. Both new browser Learn paths call the standalone
+backend directly using bearer auth and topicKeys only. This is source-level local
+progress, not a deployed cutover or complete boundary. `topic` remains in the URL
+and still reaches Vercel/CDN/edge/history/referrer/possible telemetry pathways.
+Legacy Vercel Learn still accepts old clients; other clinical and saved/search/
+feedback paths remain separate migration work. No PHI scrubber or HIPAA compliance
+claim is made. See LEARN_SSR_BOUNDARY.md for exact configuration and staging gates.

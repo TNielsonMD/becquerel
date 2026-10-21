@@ -48,7 +48,7 @@ globalThis.fetch = async (input, init) => {
 };
 const wire = globalThis.fetch;
 globalThis.fetch = async (...args) => { try { return await wire(...args); } catch (error) { unexpectedRequests++; throw error; } };
-const backend = createBackend({ ...(mode === 'http-timeout' ? { learnDeadlineMs: 80, learnGenerationDeadlineMs: 1000 } : mode === 'generation-timeout' ? { learnDeadlineMs: 1000, learnGenerationDeadlineMs: 80 } : {}), shutdownGraceMs: 1000 });
+const backend = createBackend({ ...(mode === 'http-timeout' ? { learnDeadlineMs: 80, learnGenerationDeadlineMs: 1000 } : mode === 'generation-timeout' ? { learnDeadlineMs: 1000, learnGenerationDeadlineMs: 80 } : {}), learnAllowedOrigins: ['https://compiled-frontend.example.invalid'], shutdownGraceMs: 1000 });
 backend.server.on('request', (_req, res) => res.once('close', () => send({ event: 'caller_closed' })));
 process.on('message', async msg => {
   try {

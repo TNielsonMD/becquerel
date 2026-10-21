@@ -18,8 +18,8 @@ test('server and browser generators use standard cryptographic UUIDv4; supplied 
   assert.doesNotMatch(server + browser, /randomBytes\(3\)|new Uint8Array\(3\)|Math.random\(/);
   assert.equal(createLatencyTrace('review', 'BECQUEREL-LATENCY-ABC123').requestId, 'BECQUEREL-LATENCY-ABC123');
   const original = JSON.parse(await readFile('docs/azure-migration/source-fingerprints.json', 'utf8')).files;
-  const originalBrowser = browser.replace('requestId: crypto.randomUUID(),', 'requestId: `BECQUEREL-LATENCY-${crypto.getRandomValues(new Uint8Array(3)).reduce((value, byte) => value + byte.toString(16).padStart(2, "0"), "").toUpperCase()}`,');
-  assert.equal(createHash('sha256').update(originalBrowser).digest('hex'), original['components/BecquerelApp.tsx']);
+  const browserGenerator = browser.match(/function createClientTrace\([\s\S]*?\n}\n/)![0];
+  assert.equal(createHash('sha256').update(browserGenerator).digest('hex'), '548ad3ad536bb15657bbe2fa78e226eb1bff651bd5ab601d9bb73cac126308d8', 'Freeze the complete unchanged UUID generator while allowing reviewed Learn UI changes.');
   const originalServer = server.replace('import { randomUUID }', 'import { randomBytes }').replace('createLatencyRequestId(): string {', 'createLatencyRequestId() {').replace('return randomUUID();', 'return `BECQUEREL-LATENCY-${randomBytes(3).toString("hex").toUpperCase()}`;');
   assert.equal(createHash('sha256').update(originalServer).digest('hex'), original['lib/latency/trace.ts']);
 });

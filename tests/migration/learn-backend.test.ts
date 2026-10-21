@@ -386,6 +386,15 @@ test('Compiled independent Learn HTTP: cache/generation, bearer denial, sharing/
       try {
         const { port } = await event('ready'); revoke = (await import('./backend/loopback-preload.mjs' as string)).allowBackendPort(port);
         assert.equal((await request(port)).status, 200); assert.equal((await request(port, '/auth/me', ['Authorization: Bearer a'])).status, 200);
+        const origin = 'https://compiled-frontend.example.invalid';
+        const preflight = await request(port, '/api/learn', ['Origin: ' + origin, 'Access-Control-Request-Method: POST', 'Access-Control-Request-Headers: authorization,content-type'], 'OPTIONS');
+        assert.equal(preflight.status, 204); assert.equal(preflight.headers['access-control-allow-origin'], origin); assert.equal(preflight.headers['access-control-allow-credentials'], undefined);
+        const beforeLearn = await command('snapshot'); assert.equal(beforeLearn.modelCalls, 0); assert.equal(beforeLearn.ledger.length, 0);
+        const denied = await post(port, { topicKeys: ['cirrhosis'] }, 'a', ['Origin: https://unapproved.example.invalid']); assert.equal(denied.status, 403); assert.equal(denied.headers['access-control-allow-origin'], undefined);
+        const corsSuccess = await post(port, { topicKeys: ['cirrhosis'] }, 'a', ['Origin: ' + origin]); assert.equal(corsSuccess.status, 200); assert.equal(corsSuccess.headers['access-control-allow-origin'], origin);
+        const corsDenied = await post(port, { topicKeys: ['cirrhosis'] }, '', ['Origin: ' + origin]); assert.equal(corsDenied.status, 401); assert.equal(corsDenied.headers['access-control-allow-origin'], origin);
+        assert.equal((await request(port, '/health', ['Origin: ' + origin])).headers['access-control-allow-origin'], undefined);
+
         assert.equal((await post(port, { topicKeys: ['cirrhosis'] }, '')).status, 401);
         if (mode === 'normal') {
           assert.equal((await post(port, { topicKeys: ['cirrhosis'] })).status, 200); assert.equal((await post(port, { topicKeys: ['compiled_topic'] })).status, 200);

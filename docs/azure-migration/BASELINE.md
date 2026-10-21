@@ -252,3 +252,14 @@ Final reconstructed baseline: 582 tests + four standalone scripts, full offline 
 passed twice with zero failures/skips/TODOs. 85 targeted Learn tests, 212 backend,
 372 migration/backend, five selected compiled tests; root/backend TypeScript, build
 and 238-path comparison pass. See additive test-results.json evidence.
+
+
+## Task 4E.2 additive baseline
+
+Fresh source starts at remote `8e63090a2b0f9df81c0f14c264cd6bab0d028231`;
+Task 4E.1A's 238-path comparison passed before editing. The new Learn SSR/browser
+delta protects 243 paths and preserves all ten earlier manifests. It permits only
+eight production Learn-boundary paths and runner/destination-inventory changes.
+Use `node scripts/migration-learn-ssr-fingerprints.mjs` for the current baseline;
+older checkers intentionally report authorized subsequent changes. See
+LEARN_SSR_BOUNDARY.md and TEST_RESULTS.md. No clinical/auth/SQL/model/pricing change.

@@ -228,3 +228,20 @@ cancellation never transfers another user's identity or usage ownership. Mapping
 permission is refreshed after resolution. No frontend/Vercel/SSR cutover has occurred.
 See LEARN_BACKEND_INTEGRATION.md and LEARN_DEADLINE_HARDENING.md. Earlier statements
 that Task 4E is not begun remain historical records, superseded by this section.
+
+
+## Task 4E.2 browser Learn contract
+
+Both ordinary Learn and `/revisions?tab=learn&topic=...` use a browser POST directly
+to `${NEXT_PUBLIC_BECQUEREL_API_ORIGIN}/api/learn`. The explicit frontend origin
+setting is public/build-time, with no relative fallback. Existing Supabase access
+token goes in Authorization; JSON body contains only canonical topicKeys.
+Credentials are omitted, redirects fail, and cancellations use AbortSignal.
+The existing complete JSON response and backend getUser/membership policy remain.
+
+Server `BECQUEREL_LEARN_ALLOWED_ORIGINS` is a comma-separated exact allowlist,
+HTTPS except explicit loopback development, maximum 16. Only Learn OPTIONS/POST
+permits Authorization/Content-Type; preflight is effect-free. Cookies are never
+allowed as cross-origin credentials. Safe CORS covers approved-origin errors as
+well as success. Other routes are unchanged. HTTP/shared deadlines stay 180seconds.
+Legacy Vercel Learn handler remains for old clients; no proxy or fallback is added.

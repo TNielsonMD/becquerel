@@ -51,7 +51,7 @@
   },
   {
     "file": "components/BecquerelApp.tsx",
-    "line": 135,
+    "line": 119,
     "caller": "savePreferences",
     "expression": "\"/api/preferences\"",
     "urls": [
@@ -64,7 +64,7 @@
   },
   {
     "file": "components/BecquerelApp.tsx",
-    "line": 246,
+    "line": 229,
     "caller": "reviewReport",
     "expression": "reviewMode === \"impression_only\" ? \"/api/impression\" : \"/api/review\"",
     "urls": [
@@ -78,20 +78,7 @@
   },
   {
     "file": "components/BecquerelApp.tsx",
-    "line": 278,
-    "caller": "loadLearn",
-    "expression": "\"/api/learn\"",
-    "urls": [
-      "/api/learn"
-    ],
-    "method": "\"POST\"",
-    "fingerprint": "b44efe38db60ccc07808356f6ab6e7f3cf2c5992560ab2680b01860853bb0668",
-    "classification": "clinical-or-dynamic-review-required",
-    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
-  },
-  {
-    "file": "components/BecquerelApp.tsx",
-    "line": 367,
+    "line": 319,
     "caller": "toggleSaveTopic",
     "expression": "\"/api/saved-topics\"",
     "urls": [
@@ -104,7 +91,7 @@
   },
   {
     "file": "components/BecquerelApp.tsx",
-    "line": 379,
+    "line": 331,
     "caller": "toggleSaveArticle",
     "expression": "\"/api/saved-articles\"",
     "urls": [
@@ -117,7 +104,7 @@
   },
   {
     "file": "components/BecquerelApp.tsx",
-    "line": 397,
+    "line": 349,
     "caller": "sendSecondLookFeedback",
     "expression": "\"/api/feedback\"",
     "urls": [
@@ -143,7 +130,7 @@
   },
   {
     "file": "components/LearnPane.tsx",
-    "line": 38,
+    "line": 39,
     "caller": "submitSearch",
     "expression": "\"/api/radiographics/search\"",
     "urls": [
@@ -156,7 +143,7 @@
   },
   {
     "file": "components/LearnPane.tsx",
-    "line": 102,
+    "line": 104,
     "caller": "updateMapping",
     "expression": "\"/api/radiopaedia-mappings\"",
     "urls": [
@@ -322,6 +309,18 @@
     "fingerprint": "465e14bc44cf08a97bf1492a592f8e08fad920543656bfc1ac03f6d414f922a4",
     "classification": "clinical-or-dynamic-review-required",
     "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
+  },
+  {
+    "file": "lib/learn/browser-transport.ts",
+    "line": 54,
+    "caller": "requestBrowserLearn",
+    "expression": "`${origin}/api/learn`",
+    "urls": [],
+    "method": "'POST'",
+    "fingerprint": "7c92b132d5242350d708e1e69ff4acee379cd921e618e7b074d9b62b81b08922",
+    "classification": "clinical-or-dynamic-review-required",
+    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover",
+    "migrationNote": "Task 4E.2: explicit backend origin, bearer-only, direct browser Learn; no Vercel relay or fallback. Deployment/browser verification pending."
   },
   {
     "file": "lib/member-analytics/client.ts",

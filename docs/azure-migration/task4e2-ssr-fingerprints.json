@@ -1,0 +1,29 @@
+{
+  "algorithm": "sha256",
+  "checkpoint": "8e63090a2b0f9df81c0f14c264cd6bab0d028231",
+  "task": "Task 4E.2 Learn SSR boundary",
+  "historicalManifests": {
+    "source-fingerprints.json": "0b7a099a44e7a99a61e945267383207864ce27d250a15294db80139376d7f5bc",
+    "task3-auth-fingerprints.json": "9907200bb5f9d747ae7e2c4c403b43e497247f1bbbb540a0bc75512bffe8a966",
+    "task4a-backend-fingerprints.json": "ff1d77203e86cc222fed5dccacff4b694c41a0695e6b03fbd264c93fe1a6d18f",
+    "task4a1-cancellation-fingerprints.json": "3c8543e3c8434f757d26f33be6b324cc4ea5942c07b1065c5c97ec24afee3027",
+    "task4b-impression-fingerprints.json": "c765617c8358e2dfcd0a7d605b173f61d3eb5627b01e923134ec8a451193e924",
+    "task4c-review-fingerprints.json": "b5eee5bc3ab836f8bd6b295e7023909e390f83eb875417a068acb95222199544",
+    "task4c1-operation-fingerprints.json": "066bb6bf9325035fee89f2e6d27e6566217092b13b8ba6d0dc2ab384ebd05f70",
+    "task4c2-transaction-fingerprints.json": "f94604914a848d24ecc62249bb70b0d669f5204e2ac0d2cd127ab141a8dd06cd",
+    "task4d-auth-performance-fingerprints.json": "2f80825f8de8d1e3be762c4f30ddb4956e42d100864fb23f22c2bbef382e52ac",
+    "task4e1a-learn-fingerprints.json": "616b9104adf82703ff7c0d36f5648683cd65b6104f88b732bc27046dfa9f4d17"
+  },
+  "files": {
+    "app/revisions/page.tsx": "88ca4afd5547660334690565def8562134916b0488751034f796a104f94187e1",
+    "backend/src/app.ts": "90a6d65d40576525bd8b81bfc0d180e59afd777f21a824916f2ac867c7d020b0",
+    "backend/src/learn-cors.ts": "a042109535ce114246b69f8374cb3db59b6a5d2e64a5c7a16beee596daa007c8",
+    "components/BecquerelApp.tsx": "3c00593afbcb317c8c4f72c5032fee4be1a1a053f8b737951a9ec5ec588daa93",
+    "components/LearnPane.tsx": "51b0f425d540ffadb6943ad73fed5d584e6a07150d5e4b72675aa7cb9ae51d0f",
+    "lib/learn/browser-transport.ts": "5fc5315455d33bcfe2264a46d30033ced0c7e4c942e77a4c6000b2af5f531696",
+    "lib/learn/browser-state.ts": "439bbb3197c7c9de232b842c8fdd9a996b2d58a531213286097eeafeaf4da77b",
+    "lib/learn/use-browser-learn.ts": "8e46850a57b11b70fbca667e8c9de1c5109a3a830b696699cd729d22ce6bdd9a",
+    "scripts/migration-offline.mjs": "7f67eaaafcf76487766601776ef69414dab2ed0353240a11a00299140e30c1ab",
+    "tests/migration/fixtures/known-browser-calls.json": "5b48025f62419f65d6cb0309c7aafa9321179f2e070f9efdd0502f59602739cb"
+  }
+}

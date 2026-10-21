@@ -309,3 +309,26 @@ clinical boundary has not been established by this integration. No deployment oc
 Local reconstruction acceptance passed: 582 tests + four scripts twice, 85 targeted
 Learn tests, TypeScript/build/compiled runtime and 238-path comparison. Ready for review
 and separately authorized Task 4E.2. No staging/deployed acceptance is implied.
+
+
+## Task 4E.2 acceptance additions
+
+- [x] Revisions SSR retains shell auth/preferences/saved IDs while doing no Learn
+  generation/retrieval and passing no initial Learn content.
+- [x] Both browser Learn pathways use one explicit-origin bearer transport; no
+  Vercel relay/fallback, new token storage or auth-policy change.
+- [x] Learn-only exact-origin preflight and success/error CORS; cookies cannot
+  substitute for bearer authentication.
+- [x] Executable transport/coordinator coverage protects canonical keys, errors,
+  retry, deduplication, stale responses and cancellation ownership.
+- [x] Ten historical manifests remain immutable; unrelated clinical/auth/SQL
+  sources remain protected by the additive comparison.
+- [ ] Real browser and deployed Next navigation: cloud-browser loopback connection
+  was refused; raw HTTP tests do not satisfy this gate.
+- [ ] Stage matching frontend/backend origins; validate CSP, ingress, session
+  refresh/account changes, report/Becqi preservation and actual provider latency.
+- [ ] Retire legacy clients/Vercel Learn and validate remaining PHI/telemetry paths
+  under a separate authorized cutover. No deployment is authorized by this task.
+
+Final local command/count evidence is recorded additively in TEST_RESULTS.md and
+`test-results.json.task4E2`; these checks do not mark staging gates as completed.

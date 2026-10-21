@@ -1,3 +1,7 @@
+> **Task 4E.2 final cloud validation: 661 tests + four assertion scripts pass in
+> each of two offline runs; 402 migration and 234 backend tests pass.
+> Real-browser/staging gates remain open. Historical records follow unchanged.**
+
 > **Current Task 4E.1/4E.1A reconstruction: 582 passing tests + four standalone scripts,
 > full offline suite passed twice; zero failures/skips/TODOs.** Historical records below
 > remain unchanged in meaning. See the final reconstruction section and machine-readable
@@ -747,3 +751,55 @@ Remaining gates: real Learn latency/ingress calibration; SDK non-cooperative ret
 late accounting durability on forced exit; multi-instance cache behavior; separate
 Task 4E.2 SSR/browser-direct integration. Local Task 4E.1/4E.1A reconstruction is ready
 for approval. Task 4E.2 is not implemented.
+
+
+## Task 4E.2 — fresh implementation and final cloud validation
+
+Starting remote `8e63090a2b0f9df81c0f14c264cd6bab0d028231`; validation-pending
+WIP `f0a388bf8b605ca6a9f954d009d67d6ded324a1a` was pushed before lengthy runs.
+All results below were newly executed in the current cloud checkout, Node24.19.0.
+Previous uncommitted Task 4E.2 source/results were not used.
+
+| Command | Passing tests | Failed | Skipped/TODO | Exit |
+|---|---:|---:|---:|---:|
+| Targeted browser transport/state (offline preload + tsx) | 49 | 0 | 0 | 0 |
+| Targeted executed SSR page (react-server + offline preload + tsx) | 10 | 0 | 0 | 0 |
+| Targeted listening HTTP/CORS (react-server + loopback preload + tsx) | 22 | 0 | 0 | 0 |
+| `npm run test:backend` | 234 | 0 | 0 | 0 |
+| `npm run test:migration -- --verbose` (sequential final repeat) | 402 | 0 | 0 | 0 |
+| `npm run test:offline` run 1 | 661 + 4 scripts | 0 | 0 | 0 |
+| `npm run test:offline` run 2 | 661 + 4 scripts | 0 | 0 | 0 |
+| `npm run typecheck -- --incremental false` | n/a | n/a | n/a | 0 |
+| `node node_modules/typescript/bin/tsc -p backend/tsconfig.json` | n/a | n/a | n/a | 0 |
+| `npm run backend:build` | n/a | n/a | n/a | 0 |
+| `node scripts/migration-frontend-build.mjs` | n/a | n/a | n/a | 0 |
+| `node scripts/migration-learn-ssr-fingerprints.mjs` | 243 source paths; 10 historical manifests | 0 | n/a | 0 |
+| `git diff --check` | n/a | n/a | n/a | 0 |
+
+Complete expanded child commands/counts are in `test-results.json.task4E2`.
+The 402 migration tests comprise 168 migration + 234 backend cases. Full offline
+runs include five compiled-runtime cases (the real distribution copied outside
+the repository), actual SQL/ownership/idempotency tests, Learn parity/sharing/
+cancellation/accounting, auth/session/permissions, and network-guard probes.
+No guard was disabled, no assertions relaxed, no test skipped.
+
+An earlier migration-only run failed in unchanged SQL lost-response timing tests
+while builds overlapped: 168 migration passed; backend reported 232 passed and
+one failure out of 234, with both lost-response cases named in filtered output.
+Exact cause is unproven; contention is a hypothesis. The same tests passed both
+full runs and the final sequential verbose repeat. Preserve the failed attempt
+in machine-readable results; investigate recurrence rather than increasing timeouts.
+
+The initial frontend build failed because the test-only branding PNG was invalid.
+After replacing that synthetic pixel, actual Next16.3.7 production compilation,
+type checking and route generation passed. The build uses synthetic config,
+Next-supported mocked font responses and branding pixels in a temporary copy;
+it cannot establish visual correctness of unavailable binary assets. It neither
+reads real environment files nor alters the application or committed images.
+
+A real cloud browser was attempted but loopback returned ERR_CONNECTION_REFUSED.
+The browser fixture was stopped after the failed connectivity probe. Browser-
+enforced CORS, mounted Strict Mode/Next navigation and staging deployment remain
+explicit gates, not passing test claims. Existing prompts/models/schemas/services/
+SQL/auth/pricing are unchanged. See LEARN_SSR_BOUNDARY.md for all source deltas,
+CORS/origin configuration, privacy exposure and rollout requirements.
