@@ -216,3 +216,15 @@ UUID identity, pricing/accounting, frontend or route/lifecycle implementation ch
 See AUTH_PERFORMANCE_OPTIMIZATION.md and test-results.json.task4D for exact measurements,
 commands, all files and staging gates. No commit/push, merge, deployment, real credentials,
 live clinical request, Auth key rotation, Azure change or Task 4E implementation.
+
+## Task 4E.1 + 4E.1A reconstruction (current additive contract)
+
+Standalone `POST /api/learn` now uses the existing strict topicKeys schema and complete
+Learn JSON contract, bearer getUser authentication and active membership. Body bound:
+16 KiB. HTTP and independent shared-generation deadlines: each 180 seconds by default,
+configurable as safe integers 1..180000 through backend options. Safe HTTP timeout:
+504 `learn_timeout`; shared timeout: 504 `learn_generation_timeout`. Per-request
+cancellation never transfers another user's identity or usage ownership. Mapping
+permission is refreshed after resolution. No frontend/Vercel/SSR cutover has occurred.
+See LEARN_BACKEND_INTEGRATION.md and LEARN_DEADLINE_HARDENING.md. Earlier statements
+that Task 4E is not begun remain historical records, superseded by this section.

@@ -290,3 +290,18 @@ A future activation requires ALL of the following before any production change:
 
 There is no calendar activation date. Task 4D.1 adds no verifier, schema, credential,
 Auth configuration, runtime flag, cache or clinical behavior change. Task 4E is not begun.
+
+## Task 4E.1/4E.1A reconstructed Learn boundary
+
+Local integration acceptance requires exact legacy/Node Learn content/model/accounting
+parity, independent 180-second HTTP/shared deadlines, isolated waiter cancellation,
+tracked late usage, bounded shutdown and full offline repeatability. The current
+additive checker is `node scripts/migration-learn-fingerprints.mjs` (238 paths, nine
+preserved historical manifests). Historical checkers intentionally report approved
+Learn/runner differences; their manifests must not be regenerated.
+
+Staging gates: real Learn latency, App Service ingress behavior, actual provider retry
+cancellation, accepted database mutation completion, late-accounting loss on forced exit
+and multi-instance cache behavior. Task 4E.2 is a separate authorized step: existing
+Revisions SSR and Vercel Learn routes still process Learn content. The clean Vercel
+clinical boundary has not been established by this integration. No deployment occurred.

@@ -236,3 +236,14 @@ UUID identity, pricing/accounting, frontend or route/lifecycle implementation ch
 See AUTH_PERFORMANCE_OPTIMIZATION.md and test-results.json.task4D for exact measurements,
 commands, all files and staging gates. No commit/push, merge, deployment, real credentials,
 live clinical request, Auth key rotation, Azure change or Task 4E implementation.
+
+## Authorized Task 4E.1/4E.1A reconstruction checkpoint
+
+Reconstructed from committed migration SHA `75d6497520a5e2b6356324733d7d19e5db987a47`
+in the cloud workspace. Fresh pre-change verification: 496 tests plus four assertion
+scripts; Task 4D checker passed 237 source paths. Lost-workspace 557-test reports are
+historical, not this run's results. New additive evidence:
+`task4e1a-learn-fingerprints.json` and `scripts/migration-learn-fingerprints.mjs`.
+All nine prior manifests remain unchanged. Production changes are restricted to ten
+Learn/transport files; the eleventh overlay entry is the offline runner. See the Learn
+integration/deadline documents and additive test-result record for validation status.

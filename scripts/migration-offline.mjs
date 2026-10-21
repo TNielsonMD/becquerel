@@ -15,8 +15,8 @@ const legacy = [
     !['impression', 'second-look', 'radiographics', 'ui'].includes(name),
   ]),
 ];
-const migration = [['migration', ['--test', ...readdirSync('tests/migration').filter(f => /\.test\.ts$/.test(f) && !['backend.test.ts', 'impression-backend.test.ts', 'review-backend.test.ts'].includes(f)).sort().map(f => `tests/migration/${f}`)], true]];
-const backend = [['backend', ['--test', 'tests/migration/backend.test.ts', 'tests/migration/impression-backend.test.ts', 'tests/migration/review-backend.test.ts'], true]];
+const migration = [['migration', ['--test', ...readdirSync('tests/migration').filter(f => /\.test\.ts$/.test(f) && !['backend.test.ts', 'impression-backend.test.ts', 'review-backend.test.ts', 'learn-backend.test.ts'].includes(f)).sort().map(f => `tests/migration/${f}`)], true]];
+const backend = [['backend', ['--test', '--test-concurrency=1', 'tests/migration/backend.test.ts', 'tests/migration/impression-backend.test.ts', 'tests/migration/review-backend.test.ts', 'tests/migration/learn-backend.test.ts'], true]];
 const mode = process.argv[2] ?? 'all';
 if (!['existing', 'migration', 'all', 'backend'].includes(mode)) throw new Error('Use existing, migration, backend, or all.');
 const selected = mode === 'existing' ? legacy : mode === 'migration' ? [...migration, ...backend] : mode === 'backend' ? backend : [...legacy, ...migration, ...backend];

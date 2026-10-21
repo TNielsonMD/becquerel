@@ -136,7 +136,8 @@ test('Content-Type compatibility, compressed-body rejection, exact methods and u
   assert.equal((await post(f.port, { report: REPORT }, 'a', ['Content-Encoding: gzip'])).status, 415);
   for (const method of ['GET', 'PUT', 'OPTIONS']) { const result = await request(f.port, '/api/impression', [], method); assert.equal(result.status, 405); assert.equal(result.headers.allow, 'POST'); }
   assert.equal((await request(f.port, '/api/review')).status, 405);
-  for (const path of ['/api/learn', '/api/becqi', '/api/impression/']) assert.equal((await request(f.port, path)).status, 404);
+  assert.equal((await request(f.port, '/api/learn')).status, 405);
+  for (const path of ['/api/becqi', '/api/impression/']) assert.equal((await request(f.port, path)).status, 404);
 }));
 test('Malformed, duplicate, expired and unapproved credentials fail before clinical work', options, () => fixture(async f => {
   for (const headers of [[], ['Authorization: Basic a'], ['Authorization: Bearer a, Bearer b'], ['Authorization: Bearer a', 'authorization: Bearer b'], ['Authorization: Bearer a', 'Authorization: Basic b']]) {

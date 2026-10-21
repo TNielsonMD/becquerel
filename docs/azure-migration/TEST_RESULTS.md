@@ -667,3 +667,16 @@ the parent above. Publication uses Git data APIs with exact tree/object verifica
 non-forced compare-and-swap branch update. Final commit/remote equality is reported after
 publication; this validation record does not pre-claim a successful push. No deployment
 commands are executed; external automatic deployment behavior has not been verified.
+
+## Task 4E.1 + 4E.1A authorized reconstruction — initial checkpoint
+
+Starting SHA `75d6497520a5e2b6356324733d7d19e5db987a47`, Node v24.19.0/npm 11.9.0,
+Linux cloud workspace. Exact locked dependencies installed without lifecycle scripts;
+package.json/package-lock.json unchanged. No production environment files or credentials.
+Fresh baseline: `npm run test:offline -- --results /tmp/becquerel-before.json`:
+496 passed + four standalone scripts, zero failures/skips/TODOs. Initial reconstructed
+`npm run test:backend`: 208 passed; targeted lifecycle/auth/source guards: 39 passed.
+Compiled Learn synthetic HTTP test passed, including independent HTTP/shared timeouts
+and late usage. Backend TypeScript and build passed. Initial source comparison passes
+238 paths/nine historical manifests. Full post-reconstruction validation is pending
+at this WIP checkpoint; final executed results will be appended, preserving this record.

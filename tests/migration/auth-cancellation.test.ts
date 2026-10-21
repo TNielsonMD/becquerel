@@ -158,9 +158,11 @@ test('Existing catalog/mapping files remain frozen outside optional authenticati
     const normalized = readFileSync(file, 'utf8')
       .replace('import { authenticationQuery, checkAuthenticationCancellation } from "@/lib/auth/cancellation";\n\n', '')
       .replace('email: string, signal?: AbortSignal', 'email: string')
-      .replaceAll('  checkAuthenticationCancellation(signal);\n', '')
-      .replace('createAdminClient(signal)', 'createAdminClient()')
-      .replace('authenticationQuery(db', 'db')
+      .replace('topics: LearnTopic[], signal?: AbortSignal', 'topics: LearnTopic[]')
+      .replace(/^[ \t]*checkAuthenticationCancellation\(signal\);\n/gm, '')
+      .replaceAll('createAdminClient(signal)', 'createAdminClient()')
+      .replaceAll('authenticationQuery(db', 'db')
+      .replaceAll(', signal), { operation:', ', { operation:')
       .replace(', signal).maybeSingle()', '.maybeSingle()');
     assert.equal(createHash('sha256').update(normalized).digest('hex'), original.files[file]);
   }

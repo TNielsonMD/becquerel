@@ -26,7 +26,7 @@ test('AST analysis excludes comments/strings and classifies permitted nonclinica
 });
 
 test('production/configuration fingerprints match preserved historical baselines plus reviewed cancellation delta', () => {
-  assert.match(execFileSync(process.execPath, ['scripts/migration-auth-performance-fingerprints.mjs'], { encoding: 'utf8' }), /Task 4D sources match/);
+  assert.match(execFileSync(process.execPath, ['scripts/migration-learn-fingerprints.mjs'], { encoding: 'utf8' }), /Task 4E\.1A sources match/);
 });
 
 test('offline guard fails closed even when a test catches fetch/TCP/HTTPS exceptions', () => {
@@ -56,7 +56,7 @@ test('Task 3 source comparison rejects unrelated drift, altered auth, deleted an
 });
 
 test('Task 4A source comparison retains backend protection with an explicit cancellation delta', () => {
-  assert.match(execFileSync(process.execPath, ['scripts/migration-auth-performance-fingerprints.mjs'], { encoding: 'utf8' }), /Task 4D sources match/);
+  assert.match(execFileSync(process.execPath, ['scripts/migration-learn-fingerprints.mjs'], { encoding: 'utf8' }), /Task 4E\.1A sources match/);
   const { compareBackendSources } = createRequire(resolve('package.json'))('./scripts/migration-backend-fingerprints.mjs');
   const manifest = JSON.parse(readFileSync('docs/azure-migration/task4a-backend-fingerprints.json', 'utf8'));
   assert.deepEqual(compareBackendSources(manifest, manifest.files), []);
@@ -164,4 +164,18 @@ test('Task 4D overlay rejects unreviewed auth/clinical/SQL drift and preserves a
   const missing={...current};delete missing['lib/auth/authorization-policy.ts'];
   assert.deepEqual(compareAuthPerformanceSources(expected,delta,missing),['lib/auth/authorization-policy.ts']);
   assert.throws(()=>compareAuthPerformanceSources(expected,{files:{...delta.files,'lib/second-look/phase1.ts':'hidden'}},current),/exactly two/);
+});
+
+
+test('Task 4E.1A additive comparison rejects clinical/auth drift, missing sources and expanded exceptions', () => {
+  const { compareLearnSources } = createRequire(resolve('package.json'))('./scripts/migration-learn-fingerprints.mjs');
+  const directory = 'docs/azure-migration/';
+  const delta = JSON.parse(readFileSync(directory + 'task4e1a-learn-fingerprints.json', 'utf8'));
+  const expected = Object.assign({}, ...Object.keys(delta.historicalManifests).map(name => JSON.parse(readFileSync(directory + name, 'utf8')).files));
+  const current = { ...expected, ...delta.files };
+  assert.deepEqual(compareLearnSources(expected, delta, current), []);
+  for (const file of ['lib/auth/bearer-user.ts', 'lib/ai/prompts/learnPrompt.ts', 'lib/second-look/phase1.ts', 'backend/src/routes/learn.ts', 'lib/unreviewed.ts']) assert.deepEqual(compareLearnSources(expected, delta, { ...current, [file]: 'drift' }), [file]);
+  const missing = { ...current }; delete missing['lib/learn/service.ts'];
+  assert.deepEqual(compareLearnSources(expected, delta, missing), ['lib/learn/service.ts']);
+  assert.throws(() => compareLearnSources(expected, { files: { ...delta.files, 'lib/auth/bearer-user.ts': 'hidden' } }, current), /exactly eleven/);
 });

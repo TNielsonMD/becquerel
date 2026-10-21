@@ -1,4 +1,5 @@
 import "server-only";
+import { authenticationQuery, checkAuthenticationCancellation } from "@/lib/auth/cancellation";
 
 import type { LearnTopic, SuggestedReadingResource } from "@/lib/types";
 import { radiographicsDb } from "@/lib/radiographics/database";
@@ -11,15 +12,30 @@ import { traceStage, traceStageSync } from "@/lib/latency/trace";
 const articleSaveKey = (id: string) => `radiographics_article_${id.replaceAll("-", "_")}`;
 const referenceSaveKey = (source: string, url: string) => `reading_${source}_${normalizeKey(new URL(url).pathname).slice(0, 72)}`;
 
-export async function getSuggestedReading(topics: LearnTopic[], limitPerTopic = 3, canManageMappings = false): Promise<SuggestedReadingResource[]> {
+export async function getSuggestedReading(topics: LearnTopic[], limitPerTopic = 3, canManageMappings = false, signal?: AbortSignal): Promise<SuggestedReadingResource[]> {
+  checkAuthenticationCancellation(signal);
+  const outstanding: Promise<unknown>[] = [];
   const fallback = existingReferences(topics);
   try {
     const db = radiographicsDb();
-    const { count, error } = await traceStage("learn.suggested_reading.catalog_check", "database", () => db.from("radiographics_articles").select("id", { count: "exact", head: true }).eq("enrichment_status", "complete").eq("embedding_status", "complete"), { operation: "count", table: "radiographics_articles" });
-    const mappingPromise = resolveRadiopaediaMappings(topics).catch(() => new Map());
+    const { count, error } = await traceStage("learn.suggested_reading.catalog_check", "database", () => authenticationQuery(db.from("radiographics_articles").select("id", { count: "exact", head: true }).eq("enrichment_status", "complete").eq("embedding_status", "complete"), signal), { operation: "count", table: "radiographics_articles" });
+    checkAuthenticationCancellation(signal);
+    const mappingPromise = resolveRadiopaediaMappings(topics, signal).catch(() => { checkAuthenticationCancellation(signal); return new Map(); });
+    outstanding.push(mappingPromise);
+    void mappingPromise.catch(() => {});
     if (error || !count) return withRadiopaedia(topics, fallback, await mappingPromise, canManageMappings);
-    const perTopic = await traceStage("radiographics.per_topic_searches", "retrieval", () => Promise.all(topics.map(async topic => ({ topic, articles: await searchRadiographicsArticles({ query: topic.title, concepts: [topic.topicKey], limit: Math.max(1, Math.min(limitPerTopic, 3)) }) }))), { concurrency: "parallel", itemCount: topics.length });
-    const abstracts = await traceStage("radiographics.abstract_retrieval", "database", () => abstractExcerpts(db, perTopic.flatMap(result => result.articles.map(article => article.articleId))), { operation: "select", table: "radiographics_articles" });
+    const perTopic = await traceStage("radiographics.per_topic_searches", "retrieval", () => {
+      const searches = topics.map(async topic => ({ topic, articles: await searchRadiographicsArticles({ query: topic.title, concepts: [topic.topicKey], limit: Math.max(1, Math.min(limitPerTopic, 3)) }, signal) }));
+      outstanding.push(...searches);
+      return signal ? Promise.allSettled(searches).then(results => {
+        checkAuthenticationCancellation(signal);
+        const failure = results.find(result => result.status === "rejected");
+        if (failure?.status === "rejected") throw failure.reason;
+        return results.map(result => (result as PromiseFulfilledResult<Awaited<typeof searches[number]>>).value);
+      }) : Promise.all(searches);
+    }, { concurrency: "parallel", itemCount: topics.length });
+    checkAuthenticationCancellation(signal);
+    const abstracts = await traceStage("radiographics.abstract_retrieval", "database", () => abstractExcerpts(db, perTopic.flatMap(result => result.articles.map(article => article.articleId)), signal), { operation: "select", table: "radiographics_articles" });
     const used = new Set<string>();
     const radiographics = perTopic.flatMap(({ topic, articles }) => articles.flatMap((article): SuggestedReadingResource[] => {
       if (used.has(article.articleId)) return [];
@@ -29,10 +45,15 @@ export async function getSuggestedReading(topics: LearnTopic[], limitPerTopic = 
         url: article.rsnaUrl, matchedTopicKey: topic.topicKey, matchedTopicTitle: topic.title }];
     }));
     const mappings = await mappingPromise;
+    checkAuthenticationCancellation(signal);
     return traceStageSync("learn.suggested_reading.mapping", "server", () => withRadiopaedia(topics, deduplicate([...radiographics, ...fallback]), mappings, canManageMappings));
   } catch {
-    try { return withRadiopaedia(topics, fallback, await resolveRadiopaediaMappings(topics), canManageMappings); }
-    catch { return fallback; }
+    checkAuthenticationCancellation(signal);
+    try { return withRadiopaedia(topics, fallback, await resolveRadiopaediaMappings(topics, signal), canManageMappings); }
+    catch { checkAuthenticationCancellation(signal); return fallback; }
+  } finally {
+    // Drain started siblings before request accounting or transport mocks are released.
+    if (signal) await Promise.allSettled(outstanding);
   }
 }
 
@@ -70,9 +91,11 @@ function withRadiopaedia(topics: LearnTopic[], resources: SuggestedReadingResour
   });
 }
 
-async function abstractExcerpts(db: ReturnType<typeof radiographicsDb>, articleIds: string[]) {
+async function abstractExcerpts(db: ReturnType<typeof radiographicsDb>, articleIds: string[], signal?: AbortSignal) {
+  checkAuthenticationCancellation(signal);
   if (!articleIds.length) return new Map<string, string>();
-  const { data, error } = await db.from("radiographics_articles").select("id,abstract").in("id", articleIds);
+  const { data, error } = await authenticationQuery(db.from("radiographics_articles").select("id,abstract").in("id", articleIds), signal);
+  checkAuthenticationCancellation(signal);
   if (error) return new Map<string, string>();
   return new Map((data ?? []).flatMap(row => row.abstract ? [[row.id, excerpt(row.abstract)] as const] : []));
 }

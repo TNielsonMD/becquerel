@@ -204,7 +204,8 @@ test('Shared byte/UTF-8/content-type/body-encoding and Review method policies re
     assert.equal((await request(f.port, '/api/review', ['Authorization: Bearer a', 'Content-Length: ' + Buffer.byteLength(bom), ...(contentType ? [contentType] : [])], 'POST', bom)).status, 200);
   }
   const wrong = await request(f.port, '/api/review'); assert.equal(wrong.status, 405); assert.equal(wrong.headers.allow, 'POST');
-  for (const path of ['/api/learn', '/api/becqi', '/api/feedback', '/api/review/']) assert.equal((await request(f.port, path)).status, 404);
+  assert.equal((await request(f.port, '/api/learn')).status, 405);
+  for (const path of ['/api/becqi', '/api/feedback', '/api/review/']) assert.equal((await request(f.port, path)).status, 404);
   assert.equal((await post(f.port, input(), 'a', ['X-Becquerel-Trace-ID: too long with clinical text'])).status, 400);
   assert.equal((await post(f.port, input(), 'a', ['X-Becquerel-Trace-ID: ' + 'a'.repeat(129)])).status, 400);
 }));

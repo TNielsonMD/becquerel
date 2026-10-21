@@ -6,7 +6,8 @@ import { LearnModelSchema, type LearnModelOutput } from "./schemas/learn";
 import type { LearnTopicDescriptor } from "@/lib/types";
 import { currentLatencyTrace, traceStage, traceStageSync } from "@/lib/latency/trace";
 
-export async function runLearnModel(topics: LearnTopicDescriptor[]): Promise<LearnModelOutput> {
+export async function runLearnModel(topics: LearnTopicDescriptor[], signal?: AbortSignal): Promise<LearnModelOutput> {
+  signal?.throwIfAborted();
   const openai = getOpenAIClient();
   const model = process.env.OPENAI_LEARN_MODEL;
   if (!model) throw new Error("OPENAI_LEARN_MODEL must be configured.");
@@ -30,7 +31,7 @@ export async function runLearnModel(topics: LearnTopicDescriptor[]): Promise<Lea
     text: {
       format: zodTextFormat(LearnModelSchema, "canonical_radiology_learning_topics"),
     },
-  }), modelTimingMetadata);
+  }, ...(signal ? [{ signal }] : [])), modelTimingMetadata);
   recordModelUsage(response);
   modelTimingMetadata.inputTokens = response.usage?.input_tokens ?? null;
   modelTimingMetadata.cachedInputTokens = response.usage?.input_tokens_details?.cached_tokens ?? null;

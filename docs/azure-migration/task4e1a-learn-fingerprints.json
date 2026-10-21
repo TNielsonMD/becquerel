@@ -1,0 +1,42 @@
+{
+  "algorithm": "sha256",
+  "checkpoint": "75d6497520a5e2b6356324733d7d19e5db987a47",
+  "task": "Task 4E.1 + 4E.1A authorized reconstruction",
+  "historicalManifests": {
+    "source-fingerprints.json": "0b7a099a44e7a99a61e945267383207864ce27d250a15294db80139376d7f5bc",
+    "task3-auth-fingerprints.json": "9907200bb5f9d747ae7e2c4c403b43e497247f1bbbb540a0bc75512bffe8a966",
+    "task4a-backend-fingerprints.json": "ff1d77203e86cc222fed5dccacff4b694c41a0695e6b03fbd264c93fe1a6d18f",
+    "task4a1-cancellation-fingerprints.json": "3c8543e3c8434f757d26f33be6b324cc4ea5942c07b1065c5c97ec24afee3027",
+    "task4b-impression-fingerprints.json": "c765617c8358e2dfcd0a7d605b173f61d3eb5627b01e923134ec8a451193e924",
+    "task4c-review-fingerprints.json": "b5eee5bc3ab836f8bd6b295e7023909e390f83eb875417a068acb95222199544",
+    "task4c1-operation-fingerprints.json": "066bb6bf9325035fee89f2e6d27e6566217092b13b8ba6d0dc2ab384ebd05f70",
+    "task4c2-transaction-fingerprints.json": "f94604914a848d24ecc62249bb70b0d669f5204e2ac0d2cd127ab141a8dd06cd",
+    "task4d-auth-performance-fingerprints.json": "2f80825f8de8d1e3be762c4f30ddb4956e42d100864fb23f22c2bbef382e52ac"
+  },
+  "files": {
+    "backend/src/app.ts": "09f2363c52884c59ff27d9f118051bdeda888b6175c4e4788eec8a1cf03ee915",
+    "backend/src/clinical/body.ts": "d9644a47918f6a623f43a9715b14ee7b54a2d68825b205de88d135fd903057c6",
+    "backend/src/routes/learn.ts": "137243b5a0ec8530ba2a767b78060c617e8615d23d24fb7261734ddd499e4eaa",
+    "lib/ai/learn.ts": "6fd375a4809ec0440626d4c65892ec972fb31e7e179ad860276b8f45386b2632",
+    "lib/learn/service.ts": "078bfe530de46b5a359f68b88aa2ef55576b19f9f9839c1abf49486fadee2a7d",
+    "lib/learn/suggestedReading.ts": "978816a09c4081b866491260964be33eed66fccdc381340af876d943e78f906e",
+    "lib/learn/topicRepository.ts": "09f35c88731a8724d57d70f601657405b860508254644b950b972e7f85deafff",
+    "lib/radiographics/embedding.ts": "b8397e771c541c61d5e3f63ac643d39b003d81234aabbb0ca033b2edf2c05ee0",
+    "lib/radiographics/search.ts": "2af620c263096243491f1fddb984c6d811de4e60143674f85ef64eb5d3dd7546",
+    "lib/radiopaedia/topicMapping.ts": "457144b3bfdd0b585bbac3a6a53448124487de7efe5b45929103febc6048c1af",
+    "scripts/migration-offline.mjs": "9e3111ff65995fa98b419a40c279c893536684aacee97c0d0cd492efed7e4181"
+  },
+  "rationale": {
+    "backend/src/app.ts": "Admit Learn using existing bearer/lifecycle infrastructure; independent bounded HTTP and generation options.",
+    "backend/src/clinical/body.ts": "Optional smaller body bound; unchanged existing default.",
+    "backend/src/routes/learn.ts": "New standalone adapter reuses all existing Learn services and tracks creator work before accounting.",
+    "lib/ai/learn.ts": "Optional AbortSignal only; original prompt, parameters and usage recording unchanged.",
+    "lib/learn/service.ts": "Waiter isolation, independent bounded shared work, observation and cleanup; no-signal legacy behavior retained.",
+    "lib/learn/suggestedReading.ts": "Optional signal propagation, cancellation checkpoints and observation of parallel work.",
+    "lib/learn/topicRepository.ts": "Optional signal transport/checkpoints; original cache priority and fallback retained.",
+    "lib/radiographics/embedding.ts": "Optional signal and pre/post cancellation checks.",
+    "lib/radiographics/search.ts": "Optional embedding/PostgREST signal and checkpoints; search arguments unchanged.",
+    "lib/radiopaedia/topicMapping.ts": "Optional mapping transport cancellation; matching/upsert/permission semantics retained.",
+    "scripts/migration-offline.mjs": "Include Learn HTTP suite in loopback-only group; serialize build-using backend files."
+  }
+}

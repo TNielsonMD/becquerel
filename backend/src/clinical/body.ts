@@ -6,12 +6,12 @@ export const IMPRESSION_BODY_LIMIT = 1024 * 1024;
 export class BodyError extends Error {
   constructor(readonly status: 400 | 413 | 415, readonly code: string) { super('Request unavailable.'); }
 }
-export function readClinicalJson(request: IncomingMessage, signal: AbortSignal): Promise<unknown> {
+export function readClinicalJson(request: IncomingMessage, signal: AbortSignal, limit = IMPRESSION_BODY_LIMIT): Promise<unknown> {
   signal.throwIfAborted();
   if (request.headers.expect !== undefined) throw new BodyError(400, 'unexpected_body');
   const encoding = request.headers['content-encoding'];
   if (encoding !== undefined && encoding.toLowerCase() !== 'identity') throw new BodyError(415, 'unsupported_encoding');
-  if (Number(request.headers['content-length'] ?? 0) > IMPRESSION_BODY_LIMIT) throw new BodyError(413, 'body_too_large');
+  if (Number(request.headers['content-length'] ?? 0) > limit) throw new BodyError(413, 'body_too_large');
   // Preserve the legacy Request.json() behavior: Content-Type is not a JSON gate.
   return new Promise((resolve, reject) => {
     let size = 0;
@@ -25,7 +25,7 @@ export function readClinicalJson(request: IncomingMessage, signal: AbortSignal):
     const abort = () => { request.pause(); cleanup(); reject(new DOMException('Request cancelled.', 'AbortError')); };
     const data = (chunk: Buffer) => {
       size += chunk.length;
-      if (size > IMPRESSION_BODY_LIMIT) {
+      if (size > limit) {
         request.pause(); cleanup(); reject(new BodyError(413, 'body_too_large')); return;
       }
       chunks.push(chunk);
