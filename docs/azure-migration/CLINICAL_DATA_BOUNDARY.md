@@ -130,3 +130,12 @@ claim is made. See LEARN_SSR_BOUNDARY.md for exact configuration and staging gat
 Saved topics/articles GET/POST/DELETE and full GET `/api/library` now have independent Node bearer-authorized adapters. Profile/Revisions SSR no longer query or hydrate saved resources. Learn/Becqi/Profile controls use the existing explicit backend origin directly; legacy Next saved endpoints remain unchanged for older clients. Scoped exact-origin resource CORS uses `BECQUEREL_RESOURCE_ALLOWED_ORIGINS`; Learn CORS/auth/clinical behavior are unchanged. No schema/deployment change occurred.
 
 See [SAVED_RESOURCES_PROFILE_BACKEND.md](SAVED_RESOURCES_PROFILE_BACKEND.md) for contracts, authorized source deltas, ownership/cancellation, deployment order, the deliberate stricter catalog envelope, validation and outstanding browser/staging gates. `node scripts/migration-saved-resources-fingerprints.mjs` is the current additive check (249 paths, eleven preserved manifests); historical checkers remain historical and may report these approved deltas.
+
+
+## Task 4E.4 — Supporting clinical operations (additive)
+
+Standalone POST `/api/feedback`, `/api/analytics/events` and `/api/radiographics/search` now reuse existing bearer getUser/member policy, feedback RPC/owner checks, action ingestion and RadioGraphics embedding/retrieval contracts. The three browser operations use a fixed authenticated direct transport; legacy Next handlers are unchanged and remain for pre-cutover releases. No SQL, clinical/model/accounting or auth policy change occurred.
+
+Supporting CORS has its own exact-origin `BECQUEREL_SUPPORT_ALLOWED_ORIGINS`. Defaults after auth: feedback/events 10 s and search 60 s; bodies 4 KiB and 2 KiB respectively. Cancellation is not an acknowledgement of rollback. Global event-UUID suppression, uncertain feedback commit ordering, best-effort keepalive/unload delivery, free-text PHI risk and real browser/staging gates are documented in [SUPPORTING_CLINICAL_APIS.md](SUPPORTING_CLINICAL_APIS.md). Post-cutover rollback must remain Azure-only, without reactivating Vercel clinical fallback.
+
+Current additive check: `node scripts/migration-supporting-fingerprints.mjs` (255 paths, twelve historical manifests, sixteen scoped source/tooling deltas). Older manifests/checkers remain immutable historical evidence and can report these approved deltas. Forty-three unchanged function fingerprints additionally protect clinical/reading/UI behavior within narrowly changed files. No Task 4E.5 or deployment is included.

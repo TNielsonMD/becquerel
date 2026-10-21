@@ -57,16 +57,19 @@ export async function getSuggestedReading(topics: LearnTopic[], limitPerTopic = 
   }
 }
 
-export async function searchRadiographicsReading(query: string, limit = 6): Promise<SuggestedReadingResource[]> {
+export async function searchRadiographicsReading(query: string, limit = 6, signal?: AbortSignal): Promise<SuggestedReadingResource[]> {
+  checkAuthenticationCancellation(signal);
   try {
     const db = radiographicsDb();
-    const { count, error } = await db.from("radiographics_articles").select("id", { count: "exact", head: true }).eq("enrichment_status", "complete").eq("embedding_status", "complete");
+    const { count, error } = await authenticationQuery(db.from("radiographics_articles").select("id", { count: "exact", head: true }).eq("enrichment_status", "complete").eq("embedding_status", "complete"), signal);
+    checkAuthenticationCancellation(signal);
     if (error || !count) return [];
-    const articles = await searchRadiographicsArticles({ query, concepts: query.split(/\s+/).filter(Boolean), limit });
-    const abstracts = await abstractExcerpts(db, articles.map(article => article.articleId));
+    const articles = await searchRadiographicsArticles({ query, concepts: query.split(/\s+/).filter(Boolean), limit }, signal);
+    const abstracts = await abstractExcerpts(db, articles.map(article => article.articleId), signal);
+    checkAuthenticationCancellation(signal);
     return articles.map((article) => ({ id: article.articleId, saveKey: articleSaveKey(article.articleId), source: "radiographics", sourceLabel: "RadioGraphics",
       title: article.title, summary: article.summary, abstractExcerpt: abstracts.get(article.articleId) ?? null, publicationYear: article.publicationDate ? Number(article.publicationDate.slice(0, 4)) : null, url: article.rsnaUrl, matchedTopicKey: null, matchedTopicTitle: null }));
-  } catch { return []; }
+  } catch { checkAuthenticationCancellation(signal); return []; }
 }
 
 function existingReferences(topics: LearnTopic[]): SuggestedReadingResource[] {

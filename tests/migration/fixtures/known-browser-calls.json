@@ -14,7 +14,7 @@
   },
   {
     "file": "components/BecquerelApp.tsx",
-    "line": 118,
+    "line": 120,
     "caller": "savePreferences",
     "expression": "\"/api/preferences\"",
     "urls": [
@@ -27,7 +27,7 @@
   },
   {
     "file": "components/BecquerelApp.tsx",
-    "line": 228,
+    "line": 230,
     "caller": "reviewReport",
     "expression": "reviewMode === \"impression_only\" ? \"/api/impression\" : \"/api/review\"",
     "urls": [
@@ -36,19 +36,6 @@
     ],
     "method": "\"POST\"",
     "fingerprint": "69f02a86a9e110b28d67c1d4721ad5b13857fcbf295c1d2a30f9cfec2702548b",
-    "classification": "clinical-or-dynamic-review-required",
-    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
-  },
-  {
-    "file": "components/BecquerelApp.tsx",
-    "line": 329,
-    "caller": "sendSecondLookFeedback",
-    "expression": "\"/api/feedback\"",
-    "urls": [
-      "/api/feedback"
-    ],
-    "method": "\"POST\"",
-    "fingerprint": "5b5a4d9e0a1b7c21292c6b5e51f64d6de745c0ce9a05b01a9a363869acc1bc19",
     "classification": "clinical-or-dynamic-review-required",
     "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
   },
@@ -67,20 +54,7 @@
   },
   {
     "file": "components/LearnPane.tsx",
-    "line": 40,
-    "caller": "submitSearch",
-    "expression": "\"/api/radiographics/search\"",
-    "urls": [
-      "/api/radiographics/search"
-    ],
-    "method": "\"POST\"",
-    "fingerprint": "21376bdbad73dbcb7b4df96162e810889385ba403b83fec0823cd2b3683aea4b",
-    "classification": "clinical-or-dynamic-review-required",
-    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
-  },
-  {
-    "file": "components/LearnPane.tsx",
-    "line": 105,
+    "line": 97,
     "caller": "updateMapping",
     "expression": "\"/api/radiopaedia-mappings\"",
     "urls": [
@@ -244,16 +218,15 @@
     "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
   },
   {
-    "file": "lib/member-analytics/client.ts",
-    "line": 3,
-    "caller": "trackInteraction",
-    "expression": "'/api/analytics/events'",
-    "urls": [
-      "/api/analytics/events"
-    ],
+    "file": "lib/supporting/browser-transport.ts",
+    "line": 47,
+    "caller": "requestSupporting",
+    "expression": "`${origin}${supportingPaths[operation]}`",
+    "urls": [],
     "method": "'POST'",
-    "fingerprint": "e27f01db7954f2eee57096ebcd55714191a15b9528e288dfa65d8cbc0a8a9457",
+    "fingerprint": "5a3536d3e7f253d35f5269a7476b4bfe0ab4db00ea1064e7dd694929928fd03e",
     "classification": "clinical-or-dynamic-review-required",
-    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
+    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover",
+    "migrationNote": "Task 4E.4: fixed feedback/interaction/search operations to explicit backend origin; bearer-only; no relative fallback. Interactive/deployed browser gate remains."
   }
 ]

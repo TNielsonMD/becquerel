@@ -3,8 +3,8 @@
 import { useOptionalSavedResources } from "@/lib/library/use-saved-resources";
 import { normalizeTechnicalNames } from '@/lib/ui/editorial';
 import Link from "next/link";
-import { trackInteraction } from "@/lib/member-analytics/client";
-import { useId, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useInteractionTracking, useLiteratureSearch } from "@/lib/supporting/browser-hooks";
+import { useId, useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { BookOpen, Bookmark, BookmarkCheck, CheckCircle2, ChevronDown, ExternalLink, GraduationCap, Lightbulb, Network, Search } from "lucide-react";
 import type { LearnResponse, LearnTopic, SuggestedReadingResource } from "@/lib/types";
 import { LearnLoadingSkeleton } from "./LoadingSkeleton";
@@ -20,33 +20,24 @@ type Props = {
 
 export function LearnPane({ onReviewReport, learn, loading, error, onRetry, hasReview, hasTopics, savedTopics, savedArticles, onToggleTopic, onToggleArticle }: Props) {
   const [query, setQuery] = useState("");
-  const [searching, setSearching] = useState(false);
-  const [searchResults, setSearchResults] = useState<SuggestedReadingResource[] | null>(null);
-  const searchGeneration = useRef(0);
-  const [searchError, setSearchError] = useState("");
-  const [searchedQuery, setSearchedQuery] = useState("");
+  const search = useLiteratureSearch();
+  const { searching, results: searchResults, error: searchError, searchedQuery } = search;
   const [topicMatches, setTopicMatches] = useState<LearnTopic[]>([]);
 
   async function submitSearch(event: FormEvent) {
     event.preventDefault();
     const clean = query.trim();
-    if (clean.length < 2) { setSearchResults(null); setTopicMatches([]); return; }
+    if (clean.length < 2 || search.blocked) { search.clear(); setTopicMatches([]); return; }
     const lower = clean.toLowerCase();
     setTopicMatches((learn?.topics ?? []).filter((topic) => [topic.title, ...topic.imagingPearls, ...topic.associations.map((item) => item.finding)].some((value) => value.toLowerCase().includes(lower))));
     const local = (learn?.suggestedReading ?? []).filter((resource) => `${normalizeTechnicalNames(resource.title)} ${resource.summary ?? ""}`.toLowerCase().includes(lower));
-    const generation = ++searchGeneration.current;
-    setSearchError(""); setSearchedQuery(clean); setSearchResults(null); setSearching(true);
-    try {
-      const response = await fetch("/api/radiographics/search", { method: "POST", headers: { "Content-Type": "application/json" }, cache: "no-store", body: JSON.stringify({ query: clean }) });
-      if (!response.ok) throw new Error("Search unavailable");
-      const remote = (await response.json() as { results: SuggestedReadingResource[] }).results;
-      if (generation !== searchGeneration.current) return;
-      setSearchResults([...new Map([...remote, ...local].map((resource) => [resource.url, resource])).values()]);
-    } catch { if (generation === searchGeneration.current) { setSearchResults(local); setSearchError("Article search is unavailable. Local matches are shown below; use Search to retry."); } }
-    finally { if (generation === searchGeneration.current) setSearching(false); }
+    await search.search(clean, local);
   }
 
-  const changeQuery = (value: string) => { searchGeneration.current++; setSearching(false); setQuery(value); setSearchError(""); setSearchResults(null); setTopicMatches([]); };
+  const changeQuery = (value: string) => { search.clear(); setQuery(value); setTopicMatches([]); };
+  useEffect(() => { setQuery(''); setTopicMatches([]); }, [search.userId]);
+  useEffect(() => { if (search.blocked) setTopicMatches([]); }, [search.blocked]);
+
   const shell = (content: ReactNode) => <div className="learn-page"><LearnHeading query={query} onQueryChange={changeQuery} onSubmit={submitSearch} searching={searching} />{query && <button className="secondary-button search-reset" type="button" onClick={() => changeQuery("")}>Clear search</button>}{searchError && <p role="alert" className="learn-search-error">{searchError}</p>}{content}</div>;
   const onward = <div className="learn-empty-actions"><button type="button" className="secondary-button" onClick={onReviewReport}>Review a report</button><button type="button" className="secondary-button" onClick={() => document.getElementById("learn-resource-search")?.focus()}>Search resources</button><Link className="secondary-button" href="/profile/library">Open Library</Link></div>;
   if (searching) return shell(<p role="status" className="learn-empty">Searching educational articles…</p>);
@@ -66,7 +57,7 @@ export function LearnPane({ onReviewReport, learn, loading, error, onRetry, hasR
 
 function LearnHeading({ query, onQueryChange, onSubmit, searching }: { query: string; onQueryChange: (value: string) => void; onSubmit: (event: FormEvent) => void; searching: boolean }) {
   return <header className="learn-page-header"><div className="learn-heading-copy"><span className="learn-heading-icon"><BookOpen size={22} /></span><div><h1>Learn</h1><p>Case-linked teaching, second-look explanations, and saved reading.</p></div></div>
-    <Link className="secondary-button" href="/profile/library">Open Library</Link><form className="learn-search" role="search" onSubmit={onSubmit}><Search size={17} aria-hidden="true" /><input id="learn-resource-search" value={query} onChange={(event) => onQueryChange(event.target.value)} placeholder="Search topic or article..." aria-label="Search topic or article" /><button type="submit" className="secondary-button" disabled={searching || query.trim().length < 2}>{searching ? "Searching" : "Search"}</button></form></header>;
+    <Link className="secondary-button" href="/profile/library">Open Library</Link><form className="learn-search" role="search" onSubmit={onSubmit}><Search size={17} aria-hidden="true" /><input id="learn-resource-search" value={query} onChange={(event) => onQueryChange(event.target.value)} maxLength={180} placeholder="Search topic or article..." aria-label="Search topic or article" /><button type="submit" className="secondary-button" disabled={searching || query.trim().length < 2 || query.trim().length > 180}>{searching ? "Searching" : "Search"}</button></form></header>;
 }
 
 function SectionHeader({ icon, title, subtitle }: { icon: ReactNode; title: string; subtitle: string }) {
@@ -74,6 +65,7 @@ function SectionHeader({ icon, title, subtitle }: { icon: ReactNode; title: stri
 }
 
 function CaseLinkedTopics({ topics, saved, onToggleTopic }: { topics: LearnTopic[]; saved: Set<string>; onToggleTopic: Props["onToggleTopic"] }) {
+  const trackInteraction = useInteractionTracking();
   const [openTopic, setOpenTopic] = useState<string | null>(null);
   return <section className="learn-card case-topics-card"><SectionHeader icon={<BookOpen size={18} />} title="Case-linked Topics" subtitle="Key learning topics from this case. Review high-yield concepts and related findings." />
     <div className="learn-topic-list">{topics.map((topic, index) => { const expanded = openTopic === topic.id; const description = topic.imagingPearls[0] ?? topic.associations[0]?.finding ?? null;

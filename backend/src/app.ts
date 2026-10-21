@@ -1,3 +1,5 @@
+import { supportingRoute } from './routes/supporting';
+import { supportingPaths, type SupportingOperation } from '../../lib/supporting/contracts';
 import { handleResourceCors } from './resource-cors';
 import { resourceRoute } from './routes/saved-resources';
 import { handleLearnCors, learnCorsOrigins } from './learn-cors';
@@ -14,6 +16,10 @@ export type ApplicationOptions = {
   authenticationDeadlineMs?: number;
   impressionDeadlineMs?: number;
   reviewDeadlineMs?: number;
+  supportAllowedOrigins?: readonly string[];
+  feedbackDeadlineMs?: number;
+  interactionDeadlineMs?: number;
+  searchDeadlineMs?: number;
   resourceAllowedOrigins?: readonly string[];
   resourceDeadlineMs?: number;
   learnAllowedOrigins?: readonly string[];
@@ -42,6 +48,11 @@ export function createApplication(options: ApplicationOptions = {}) {
   const resourceOrigins = learnCorsOrigins(options.resourceAllowedOrigins ?? (process.env.BECQUEREL_RESOURCE_ALLOWED_ORIGINS?.split(',').map(value => value.trim()).filter(Boolean) ?? []));
   const resourceDeadline = options.resourceDeadlineMs ?? 10_000;
   if (!Number.isSafeInteger(resourceDeadline) || resourceDeadline < 1 || resourceDeadline > 60_000) throw new Error('Invalid saved-resource deadline.');
+  const supportOrigins = learnCorsOrigins(options.supportAllowedOrigins ?? (process.env.BECQUEREL_SUPPORT_ALLOWED_ORIGINS?.split(',').map(value => value.trim()).filter(Boolean) ?? []));
+  const supportDeadlines = { feedback: options.feedbackDeadlineMs ?? 10_000, interaction: options.interactionDeadlineMs ?? 10_000, search: options.searchDeadlineMs ?? 60_000 };
+  for (const [operation, value] of Object.entries(supportDeadlines)) {
+    if (!Number.isSafeInteger(value) || value < 1 || value > (operation === 'search' ? 180_000 : 60_000)) throw new Error('Invalid supporting operation deadline.');
+  }
   const controllers = new Set<AbortController>();
   const work = new Set<Promise<unknown>>();
   let stopping = false;
@@ -52,40 +63,49 @@ export function createApplication(options: ApplicationOptions = {}) {
     return promise;
   }
   const handler: RequestListener = (request, response) => {
-    if (stopping) return reject(response, 503, 'shutting_down');
     const path = (request.url ?? '').split('?')[0];
+    const support = (Object.keys(supportingPaths) as SupportingOperation[]).find(operation => supportingPaths[operation] === path);
+    if (stopping) {
+      // Keep supporting POST shutdown failures readable without admitting work.
+      // Existing endpoint-family shutdown/CORS behavior remains unchanged.
+      if (support && request.method === 'POST' && !handleLearnCors(request, response, supportOrigins)) return;
+      return reject(response, 503, 'shutting_down');
+    }
+    const supportTimeout = support === 'interaction' ? 'interaction_timeout' : support === 'search' ? 'search_timeout' : 'feedback_timeout';
     const resource = path === '/api/saved-topics' ? 'topics' : path === '/api/saved-articles' ? 'articles' : path === '/api/library' ? 'library' : null;
     const isReview = path === '/api/review';
     const isLearn = path === '/api/learn';
     const clinical = path === '/api/impression' || isReview || isLearn;
     const requestDeadline = isLearn ? learnDeadline : isReview ? reviewDeadline : clinicalDeadline;
-    if (path !== '/health' && path !== '/auth/me' && !clinical && !resource) return reject(response, 404, 'not_found');
+    if (path !== '/health' && path !== '/auth/me' && !clinical && !resource && !support) return reject(response, 404, 'not_found');
+    if (support && !handleLearnCors(request, response, supportOrigins)) return;
+    if (support && (request.url ?? '').includes('?')) return reject(response, 400, 'unexpected_query');
     if (isLearn && !handleLearnCors(request, response, learnOrigins)) return;
     if (resource && !handleResourceCors(request, response, resourceOrigins, resource === 'library')) return;
     if (resource && (request.url ?? '').includes('?')) return reject(response, 400, 'unexpected_query');
-    const method = resource ? resource === 'library' ? 'GET' : 'GET, POST, DELETE' : clinical ? 'POST' : 'GET';
+    const method = resource ? resource === 'library' ? 'GET' : 'GET, POST, DELETE' : clinical || support ? 'POST' : 'GET';
     if (!method.split(', ').includes(request.method ?? '')) return reject(response, 405, 'method_not_allowed', method);
-    if (!clinical && (!resource || request.method === 'GET') && hasUnexpectedBody(request)) return reject(response, 400, 'unexpected_body');
-    if (clinical || (resource && request.method !== 'GET')) request.pause(); // Authenticate before consuming bounded Node stream buffers.
+    if (!clinical && !support && (!resource || request.method === 'GET') && hasUnexpectedBody(request)) return reject(response, 400, 'unexpected_body');
+    if (clinical || support || (resource && request.method !== 'GET')) request.pause(); // Authenticate before consuming bounded Node stream buffers.
     let header: string | null;
     try { header = authorizationHeader(request); }
     catch (error) { authenticationError(response, error, diagnostic); return; }
     if (path === '/health') return json(response, 200, { status: 'ok' });
     // Each admitted clinical request contributes tracked work until accounting ends.
     // Refuse overload before authentication/model effects; no dropped accounting queue.
-    if ((clinical || resource) && work.size >= 128) return reject(response, 503, 'backend_busy');
+    if ((clinical || resource || support) && work.size >= 128) return reject(response, 503, 'backend_busy');
 
     const controller = new AbortController();
     controllers.add(controller);
     const authorization = track(requireBearerAuthorizedUser(header, options.authDependencies, controller.signal));
     // Abort supported transports and prevent later policy steps; retain any
     // non-cooperative operation in tracked work until it actually settles.
-    let phase: 'authentication' | 'impression' | 'review' | 'learn' | 'resource' = 'authentication';
+    let phase: 'authentication' | 'impression' | 'review' | 'learn' | 'resource' | 'support' = 'authentication';
     let expire!: () => void;
     let timer!: ReturnType<typeof setTimeout>;
     let disconnect!: () => void;
     const ended = new Promise<'disconnected' | 'deadline'>(resolve => {
-      expire = () => { resolve('deadline'); controller.abort(phase === 'authentication' ? 'authentication_timeout' : phase === 'resource' ? 'resource_timeout' : phase === 'learn' ? 'learn_timeout' : phase === 'review' ? 'review_timeout' : 'impression_timeout'); };
+      expire = () => { resolve('deadline'); controller.abort(phase === 'authentication' ? 'authentication_timeout' : phase === 'support' ? supportTimeout : phase === 'resource' ? 'resource_timeout' : phase === 'learn' ? 'learn_timeout' : phase === 'review' ? 'review_timeout' : 'impression_timeout'); };
       timer = setTimeout(expire, deadline);
       disconnect = () => { resolve('disconnected'); if (!response.writableEnded) controller.abort('client_disconnect'); };
       response.once('close', disconnect);
@@ -93,7 +113,16 @@ export function createApplication(options: ApplicationOptions = {}) {
     });
     const pipeline = track((async () => {
       const user = await authorization;
-      if (!clinical && !resource) return { user };
+      if (!clinical && !resource && !support) return { user };
+      if (support) {
+        controller.signal.throwIfAborted(); phase = 'support'; clearTimeout(timer);
+        const budget = supportDeadlines[support]; timer = setTimeout(expire, budget);
+        const socket = request.socket, previousTimeout = socket.timeout ?? 0;
+        socket.setTimeout(budget + 1000);
+        const restore = () => { response.off('finish', restore); response.off('close', restore); if (!socket.destroyed) socket.setTimeout(previousTimeout); };
+        response.once('finish', restore); response.once('close', restore);
+        return { result: await supportingRoute(request, support, user.authUser.id, controller.signal) };
+      }
       if (resource) {
         controller.signal.throwIfAborted(); phase = 'resource'; clearTimeout(timer); timer = setTimeout(expire, resourceDeadline);
         return { result: await resourceRoute(request, resource, user.authUser.id, controller.signal) };
@@ -120,7 +149,7 @@ export function createApplication(options: ApplicationOptions = {}) {
       try {
         const result = await Promise.race([pipeline, ended]);
         if (result === 'disconnected') return;
-        if (result === 'deadline') return reject(response, phase === 'authentication' ? 503 : 504, phase === 'authentication' ? 'authentication_timeout' : phase === 'resource' ? 'resource_timeout' : phase === 'learn' ? 'learn_timeout' : phase === 'review' ? 'review_timeout' : 'impression_timeout');
+        if (result === 'deadline') return reject(response, phase === 'authentication' ? 503 : 504, phase === 'authentication' ? 'authentication_timeout' : phase === 'support' ? supportTimeout : phase === 'resource' ? 'resource_timeout' : phase === 'learn' ? 'learn_timeout' : phase === 'review' ? 'review_timeout' : 'impression_timeout');
         if (result.result !== undefined) {
           for (const name of ['Server-Timing', 'X-Becquerel-Trace-ID']) {
             const value = result.result.headers.get(name); if (value) response.setHeader(name, value);

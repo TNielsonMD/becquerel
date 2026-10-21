@@ -1,6 +1,6 @@
 "use client";
 
-import { trackInteraction } from "@/lib/member-analytics/client";
+import { useInteractionTracking } from "@/lib/supporting/browser-hooks";
 import { ThumbsDown, ThumbsUp, CheckCircle2, ChevronDown, ChevronUp, Search } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 import type { SecondLookFeedbackValue, SecondLookItem } from "@/lib/types";
@@ -20,6 +20,7 @@ export function SecondLookCard({
   feedback: Record<string, SecondLookFeedbackValue | undefined>;
   onFeedback: (item: SecondLookItem, value: SecondLookFeedbackValue) => void;
 }) {
+  const trackInteraction = useInteractionTracking();
   const [editingRatings, setEditingRatings] = useState<Set<string>>(() => new Set());
   const [collapsed, setCollapsed] = useState<Set<string>>(() => new Set());
   const detailsId = useId();

@@ -834,3 +834,31 @@ Both final offline runs have zero blocked external attempts, unhandled rejection
 **Validation limitations:** the connected browser could not reach the executor's test listener (`ERR_CONNECTION_REFUSED`) although an executor HTTP request succeeded. Interactive React/browser CORS validation is not claimed; it remains an explicit staging/manual gate. The manual synthetic frontend fixture now includes Library/Settings and saved-resource controls. PGlite validates actual SQL/RLS/constraints, not deployed PostgREST or multi-connection production behavior. The isolated frontend build uses the existing synthetic config/font and missing-branding substitutions; no visual asset/deployed OAuth validation is implied.
 
 Machine-readable evidence is appended under `task4e3` in `test-results.json`; all prior records/manifests are preserved. See [SAVED_RESOURCES_PROFILE_BACKEND.md](SAVED_RESOURCES_PROFILE_BACKEND.md) for contracts, files, cancellation/uncertain commits, source deltas, CORS/deployment order and remaining PHI boundaries. No production services, migrations or deployment were invoked.
+
+
+## Task 4E.4 — Newly executed final validation
+
+Starting checkpoint `6dde012f918a8aa80f29eb33ca3e4333aa8f6d24`; Node v24.21.0. Historical results above are preserved.
+
+| Command | Passed | Fail / skip / TODO | Exit |
+|---|---:|---:|---:|
+| Targeted supporting backend (loopback-preload, tsx --test supporting-backend.test.ts) | 91 | 0 / 0 / 0 | 0 |
+| Targeted supporting browser/source/unconfigured (offline-preload, tsx --test) | 45 | 0 / 0 / 0 | 0 |
+| `npm run test:backend` | 348 | 0 / 0 / 0 | 0 |
+| `npm run test:migration` | 594 (246 strict + 348 backend) | 0 / 0 / 0 | 0 |
+| `npm run test:offline`, run 1 | 853 + four scripts | 0 / 0 / 0 | 0 |
+| `npm run test:offline`, run 2 | 853 + four scripts | 0 / 0 / 0 | 0 |
+| `npm run typecheck -- --incremental false` | Static check | — | 0 |
+| `node node_modules/typescript/bin/tsc -p backend/tsconfig.json` | Static check | — | 0 |
+| `npm run backend:build` | Compiled build | — | 0 |
+| `node scripts/migration-frontend-build.mjs` | Isolated Next production source build | — | 0 |
+| `node scripts/migration-supporting-fingerprints.mjs` | 255 paths; 12 preserved manifests; 16 deltas | — | 0 |
+| `git diff --check` | Whitespace check | — | 0 |
+
+The targeted commands use `node --conditions=react-server --import ./tests/migration/backend/loopback-preload.mjs --import tsx --test tests/migration/supporting-backend.test.ts` and `node --conditions=react-server --import ./tests/migration/helpers/offline-preload.mjs --import tsx --test tests/migration/supporting-browser.test.ts tests/migration/supporting-source.test.ts tests/migration/supporting-unconfigured.test.ts`. Complete suite commands and diagnostics are recorded in `test-results.json.task4e4`. All final processes exited normally; no unexpected external request, unhandled rejection or dangling-work failure was observed. Network blocking remains active.
+
+Copied-distribution compiled HTTP tests exercise normal feedback/events/search, feedback/search deadlines with late settlement, and shutdown with pending work; existing compiled health/auth/Review/Impression/Learn/saved-resource fixtures remain green. Isolated SQL tests execute the historical migrations and actual feedback function, including utility rollback, owned exposure checks, duplicates, collisions and commit-with-lost-ack retry. Multi-connection PostgreSQL remains staging validation.
+
+Initial validation issues were corrected without skips: platform AbortError text; a raw-socket test cleanup barrier; frozen-function selection; obsolete feedback 404 expectation; and a test-only TypeScript union narrowing. Final release suites were run after the last three shutdown/CORS checks were added.
+
+One connected-browser attempt could not reach executor loopback (ERR_CONNECTION_REFUSED); executor HTTP evidence succeeded. No visual/browser-CORS success is claimed. The Next source build uses synthetic configuration/font responses and branding placeholders. Actual browser flows, deployed CSP, Supabase/provider integration, concurrency and privacy safeguards remain staging gates.

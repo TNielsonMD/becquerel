@@ -1,0 +1,263 @@
+{
+  "baseCommit": "6dde012f918a8aa80f29eb33ca3e4333aa8f6d24",
+  "functions": [
+    {
+      "path": "components/BecquerelApp.tsx",
+      "name": "savePreferences",
+      "removeOwnerBinding": false,
+      "sha256": "3e5329fdcad27a17b177c059cb1de436ed7e9c65ab37a2523e6dae9c50efe968"
+    },
+    {
+      "path": "components/BecquerelApp.tsx",
+      "name": "changeTheme",
+      "removeOwnerBinding": false,
+      "sha256": "842b48bd671cc1114662a4835cbd505d809088259ce63a33bbf07d0e23c021fa"
+    },
+    {
+      "path": "components/BecquerelApp.tsx",
+      "name": "changeOptions",
+      "removeOwnerBinding": false,
+      "sha256": "dcbe2506bc1fd00ce1f1b68c954d94b483a91f245ccdec8ac5876ce2470fc321"
+    },
+    {
+      "path": "components/BecquerelApp.tsx",
+      "name": "changeLearnEnabled",
+      "removeOwnerBinding": false,
+      "sha256": "596058e7827d47c0c5aeb2ad5f26b18dc76fade83e694f45d8c93590b4161f45"
+    },
+    {
+      "path": "components/BecquerelApp.tsx",
+      "name": "resetWorkspaceForModeChange",
+      "removeOwnerBinding": false,
+      "sha256": "17584d67bc5659adb81ab19b9a11172d3e8d058a83baa5bfb44084f3bb1a5cc2"
+    },
+    {
+      "path": "components/BecquerelApp.tsx",
+      "name": "changeReviewMode",
+      "removeOwnerBinding": false,
+      "sha256": "328bf15b36ef541c429b979f8708654c5e0cf6e791ff82fd2b92696223209a98"
+    },
+    {
+      "path": "components/BecquerelApp.tsx",
+      "name": "continueFeatureIntent",
+      "removeOwnerBinding": false,
+      "sha256": "b5a22b19835c58a4ff1ad0941bd3cec21cfcaacfdba42ba93fb5dd15ce64b584"
+    },
+    {
+      "path": "components/BecquerelApp.tsx",
+      "name": "changeTypography",
+      "removeOwnerBinding": false,
+      "sha256": "edaa984ce6a46ec2c842905e91b7b7a48fa122e2793aa7b5ba7e7d41c60b291d"
+    },
+    {
+      "path": "components/BecquerelApp.tsx",
+      "name": "startNewReport",
+      "removeOwnerBinding": false,
+      "sha256": "402f21ad10dc56e18deb9da35f27d3e589e9d733f2b432bf749526e91465496a"
+    },
+    {
+      "path": "components/BecquerelApp.tsx",
+      "name": "changeReport",
+      "removeOwnerBinding": false,
+      "sha256": "5fb75ea7d9c710d69e5cc6277fffe32827a78ac39e4ee8f23803f18de5c60e6a"
+    },
+    {
+      "path": "components/BecquerelApp.tsx",
+      "name": "reviewReport",
+      "removeOwnerBinding": false,
+      "sha256": "e06b95a60ebfaa449586afb6865eefbc239b63cd0d0416d6c8575e9e9aafa10c"
+    },
+    {
+      "path": "components/BecquerelApp.tsx",
+      "name": "changeTab",
+      "removeOwnerBinding": false,
+      "sha256": "cfabd4a71279988ffcb7f39d82932f8ff5252128b0f77e7de0981d6123d87849"
+    },
+    {
+      "path": "components/BecquerelApp.tsx",
+      "name": "commitChange",
+      "removeOwnerBinding": false,
+      "sha256": "276314bf1a39092b2d9171830e38acca801985085efc50b7d32207e0a669b8ff"
+    },
+    {
+      "path": "components/BecquerelApp.tsx",
+      "name": "undoChange",
+      "removeOwnerBinding": false,
+      "sha256": "cf0d72267857642bc4b26542954bb1c05e2ba1c295b9c23274c860268b940b05"
+    },
+    {
+      "path": "components/BecquerelApp.tsx",
+      "name": "applyEdit",
+      "removeOwnerBinding": false,
+      "sha256": "3ca4bc0dab0efc0bda5358e3f91395f9d0ee016d5b667c36ecafb27c8544ecef"
+    },
+    {
+      "path": "components/BecquerelApp.tsx",
+      "name": "applyAll",
+      "removeOwnerBinding": false,
+      "sha256": "03fd50282e12e05b71952a3ac2d0b6e12365a073b78c431c2399e78e56a8a31f"
+    },
+    {
+      "path": "components/BecquerelApp.tsx",
+      "name": "confirmResolution",
+      "removeOwnerBinding": false,
+      "sha256": "2b1d854cfd011d2b0ea59f39dec364b5aa0f2f3f30d50b9924c4c732ee64cb0c"
+    },
+    {
+      "path": "components/BecquerelApp.tsx",
+      "name": "clearSession",
+      "removeOwnerBinding": false,
+      "sha256": "c30794659f17991679bd625096b7e748665e1a889da2c2a4dc54b5ee462736e2"
+    },
+    {
+      "path": "components/BecquerelApp.tsx",
+      "name": "toggleSaveTopic",
+      "removeOwnerBinding": false,
+      "sha256": "b3e489dd0c00cd2e6d8164bbd7c5fd575b134aabc8dfa1c9849534b8f508ea8b"
+    },
+    {
+      "path": "components/BecquerelApp.tsx",
+      "name": "toggleSaveArticle",
+      "removeOwnerBinding": false,
+      "sha256": "abc8a47d2f27153723ddb0cd6fe15160c5d56ccdacc003f2f3faa025e63e10ce"
+    },
+    {
+      "path": "components/BecquerelApp.tsx",
+      "name": "createClientTrace",
+      "removeOwnerBinding": false,
+      "sha256": "a955063e3dbfc2093255567ebf851089de46d3ce2dce1f64157a11093ca40c7e"
+    },
+    {
+      "path": "components/BecquerelApp.tsx",
+      "name": "publishClientTrace",
+      "removeOwnerBinding": false,
+      "sha256": "48a2a40e48284002148112fd64240e16bb1f694961d64b6abb97cf4332d8ba95"
+    },
+    {
+      "path": "components/BecquerelApp.tsx",
+      "name": "replaceImpression",
+      "removeOwnerBinding": false,
+      "sha256": "f28d75f4be1d020a60df2bfad726e50335501770040b2f24ebd5198f8109dedd"
+    },
+    {
+      "path": "components/BecquerelApp.tsx",
+      "name": "learnTopicKeys",
+      "removeOwnerBinding": false,
+      "sha256": "a8b2532b5b274c0aceded4e367f9292368e68981c06ff74c09038351f8e2245f"
+    },
+    {
+      "path": "components/LearnPane.tsx",
+      "name": "SectionHeader",
+      "removeOwnerBinding": false,
+      "sha256": "7481ffc70ad043f7d928fe5894f72cad91f67729dd5bc1cd4a7b39278ca07cc2"
+    },
+    {
+      "path": "components/LearnPane.tsx",
+      "name": "SuggestedReading",
+      "removeOwnerBinding": false,
+      "sha256": "da8947d41394e4033ad08572a9504fe712bbb24cdd4befdec0d59e68e8870bd4"
+    },
+    {
+      "path": "components/LearnPane.tsx",
+      "name": "ReadingRow",
+      "removeOwnerBinding": false,
+      "sha256": "1896b0d6fe52c713cb1628817dbf35e555574703c0e0c8a02b89343cf486d020"
+    },
+    {
+      "path": "components/LearnPane.tsx",
+      "name": "updateMapping",
+      "removeOwnerBinding": false,
+      "sha256": "78acfe628f59533a859b492ae2ee2dc6618be7f679b8ddef73a51b6d28989b88"
+    },
+    {
+      "path": "components/LearnPane.tsx",
+      "name": "SaveButton",
+      "removeOwnerBinding": false,
+      "sha256": "ab31c98f4898a2c9194f8ac243376174d1c88e987af2f12bdcc85b27c813acd2"
+    },
+    {
+      "path": "components/LearnPane.tsx",
+      "name": "CommonAssociations",
+      "removeOwnerBinding": false,
+      "sha256": "87051b580f2719dba782922f948aff73792733a556272428b59eef3f9b0f974c"
+    },
+    {
+      "path": "components/LearnPane.tsx",
+      "name": "BoardPearl",
+      "removeOwnerBinding": false,
+      "sha256": "db94c237282ffa5bdc9cbb4cfea8d5ab28040e13cb13fb50d81f984bc916c356"
+    },
+    {
+      "path": "components/LearnPane.tsx",
+      "name": "SearchResults",
+      "removeOwnerBinding": false,
+      "sha256": "2af917fd979443b3afd179d89c016f8b6c243ddfb2c44e19c78ba725261e8ae8"
+    },
+    {
+      "path": "components/LearnPane.tsx",
+      "name": "statusLabel",
+      "removeOwnerBinding": false,
+      "sha256": "2b163545a7e176b7e0f3f8eaa39bac0175194a8e40a7726289383048f8efa434"
+    },
+    {
+      "path": "components/LearnPane.tsx",
+      "name": "articleKey",
+      "removeOwnerBinding": false,
+      "sha256": "e79dbd96453cfbc908b19ba19cf682d55664e7e7c655afcc2675163c758ae865"
+    },
+    {
+      "path": "lib/learn/suggestedReading.ts",
+      "name": "getSuggestedReading",
+      "removeOwnerBinding": false,
+      "sha256": "0b3c9829ab838221f4471429705af1c3b4e2776d902bffc3e72d76be824a294f"
+    },
+    {
+      "path": "lib/learn/suggestedReading.ts",
+      "name": "existingReferences",
+      "removeOwnerBinding": false,
+      "sha256": "a3b54100d12e5ec095e5733acb98ea4440739d79248c807a430f2f74c56c8cc6"
+    },
+    {
+      "path": "lib/learn/suggestedReading.ts",
+      "name": "withRadiopaedia",
+      "removeOwnerBinding": false,
+      "sha256": "ffdff24e4d3f43121f4812b158db7dcceb0e055a3232eb4d5b41745fbfb9032c"
+    },
+    {
+      "path": "lib/learn/suggestedReading.ts",
+      "name": "abstractExcerpts",
+      "removeOwnerBinding": false,
+      "sha256": "d208d8d35807590d104cc46dfa57004a77b05f1119b575afa8fe14b00b5c163d"
+    },
+    {
+      "path": "lib/learn/suggestedReading.ts",
+      "name": "excerpt",
+      "removeOwnerBinding": false,
+      "sha256": "b4279bf241e58f090f1771b1618b3efd279b227a8797a11805762da28668db60"
+    },
+    {
+      "path": "lib/learn/suggestedReading.ts",
+      "name": "deduplicate",
+      "removeOwnerBinding": false,
+      "sha256": "40302809a04e3d6ef639293d0f94abd5ba139fe905fa7d1d188aa5e9faaece6f"
+    },
+    {
+      "path": "components/ReviewModeControl.tsx",
+      "name": "ReviewModeControl",
+      "removeOwnerBinding": true,
+      "sha256": "3f20dd2e80b1de02ebf8c09991defe8e3eb35d45666dd670e876abe5be3e1f79"
+    },
+    {
+      "path": "components/SecondLookCard.tsx",
+      "name": "SecondLookCard",
+      "removeOwnerBinding": true,
+      "sha256": "659c7edab38edfc0e5f36e1eecb298713fa36df982f0be081b02efabb34522ff"
+    },
+    {
+      "path": "components/SecondLookCard.tsx",
+      "name": "submit",
+      "removeOwnerBinding": true,
+      "sha256": "1e4112697bc0f21f2f6237bbf3b9ef920e4f4be232bb427527e688d236155896"
+    }
+  ]
+}

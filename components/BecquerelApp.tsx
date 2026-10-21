@@ -5,7 +5,7 @@ import { useBrowserLearn } from "@/lib/learn/use-browser-learn";
 
 import { RevisionsRightColumn } from "@/components/RevisionsRightColumn";
 import { useActiveCaseContext } from "@/lib/case-context/use-active-case";
-import { trackInteraction } from "@/lib/member-analytics/client";
+import { SupportingUserProvider, useFeedbackSender, useInteractionTracking } from "@/lib/supporting/browser-hooks";
 import { useEffect, useRef, useState } from "react";
 import { Header } from "@/components/Header";
 import { ReportEditor } from "@/components/ReportEditor";
@@ -49,6 +49,7 @@ type AppliedChange = { before: string; after: string; label: string; editId?: st
 type WorkspaceSnapshot = { guideDismissed?: boolean; undo?: AppliedChange[]; appliedEdits?: string[]; impressionApplied?: boolean; report: string; originalReport: string; analyzedReport: string; caseGeneration: number; review: ReviewResponse | null; impressionOnly: ImpressionOnlyResponse | null; learn: LearnResponse | null; activeTab: 'revisions' | 'learn'; reviewMode: ReviewMode; secondLookFeedback: Record<string, SecondLookFeedbackValue | undefined>; caseContext: ActiveCaseContext | null; reviewError: string; };
 
 function BecquerelWorkspace({ userId, displayName, initialTheme, initialOptions, initialLearnEnabled, initialReviewMode, initialActiveTab, initialTypography }: Props) {
+  const trackInteraction = useInteractionTracking();
   const memory = useWorkspaceMemory();
   const [restored] = useState(() => memory?.read<WorkspaceSnapshot>(userId, 'workspace'));
   const compatible = restored?.reviewMode === initialReviewMode;
@@ -56,6 +57,7 @@ function BecquerelWorkspace({ userId, displayName, initialTheme, initialOptions,
   const [originalReport, setOriginalReport] = useState(restored?.originalReport ?? "");
   const [analyzedReport, setAnalyzedReport] = useState(restored?.analyzedReport ?? '');
   const [caseGeneration, setCaseGeneration] = useState(restored?.caseGeneration ?? 0);
+  const feedbackSender = useFeedbackSender(userId, caseGeneration);
   const [review, setReview] = useState<ReviewResponse | null>(compatible ? restored?.review ?? null : null);
   const [impressionOnly, setImpressionOnly] = useState<ImpressionOnlyResponse | null>(compatible ? restored?.impressionOnly ?? null : null);
   const [reviewing, setReviewing] = useState(false);
@@ -318,27 +320,7 @@ function BecquerelWorkspace({ userId, displayName, initialTheme, initialOptions,
 
   function voteSecondLook(item: SecondLookItem, value: SecondLookFeedbackValue) {
     setSecondLookFeedback((current) => ({ ...current, [item.feedbackId]: value }));
-    void sendSecondLookFeedback(item, value);
-  }
-
-  async function sendSecondLookFeedback(
-    item: SecondLookItem,
-    feedback: SecondLookFeedbackValue,
-  ) {
-    try {
-      await fetch("/api/feedback", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        cache: "no-store",
-        body: JSON.stringify({
-          exposureId: item.feedbackId,
-          clientEventId: crypto.randomUUID(),
-          feedback,
-        }),
-      });
-    } catch {
-      // Feedback is best-effort and never interrupts the reporting workflow.
-    }
+    void feedbackSender.vote(item.feedbackId, value);
   }
 
   return (
@@ -416,4 +398,4 @@ function learnTopicKeys(review: ReviewResponse) {
   return [...new Set(keys.filter(Boolean))].slice(0, 4);
 }
 
-export function BecquerelApp(props: Props) { return <SavedResourcesProvider userId={props.userId}><BecquerelWorkspace {...props} /></SavedResourcesProvider>; }
+export function BecquerelApp(props: Props) { return <SupportingUserProvider userId={props.userId}><SavedResourcesProvider userId={props.userId}><BecquerelWorkspace {...props} /></SavedResourcesProvider></SupportingUserProvider>; }
