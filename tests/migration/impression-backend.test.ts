@@ -134,7 +134,8 @@ test('Content-Type compatibility, compressed-body rejection, exact methods and u
   assert.equal(standalone.status, legacy.status); assert.deepEqual(standalone.body, await legacy.json());
   await f.h.flush();
   assert.equal((await post(f.port, { report: REPORT }, 'a', ['Content-Encoding: gzip'])).status, 415);
-  for (const method of ['GET', 'PUT', 'OPTIONS']) { const result = await request(f.port, '/api/impression', [], method); assert.equal(result.status, 405); assert.equal(result.headers.allow, 'POST'); }
+  for (const method of ['GET', 'PUT']) { const result = await request(f.port, '/api/impression', [], method); assert.equal(result.status, 405); assert.equal(result.headers.allow, 'POST'); }
+  assert.equal((await request(f.port, '/api/impression', [], 'OPTIONS')).status, 403, 'Primary preflight without an approved origin fails closed.');
   assert.equal((await request(f.port, '/api/review')).status, 405);
   assert.equal((await request(f.port, '/api/learn')).status, 405);
   assert.equal((await request(f.port, '/api/becqi')).status, 405);

@@ -1,0 +1,64 @@
+{
+  "task": "4G.1",
+  "baseCommit": "c2613dae001a86e42de0a159aff0ab752fc1e3f6",
+  "historicalManifests": {
+    "source-fingerprints.json": "0b7a099a44e7a99a61e945267383207864ce27d250a15294db80139376d7f5bc",
+    "task3-auth-fingerprints.json": "9907200bb5f9d747ae7e2c4c403b43e497247f1bbbb540a0bc75512bffe8a966",
+    "task4a-backend-fingerprints.json": "ff1d77203e86cc222fed5dccacff4b694c41a0695e6b03fbd264c93fe1a6d18f",
+    "task4a1-cancellation-fingerprints.json": "3c8543e3c8434f757d26f33be6b324cc4ea5942c07b1065c5c97ec24afee3027",
+    "task4b-impression-fingerprints.json": "c765617c8358e2dfcd0a7d605b173f61d3eb5627b01e923134ec8a451193e924",
+    "task4c-review-fingerprints.json": "b5eee5bc3ab836f8bd6b295e7023909e390f83eb875417a068acb95222199544",
+    "task4c1-operation-fingerprints.json": "066bb6bf9325035fee89f2e6d27e6566217092b13b8ba6d0dc2ab384ebd05f70",
+    "task4c2-transaction-fingerprints.json": "f94604914a848d24ecc62249bb70b0d669f5204e2ac0d2cd127ab141a8dd06cd",
+    "task4d-auth-performance-fingerprints.json": "2f80825f8de8d1e3be762c4f30ddb4956e42d100864fb23f22c2bbef382e52ac",
+    "task4e1a-learn-fingerprints.json": "616b9104adf82703ff7c0d36f5648683cd65b6104f88b732bc27046dfa9f4d17",
+    "task4e2-ssr-fingerprints.json": "92745afe200f1725e93a2f1743453deef6247b83cc91f67376f72ced1188267f",
+    "task4e3-saved-resources-fingerprints.json": "12c9d9ac01cfa9fbd1ae70379c887c14db6e0e401147743f96461d5908640ace",
+    "task4e4-supporting-fingerprints.json": "ebfeec1b23905ab8e427bd57d208d412510780f63b41c8aded0572c6a5e55537",
+    "task4e5-privileged-fingerprints.json": "56bbe62efc41d4c02a8ad9465b6df30ad25fbdd860cb9f89b4661c14fedfdff1",
+    "task4e6-analytics-fingerprints.json": "f5e5ed6e87b65b76480f969692b0aa20704e8c09e0f530551eee8d54d056414f",
+    "task4f-becqi-fingerprints.json": "f333600036a02b0f932b165ff8fd34fce48b04e0c2ab9dc376c4bcc53dbc55fe"
+  },
+  "files": {
+    "backend/src/app.ts": "243b97339c5884b18f89134b02d231f48ea3eb2087dea0ece1bf057df6bffb0a",
+    "backend/src/primary-cors.ts": "3a02e79588bd21481231d65c5b816460c1a479a7034c5f2485c4fbc1569d2ddf",
+    "components/BecquerelApp.tsx": "3dbb8e1d80439971e24455a511ef34c6775c5e7ab15b319ffde5a3572f5edcdd",
+    "lib/clinical/browser-transport.ts": "d4d190754f829f38ade672170b4bcb4b331590d73a83ff48f9ac86e1fae8764f",
+    "lib/clinical/request-owner.ts": "8589bb583182139ce687860ea3c2db41aa79374f51fc49fa2af818955691f7b5",
+    "scripts/migration-offline.mjs": "2e2b00f5e3e27198fd1c9935cc8b0934a63ac407e3b2ad0c40dcf0eafe8955cb",
+    "tests/migration/fixtures/known-browser-calls.json": "047c00301d43a80427f54f82d02f486ac1913a683082f06347bed68ddaed86e6",
+    "scripts/migration-primary-fingerprints.mjs": "b8ec40a9a1d55ef9f539f81266a18604cca898335a2ae52761ee443fdd3cc50e"
+  },
+  "functionOverrides": {
+    "changeOptions": {
+      "previousSha256": "dcbe2506bc1fd00ce1f1b68c954d94b483a91f245ccdec8ac5876ce2470fc321",
+      "sha256": "811d967050fdac8b53ff896cdb5a29f70f87dc099277d2fe354ff36259e3aab1",
+      "reason": "Cancel obsolete request before existing state transition"
+    },
+    "resetWorkspaceForModeChange": {
+      "previousSha256": "17584d67bc5659adb81ab19b9a11172d3e8d058a83baa5bfb44084f3bb1a5cc2",
+      "sha256": "0ece4b635daafe75d6ffb8dd0b8b1fae36785d105a026895f65c605bb13b373f",
+      "reason": "Cancel obsolete request before existing state transition"
+    },
+    "startNewReport": {
+      "previousSha256": "402f21ad10dc56e18deb9da35f27d3e589e9d733f2b432bf749526e91465496a",
+      "sha256": "b762cfaf063456f99dec93aa0f6f6f321ef41da6f3fd775200cd9d464ce90657",
+      "reason": "Cancel obsolete request before existing state transition"
+    },
+    "changeReport": {
+      "previousSha256": "5fb75ea7d9c710d69e5cc6277fffe32827a78ac39e4ee8f23803f18de5c60e6a",
+      "sha256": "3bfa161ab86a99716bc8d7ea07263ee4c397a24b0a55014581f350e02daf5534",
+      "reason": "Cancel obsolete request before existing state transition"
+    },
+    "reviewReport": {
+      "previousSha256": "e06b95a60ebfaa449586afb6865eefbc239b63cd0d0416d6c8575e9e9aafa10c",
+      "sha256": "8d428ceae1e6ff98e477a01aa95326347cf106e954c64dc07dcab58809a1f40f",
+      "reason": "Direct authenticated transport, immutable snapshot, duplicate/stale guard"
+    },
+    "clearSession": {
+      "previousSha256": "c30794659f17991679bd625096b7e748665e1a889da2c2a4dc54b5ee462736e2",
+      "sha256": "a34565f6fab0b993dc92b6ede92fe173bba6f7c83c7e2053aaa7f028de96f05b",
+      "reason": "Cancel obsolete request before existing state transition"
+    }
+  }
+}

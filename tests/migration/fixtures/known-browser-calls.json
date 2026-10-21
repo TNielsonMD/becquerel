@@ -1,7 +1,7 @@
 [
   {
     "file": "components/BecquerelApp.tsx",
-    "line": 120,
+    "line": 141,
     "caller": "savePreferences",
     "expression": "\"/api/preferences\"",
     "urls": [
@@ -11,20 +11,6 @@
     "fingerprint": "3dda67d45614fced4972679e05b5dff44e7d004ba4c9f4ab69aa3563fc362404",
     "classification": "permitted-nonclinical",
     "future": "Vercel permitted; Azure consolidation optional"
-  },
-  {
-    "file": "components/BecquerelApp.tsx",
-    "line": 230,
-    "caller": "reviewReport",
-    "expression": "reviewMode === \"impression_only\" ? \"/api/impression\" : \"/api/review\"",
-    "urls": [
-      "/api/impression",
-      "/api/review"
-    ],
-    "method": "\"POST\"",
-    "fingerprint": "69f02a86a9e110b28d67c1d4721ad5b13857fcbf295c1d2a30f9cfec2702548b",
-    "classification": "clinical-or-dynamic-review-required",
-    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
   },
   {
     "file": "components/MemberManagement.tsx",
@@ -88,6 +74,17 @@
     ],
     "method": "'POST'",
     "fingerprint": "0ba1751d553572b12161b915a1abea005183fcd9db6115ec4d93cf8803eeb508",
+    "classification": "clinical-or-dynamic-review-required",
+    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
+  },
+  {
+    "file": "lib/clinical/browser-transport.ts",
+    "line": 37,
+    "caller": "requestPrimaryClinical",
+    "expression": "origin+paths[input.operation]",
+    "urls": [],
+    "method": "'POST'",
+    "fingerprint": "c65731b8e9a35457869226e1613b708ac2a0464c5b0068114d653c669f6a7b8d",
     "classification": "clinical-or-dynamic-review-required",
     "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
   },

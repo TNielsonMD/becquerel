@@ -1,3 +1,4 @@
+import {handlePrimaryCors} from './primary-cors';
 import { becqi } from './routes/becqi';
 import { writeBecqiResponse } from './streaming';
 import { privilegedRoute } from './routes/privileged';
@@ -18,6 +19,7 @@ import { authenticationError, authorizationHeader, hasUnexpectedBody, json, reje
 
 export type ApplicationOptions = {
   authDependencies?: BearerDependencies;
+  primaryAllowedOrigins?: readonly string[];
   becqiAllowedOrigins?: readonly string[];
   becqiDeadlineMs?: number;
   authenticationDeadlineMs?: number;
@@ -68,6 +70,7 @@ export function createApplication(options: ApplicationOptions = {}) {
   const becqiOrigins=learnCorsOrigins(options.becqiAllowedOrigins??(process.env.BECQUEREL_BECQI_ALLOWED_ORIGINS?.split(',').map(v=>v.trim()).filter(Boolean)??[]));
   const becqiDeadline=options.becqiDeadlineMs??240_000;
   if(!Number.isSafeInteger(becqiDeadline)||becqiDeadline<1||becqiDeadline>240_000)throw new Error('Invalid Becqi deadline.');
+  const primaryOrigins=learnCorsOrigins(options.primaryAllowedOrigins??(process.env.BECQUEREL_PRIMARY_ALLOWED_ORIGINS?.split(',').map(v=>v.trim()).filter(Boolean)??[]));
   const controllers = new Set<AbortController>();
   const work = new Set<Promise<unknown>>();
   let stopping = false;
@@ -81,6 +84,8 @@ export function createApplication(options: ApplicationOptions = {}) {
     const path = (request.url ?? '').split('?')[0];
     const privileged = (Object.keys(privilegedPaths) as PrivilegedOperation[]).find(operation => privilegedPaths[operation].path === path);
     const support = (Object.keys(supportingPaths) as SupportingOperation[]).find(operation => supportingPaths[operation] === path);
+    const primary=path==='/api/review'||path==='/api/impression';
+    if(primary&&!handlePrimaryCors(request,response,primaryOrigins))return;
     if (stopping) {
       // Keep supporting POST shutdown failures readable without admitting work.
       // Existing endpoint-family shutdown/CORS behavior remains unchanged.

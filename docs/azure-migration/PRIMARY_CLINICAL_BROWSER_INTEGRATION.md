@@ -1,0 +1,7 @@
+# Task 4G.1 — Primary clinical browser integration
+
+## WIP preservation — validation pending
+
+Starting authoritative migration commit: `c2613dae001a86e42de0a159aff0ab752fc1e3f6` (Task4F). Shared fixed Review/Impression bearer browser transport, runtime response validation without dropping extension fields, request-local duplicate/cancellation ownership, immutable snapshots, stale-result checks and primary-only CORS are implemented. Existing clinical services, schemas, prompts, auth verification, SQL and model parameters remain unchanged. Historical 4F baseline was newly rerun:1239 tests+4 scripts. Initial targeted transport70, listening HTTP/compiled36 and source4 tests pass. Full regression repetition, final build/source review, browser completion and final documentation remain pending. This checkpoint is explicitly WIP and must not be treated as validated or deployed.
+
+The approximately32-minute Review/Impression total budgets and per-request Node idle setting (budget+1000ms;60s restored base setting) remain unchanged. Real Azure ingress compatibility is an explicit staging gate; request cancellation cannot prove rollback, stop provider billing or establish exactly-once generation. Legacy Vercel handlers remain unchanged for existing releases; their retirement/stale-client protection belongs to4G.4. No frontend fallback, deployment, main merge, credential access or live production services. Task4G.2 not begun.

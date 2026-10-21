@@ -1,4 +1,7 @@
 "use client";
+import {requestPrimaryClinical,ClinicalTransportError} from '@/lib/clinical/browser-transport';
+import {createClinicalRequestOwner} from '@/lib/clinical/request-owner';
+import {createClient} from '@/lib/supabase/client';
 
 import { SavedResourcesProvider, SavedResourceNotice, useWorkspaceSavedResources } from "@/lib/library/use-saved-resources";
 import { useBrowserLearn } from "@/lib/learn/use-browser-learn";
@@ -74,6 +77,22 @@ function BecquerelWorkspace({ userId, displayName, initialTheme, initialOptions,
   const [secondLookFeedback, setSecondLookFeedback] = useState<Record<string, SecondLookFeedbackValue | undefined>>(compatible ? restored?.secondLookFeedback ?? {} : {});
   const reviewTrace = useRef<ClientLatencyTrace | null>(null);
   const requestGeneration = useRef(0);
+  const requestOwner = useRef<ReturnType<typeof createClinicalRequestOwner> | null>(null);
+  if (!requestOwner.current) requestOwner.current = createClinicalRequestOwner();
+  const mounted = useRef(false), sessionAllowed = useRef(true);
+  const owner = requestOwner.current;
+  const latestSubmissionState=useRef({userId,report,reviewMode,options});
+  latestSubmissionState.current={userId,report,reviewMode,options};
+  function cancelReview() { owner.cancel(); requestGeneration.current++; reviewTrace.current = null; setReviewing(false); }
+  useEffect(() => { mounted.current = true; return () => { mounted.current = false; owner.cancel(); }; }, [owner]);
+  useEffect(() => {
+    const {data}=createClient().auth.onAuthStateChange((event,session)=>{
+      if(session?.user.id===userId){sessionAllowed.current=true;return;}
+      if(event!=='SIGNED_OUT'&&!session)return;
+      sessionAllowed.current=false; clearSession(); memory?.clear(); setReviewError('Sign in again to review this report.');
+    });
+    return ()=>data.subscription.unsubscribe();
+  },[userId,memory,owner]);
   const [undo, setUndo] = useState<AppliedChange[]>(restored?.undo ?? []);
   const [appliedEdits, setAppliedEdits] = useState<string[]>(restored?.appliedEdits ?? []);
   const [impressionApplied, setImpressionApplied] = useState(restored?.impressionApplied ?? false);
@@ -97,23 +116,27 @@ function BecquerelWorkspace({ userId, displayName, initialTheme, initialOptions,
   useEffect(() => {
     if (!review || !reviewTrace.current) return;
     const trace = reviewTrace.current;
-    requestAnimationFrame(() => {
+    const frame=requestAnimationFrame(() => {
+      if(reviewTrace.current!==trace||!mounted.current)return;
       trace.marks.renderComplete = performance.now() - trace.origin;
       trace.marks.firstUsefulContent = trace.marks.renderComplete;
       publishClientTrace(trace);
       reviewTrace.current = null;
     });
+    return ()=>cancelAnimationFrame(frame);
   }, [review]);
 
   useEffect(() => {
     if (!impressionOnly || !reviewTrace.current) return;
     const trace = reviewTrace.current;
-    requestAnimationFrame(() => {
+    const frame=requestAnimationFrame(() => {
+      if(reviewTrace.current!==trace||!mounted.current)return;
       trace.marks.renderComplete = performance.now() - trace.origin;
       trace.marks.firstUsefulContent = trace.marks.renderComplete;
       publishClientTrace(trace);
       reviewTrace.current = null;
     });
+    return ()=>cancelAnimationFrame(frame);
   }, [impressionOnly]);
 
   async function savePreferences(nextTheme: ThemeName, nextOptions: ReviewOptions, nextTypography: TypographyPreferences, nextReviewMode = reviewMode, nextLearnEnabled = learnEnabled) {
@@ -132,6 +155,7 @@ function BecquerelWorkspace({ userId, displayName, initialTheme, initialOptions,
 
   function changeOptions(next: ReviewOptions) {
     const previous = options;
+    if(owner.active()&&(next.secondLook!==options.secondLook||next.majorEditsOnly!==options.majorEditsOnly))cancelReview();
     setOptions(next);
     void savePreferences(theme, next, typography).catch(() => setOptions(previous));
   }
@@ -145,7 +169,7 @@ function BecquerelWorkspace({ userId, displayName, initialTheme, initialOptions,
 
   function resetWorkspaceForModeChange() {
     setAnalyzedReport(''); setUndo([]); setAppliedEdits([]); setImpressionApplied(false); setApplicationMessage(''); setResolution(null);
-    requestGeneration.current++;
+    cancelReview();
     setReport("");
     setOriginalReport("");
     setCaseGeneration(current => current + 1);
@@ -191,7 +215,7 @@ function BecquerelWorkspace({ userId, displayName, initialTheme, initialOptions,
   }
 
   function startNewReport() {
-    requestGeneration.current++;
+    cancelReview();
     setOriginalReport("");
     setAnalyzedReport('');
     setCaseGeneration(current => current + 1);
@@ -201,52 +225,40 @@ function BecquerelWorkspace({ userId, displayName, initialTheme, initialOptions,
 
   function changeReport(next: string) {
     if (report.trim() && !next.trim()) startNewReport();
-    requestGeneration.current++;
+    cancelReview();
     setReview(null); setImpressionOnly(null); resetLearn(); setReviewError(''); setReviewing(false); setResolution(null);
     setUndo([]); setAppliedEdits([]); setImpressionApplied(false); setApplicationMessage('');
     setReport(next);
   }
 
   async function reviewReport() {
-    if (report.trim().length < 20 || reviewing) return;
-
-    const submittedReport = report;
+    if (report.trim().length < 20 || reviewing || !mounted.current || !sessionAllowed.current) return;
+    const abort=owner.begin(); if(!abort)return; // Synchronous: duplicate clicks cannot race React state.
+    const submittedReport = report, submittedMode=reviewMode, submittedOptions={...options};
+    const generation=++requestGeneration.current;
+    const isCurrent=()=>{const latest=latestSubmissionState.current;return mounted.current&&sessionAllowed.current&&owner.owns(abort)&&generation===requestGeneration.current&&latest.userId===userId&&latest.report===submittedReport&&latest.reviewMode===submittedMode&&latest.options.secondLook===submittedOptions.secondLook&&latest.options.majorEditsOnly===submittedOptions.majorEditsOnly;};
     setOriginalReport(submittedReport);
-    const generation = requestGeneration.current;
-    const trace = createClientTrace(reviewMode === "impression_only" ? "impression" : "review");
+    const trace = createClientTrace(submittedMode === "impression_only" ? "impression" : "review");
     reviewTrace.current = trace;
     trace.marks.clientPreprocessingStart = performance.now() - trace.origin;
-
     setUndo([]); setAppliedEdits([]); setImpressionApplied(false); setApplicationMessage('');
-    setReviewing(true);
-    setReviewError("");
-    setReview(null);
-    setImpressionOnly(null);
-    setActiveTab("revisions");
-    resetLearn(); // Learn is intentionally lazy and tied to the latest review.
-
+    setReviewing(true); setReviewError(""); setReview(null); setImpressionOnly(null); setActiveTab("revisions");
+    resetLearn(); // Learn remains lazy and tied to this submission.
     try {
       trace.marks.requestStart = performance.now() - trace.origin;
-      const response = await fetch(reviewMode === "impression_only" ? "/api/impression" : "/api/review", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "X-Becquerel-Trace-ID": trace.requestId },
-        cache: "no-store",
-        body: JSON.stringify(reviewMode === "impression_only" ? { report } : { report, options }),
+      const result=await requestPrimaryClinical(submittedMode==='impression_only'?{operation:'impression',report:submittedReport}:{operation:'review',report:submittedReport,options:submittedOptions},trace.requestId,abort.signal,userId,{
+        onHeaders(response){trace.marks.firstResponse=performance.now()-trace.origin;trace.serverTiming=response.headers.get('server-timing');},
+        onComplete(){trace.marks.fullResponse=performance.now()-trace.origin;},
       });
-      trace.marks.firstResponse = performance.now() - trace.origin;
-      trace.serverTiming = response.headers.get("server-timing");
-      if (!response.ok) throw new Error(reviewMode === "impression_only" ? "Impression generation failed." : "Review failed.");
-      const result = await response.json() as ReviewResponse | ImpressionOnlyResponse;
-      trace.marks.fullResponse = performance.now() - trace.origin;
-      trace.marks.renderBegin = performance.now() - trace.origin;
-      if (generation !== requestGeneration.current) return;
+      if(!isCurrent()){if(reviewTrace.current===trace)reviewTrace.current=null;return;}
+      trace.marks.renderBegin=performance.now()-trace.origin;
       setAnalyzedReport(submittedReport);
-      if (reviewMode === "impression_only") setImpressionOnly(result as ImpressionOnlyResponse);
-      else { setReview(result as ReviewResponse); setSecondLookFeedback({}); }
-    } catch (error) {
-      if (generation === requestGeneration.current) setReviewError(error instanceof Error ? error.message : "Review failed.");
+      if(submittedMode==='impression_only')setImpressionOnly(result as ImpressionOnlyResponse);
+      else {setReview(result as ReviewResponse);setSecondLookFeedback({});}
+    } catch(error) {
+      if(isCurrent()){reviewTrace.current=null;setReviewError(error instanceof ClinicalTransportError?error.message:'Review could not be completed. Please try again when ready.');}
     } finally {
-      if (generation === requestGeneration.current) setReviewing(false);
+      if(owner.finish(abort)&&mounted.current&&generation===requestGeneration.current)setReviewing(false);
     }
   }
 
@@ -295,7 +307,7 @@ function BecquerelWorkspace({ userId, displayName, initialTheme, initialOptions,
 
   function clearSession() {
     setUndo([]); setAppliedEdits([]); setImpressionApplied(false); setApplicationMessage(''); setResolution(null);
-    requestGeneration.current++;
+    cancelReview();
     setReport("");
     setOriginalReport("");
     setAnalyzedReport('');
@@ -398,4 +410,4 @@ function learnTopicKeys(review: ReviewResponse) {
   return [...new Set(keys.filter(Boolean))].slice(0, 4);
 }
 
-export function BecquerelApp(props: Props) { return <SupportingUserProvider userId={props.userId}><SavedResourcesProvider userId={props.userId}><BecquerelWorkspace {...props} /></SavedResourcesProvider></SupportingUserProvider>; }
+export function BecquerelApp(props: Props) { return <SupportingUserProvider userId={props.userId}><SavedResourcesProvider userId={props.userId}><BecquerelWorkspace key={props.userId} {...props} /></SavedResourcesProvider></SupportingUserProvider>; }
