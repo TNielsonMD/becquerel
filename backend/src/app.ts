@@ -1,3 +1,5 @@
+import { becqi } from './routes/becqi';
+import { writeBecqiResponse } from './streaming';
 import { privilegedRoute } from './routes/privileged';
 import { privilegedPaths, type PrivilegedOperation } from '../../lib/developer-database/privileged-contracts';
 import { handlePrivilegedCors } from './privileged-cors';
@@ -16,6 +18,8 @@ import { authenticationError, authorizationHeader, hasUnexpectedBody, json, reje
 
 export type ApplicationOptions = {
   authDependencies?: BearerDependencies;
+  becqiAllowedOrigins?: readonly string[];
+  becqiDeadlineMs?: number;
   authenticationDeadlineMs?: number;
   impressionDeadlineMs?: number;
   reviewDeadlineMs?: number;
@@ -61,6 +65,9 @@ export function createApplication(options: ApplicationOptions = {}) {
   const developerOrigins = learnCorsOrigins(options.developerAllowedOrigins ?? (process.env.BECQUEREL_DEVELOPER_ALLOWED_ORIGINS?.split(',').map(value => value.trim()).filter(Boolean) ?? []));
   const developerDeadline = options.developerDeadlineMs ?? 30_000;
   if (!Number.isSafeInteger(developerDeadline) || developerDeadline < 1 || developerDeadline > 60_000) throw new Error('Invalid privileged deadline.');
+  const becqiOrigins=learnCorsOrigins(options.becqiAllowedOrigins??(process.env.BECQUEREL_BECQI_ALLOWED_ORIGINS?.split(',').map(v=>v.trim()).filter(Boolean)??[]));
+  const becqiDeadline=options.becqiDeadlineMs??240_000;
+  if(!Number.isSafeInteger(becqiDeadline)||becqiDeadline<1||becqiDeadline>240_000)throw new Error('Invalid Becqi deadline.');
   const controllers = new Set<AbortController>();
   const work = new Set<Promise<unknown>>();
   let stopping = false;
@@ -77,17 +84,21 @@ export function createApplication(options: ApplicationOptions = {}) {
     if (stopping) {
       // Keep supporting POST shutdown failures readable without admitting work.
       // Existing endpoint-family shutdown/CORS behavior remains unchanged.
+      if(path==='/api/becqi'&&!handlePrivilegedCors(request,response,becqiOrigins,['POST']))return;
       if (privileged && !handlePrivilegedCors(request, response, developerOrigins, privilegedPaths[privileged].methods)) return;
       if (support && request.method === 'POST' && !handleLearnCors(request, response, supportOrigins)) return;
       return reject(response, 503, 'shutting_down');
     }
     const supportTimeout = support === 'interaction' ? 'interaction_timeout' : support === 'search' ? 'search_timeout' : 'feedback_timeout';
     const resource = path === '/api/saved-topics' ? 'topics' : path === '/api/saved-articles' ? 'articles' : path === '/api/library' ? 'library' : null;
+    const isBecqi=path==='/api/becqi';
     const isReview = path === '/api/review';
     const isLearn = path === '/api/learn';
-    const clinical = path === '/api/impression' || isReview || isLearn;
+    const clinical = path === '/api/impression' || isReview || isLearn || isBecqi;
     const requestDeadline = isLearn ? learnDeadline : isReview ? reviewDeadline : clinicalDeadline;
     if (path !== '/health' && path !== '/auth/me' && !clinical && !resource && !support && !privileged) return reject(response, 404, 'not_found');
+    if(isBecqi&&!handlePrivilegedCors(request,response,becqiOrigins,['POST']))return;
+    if(isBecqi&&(request.url??'').includes('?'))return reject(response,400,'unexpected_query');
     if (privileged && !handlePrivilegedCors(request, response, developerOrigins, privilegedPaths[privileged].methods)) return;
     if (support && !handleLearnCors(request, response, supportOrigins)) return;
     if (support && (request.url ?? '').includes('?')) return reject(response, 400, 'unexpected_query');
@@ -111,12 +122,12 @@ export function createApplication(options: ApplicationOptions = {}) {
     const authorization = track(requireBearerAuthorizedUser(header, options.authDependencies, controller.signal));
     // Abort supported transports and prevent later policy steps; retain any
     // non-cooperative operation in tracked work until it actually settles.
-    let phase: 'authentication' | 'impression' | 'review' | 'learn' | 'resource' | 'support' | 'privileged' = 'authentication';
+    let phase: 'becqi' | 'authentication' | 'impression' | 'review' | 'learn' | 'resource' | 'support' | 'privileged' = 'authentication';
     let expire!: () => void;
     let timer!: ReturnType<typeof setTimeout>;
     let disconnect!: () => void;
     const ended = new Promise<'disconnected' | 'deadline'>(resolve => {
-      expire = () => { resolve('deadline'); controller.abort(phase === 'authentication' ? 'authentication_timeout' : phase === 'privileged' ? 'privileged_timeout' : phase === 'support' ? supportTimeout : phase === 'resource' ? 'resource_timeout' : phase === 'learn' ? 'learn_timeout' : phase === 'review' ? 'review_timeout' : 'impression_timeout'); };
+      expire = () => { resolve('deadline'); controller.abort(phase === 'authentication' ? 'authentication_timeout' : phase === 'becqi' ? 'becqi_timeout' : phase === 'privileged' ? 'privileged_timeout' : phase === 'support' ? supportTimeout : phase === 'resource' ? 'resource_timeout' : phase === 'learn' ? 'learn_timeout' : phase === 'review' ? 'review_timeout' : 'impression_timeout'); };
       timer = setTimeout(expire, deadline);
       disconnect = () => { resolve('disconnected'); if (!response.writableEnded) controller.abort('client_disconnect'); };
       response.once('close', disconnect);
@@ -125,6 +136,14 @@ export function createApplication(options: ApplicationOptions = {}) {
     const pipeline = track((async () => {
       const user = await authorization;
       if (!clinical && !resource && !support && !privileged) return { user };
+      if(isBecqi){
+        controller.signal.throwIfAborted();phase='becqi';clearTimeout(timer);timer=setTimeout(expire,becqiDeadline);
+        const socket=request.socket,previous=socket.timeout??0;socket.setTimeout(becqiDeadline+1000);
+        const restore=()=>{response.off('finish',restore);response.off('close',restore);if(!socket.destroyed)socket.setTimeout(previous);};response.once('finish',restore);response.once('close',restore);
+        const result=await becqi(request,user.authUser.id,controller.signal,afterResponseScheduler(response,track,diagnostic),track,becqiDeadline);
+        await writeBecqiResponse(result,response,controller.signal,track);
+        return {streamed:true};
+      }
       if (privileged) {
         controller.signal.throwIfAborted(); phase = 'privileged'; clearTimeout(timer); timer = setTimeout(expire, developerDeadline);
         return { result: await privilegedRoute(request, privileged, user, controller.signal) };
@@ -164,7 +183,9 @@ export function createApplication(options: ApplicationOptions = {}) {
       try {
         const result = await Promise.race([pipeline, ended]);
         if (result === 'disconnected') return;
-        if (result === 'deadline') return reject(response, phase === 'authentication' ? 503 : 504, phase === 'authentication' ? 'authentication_timeout' : phase === 'privileged' ? 'privileged_timeout' : phase === 'support' ? supportTimeout : phase === 'resource' ? 'resource_timeout' : phase === 'learn' ? 'learn_timeout' : phase === 'review' ? 'review_timeout' : 'impression_timeout');
+        if(result==='deadline'&&isBecqi&&response.headersSent)return;
+        if (result === 'deadline') return reject(response, phase === 'authentication' ? 503 : 504, phase === 'authentication' ? 'authentication_timeout' : phase === 'becqi' ? 'becqi_timeout' : phase === 'privileged' ? 'privileged_timeout' : phase === 'support' ? supportTimeout : phase === 'resource' ? 'resource_timeout' : phase === 'learn' ? 'learn_timeout' : phase === 'review' ? 'review_timeout' : 'impression_timeout');
+        if('streamed' in result)return;
         if (result.result !== undefined) {
           for (const name of ['Server-Timing', 'X-Becquerel-Trace-ID']) {
             const value = result.result.headers.get(name); if (value) response.setHeader(name, value);

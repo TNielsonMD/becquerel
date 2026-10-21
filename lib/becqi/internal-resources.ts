@@ -12,7 +12,8 @@ export function resourceIntent(question: string): { requested: boolean; types?: 
   const types: ResourceType[] | undefined = /radiographics/.test(text) ? ['radiographics_article'] : /radiopaedia/.test(text) ? ['radiopaedia'] : /\b(topics?|learn)\b/.test(text) ? ['learn_topic'] : /\b(papers?|articles?)\b/.test(text) ? ['radiographics_article', 'paper'] : undefined;
   return { requested, ...(types ? { types } : {}) };
 }
-export async function lookupBecqiResources(input: BecqiRequest, search = searchBecquerelResources): Promise<InternalResourceLookup> {
+export async function lookupBecqiResources(input: BecqiRequest, search = searchBecquerelResources, signal?: AbortSignal): Promise<InternalResourceLookup> {
+  signal?.throwIfAborted();
   const lastQuestion = [...input.history].reverse().find(m => m.role === 'user')?.content ?? '';
   const followup = asksForMoreResources(input.message) && Boolean(input.shownResourceIds?.length) &&
     (resourceIntent(input.message).requested || resourceIntent(lastQuestion).requested || asksForMoreResources(lastQuestion));
@@ -27,9 +28,9 @@ export async function lookupBecqiResources(input: BecqiRequest, search = searchB
   const caseText = [context?.report?.currentFindings, context?.report?.currentImpression, ...context?.review?.secondLook?.map(s => s.title) ?? []].filter(Boolean).join(' ');
   const priorQuestion = !context && /\b(this|that|it|those|them)\b/i.test(input.message) ? [...input.history].reverse().find(m => m.role === 'user')?.content ?? '' : '';
   try {
-    const resources = await search({ query: `${input.message} ${previous || priorQuestion}`, concepts, caseText, modality: context?.study?.modality, studyType: context?.study?.studyType, bodyRegions: context?.study?.bodyRegions, contextTags: context?.study?.contextTags, types: intent.types, limit: 2, excludeIds: followup ? input.shownResourceIds : undefined });
+    const resources = await search({ query: `${input.message} ${previous || priorQuestion}`, concepts, caseText, modality: context?.study?.modality, studyType: context?.study?.studyType, bodyRegions: context?.study?.bodyRegions, contextTags: context?.study?.contextTags, types: intent.types, limit: 2, excludeIds: followup ? input.shownResourceIds : undefined }, undefined, signal);
     return { requested: true, resources, available: true };
-  } catch { return { requested: true, resources: [], available: false }; }
+  } catch { signal?.throwIfAborted(); return { requested: true, resources: [], available: false }; }
 }
 export function internalResourceReply(lookup: InternalResourceLookup) {
   if (!lookup.available) return 'The internal Becquerel resource lookup could not complete. Please try again.';

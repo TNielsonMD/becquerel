@@ -49,18 +49,21 @@ async function loadCatalog(): Promise<CatalogEntry[]> {
   })().catch(() => Object.values(SEED_TOPICS).map(t => ({ id: t.topicKey, key: t.topicKey, title: t.title, aliases: [], kind: 'learn_topic' as const, clinical: true }))).finally(() => { pendingCatalog = undefined; });
   return pendingCatalog;
 }
-async function loadArticles(conceptIds: string[]): Promise<ArticleMatch[]> {
+async function loadArticles(conceptIds: string[], signal?: AbortSignal): Promise<ArticleMatch[]> {
+  signal?.throwIfAborted();
   if (!conceptIds.length) return [];
-  const { data, error } = await createAdminClient().from('radiographics_article_concepts')
+  const { data, error } = await createAdminClient(signal).from('radiographics_article_concepts')
     .select('concept_id,importance,relevance_score,radiographics_articles!inner(id,title,doi,journal,publication_year,rsna_url)')
-    .in('concept_id', conceptIds).order('relevance_score', { ascending: false }).limit(250).abortSignal(AbortSignal.timeout(3000));
+    .in('concept_id', conceptIds).order('relevance_score', { ascending: false }).limit(250).abortSignal(signal ? AbortSignal.any([signal, AbortSignal.timeout(3000)]) : AbortSignal.timeout(3000));
   if (error) throw new Error('Internal articles unavailable.');
   return (data ?? []).map(row => ({ conceptId: row.concept_id, importance: row.importance, relevance: Number(row.relevance_score), article: row.radiographics_articles as unknown as ArticleMatch['article'] }));
 }
 const repository: Repository = { catalog: loadCatalog, articles: loadArticles };
 
-export async function searchBecquerelResources(input: ResourceSearchInput, repo: Repository = repository): Promise<BecquerelResource[]> {
+export async function searchBecquerelResources(input: ResourceSearchInput, repo: Repository = repository, signal?: AbortSignal): Promise<BecquerelResource[]> {
+  signal?.throwIfAborted();
   const catalog = await repo.catalog();
+  signal?.throwIfAborted();
   const question = words(input.query ?? ''), caseText = words(input.caseText ?? '');
   const supplied = new Set((input.concepts ?? []).map(canonicalConceptKey));
   const tokens = (text: string) => new Set(text.trim().split(/\s+/).map(canonicalConceptKey));
@@ -84,7 +87,10 @@ export async function searchBecquerelResources(input: ResourceSearchInput, repo:
   const allowed = (type: BecquerelResource['type']) => !input.types?.length || input.types.includes(type);
   const specific = [...matches.values()].sort((a, b) => b.score - a.score).slice(0, 40);
   if (allowed('radiographics_article')) {
-    const articles = await repo.articles(specific.filter(m => m.entry.kind === 'concept').map(m => m.entry.id));
+    signal?.throwIfAborted();
+    const ids = specific.filter(m => m.entry.kind === 'concept').map(m => m.entry.id);
+    const articles = await (repo === repository ? loadArticles(ids, signal) : repo.articles(ids));
+    signal?.throwIfAborted();
     for (const row of articles) {
       const match = matches.get(row.conceptId); if (!match || !row.article?.id || !row.article.title) continue;
       const clinicalScore = match.score * (row.importance === 'primary' ? 1 : row.importance === 'major' ? .8 : .45) * Math.max(0, Math.min(1, row.relevance));

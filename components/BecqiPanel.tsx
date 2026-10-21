@@ -1,4 +1,6 @@
 "use client";
+import { requestBecqi } from "@/lib/becqi/browser-transport";
+import { createClient } from "@/lib/supabase/client";
 import { SavedResourceNotice, useWorkspaceSavedResources } from "@/lib/library/use-saved-resources";
 import type { ResourceCollection } from "@/lib/library/browser-transport";
 import { normalizeTechnicalNames } from '@/lib/ui/editorial';
@@ -40,11 +42,20 @@ export const BecqiPanel = memo(function BecqiPanel({ caseContext, userId, review
   const controller = useRef<AbortController | null>(null), generating = useRef(false), atBottom = useRef(true);
   const scrollRef = useRef<HTMLDivElement>(null), inputRef = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
-    setBusy(false); setReveal(null); revealQueue.current = null;
+    setBusy(false); setReveal(null); setDraft(''); setError(''); setCopiedAnswer(null); revealQueue.current = null;
     try { setSession(memory?.read<BecqiSession>(userId, 'becqi') ?? clearBecqiSession(window.sessionStorage, userId)); } catch { setSession(freshSession()); }
     setStoredUserId(userId);
     return () => { controller.current?.abort(); controller.current = null; revealQueue.current?.dispose(); generating.current = false; };
   }, [userId]);
+  useEffect(() => {
+    let active=true;
+    const subscription=createClient().auth.onAuthStateChange((event,value)=>{
+      if(!active || !(event==='SIGNED_OUT' || (value && value.user.id!==userId)))return;
+      controller.current?.abort();controller.current=null;revealQueue.current?.dispose();revealQueue.current=null;generating.current=false;
+      memory?.clear();setSession(null);setStoredUserId(null);setReveal(null);setBusy(false);setDraft('');setError('Sign in again to ask Becqi.');
+    }).data.subscription;
+    return ()=>{active=false;subscription.unsubscribe();};
+  },[userId,memory]);
   useEffect(() => { if (session && storedUserId === userId) memory?.write(userId, 'becqi', { ...session, messages: session.messages.map(m => m.status === 'streaming' ? { ...m, status: 'interrupted' } : m) }); }, [memory, session, storedUserId, userId]);
   useEffect(() => { if (!minimized && atBottom.current && scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight; }, [session, reveal, minimized]);
   useEffect(() => {
@@ -77,8 +88,7 @@ export const BecqiPanel = memo(function BecqiPanel({ caseContext, userId, review
       history: session.messages.filter(m => m.content && m.status !== 'failed' && m.status !== 'interrupted').slice(-20).map(m => ({ role: m.role, content: m.content.slice(0, 24_000), ...(m.caseContextId ? { caseContextId: m.caseContextId, caseContextVersion: m.caseContextVersion } : {}) })) });
     setSession({ ...session, turnNumber, messages });
     try {
-      const response = await fetch('/api/becqi', { method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store', body, signal: abort.signal });
-      if (!response.ok) { const result = await response.json().catch(() => ({})); throw new Error(result.error || "Becqi couldn't complete that response. Try again."); }
+      const response = await requestBecqi(body, abort.signal, userId);
       await readBecqiStream(response, event => {
         if (abort.signal.aborted) return;
         if (event.type === 'delta') { updateMessage(assistantId, m => ({ content: m.content + event.text })); queue.append(event.text); }
@@ -110,23 +120,24 @@ export const BecqiPanel = memo(function BecqiPanel({ caseContext, userId, review
     try { setSession(clearBecqiSession(window.sessionStorage, userId)); } catch { setSession(freshSession()); }
     setError(''); setDraft('');
   }
+  const visibleSession = storedUserId === userId ? session : null;
   const prompts = caseContext ? ['What am I missing?', 'Differential?', 'Explain this case', 'Teach me'] : ['Give me a primer on O-RADS MRI', 'Differential for tree-in-bud nodules', 'Bosniak IIF versus III'];
-  const caseIds = [...new Set([...(session?.messages ?? []).map(m => m.caseContextId).filter((id): id is string => Boolean(id)), ...(caseContext ? [caseContext.id] : [])])];
+  const caseIds = [...new Set([...(visibleSession?.messages ?? []).map(m => m.caseContextId).filter((id): id is string => Boolean(id)), ...(caseContext ? [caseContext.id] : [])])];
   const contextLabel = (id?: string, version?: number) => id ? `Case ${caseIds.indexOf(id) + 1} · report version ${version ?? 1}` : 'General radiology';
-  const lastQuestion = [...(session?.messages ?? [])].reverse().find(m => m.role === 'user')?.content;
+  const lastQuestion = [...(visibleSession?.messages ?? [])].reverse().find(m => m.role === 'user')?.content;
   return <section className={`card becqi-card ${minimized ? 'becqi-compact' : ''}`} aria-labelledby="becqi-title">
     <SavedResourceNotice resources={savedResources} />
     <div className="card-header" hidden={minimized}><h2 className="card-title" id="becqi-title"><Image className="becqi-avatar" src={becqiHead} width={30} height={30} alt="" sizes="30px"/> Becqi</h2><div className="panel-actions">
       {onDisplayChange && <button type="button" className="panel-icon-button" onClick={() => onDisplayChange('minimized')} aria-label="Minimize Becqi" title="Minimize Becqi"><Minus size={16}/></button>}
       {onDisplayChange && <button type="button" className="panel-icon-button" onClick={() => onDisplayChange(focused ? 'open' : 'focus')} aria-label={focused ? 'Return to split view' : 'Expand Becqi reading view'} title={focused ? 'Return to split view' : 'Expand Becqi reading view'} aria-pressed={focused}>{focused ? <Minimize2 size={16}/> : <Maximize2 size={16}/>}</button>}
-      <button type="button" className="panel-icon-button" onClick={clearChat} disabled={busy || !session?.messages.length} aria-label="Clear Becqi chat" title="Clear chat"><Trash2 size={15}/></button>
+      <button type="button" className="panel-icon-button" onClick={clearChat} disabled={busy || !visibleSession?.messages.length} aria-label="Clear Becqi chat" title="Clear chat"><Trash2 size={15}/></button>
     </div></div>
     <div className="becqi-learning-link" hidden={minimized}><Link href="/profile/library">Open Library</Link></div>
     <p className="becqi-context" hidden={minimized}>{contextLabel(caseContext?.id, caseContext?.version)}{caseContext && ' · Current report context'}</p>
     <div hidden={minimized} className="becqi-transcript" ref={scrollRef} tabIndex={0} aria-label="Becqi conversation" onScroll={() => { if (minimized) return; const el = scrollRef.current; if (el) { atBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 48; setAwayFromLatest(!atBottom.current); } }}>
-      {!session?.messages.length && <div className="becqi-empty"><p>Becqi uses the current report context to explain findings, teach radiology concepts, and discover topics or articles you can save to Library. You can also ask general radiology questions.</p><div className="becqi-prompts">{prompts.map(p => <button className="secondary-button" type="button" key={p} onClick={() => void submit(p)} disabled={!session}>{p}</button>)}</div></div>}
-      {session?.messages.map((message, index) => { const content = reveal?.id === message.id ? reveal.text : message.content; return <article className={`becqi-message ${message.role}`} key={message.id}>
-        {(index === 0 || session.messages[index - 1].caseContextId !== message.caseContextId || session.messages[index - 1].caseContextVersion !== message.caseContextVersion) && <div className="becqi-context-divider">{contextLabel(message.caseContextId, message.caseContextVersion)}</div>}
+      {!visibleSession?.messages.length && <div className="becqi-empty"><p>Becqi uses the current report context to explain findings, teach radiology concepts, and discover topics or articles you can save to Library. You can also ask general radiology questions.</p><div className="becqi-prompts">{prompts.map(p => <button className="secondary-button" type="button" key={p} onClick={() => void submit(p)} disabled={!visibleSession}>{p}</button>)}</div></div>}
+      {visibleSession?.messages.map((message, index) => { const content = reveal?.id === message.id ? reveal.text : message.content; return <article className={`becqi-message ${message.role}`} key={message.id}>
+        {(index === 0 || visibleSession!.messages[index - 1].caseContextId !== message.caseContextId || visibleSession!.messages[index - 1].caseContextVersion !== message.caseContextVersion) && <div className="becqi-context-divider">{contextLabel(message.caseContextId, message.caseContextVersion)}</div>}
         {message.role === 'user' && <span className="becqi-role">You</span>}
         {content ? <BecqiMarkdown content={content}/> : message.status === 'streaming' || (busy && reveal?.id === message.id) ? <p className="becqi-thinking" role="status">Thinking…</p> : null}
         {message.role === 'assistant' && message.content && <button type="button" className="secondary-button answer-copy" disabled={message.status === 'streaming' || busy && reveal?.id === message.id} onClick={() => void copyCurrentReport(message.content, navigator.clipboard).then(result => { if (result === 'copied') setCopiedAnswer(message.id); else if (result === 'failed') setError('Could not copy this answer. Select and copy the text manually.'); })}>{copiedAnswer === message.id ? <Check size={14}/> : <Copy size={14}/>} {copiedAnswer === message.id ? 'Copied' : 'Copy answer'}</button>}
@@ -152,7 +163,7 @@ export const BecqiPanel = memo(function BecqiPanel({ caseContext, userId, review
     <form className="becqi-composer" aria-label={minimized ? 'Becqi compact composer' : 'Becqi composer'} onSubmit={e => { e.preventDefault(); void submit(); }}>
       {minimized && <button type="button" className={`becqi-open-button ${busy ? 'is-responding' : ''}`} aria-label="Open Becqi" title={busy ? 'Open Becqi — responding' : 'Open Becqi'} onClick={() => onDisplayChange?.('open')}><Image className="becqi-avatar" src={becqiHead} width={30} height={30} alt="" sizes="30px"/><ChevronUp size={10}/></button>}
       <textarea ref={inputRef} aria-label="Ask Becqi" placeholder="Ask Becqi…" value={draft} maxLength={12_000} rows={1} onChange={e => setDraft(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void submit(); } }}/>
-      {busy ? <button type="button" className="composer-action" aria-label="Stop Becqi response" title="Stop response" onClick={stopResponse}><Square size={15} fill="currentColor"/></button> : <button type="submit" className="composer-action" disabled={!session || !draft.trim()} aria-label="Send to Becqi" title="Send"><ArrowUp size={19}/></button>}
+      {busy ? <button type="button" className="composer-action" aria-label="Stop Becqi response" title="Stop response" onClick={stopResponse}><Square size={15} fill="currentColor"/></button> : <button type="submit" className="composer-action" disabled={!visibleSession || !draft.trim()} aria-label="Send to Becqi" title="Send"><ArrowUp size={19}/></button>}
     </form>
     <span className="sr-only" role="status">{busy ? 'Becqi is responding.' : 'Becqi is ready.'}</span>
   </section>;

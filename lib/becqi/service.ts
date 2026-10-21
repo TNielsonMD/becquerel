@@ -23,10 +23,10 @@ export async function* streamBecqi(input: BecqiRequest, signal: AbortSignal, for
   const events = provider ? await provider(params, signal) : await getOpenAIClient().withOptions({ logLevel: 'off', maxRetries: 0, timeout: 240_000 }).responses.create({ ...params, stream: true }, { signal });
   let completed = false;
   for await (const event of events) {
+    if (event.type === 'response.completed' || event.type === 'response.incomplete' || event.type === 'response.failed') recordModelUsage(event.response);
     signal.throwIfAborted();
     if (event.type === 'response.output_text.delta' || event.type === 'response.refusal.delta') yield event.delta;
     if (event.type === 'response.completed' || event.type === 'response.incomplete' || event.type === 'response.failed') {
-      recordModelUsage(event.response);
       if (event.type !== 'response.completed') throw new Error('Becqi model did not complete.');
       completed = true;
     }
