@@ -1,0 +1,34 @@
+{
+  "node": "v24.21.0",
+  "productionEnabled": false,
+  "results": [
+    {
+      "alg": "ES256",
+      "coldMs": 3.86,
+      "warmMs": {
+        "p50": 0.137,
+        "p90": 0.231,
+        "p95": 0.307
+      },
+      "counts": {
+        "jwks": 1,
+        "remote": 0
+      },
+      "note": "Key generation/signing excluded; cold includes one in-memory JWKS response, not real network; 100 warm verifications across request-local SDK clients."
+    },
+    {
+      "alg": "RS256",
+      "coldMs": 0.366,
+      "warmMs": {
+        "p50": 0.082,
+        "p90": 0.1,
+        "p95": 0.116
+      },
+      "counts": {
+        "jwks": 1,
+        "remote": 0
+      },
+      "note": "Key generation/signing excluded; cold includes one in-memory JWKS response, not real network; 100 warm verifications across request-local SDK clients."
+    }
+  ]
+}

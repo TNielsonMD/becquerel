@@ -371,7 +371,7 @@ test('After an HTTP timeout, a non-cooperative completed profile write is preser
   const entered = deferred(), finish = deferred();
   globalThis.fetch = async (input, init) => {
     const request = new Request(input, init); const result = await h.fetch(request);
-    if (new URL(request.url).pathname.endsWith('/profiles')) { entered.resolve(); await finish.promise; }
+    if (new URL(request.url).pathname.endsWith('/profiles') && request.method === 'POST') { entered.resolve(); await finish.promise; }
     return result;
   };
   const response = request(port, '/auth/me', ['Authorization: Bearer a']);
@@ -380,7 +380,7 @@ test('After an HTTP timeout, a non-cooperative completed profile write is preser
     assert.equal(h.tables.profiles.length, 1); assert.equal(h.tables.user_preferences.length, 0);
     assert.ok(backend.application.pendingWork() > 0, 'Non-cooperative operation must remain tracked, not abandoned.');
   } finally { finish.resolve(); await response; await within(backend.application.drain()); }
-  assert.equal(h.tables.profiles.length, 1); assert.equal(h.tables.user_preferences.length, 0); assert.equal(h.calls.length, 2);
+  assert.equal(h.tables.profiles.length, 1); assert.equal(h.tables.user_preferences.length, 0); assert.equal(h.calls.length, 3);
 }, { authenticationDeadlineMs: 50 }));
 test('Concurrent HTTP cancellation never cancels or substitutes a successful second identity, in either completion order', deadline, async () => {
   for (const cancelFirst of [true, false]) await fixture(async ({ port, deps, backend, h }) => {
@@ -446,4 +446,30 @@ for (const feature of ['impression', 'review']) test('Compiled real OpenAI SDK c
     revoke(); if (child.exitCode === null) { child.kill('SIGKILL'); await exited; }
     await rm(directory, { recursive: true, force: true });
   }
+});
+
+test('Compiled default auth composition preserves warm efficiency, concurrent identities, live permissions, revocation and shutdown cancellation', { timeout: 30000 }, async t=>{
+  const build=spawnSync(process.execPath,['backend/build.mjs'],{env:{PATH:process.env.PATH,NODE_ENV:'test'},encoding:'utf8',timeout:15000});assert.equal(build.status,0,build.stderr);
+  const directory=await mkdtemp(join(tmpdir(),'becquerel-compiled-auth-'));await cp('backend/dist',directory,{recursive:true});
+  const child=spawn(process.execPath,['--conditions=react-server','--import',resolve('tests/migration/helpers/offline-preload.mjs'),resolve('tests/migration/backend/compiled-fixture.cjs'),join(directory,'backend.cjs'),'auth-lifecycle'],{cwd:directory,env:{PATH:process.env.PATH,NODE_ENV:'production'},stdio:['ignore','pipe','pipe','ipc']});
+  let stdout='',stderr='';child.stdout!.on('data',v=>{stdout+=v;});child.stderr!.on('data',v=>{stderr+=v;});
+  const ready=deferred<number>(),pending=deferred(),cancelled=deferred();const replies=new Map<string,(value:any)=>void>();
+  child.on('message',(value:any)=>{if(value.event==='ready')ready.resolve(value.port);if(value.event==='auth_pending')pending.resolve();if(value.event==='auth_cancelled')cancelled.resolve();if(value.event==='command'){replies.get(value.id)?.(value);replies.delete(value.id);}});
+  let sequence=0;const command=(command:string,values?:unknown)=>new Promise<any>(resolve=>{const id=String(++sequence);replies.set(id,resolve);child.send({command,id,values});});
+  const exited=once(child,'exit');let revoke=()=>{};
+  try{
+    const port=await within(ready.promise);revoke=await allowBackendPort(port);
+    safe(await request(port),200);safe(await request(port,'/auth/me'),401);
+    const auth=(token='synthetic-compiled-token')=>request(port,'/auth/me',['Authorization: Bearer '+token]);
+    safe(await auth('forged'),401);safe(await auth(),200);await command('reset');
+    safe(await auth(),200);const warm=await command('stats');assert.deepEqual([warm.authCalls,warm.dbCalls,warm.authWrites],[1,3,0]);
+    const timings:number[]=[];for(let i=0;i<20;i++){const start=performance.now();safe(await auth(),200);timings.push(performance.now()-start);}
+    timings.sort((a,b)=>a-b);t.diagnostic('Compiled warm /auth/me HTTP (zero artificial wire delay), ms: '+JSON.stringify(Object.fromEntries([50,90,95].map(p=>['p'+p,Number(timings[Math.ceil(timings.length*p/100)-1].toFixed(3))]))));
+    const users=await Promise.all([auth(),auth('other')]);assert.deepEqual(users.map(r=>(r.body as any).userId),['synthetic-compiled-user','synthetic-compiled-other']);
+    await command('update',{can_manage_second_look_catalog:false,can_manage_radiopaedia:true});
+    assert.deepEqual((await auth()).body,{userId:'synthetic-compiled-user',approvedMember:true,permissions:{canManageSecondLookCatalog:false,canManageRadiopaedia:true}});
+    await command('update',{is_active:false});safe(await auth(),403);await command('update',{is_active:true});
+    const timed=auth('pending');await within(pending.promise);child.kill('SIGTERM');safe(await timed,503);await within(cancelled.promise);
+    const [code]=await within(exited);assert.equal(code,0,stderr);assert.equal(stderr,'');assert.doesNotMatch(stdout,/sensitive@example|Bearer |SQL|service-role/);assert.equal(replies.size,0);
+  }finally{revoke();if(child.exitCode===null){child.kill('SIGKILL');await exited;}await rm(directory,{recursive:true,force:true});}
 });

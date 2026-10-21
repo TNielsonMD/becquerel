@@ -226,3 +226,67 @@ remain separate gates; the prepared local multi-connection script was not execut
 See SECOND_LOOK_TRANSACTION_INTEGRITY.md and test-results.json.task4C2 for complete
 SQL/ownership/retry/uncertain-commit evidence and remaining partial-persistence limits.
 No production database, commit/push, deployment or Task 4D changes in this assignment.
+
+
+## Task 4D — authentication latency optimization (additive)
+
+Verified clean, fetched Task 4C.2 checkpoint `0a87e552a9e8aed6bf9200f857c7be84dd8d7faf`
+on `codex/azure-migration-auth-boundary`. Pre-edit baseline: 451 tests plus four scripts;
+237-source comparison passed. Final: 496 tests plus four scripts in EACH of two complete
+offline runs; zero failures/skips/TODOs. Targeted auth: 75; migration-only: 149; backend:
+137 (286 combined migration/backend); separately targeted compiled artifact tests: 4.
+Root/backend TypeScript, explicit backend build, source comparison and diff check pass.
+
+Established default bearer authorization falls from seven HTTP calls to four (one remote
+Auth plus three DB reads), with zero mutation requests instead of two. Missing/different
+profiles and missing preferences still initialize/synchronize with existing unique upserts.
+Both fresh permission flags reuse the active membership query. Cookie transport/return
+contract and fresh preferences are preserved. Cookie first-use DB calls rise from four
+to six; established-user DB calls fall from four to three. This tradeoff is documented.
+
+Local getClaims verification is assessed with real SDK/synthetic asymmetric signatures,
+JWKS rotation/cache/errors and adversarial claims. It remains DISABLED in production:
+actual signing configuration and session policy are unknown, and membership depends on
+the current Auth email. Existing explicit getUser remains the production verifier.
+There is no new environment flag, cache, schema, dependency or deployed configuration.
+
+Current checker: `node scripts/migration-auth-performance-fingerprints.mjs` — 237 sources,
+eight unchanged historical manifests and exactly two approved authentication paths.
+Older original/Task 4C.2 commands intentionally report already documented authorized
+differences; do not regenerate historical manifests. No clinical code, Second Look SQL,
+UUID identity, pricing/accounting, frontend or route/lifecycle implementation changed.
+See AUTH_PERFORMANCE_OPTIMIZATION.md and test-results.json.task4D for exact measurements,
+commands, all files and staging gates. No commit/push, merge, deployment, real credentials,
+live clinical request, Auth key rotation, Azure change or Task 4E implementation.
+
+
+## Task 4D.1 security review — mandatory production getClaims activation gate
+
+The checkpoint review confirms that the production dependency composition still calls
+`verifySupabaseAccessToken` → explicit `client.auth.getUser(token)`. No production
+getClaims call, decoded-JWT identity, automatic key-based strategy selection, claims-mode
+environment switch or test-helper import was found. The compiled default-composition
+suite exercises /auth/v1/user and current membership under controlled transports.
+JWT research remains assessment-only; nothing here proves deployed signing configuration.
+
+A future activation requires ALL of the following before any production change:
+
+1. Verify the actual Supabase project's nonsecret JWT signing configuration.
+2. Confirm supported asymmetric signing and JWKS compatibility for the target runtime.
+3. Validate issuer, audience, authenticated-user role, expiration and project identity
+   against real synthetic accounts/tokens in an approved isolated Supabase staging project.
+4. Approve an explicit session-revocation policy, including sign-out, administrative
+   termination, account deletion/bans and security-event freshness requirements.
+5. Approve how current user identity/email remains authoritative for the email allowlist;
+   a signed but stale email claim is insufficient.
+6. Preserve next-request active membership and independent developer/mapping revocation.
+7. Pass adversarial, cross-user and concurrent-request security tests in addition to
+   existing offline coverage; preserve cancellation and bounded shutdown.
+8. Measure actual Supabase latency and cold/warm network behavior; synthetic timings
+   alone do not justify changing security policy.
+9. Document and test rollback to the established explicit getUser verification path,
+   including safe behavior when key retrieval/rotation or an Auth dependency fails.
+10. Obtain separate developer authorization to enable the new production strategy.
+
+There is no calendar activation date. Task 4D.1 adds no verifier, schema, credential,
+Auth configuration, runtime flag, cache or clinical behavior change. Task 4E is not begun.

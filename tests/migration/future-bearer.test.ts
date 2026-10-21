@@ -237,17 +237,9 @@ test('Bearer imports and executes in standalone Node with server-only condition,
   assert.equal(child.status, 0, child.stderr + child.stdout);
 });
 
-test('Membership/provisioning policy remains byte-identical after removing only reviewed optional cancellation plumbing', () => {
-  const source = readFileSync('lib/auth/authorization-policy.ts', 'utf8');
-  // Keep the ORIGINAL frozen digest. Only finite Task 4A.1 transport additions
-  // are normalized; membership, identities, defaults, predicates and writes remain frozen.
-  const body = source.slice(source.indexOf('export async function ensureAuthorizedProfile'))
-    .replace('user: User, signal?: AbortSignal', 'user: User')
-    .replaceAll('  checkAuthenticationCancellation(signal);\n', '')
-    .replace('createAdminClient(signal)', 'createAdminClient()')
-    .replaceAll('authenticationQuery(admin', 'admin')
-    .replaceAll(', signal).maybeSingle()', '.maybeSingle()')
-    .replaceAll(', signal).single()', '.single()')
-    .replace('ignoreDuplicates: true }), signal)', 'ignoreDuplicates: true })');
-  assert.equal(createHash('sha256').update(body).digest('hex'), '43a9ffe79586684706b07925677e8a29f759386fb07928f51bc6a19bb2abee38');
+test('Task 4D policy delta is explicit and historical policy evidence is preserved', () => {
+  const delta = JSON.parse(readFileSync('docs/azure-migration/task4d-auth-performance-fingerprints.json', 'utf8'));
+  const original = readFileSync('docs/azure-migration/task3-auth-fingerprints.json');
+  assert.equal(createHash('sha256').update(original).digest('hex'), delta.historicalManifests['task3-auth-fingerprints.json']);
+  assert.equal(createHash('sha256').update(readFileSync('lib/auth/authorization-policy.ts')).digest('hex'), delta.files['lib/auth/authorization-policy.ts']);
 });

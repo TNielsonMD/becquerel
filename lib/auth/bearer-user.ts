@@ -3,7 +3,7 @@ import "server-only";
 import { createClient, isAuthApiError, isAuthRetryableFetchError, type User, type UserResponse } from "@supabase/supabase-js";
 import { authenticationFetch, checkAuthenticationCancellation } from "./cancellation";
 import { publicSupabaseConfig } from "@/lib/supabase/config";
-import { ensureAuthorizedProfile, AuthorizationError, type AuthorizedUser } from "./authorization-policy";
+import { ensureAuthorizedMember, ensureAuthorizedProfile, AuthorizationError, type AuthorizedUser, type AuthorizedMember } from "./authorization-policy";
 import { canManageSecondLookCatalog } from "@/lib/second-look/catalog";
 import { canManageRadiopaedia } from "@/lib/radiopaedia/topicMapping";
 
@@ -16,12 +16,12 @@ export class BearerAuthorizationError extends Error {
   }
 }
 
-export type BearerAuthorizedUser = AuthorizedUser & {
-  permissions: { canManageSecondLookCatalog: boolean; canManageRadiopaedia: boolean };
-};
+export type BearerAuthorizedUser = AuthorizedMember;
 
 // Server composition only: dependencies never come from an HTTP request.
 export type BearerDependencies = {
+  // Optional combined server policy avoids redundant permission round trips.
+  authorizeMember?: (user: User, signal?: AbortSignal) => Promise<BearerAuthorizedUser>;
   verifyToken: (token: string, signal?: AbortSignal) => Promise<UserResponse>;
   authorizeUser: (user: User, signal?: AbortSignal) => Promise<AuthorizedUser>;
   developerPermission: (email: string, signal?: AbortSignal) => Promise<boolean>;
@@ -55,6 +55,7 @@ export async function verifySupabaseAccessToken(token: string, signal?: AbortSig
 
 const productionDependencies: BearerDependencies = {
   verifyToken: verifySupabaseAccessToken,
+  authorizeMember: ensureAuthorizedMember,
   authorizeUser: ensureAuthorizedProfile,
   developerPermission: canManageSecondLookCatalog,
   mappingPermission: canManageRadiopaedia,
@@ -93,6 +94,14 @@ export async function requireBearerAuthorizedUser(
     throw new BearerAuthorizationError("invalid_token", 401);
   }
   try {
+    if (dependencies.authorizeMember) {
+      const authorized = await dependencies.authorizeMember(user, signal);
+      active();
+      return { ...authorized, permissions: {
+        canManageSecondLookCatalog: authorized.permissions.canManageSecondLookCatalog === true,
+        canManageRadiopaedia: authorized.permissions.canManageRadiopaedia === true,
+      } };
+    }
     const authorized = await dependencies.authorizeUser(user, signal);
     active();
     // Finish each lookup before starting the next: a throwing dependency must not

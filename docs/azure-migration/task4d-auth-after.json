@@ -1,0 +1,499 @@
+{
+  "checkpoint": "0a87e552a9e8aed6bf9200f857c7be84dd8d7faf",
+  "baseline": false,
+  "node": "v24.21.0",
+  "artificialTransportDelayMs": 3,
+  "samples": 20,
+  "scheduling": "sequential policy stages; two simultaneous requests in concurrency scenarios",
+  "sources": {
+    "lib/auth/bearer-user.ts": "950aba3b28dac240576aebf7b49fbc66914e1a771e7f0a97c9807fa1193540ef",
+    "lib/auth/authorization-policy.ts": "30c3b4bee35ae2f33bc54def0a6ceb41b7d3e8ab4eacc1992b81f42087ab0421"
+  },
+  "headerParsingMs": {
+    "p50": 0.001,
+    "p90": 0.001,
+    "p95": 0.001
+  },
+  "results": [
+    {
+      "scenario": "new_member",
+      "requests": 20,
+      "failures": 0,
+      "latencyMs": {
+        "p50": 30.157,
+        "p90": 31.136,
+        "p95": 31.399
+      },
+      "remoteAuthPerRequest": 1,
+      "databaseHttpPerRequest": 6,
+      "mutationRequestsPerRequest": 2,
+      "callsPerTable": {
+        "allowed_users": 1,
+        "profiles": 2,
+        "user_preferences": 3
+      },
+      "stages": {
+        "verification": {
+          "count": 20,
+          "latencyMs": {
+            "p50": 3.909,
+            "p90": 3.998,
+            "p95": 4.027
+          }
+        },
+        "allowed_users:GET": {
+          "count": 20,
+          "latencyMs": {
+            "p50": 3.94,
+            "p90": 4.073,
+            "p95": 4.094
+          }
+        },
+        "profiles:GET": {
+          "count": 20,
+          "latencyMs": {
+            "p50": 3.962,
+            "p90": 4.128,
+            "p95": 4.181
+          }
+        },
+        "profiles:POST": {
+          "count": 20,
+          "latencyMs": {
+            "p50": 4.215,
+            "p90": 4.293,
+            "p95": 4.351
+          }
+        },
+        "user_preferences:GET": {
+          "count": 40,
+          "latencyMs": {
+            "p50": 3.954,
+            "p90": 4.129,
+            "p95": 4.227
+          }
+        },
+        "user_preferences:POST": {
+          "count": 20,
+          "latencyMs": {
+            "p50": 4.151,
+            "p90": 4.258,
+            "p95": 4.289
+          }
+        }
+      }
+    },
+    {
+      "scenario": "repeat_member",
+      "requests": 20,
+      "failures": 0,
+      "latencyMs": {
+        "p50": 16.927,
+        "p90": 17.341,
+        "p95": 17.395
+      },
+      "remoteAuthPerRequest": 1,
+      "databaseHttpPerRequest": 3,
+      "mutationRequestsPerRequest": 0,
+      "callsPerTable": {
+        "allowed_users": 1,
+        "profiles": 1,
+        "user_preferences": 1
+      },
+      "stages": {
+        "verification": {
+          "count": 20,
+          "latencyMs": {
+            "p50": 3.858,
+            "p90": 3.95,
+            "p95": 3.968
+          }
+        },
+        "allowed_users:GET": {
+          "count": 20,
+          "latencyMs": {
+            "p50": 3.959,
+            "p90": 4.071,
+            "p95": 4.075
+          }
+        },
+        "profiles:GET": {
+          "count": 20,
+          "latencyMs": {
+            "p50": 3.939,
+            "p90": 4.064,
+            "p95": 4.076
+          }
+        },
+        "user_preferences:GET": {
+          "count": 20,
+          "latencyMs": {
+            "p50": 3.964,
+            "p90": 4.058,
+            "p95": 4.136
+          }
+        }
+      }
+    },
+    {
+      "scenario": "sequential",
+      "requests": 20,
+      "failures": 0,
+      "latencyMs": {
+        "p50": 16.804,
+        "p90": 17.136,
+        "p95": 17.21
+      },
+      "remoteAuthPerRequest": 1,
+      "databaseHttpPerRequest": 3,
+      "mutationRequestsPerRequest": 0,
+      "callsPerTable": {
+        "allowed_users": 1,
+        "profiles": 1,
+        "user_preferences": 1
+      },
+      "stages": {
+        "verification": {
+          "count": 20,
+          "latencyMs": {
+            "p50": 3.897,
+            "p90": 3.936,
+            "p95": 3.94
+          }
+        },
+        "allowed_users:GET": {
+          "count": 20,
+          "latencyMs": {
+            "p50": 3.967,
+            "p90": 4.055,
+            "p95": 4.061
+          }
+        },
+        "profiles:GET": {
+          "count": 20,
+          "latencyMs": {
+            "p50": 4.007,
+            "p90": 4.103,
+            "p95": 4.135
+          }
+        },
+        "user_preferences:GET": {
+          "count": 20,
+          "latencyMs": {
+            "p50": 3.947,
+            "p90": 4.055,
+            "p95": 4.083
+          }
+        }
+      }
+    },
+    {
+      "scenario": "concurrent_same",
+      "requests": 40,
+      "failures": 0,
+      "latencyMs": {
+        "p50": 16.851,
+        "p90": 18.061,
+        "p95": 18.244
+      },
+      "remoteAuthPerRequest": 1,
+      "databaseHttpPerRequest": 3,
+      "mutationRequestsPerRequest": 0,
+      "callsPerTable": {
+        "allowed_users": 1,
+        "profiles": 1,
+        "user_preferences": 1
+      },
+      "stages": {
+        "verification": {
+          "count": 40,
+          "latencyMs": {
+            "p50": 4.112,
+            "p90": 4.356,
+            "p95": 4.514
+          }
+        },
+        "allowed_users:GET": {
+          "count": 40,
+          "latencyMs": {
+            "p50": 4.274,
+            "p90": 4.432,
+            "p95": 4.459
+          }
+        },
+        "profiles:GET": {
+          "count": 40,
+          "latencyMs": {
+            "p50": 4.236,
+            "p90": 4.333,
+            "p95": 4.389
+          }
+        },
+        "user_preferences:GET": {
+          "count": 40,
+          "latencyMs": {
+            "p50": 4.143,
+            "p90": 4.285,
+            "p95": 4.353
+          }
+        }
+      }
+    },
+    {
+      "scenario": "concurrent_different",
+      "requests": 40,
+      "failures": 0,
+      "latencyMs": {
+        "p50": 15.539,
+        "p90": 17.562,
+        "p95": 17.603
+      },
+      "remoteAuthPerRequest": 1,
+      "databaseHttpPerRequest": 3,
+      "mutationRequestsPerRequest": 0,
+      "callsPerTable": {
+        "allowed_users": 1,
+        "profiles": 1,
+        "user_preferences": 1
+      },
+      "stages": {
+        "verification": {
+          "count": 40,
+          "latencyMs": {
+            "p50": 4.09,
+            "p90": 4.291,
+            "p95": 4.344
+          }
+        },
+        "allowed_users:GET": {
+          "count": 40,
+          "latencyMs": {
+            "p50": 4.022,
+            "p90": 4.404,
+            "p95": 4.455
+          }
+        },
+        "profiles:GET": {
+          "count": 40,
+          "latencyMs": {
+            "p50": 4.109,
+            "p90": 4.244,
+            "p95": 4.302
+          }
+        },
+        "user_preferences:GET": {
+          "count": 40,
+          "latencyMs": {
+            "p50": 3.776,
+            "p90": 4.187,
+            "p95": 4.201
+          }
+        }
+      }
+    },
+    {
+      "scenario": "developer",
+      "requests": 20,
+      "failures": 0,
+      "latencyMs": {
+        "p50": 16.586,
+        "p90": 16.836,
+        "p95": 16.863
+      },
+      "remoteAuthPerRequest": 1,
+      "databaseHttpPerRequest": 3,
+      "mutationRequestsPerRequest": 0,
+      "callsPerTable": {
+        "allowed_users": 1,
+        "profiles": 1,
+        "user_preferences": 1
+      },
+      "stages": {
+        "verification": {
+          "count": 20,
+          "latencyMs": {
+            "p50": 3.885,
+            "p90": 3.91,
+            "p95": 3.92
+          }
+        },
+        "allowed_users:GET": {
+          "count": 20,
+          "latencyMs": {
+            "p50": 3.937,
+            "p90": 4.007,
+            "p95": 4.012
+          }
+        },
+        "profiles:GET": {
+          "count": 20,
+          "latencyMs": {
+            "p50": 3.903,
+            "p90": 3.943,
+            "p95": 3.964
+          }
+        },
+        "user_preferences:GET": {
+          "count": 20,
+          "latencyMs": {
+            "p50": 3.916,
+            "p90": 4.015,
+            "p95": 4.048
+          }
+        }
+      }
+    },
+    {
+      "scenario": "mapping",
+      "requests": 20,
+      "failures": 0,
+      "latencyMs": {
+        "p50": 16.399,
+        "p90": 16.806,
+        "p95": 16.815
+      },
+      "remoteAuthPerRequest": 1,
+      "databaseHttpPerRequest": 3,
+      "mutationRequestsPerRequest": 0,
+      "callsPerTable": {
+        "allowed_users": 1,
+        "profiles": 1,
+        "user_preferences": 1
+      },
+      "stages": {
+        "verification": {
+          "count": 20,
+          "latencyMs": {
+            "p50": 3.883,
+            "p90": 3.953,
+            "p95": 3.959
+          }
+        },
+        "allowed_users:GET": {
+          "count": 20,
+          "latencyMs": {
+            "p50": 3.914,
+            "p90": 3.968,
+            "p95": 3.981
+          }
+        },
+        "profiles:GET": {
+          "count": 20,
+          "latencyMs": {
+            "p50": 3.9,
+            "p90": 3.947,
+            "p95": 3.98
+          }
+        },
+        "user_preferences:GET": {
+          "count": 20,
+          "latencyMs": {
+            "p50": 3.916,
+            "p90": 4.007,
+            "p95": 4.039
+          }
+        }
+      }
+    },
+    {
+      "scenario": "inactive",
+      "requests": 20,
+      "failures": 20,
+      "latencyMs": {
+        "p50": 8.386,
+        "p90": 8.67,
+        "p95": 8.689
+      },
+      "remoteAuthPerRequest": 1,
+      "databaseHttpPerRequest": 1,
+      "mutationRequestsPerRequest": 0,
+      "callsPerTable": {
+        "allowed_users": 1,
+        "profiles": 0,
+        "user_preferences": 0
+      },
+      "stages": {
+        "verification": {
+          "count": 20,
+          "latencyMs": {
+            "p50": 3.871,
+            "p90": 3.946,
+            "p95": 3.971
+          }
+        },
+        "allowed_users:GET": {
+          "count": 20,
+          "latencyMs": {
+            "p50": 3.903,
+            "p90": 4.008,
+            "p95": 4.014
+          }
+        }
+      }
+    },
+    {
+      "scenario": "invalid_token",
+      "requests": 20,
+      "failures": 20,
+      "latencyMs": {
+        "p50": 4.067,
+        "p90": 4.205,
+        "p95": 4.249
+      },
+      "remoteAuthPerRequest": 1,
+      "databaseHttpPerRequest": 0,
+      "mutationRequestsPerRequest": 0,
+      "callsPerTable": {
+        "allowed_users": 0,
+        "profiles": 0,
+        "user_preferences": 0
+      },
+      "stages": {
+        "verification": {
+          "count": 20,
+          "latencyMs": {
+            "p50": 3.847,
+            "p90": 3.908,
+            "p95": 3.91
+          }
+        }
+      }
+    },
+    {
+      "scenario": "revoked",
+      "requests": 20,
+      "failures": 20,
+      "latencyMs": {
+        "p50": 8.339,
+        "p90": 8.624,
+        "p95": 8.678
+      },
+      "remoteAuthPerRequest": 1,
+      "databaseHttpPerRequest": 1,
+      "mutationRequestsPerRequest": 0,
+      "callsPerTable": {
+        "allowed_users": 1,
+        "profiles": 0,
+        "user_preferences": 0
+      },
+      "stages": {
+        "verification": {
+          "count": 20,
+          "latencyMs": {
+            "p50": 3.87,
+            "p90": 3.921,
+            "p95": 3.955
+          }
+        },
+        "allowed_users:GET": {
+          "count": 20,
+          "latencyMs": {
+            "p50": 3.928,
+            "p90": 3.973,
+            "p95": 3.986
+          }
+        }
+      }
+    }
+  ]
+}

@@ -4,16 +4,33 @@ const { createBackend } = require(process.argv[2]);
 const user = { id: 'synthetic-compiled-user', email: 'sensitive@example.invalid', user_metadata: { role: 'administrator' } };
 // Only test composition supplies synthetic configuration and wire responses.
 process.env.SUPABASE_URL = 'https://compiled-db.invalid';
+process.env.NEXT_PUBLIC_SUPABASE_URL = process.env.SUPABASE_URL;
+process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = 'synthetic-public';
 process.env.SUPABASE_SERVICE_ROLE_KEY = 'synthetic-compiled-key';
 process.env.OPENAI_API_KEY = 'synthetic-compiled-key';
 process.env.MOCK_AI = 'false';
 process.env.OPENAI_REVIEW_MODEL = 'synthetic-compiled-review';
+const authMode = process.argv[3] === 'auth-lifecycle';
+const userB = { ...user, id: 'synthetic-compiled-other', email: 'other@example.invalid' };
+let authCalls=0, dbCalls=0, authWrites=0;
 const cancelMode = process.argv[3] === 'cancel-provider';
 const tables = Object.fromEntries(['second_look_concepts', 'second_look_concept_aliases', 'second_look_taxonomy_values', 'second_look_taxonomy_aliases', 'second_look_concept_applicability', 'second_look_user_utility_state', 'second_look_global_utility', 'review_events', 'second_look_exposures', 'member_api_requests', 'member_model_usage', 'model_pricing'].map(name => [name, []]));
 tables.second_look_taxonomy_values = ['modality', 'body_region'].map(dimension => ({ id: crypto.randomUUID(), dimension, key: 'other', status: 'active', display_name: 'Other' }));
+tables.allowed_users = [{ email: user.email, first_name: 'Synthetic', last_name: 'Member', is_active: true, can_manage_second_look_catalog: true, can_manage_radiopaedia: false }];
+if(authMode) tables.allowed_users.push({ ...tables.allowed_users[0], email: userB.email, can_manage_second_look_catalog: false });
+tables.profiles=[]; tables.user_preferences=[];
 let modelCalls = 0, ledgerFinal = 0, usageRows = 0;
 globalThis.fetch = async (input, init) => {
   const req = new Request(input, init); const url = new URL(req.url);
+  if (url.origin === 'https://compiled-db.invalid' && url.pathname === '/auth/v1/user') {
+    authCalls++;
+    if(authMode && req.headers.get('authorization') === 'Bearer pending') return new Promise((_, reject) => {
+      const abort=()=>{req.signal.removeEventListener('abort',abort);process.send({event:'auth_cancelled'});reject(new DOMException('Synthetic cancellation','AbortError'));};
+      req.signal.addEventListener('abort',abort,{once:true});process.send({event:'auth_pending'});if(req.signal.aborted)abort();
+    });
+    if(authMode && req.headers.get('authorization') === 'Bearer other') return Response.json(userB);
+    return req.headers.get('authorization') === 'Bearer synthetic-compiled-token' ? Response.json(user) : Response.json({msg:'Invalid synthetic token', code:'bad_jwt'}, {status:401});
+  }
   if (url.origin === 'https://api.openai.com' && url.pathname === '/v1/responses') {
     modelCalls++;
     if (cancelMode) return new Promise((_, reject) => {
@@ -29,6 +46,7 @@ globalThis.fetch = async (input, init) => {
       usage: { input_tokens: 100, output_tokens: 20, input_tokens_details: { cached_tokens: 10 }, output_tokens_details: { reasoning_tokens: 5 } } });
   }
   if (url.origin === 'https://compiled-db.invalid' && url.pathname.startsWith('/rest/v1/')) {
+    dbCalls++; if(req.method !== 'GET')authWrites++;
     const body = ['POST', 'PATCH'].includes(req.method) ? await req.json() : undefined;
     if (url.pathname.endsWith('/member_api_requests') && req.method === 'PATCH') {
       if (body.user_id !== user.id || body.outcome !== (cancelMode ? 'failed' : 'success') || body.model_calls !== 1) throw new Error('Compiled ledger mismatch.');
@@ -82,19 +100,20 @@ globalThis.fetch = async (input, init) => {
   throw new Error('Unexpected compiled fixture destination.');
 };
 const backend = createBackend({
+  ...(authMode ? { authenticationDeadlineMs: 150, shutdownGraceMs: 2000 } : {}),
   diagnostic: event => console.info(JSON.stringify(event)),
-  authDependencies: {
-    verifyToken: async token => token === 'synthetic-compiled-token' ? { data: { user }, error: null } : { data: { user: null }, error: null },
-    authorizeUser: async authUser => ({ authUser, profile: { userId: authUser.id, email: authUser.email }, preferences: {} }),
-    developerPermission: async () => true,
-    mappingPermission: async () => false,
-  },
+
+});
+process.on('message', message => {
+  if(message?.command==='update')Object.assign(tables.allowed_users[0],message.values);
+  if(message?.command==='reset') { authCalls=0;dbCalls=0;authWrites=0; }
+  process.send({event:'command',id:message.id,authCalls,dbCalls,authWrites});
 });
 let closing = false;
 const shutdown = () => {
   if (closing) return;
   closing = true;
-  backend.shutdown().then(({ forced }) => process.exit(forced || modelCalls !== (cancelMode ? 1 : 2) || ledgerFinal !== (cancelMode ? 1 : 2) || usageRows !== (cancelMode ? 0 : 2) || (!cancelMode && (tables.review_events.length !== 1 || tables.second_look_exposures.length !== 1 || tables.second_look_user_utility_state.length !== 1)) ? 1 : 0), () => process.exit(1));
+  backend.shutdown().then(({ forced }) => process.exit(authMode ? (forced || modelCalls !== 0 || backend.application.pendingWork() !== 0 ? 1 : 0) : forced || modelCalls !== (cancelMode ? 1 : 2) || ledgerFinal !== (cancelMode ? 1 : 2) || usageRows !== (cancelMode ? 0 : 2) || (!cancelMode && (tables.review_events.length !== 1 || tables.second_look_exposures.length !== 1 || tables.second_look_user_utility_state.length !== 1)) ? 1 : 0), () => process.exit(1));
 };
 process.on('SIGTERM', shutdown); process.on('SIGINT', shutdown);
 backend.listen().then(({ port }) => process.send({ event: 'ready', port }), () => process.exit(1));

@@ -578,3 +578,92 @@ staging gate remains explicit. See SECOND_LOOK_TRANSACTION_INTEGRITY.md for the 
 write map, all changed files, commands, performance qualifications, deployment order,
 rollback and remaining limitations. Machine evidence: test-results.json.task4C2.
 No commit, push, migration application, Azure change, deployment or Task 4D work.
+
+
+## Task 4D — authentication latency optimization (additive)
+
+Verified clean, fetched Task 4C.2 checkpoint `0a87e552a9e8aed6bf9200f857c7be84dd8d7faf`
+on `codex/azure-migration-auth-boundary`. Pre-edit baseline: 451 tests plus four scripts;
+237-source comparison passed. Final: 496 tests plus four scripts in EACH of two complete
+offline runs; zero failures/skips/TODOs. Targeted auth: 75; migration-only: 149; backend:
+137 (286 combined migration/backend); separately targeted compiled artifact tests: 4.
+Root/backend TypeScript, explicit backend build, source comparison and diff check pass.
+
+Established default bearer authorization falls from seven HTTP calls to four (one remote
+Auth plus three DB reads), with zero mutation requests instead of two. Missing/different
+profiles and missing preferences still initialize/synchronize with existing unique upserts.
+Both fresh permission flags reuse the active membership query. Cookie transport/return
+contract and fresh preferences are preserved. Cookie first-use DB calls rise from four
+to six; established-user DB calls fall from four to three. This tradeoff is documented.
+
+Local getClaims verification is assessed with real SDK/synthetic asymmetric signatures,
+JWKS rotation/cache/errors and adversarial claims. It remains DISABLED in production:
+actual signing configuration and session policy are unknown, and membership depends on
+the current Auth email. Existing explicit getUser remains the production verifier.
+There is no new environment flag, cache, schema, dependency or deployed configuration.
+
+Current checker: `node scripts/migration-auth-performance-fingerprints.mjs` — 237 sources,
+eight unchanged historical manifests and exactly two approved authentication paths.
+Older original/Task 4C.2 commands intentionally report already documented authorized
+differences; do not regenerate historical manifests. No clinical code, Second Look SQL,
+UUID identity, pricing/accounting, frontend or route/lifecycle implementation changed.
+See AUTH_PERFORMANCE_OPTIMIZATION.md and test-results.json.task4D for exact measurements,
+commands, all files and staging gates. No commit/push, merge, deployment, real credentials,
+live clinical request, Auth key rotation, Azure change or Task 4E implementation.
+
+### Task 4D final validation commands
+
+| Command | Passed | Failed | Skipped / TODO | Exit |
+|---|---:|---:|---:|---:|
+| `npm run test:backend` | 137 | 0 | 0 / 0 | 0 |
+| `npm run test:migration` | 286 (149 migration + 137 backend) | 0 | 0 / 0 | 0 |
+| `npm run test:offline -- --results /tmp/task4d-offline-1.json` | 496 + four scripts | 0 | 0 / 0 | 0 |
+| `npm run test:offline -- --results /tmp/task4d-offline-2.json` | 496 + four scripts | 0 | 0 / 0 | 0 |
+| Targeted auth command below | 75 | 0 | 0 / 0 | 0 |
+| Targeted compiled command below | 4 | 0 | 0 / 0 | 0 |
+| `npm run typecheck -- --incremental false` | Static check | 0 | — | 0 |
+| `node node_modules/typescript/bin/tsc -p backend/tsconfig.json` | Static check | 0 | — | 0 |
+| `npm run backend:build` | Independent Node artifact | 0 | — | 0 |
+| `node scripts/migration-auth-performance-fingerprints.mjs` | 237 paths, 8 historical manifests | 0 | — | 0 |
+| `npm run baseline:check` | Historical comparison | Expected approved drift | — | 1 |
+| `node scripts/migration-transaction-fingerprints.mjs` | Previous Task 4C.2 comparison | Exactly the two approved auth paths | — | 1 |
+| `git diff --check` | Whitespace | 0 | — | 0 |
+
+```sh
+env -i PATH="$PATH" HOME="$HOME" NODE_ENV=test node --conditions=react-server --import ./tests/migration/helpers/offline-preload.mjs --import tsx --test tests/migration/future-bearer.test.ts tests/migration/auth-performance.test.ts tests/migration/jwt-verification.test.ts tests/migration/auth-cancellation.test.ts
+env -i PATH="$PATH" HOME="$HOME" NODE_ENV=test MOCK_AI=true TZ=UTC node --conditions=react-server --import ./tests/migration/backend/loopback-preload.mjs --import tsx --test --test-name-pattern='[Cc]ompiled' tests/migration/backend.test.ts
+```
+
+The 19 existing Task 3 tests remain passing, preserving all eleven originally pending
+requirements. New net executable coverage: 45 tests (44 migration, one backend). No
+staging-only cryptographic/session guarantees were falsely converted into passing offline
+assertions. Existing actual PGlite transaction/ownership/feedback tests, taxonomy/ranking,
+Full Review/Impression parity and cancellation/accounting suites remain green. Real
+multi-connection PostgreSQL and real Supabase signing/revocation/latency remain staging
+gates. The network guard remains unchanged and its deliberate negative probes pass.
+
+
+## Task 4D.1 — checkpoint security verification
+
+Revalidated the unchanged Task 4D implementation from parent
+`0a87e552a9e8aed6bf9200f857c7be84dd8d7faf`. Production still calls explicit
+getUser(token); all getClaims references outside the SDK are confined to JWT tests,
+assessment tooling and documentation. No automatic/flag-based activation or claim-derived
+production identity was found. Mandatory future activation gates are now explicit in
+AUTH_PERFORMANCE_OPTIMIZATION.md and MIGRATION_ACCEPTANCE.md, including separate approval,
+staging claim/session/email checks, live latency measurement and tested getUser rollback.
+No further production optimization, clinical, schema, dependency or infrastructure changes.
+
+Fresh Task 4D.1 validation: test:backend 137; test:migration 286 (149 migration plus 137
+backend); full test:offline 496 tests plus four scripts in EACH of two runs; targeted
+auth 75; separately targeted compiled authentication/clinical HTTP tests 4. All pass,
+zero failures/skips/TODOs. Root TypeScript (--incremental false), backend TypeScript
+(tsc -p backend/tsconfig.json), explicit backend:build, 237-source/eight-manifest additive
+checker and git diff --check pass. The offline runner/guard remain unchanged.
+
+Git CLI remote authentication failed because osxkeychain was unavailable in this session.
+The existing authenticated GitHub connection independently confirmed the migration head at
+the parent above. Publication uses Git data APIs with exact tree/object verification and
+non-forced compare-and-swap branch update. Final commit/remote equality is reported after
+publication; this validation record does not pre-claim a successful push. No deployment
+commands are executed; external automatic deployment behavior has not been verified.

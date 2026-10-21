@@ -26,7 +26,7 @@ test('AST analysis excludes comments/strings and classifies permitted nonclinica
 });
 
 test('production/configuration fingerprints match preserved historical baselines plus reviewed cancellation delta', () => {
-  assert.match(execFileSync(process.execPath, ['scripts/migration-transaction-fingerprints.mjs'], { encoding: 'utf8' }), /Task 4C\.2 sources match/);
+  assert.match(execFileSync(process.execPath, ['scripts/migration-auth-performance-fingerprints.mjs'], { encoding: 'utf8' }), /Task 4D sources match/);
 });
 
 test('offline guard fails closed even when a test catches fetch/TCP/HTTPS exceptions', () => {
@@ -56,7 +56,7 @@ test('Task 3 source comparison rejects unrelated drift, altered auth, deleted an
 });
 
 test('Task 4A source comparison retains backend protection with an explicit cancellation delta', () => {
-  assert.match(execFileSync(process.execPath, ['scripts/migration-transaction-fingerprints.mjs'], { encoding: 'utf8' }), /Task 4C\.2 sources match/);
+  assert.match(execFileSync(process.execPath, ['scripts/migration-auth-performance-fingerprints.mjs'], { encoding: 'utf8' }), /Task 4D sources match/);
   const { compareBackendSources } = createRequire(resolve('package.json'))('./scripts/migration-backend-fingerprints.mjs');
   const manifest = JSON.parse(readFileSync('docs/azure-migration/task4a-backend-fingerprints.json', 'utf8'));
   assert.deepEqual(compareBackendSources(manifest, manifest.files), []);
@@ -150,4 +150,18 @@ test('manual PostgreSQL integration gate refuses unspecified or nonlocal environ
     const result = spawnSync(process.execPath, ['tests/migration/postgres/transaction-concurrency.mjs', '--run-isolated-postgres'], { env: { ...env, NODE_ENV: 'test' }, encoding: 'utf8', timeout: 3000 });
     assert.equal(result.status, 1); assert.match(result.stderr, /Refusing connection/);
   }
+});
+
+test('Task 4D overlay rejects unreviewed auth/clinical/SQL drift and preserves all historical evidence', () => {
+  const { compareAuthPerformanceSources } = createRequire(resolve('package.json'))('./scripts/migration-auth-performance-fingerprints.mjs');
+  const directory='docs/azure-migration/';
+  const delta=JSON.parse(readFileSync(directory+'task4d-auth-performance-fingerprints.json','utf8'));
+  const expected=Object.assign({},...Object.keys(delta.historicalManifests).map(name=>JSON.parse(readFileSync(directory+name,'utf8')).files));
+  const current={...expected,...delta.files};
+  assert.deepEqual(compareAuthPerformanceSources(expected,delta,current),[]);
+  for(const path of ['lib/auth/bearer-user.ts','lib/ai/prompts/reviewPrompt.ts','lib/second-look/phase1.ts','supabase/migrations/20261021160000_second_look_atomic_persistence.sql','lib/unknown.ts'])
+    assert.deepEqual(compareAuthPerformanceSources(expected,delta,{...current,[path]:'unreviewed'}),[path]);
+  const missing={...current};delete missing['lib/auth/authorization-policy.ts'];
+  assert.deepEqual(compareAuthPerformanceSources(expected,delta,missing),['lib/auth/authorization-policy.ts']);
+  assert.throws(()=>compareAuthPerformanceSources(expected,{files:{...delta.files,'lib/second-look/phase1.ts':'hidden'}},current),/exactly two/);
 });

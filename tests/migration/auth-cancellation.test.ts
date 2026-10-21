@@ -70,14 +70,15 @@ test('Actual installed Supabase Auth getUser transport receives cancellation and
   assert.equal(h.calls.length, 0);
 }));
 
-for (const [stage, expectedCalls] of [['membership', 1], ['profile', 2], ['preference_insert', 3], ['preference_read', 4], ['developer', 5], ['mapping', 6]] as const) {
+for (const [stage, expectedCalls] of [['membership', 1], ['profile_read', 2], ['profile_write', 3], ['preference_read', 4], ['preference_insert', 5], ['preference_reread', 6], ['developer', 7], ['mapping', 8]] as const) {
   test(`Cancellation during non-cooperative ${stage} transport never starts a later operation or grants a context`, () => fixture(async h => {
     const controller = new AbortController(), entered = deferred(), finish = deferred();
+    let preferenceReads = 0;
     const selectStage = (request: Request) => {
       const url = new URL(request.url), select = url.searchParams.get('select') ?? '';
       if (url.pathname.endsWith('/allowed_users')) return select === 'can_manage_second_look_catalog' ? 'developer' : select === 'can_manage_radiopaedia' ? 'mapping' : 'membership';
-      if (url.pathname.endsWith('/profiles')) return 'profile';
-      return request.method === 'POST' ? 'preference_insert' : 'preference_read';
+      if (url.pathname.endsWith('/profiles')) return request.method === 'POST' ? 'profile_write' : 'profile_read';
+      return request.method === 'POST' ? 'preference_insert' : ++preferenceReads === 1 ? 'preference_read' : 'preference_reread';
     };
     globalThis.fetch = async (input, init) => {
       assert.equal(init?.signal, controller.signal, 'Both Auth and every real PostgREST query carry this request signal.');
@@ -87,15 +88,15 @@ for (const [stage, expectedCalls] of [['membership', 1], ['profile', 2], ['prefe
       if (selectStage(request) === stage) { entered.resolve(); await finish.promise; } // Deliberately cannot abort/undo this simulated remote operation.
       return result;
     };
-    const pending = requireBearerAuthorizedUser('Bearer token-value', undefined, controller.signal);
+    const pending = requireBearerAuthorizedUser('Bearer token-value', stage === 'developer' || stage === 'mapping' ? dependencies(async () => ({ data: { user: identity() }, error: null })) : undefined, controller.signal);
     const rejected = assert.rejects(pending, cancelled);
     try {
       await within(entered.promise); assert.equal(h.calls.length, expectedCalls);
       controller.abort();
-      if (stage !== 'membership') assert.equal(h.tables.profiles.length, 1, 'An already applied profile write is not rolled back.');
+      if (!['membership', 'profile_read'].includes(stage)) assert.equal(h.tables.profiles.length, 1, 'An already applied profile write is not rolled back.');
     } finally { controller.abort(); finish.resolve(); await rejected; }
     assert.equal(h.calls.length, expectedCalls, 'No later lookup or mutation may start after cancellation.');
-    if (stage === 'profile') assert.equal(h.tables.user_preferences.length, 0);
+    if (stage === 'profile_read' || stage === 'profile_write') assert.equal(h.tables.user_preferences.length, 0);
   }));
 }
 
