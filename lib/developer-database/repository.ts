@@ -52,9 +52,11 @@ const selects = {
 } as const;
 // Catalog reads are server-only and separate from clinical execution. Paginated fetches
 // avoid Supabase's row cap; only 25 filtered items and one selected detail reach the UI.
-export async function readRecords(db = createAdminClient()): Promise<Records> {
+export async function readRecords(db = createAdminClient(), signal?: AbortSignal): Promise<Records> {
+  signal?.throwIfAborted();
   const abstractIds = new Set<string>();
   for (let from = 0; from < 100000; from += 500) {
+    signal?.throwIfAborted();
     const { data, error } = await db
       .from("radiographics_articles")
       .select("id")
@@ -67,10 +69,11 @@ export async function readRecords(db = createAdminClient()): Promise<Records> {
     if ((data?.length ?? 0) < 500) break;
     if (from === 99500) throw new Error("Catalog is too large for this view.");
   }
-  const result = await Promise.all(
+  const settled = await Promise.allSettled(
     Object.entries(selects).map(async ([key, [table, fields, order]]) => {
       const rows: Row[] = [];
       for (let from = 0; from < 100000; from += 500) {
+        signal?.throwIfAborted();
         let query = db.from(table).select(fields).order(order);
         if (key === "taxonomyAliases") query = query.order("dimension");
         if (key === "applicability")
@@ -89,5 +92,7 @@ export async function readRecords(db = createAdminClient()): Promise<Records> {
       throw new Error("Catalog is too large for this view.");
     }),
   );
+  signal?.throwIfAborted();
+  const result = settled.map(result => { if (result.status === "rejected") throw result.reason; return result.value; });
   return Object.fromEntries(result) as Records;
 }

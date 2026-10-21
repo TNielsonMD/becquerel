@@ -45,8 +45,9 @@ export async function canManageSecondLookCatalog(email: string, signal?: AbortSi
   return !error && data?.can_manage_second_look_catalog === true;
 }
 
-export async function loadSecondLookCorpus() {
-  const db = createAdminClient();
+export async function loadSecondLookCorpus(signal?: AbortSignal) {
+  checkAuthenticationCancellation(signal);
+  const db = createAdminClient(signal);
   const [
     { data: concepts, error: conceptError },
     { data: stats, error: statsError },
@@ -55,7 +56,7 @@ export async function loadSecondLookCorpus() {
     { data: taxonomyValues, error: taxonomyError },
     { data: taxonomyAliases, error: taxonomyAliasError },
     { data: applicability, error: applicabilityError },
-  ] = await Promise.all([
+  ] = await settledQueries([
     db.from("second_look_concepts").select("id,concept_key,display_name,canonical_prompt_text,lifecycle_status,default_severity,merged_into_id,created_at,updated_at").order("created_at", { ascending: false }),
     db.from("second_look_global_utility").select("*"),
     db.from("second_look_concept_aliases").select("concept_id"),
@@ -64,6 +65,7 @@ export async function loadSecondLookCorpus() {
     db.from("second_look_taxonomy_aliases").select("dimension,alias_key,taxonomy_value_id"),
     db.from("second_look_concept_applicability").select("second_look_concept_id,taxonomy_value_id,rule_type"),
   ]);
+  checkAuthenticationCancellation(signal);
   if (conceptError) throw conceptError;
   if (statsError) throw statsError;
   if (aliasError) throw aliasError;
@@ -155,4 +157,9 @@ function applicabilityRuleKey(dimension: TaxonomyDimension, ruleType: "include" 
   if (dimension === "modality") return `${prefix}Modalities`;
   if (dimension === "body_region") return `${prefix}BodyRegions`;
   return `${prefix}ContextTags`;
+}
+
+async function settledQueries<T extends readonly unknown[]>(queries: readonly [...T]): Promise<{ [K in keyof T]: Awaited<T[K]> }> {
+  const results = await Promise.allSettled(queries);
+  return results.map(result => { if (result.status === 'rejected') throw result.reason; return result.value; }) as { [K in keyof T]: Awaited<T[K]> };
 }

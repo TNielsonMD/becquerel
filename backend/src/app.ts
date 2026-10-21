@@ -1,3 +1,6 @@
+import { privilegedRoute } from './routes/privileged';
+import { privilegedPaths, type PrivilegedOperation } from '../../lib/developer-database/privileged-contracts';
+import { handlePrivilegedCors } from './privileged-cors';
 import { supportingRoute } from './routes/supporting';
 import { supportingPaths, type SupportingOperation } from '../../lib/supporting/contracts';
 import { handleResourceCors } from './resource-cors';
@@ -16,6 +19,8 @@ export type ApplicationOptions = {
   authenticationDeadlineMs?: number;
   impressionDeadlineMs?: number;
   reviewDeadlineMs?: number;
+  developerAllowedOrigins?: readonly string[];
+  developerDeadlineMs?: number;
   supportAllowedOrigins?: readonly string[];
   feedbackDeadlineMs?: number;
   interactionDeadlineMs?: number;
@@ -53,6 +58,9 @@ export function createApplication(options: ApplicationOptions = {}) {
   for (const [operation, value] of Object.entries(supportDeadlines)) {
     if (!Number.isSafeInteger(value) || value < 1 || value > (operation === 'search' ? 180_000 : 60_000)) throw new Error('Invalid supporting operation deadline.');
   }
+  const developerOrigins = learnCorsOrigins(options.developerAllowedOrigins ?? (process.env.BECQUEREL_DEVELOPER_ALLOWED_ORIGINS?.split(',').map(value => value.trim()).filter(Boolean) ?? []));
+  const developerDeadline = options.developerDeadlineMs ?? 30_000;
+  if (!Number.isSafeInteger(developerDeadline) || developerDeadline < 1 || developerDeadline > 60_000) throw new Error('Invalid privileged deadline.');
   const controllers = new Set<AbortController>();
   const work = new Set<Promise<unknown>>();
   let stopping = false;
@@ -64,10 +72,12 @@ export function createApplication(options: ApplicationOptions = {}) {
   }
   const handler: RequestListener = (request, response) => {
     const path = (request.url ?? '').split('?')[0];
+    const privileged = (Object.keys(privilegedPaths) as PrivilegedOperation[]).find(operation => privilegedPaths[operation].path === path);
     const support = (Object.keys(supportingPaths) as SupportingOperation[]).find(operation => supportingPaths[operation] === path);
     if (stopping) {
       // Keep supporting POST shutdown failures readable without admitting work.
       // Existing endpoint-family shutdown/CORS behavior remains unchanged.
+      if (privileged && !handlePrivilegedCors(request, response, developerOrigins, privilegedPaths[privileged].methods)) return;
       if (support && request.method === 'POST' && !handleLearnCors(request, response, supportOrigins)) return;
       return reject(response, 503, 'shutting_down');
     }
@@ -77,35 +87,36 @@ export function createApplication(options: ApplicationOptions = {}) {
     const isLearn = path === '/api/learn';
     const clinical = path === '/api/impression' || isReview || isLearn;
     const requestDeadline = isLearn ? learnDeadline : isReview ? reviewDeadline : clinicalDeadline;
-    if (path !== '/health' && path !== '/auth/me' && !clinical && !resource && !support) return reject(response, 404, 'not_found');
+    if (path !== '/health' && path !== '/auth/me' && !clinical && !resource && !support && !privileged) return reject(response, 404, 'not_found');
+    if (privileged && !handlePrivilegedCors(request, response, developerOrigins, privilegedPaths[privileged].methods)) return;
     if (support && !handleLearnCors(request, response, supportOrigins)) return;
     if (support && (request.url ?? '').includes('?')) return reject(response, 400, 'unexpected_query');
     if (isLearn && !handleLearnCors(request, response, learnOrigins)) return;
     if (resource && !handleResourceCors(request, response, resourceOrigins, resource === 'library')) return;
     if (resource && (request.url ?? '').includes('?')) return reject(response, 400, 'unexpected_query');
-    const method = resource ? resource === 'library' ? 'GET' : 'GET, POST, DELETE' : clinical || support ? 'POST' : 'GET';
+    const method = privileged ? privilegedPaths[privileged].methods.join(', ') : resource ? resource === 'library' ? 'GET' : 'GET, POST, DELETE' : clinical || support ? 'POST' : 'GET';
     if (!method.split(', ').includes(request.method ?? '')) return reject(response, 405, 'method_not_allowed', method);
-    if (!clinical && !support && (!resource || request.method === 'GET') && hasUnexpectedBody(request)) return reject(response, 400, 'unexpected_body');
-    if (clinical || support || (resource && request.method !== 'GET')) request.pause(); // Authenticate before consuming bounded Node stream buffers.
+    if (!clinical && !support && (!privileged || request.method === 'GET') && (!resource || request.method === 'GET') && hasUnexpectedBody(request)) return reject(response, 400, 'unexpected_body');
+    if ((privileged && request.method !== 'GET') || clinical || support || (resource && request.method !== 'GET')) request.pause(); // Authenticate before consuming bounded Node stream buffers.
     let header: string | null;
     try { header = authorizationHeader(request); }
     catch (error) { authenticationError(response, error, diagnostic); return; }
     if (path === '/health') return json(response, 200, { status: 'ok' });
     // Each admitted clinical request contributes tracked work until accounting ends.
     // Refuse overload before authentication/model effects; no dropped accounting queue.
-    if ((clinical || resource || support) && work.size >= 128) return reject(response, 503, 'backend_busy');
+    if ((clinical || resource || support || privileged) && work.size >= 128) return reject(response, 503, 'backend_busy');
 
     const controller = new AbortController();
     controllers.add(controller);
     const authorization = track(requireBearerAuthorizedUser(header, options.authDependencies, controller.signal));
     // Abort supported transports and prevent later policy steps; retain any
     // non-cooperative operation in tracked work until it actually settles.
-    let phase: 'authentication' | 'impression' | 'review' | 'learn' | 'resource' | 'support' = 'authentication';
+    let phase: 'authentication' | 'impression' | 'review' | 'learn' | 'resource' | 'support' | 'privileged' = 'authentication';
     let expire!: () => void;
     let timer!: ReturnType<typeof setTimeout>;
     let disconnect!: () => void;
     const ended = new Promise<'disconnected' | 'deadline'>(resolve => {
-      expire = () => { resolve('deadline'); controller.abort(phase === 'authentication' ? 'authentication_timeout' : phase === 'support' ? supportTimeout : phase === 'resource' ? 'resource_timeout' : phase === 'learn' ? 'learn_timeout' : phase === 'review' ? 'review_timeout' : 'impression_timeout'); };
+      expire = () => { resolve('deadline'); controller.abort(phase === 'authentication' ? 'authentication_timeout' : phase === 'privileged' ? 'privileged_timeout' : phase === 'support' ? supportTimeout : phase === 'resource' ? 'resource_timeout' : phase === 'learn' ? 'learn_timeout' : phase === 'review' ? 'review_timeout' : 'impression_timeout'); };
       timer = setTimeout(expire, deadline);
       disconnect = () => { resolve('disconnected'); if (!response.writableEnded) controller.abort('client_disconnect'); };
       response.once('close', disconnect);
@@ -113,7 +124,11 @@ export function createApplication(options: ApplicationOptions = {}) {
     });
     const pipeline = track((async () => {
       const user = await authorization;
-      if (!clinical && !resource && !support) return { user };
+      if (!clinical && !resource && !support && !privileged) return { user };
+      if (privileged) {
+        controller.signal.throwIfAborted(); phase = 'privileged'; clearTimeout(timer); timer = setTimeout(expire, developerDeadline);
+        return { result: await privilegedRoute(request, privileged, user, controller.signal) };
+      }
       if (support) {
         controller.signal.throwIfAborted(); phase = 'support'; clearTimeout(timer);
         const budget = supportDeadlines[support]; timer = setTimeout(expire, budget);
@@ -149,7 +164,7 @@ export function createApplication(options: ApplicationOptions = {}) {
       try {
         const result = await Promise.race([pipeline, ended]);
         if (result === 'disconnected') return;
-        if (result === 'deadline') return reject(response, phase === 'authentication' ? 503 : 504, phase === 'authentication' ? 'authentication_timeout' : phase === 'support' ? supportTimeout : phase === 'resource' ? 'resource_timeout' : phase === 'learn' ? 'learn_timeout' : phase === 'review' ? 'review_timeout' : 'impression_timeout');
+        if (result === 'deadline') return reject(response, phase === 'authentication' ? 503 : 504, phase === 'authentication' ? 'authentication_timeout' : phase === 'privileged' ? 'privileged_timeout' : phase === 'support' ? supportTimeout : phase === 'resource' ? 'resource_timeout' : phase === 'learn' ? 'learn_timeout' : phase === 'review' ? 'review_timeout' : 'impression_timeout');
         if (result.result !== undefined) {
           for (const name of ['Server-Timing', 'X-Becquerel-Trace-ID']) {
             const value = result.result.headers.get(name); if (value) response.setHeader(name, value);

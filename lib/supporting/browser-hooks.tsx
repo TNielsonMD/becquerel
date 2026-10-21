@@ -1,5 +1,6 @@
 "use client";
 import { createContext, useContext, useCallback, useEffect, useMemo, useSyncExternalStore, type ReactNode } from 'react';
+import { PrivilegedSessionProvider } from "../developer-database/browser-session";
 import { createClient } from '../supabase/client';
 import { requestSupporting } from './browser-transport';
 import { createFeedbackSender } from './feedback-state';
@@ -7,7 +8,7 @@ import { createLiteratureSearch } from './search-state';
 import { trackInteraction } from '../member-analytics/client';
 import type { InteractionAction } from './contracts';
 const Owner = createContext<string | null>(null);
-export function SupportingUserProvider({ userId, children }: { userId: string; children: ReactNode }) { return <Owner.Provider value={userId}>{children}</Owner.Provider>; }
+export function SupportingUserProvider({ userId, children }: { userId: string; children: ReactNode }) { return <Owner.Provider value={userId}><PrivilegedSessionProvider userId={userId}>{children}</PrivilegedSessionProvider></Owner.Provider>; }
 /** Existing server-resolved owner only; no new session state or credential cache. */
 export function useInteractionTracking() {
   const userId = useContext(Owner);

@@ -1,6 +1,8 @@
+"use client";
 import Link from "next/link";
+import { useRouter, usePathname } from "next/navigation";
 import { DatabaseEditForm } from "./DatabaseEditForm";
-import { articleDetail, topicDetail } from "@/lib/developer-database/data";
+import type { articleDetail, topicDetail } from "@/lib/developer-database/clinical-data";
 import {
   coverage,
   filterConcepts,
@@ -93,8 +95,9 @@ function Controls({
   filters: [string, string][];
   hidden?: Record<string, string>;
 }) {
+  const router = useRouter(), pathname = usePathname();
   return (
-    <form method="get" className="analytics-controls database-controls">
+    <form method="get" className="analytics-controls database-controls" onSubmit={event => { event.preventDefault(); const values = new URLSearchParams(); for (const [key, value] of new FormData(event.currentTarget)) if (typeof value === 'string') values.append(key, value); router.push(`${pathname}?${values}`); }}>
       <label>
         Search
         <input
@@ -369,16 +372,18 @@ function ConceptLinks({ c, d }: { c: Concept; d: Catalog }) {
     </>
   );
 }
-export async function DeveloperDatabase({
+export function DeveloperDatabase({
   section,
   d,
   query,
   canEditMappings,
+  details,
 }: {
   section: Section;
   d: Catalog | null;
   query: Record<string, string | string[] | undefined>;
   canEditMappings: boolean;
+  details?: { article?: Awaited<ReturnType<typeof articleDetail>>; topic?: Awaited<ReturnType<typeof topicDetail>>; error?: boolean } | null;
 }) {
   const q = queryValue(query.q).slice(0, 180),
     filter = queryValue(query.filter) || "all",
@@ -1118,14 +1123,8 @@ export async function DeveloperDatabase({
       );
     const p = pagination(rows, query.page);
     const selected = d.articles.find((a) => a.id === detail);
-    let full: null | Awaited<ReturnType<typeof articleDetail>> = null;
-    let detailError = false;
-    if (selected)
-      try {
-        full = await articleDetail(selected.id);
-      } catch {
-        detailError = true;
-      }
+    const full = details?.article ?? null;
+    const detailError = details?.error === true;
     content = (
       <>
         <Controls
@@ -1482,14 +1481,8 @@ export async function DeveloperDatabase({
       );
     const p = pagination(rows, query.page);
     const selected = d.topics.find((t) => t.key === detail);
-    let full = selected?.content ?? null;
-    let detailError = false;
-    if (selected && selected.source === "Generated")
-      try {
-        full = await topicDetail(selected.key);
-      } catch {
-        detailError = true;
-      }
+    const full = selected?.source === "Generated" ? details?.topic ?? null : selected?.content ?? null;
+    const detailError = details?.error === true;
     content = (
       <>
         <Controls

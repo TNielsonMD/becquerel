@@ -102,7 +102,8 @@ test("page reads authorize before service-role queries and browser code contains
     "app/developer/database/[section]/page.tsx",
     "utf8",
   );
-  assert.match(page, /await requireDatabaseDeveloper\(\)/);
+  assert.match(page, /await requireClinicalDatabasePage\(\)/);
+  assert.doesNotMatch(page, /loadDatabase|loadSecondLookCorpus|articleDetail|topicDetail|createAdminClient/);
   assert.match(page, /validSection/);
   for (const file of [
     "components/DatabaseEditForm.tsx",

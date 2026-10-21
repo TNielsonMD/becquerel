@@ -1,5 +1,6 @@
 "use client";
 
+import { useOptionalPrivilegedSession } from "@/lib/developer-database/browser-session";
 import { useOptionalSavedResources } from "@/lib/library/use-saved-resources";
 import { normalizeTechnicalNames } from '@/lib/ui/editorial';
 import Link from "next/link";
@@ -86,24 +87,27 @@ function ReadingRow({ resource, saved, onToggleArticle }: { resource: SuggestedR
   const [url, setUrl] = useState(resource.url);
   const [hidden, setHidden] = useState(false);
   const [mappingBusy, setMappingBusy] = useState(false);
+  const [mappingError, setMappingError] = useState("");
+  const privileged = useOptionalPrivilegedSession();
   const isRadiopaedia = resource.source === "radiopaedia";
   const toggleExpanded = () => setExpanded(current => !current);
   async function updateMapping(action: "verify" | "reject" | "edit") {
-    if (!resource.radiopaediaMappingId || mappingBusy) return;
+    if (!resource.radiopaediaMappingId || mappingBusy || !privileged || privileged.blocked) return;
     const corrected = action === "edit" ? window.prompt("Enter the correct Radiopaedia article URL:", url) : null;
     if (action === "edit" && !corrected) return;
-    setMappingBusy(true);
+    setMappingBusy(true); setMappingError("");
     try {
-      const response = await fetch("/api/radiopaedia-mappings", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action, mappingId: resource.radiopaediaMappingId, ...(corrected ? { url: corrected } : {}) }) });
+      const response = await privileged.request("mapping", "PATCH", { action, mappingId: resource.radiopaediaMappingId, ...(corrected ? { url: corrected } : {}) });
       if (!response.ok) throw new Error("Mapping update failed");
       const result = await response.json() as { mapping: { radiopaedia_url: string; status: "candidate" | "verified" | "rejected" } };
       setUrl(result.mapping.radiopaedia_url); setMappingStatus(result.mapping.status);
       if (result.mapping.status === "rejected") setHidden(true);
-    } finally { setMappingBusy(false); }
+    } catch { if (!privileged?.blocked) setMappingError("Mapping update unavailable. Reload current data before retrying."); } finally { setMappingBusy(false); }
   }
   if (hidden) return null;
+  if (privileged?.blocked && isRadiopaedia) return null;
   return <article className={`reading-row ${expanded ? "expanded" : ""}`}><div className={`source-badge ${resource.source}`}>{resource.sourceLabel}</div><div className="reading-copy"><div className="reading-title-line"><h3>{normalizeTechnicalNames(resource.title)}</h3>{isRadiopaedia && mappingStatus === "verified" && <small className="verified-marker"><CheckCircle2 size={12} /> Verified</small>}{isRadiopaedia && mappingStatus === "candidate" && <small className="candidate-marker">Unverified</small>}</div>{resource.publicationYear && <span className="reading-year">{resource.publicationYear}</span>}{isRadiopaedia && <p>{resource.summary}</p>}{expanded && !isRadiopaedia && <div id={abstractId} className="reading-abstract"><p>{resource.abstractExcerpt ?? "No abstract excerpt is available for this reference."}</p></div>}</div>
-    <div className="reading-actions">{!isRadiopaedia && <button type="button" className="secondary-button" aria-expanded={expanded} aria-controls={abstractId} onClick={toggleExpanded}>{expanded ? "Hide abstract" : "Preview abstract"}<ChevronDown size={14}/></button>}<a className="secondary-button" href={url} target="_blank" rel="noreferrer">Open article <ExternalLink size={14} /></a><SaveButton isSaved={saved.has(articleKey(resource))} title={normalizeTechnicalNames(resource.title)} onToggle={() => onToggleArticle({ ...resource, url })} />{isRadiopaedia && resource.canManageMapping && mappingStatus === "candidate" && <div className="mapping-actions"><button className="secondary-button" type="button" disabled={mappingBusy} onClick={() => void updateMapping("verify")}>Verify</button><button className="secondary-button" type="button" disabled={mappingBusy} onClick={() => void updateMapping("edit")}>Edit</button><button className="secondary-button danger-text" type="button" disabled={mappingBusy} onClick={() => void updateMapping("reject")}>Reject</button></div>}</div></article>;
+    <div className="reading-actions">{mappingError && <span role="alert">{mappingError}</span>}{!isRadiopaedia && <button type="button" className="secondary-button" aria-expanded={expanded} aria-controls={abstractId} onClick={toggleExpanded}>{expanded ? "Hide abstract" : "Preview abstract"}<ChevronDown size={14}/></button>}<a className="secondary-button" href={url} target="_blank" rel="noreferrer">Open article <ExternalLink size={14} /></a><SaveButton isSaved={saved.has(articleKey(resource))} title={normalizeTechnicalNames(resource.title)} onToggle={() => onToggleArticle({ ...resource, url })} />{isRadiopaedia && resource.canManageMapping && mappingStatus === "candidate" && <div className="mapping-actions"><button className="secondary-button" type="button" disabled={mappingBusy || !privileged || privileged.blocked} onClick={() => void updateMapping("verify")}>Verify</button><button className="secondary-button" type="button" disabled={mappingBusy || !privileged || privileged.blocked} onClick={() => void updateMapping("edit")}>Edit</button><button className="secondary-button danger-text" type="button" disabled={mappingBusy || !privileged || privileged.blocked} onClick={() => void updateMapping("reject")}>Reject</button></div>}</div></article>;
 }
 
 function SaveButton({ isSaved, title, onToggle }: { isSaved: boolean; title: string; onToggle: () => void }) {

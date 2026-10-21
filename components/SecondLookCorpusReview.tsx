@@ -1,7 +1,9 @@
 "use client";
 
+import { usePrivilegedSession } from "@/lib/developer-database/browser-session";
+import { PrivilegedTransportError } from "@/lib/developer-database/browser-transport";
 import { AlertTriangle, Info, Save, Search, Trash2, X } from "lucide-react";
-import { useEffect, useMemo, useState, type FormEvent, type MouseEvent as ReactMouseEvent } from "react";
+import { useEffect, useMemo, useState, useRef, type FormEvent, type MouseEvent as ReactMouseEvent } from "react";
 import type { SecondLookCorpusRow } from "@/lib/second-look/catalog";
 import type { SecondLookPurgePreview } from "@/lib/second-look/purgeTypes";
 import type { CanonicalTaxonomyOption, SecondLookTaxonomyCatalog, TaxonomyDimension } from "@/lib/second-look/taxonomyTypes";
@@ -27,6 +29,7 @@ type PurgeDialog = {
   confirmed: boolean;
   loading: boolean;
   error: string | null;
+  uncertain?: boolean;
 };
 
 const HEADER_HELP = {
@@ -51,6 +54,11 @@ const CONTEXT_RULE_FIELDS: Array<{ key: ContextRuleKey; label: string; help: str
 ];
 
 export function SecondLookCorpusReview({ initialRows, coverageTarget, initialTaxonomy }: { initialRows: SecondLookCorpusRow[]; coverageTarget: number; initialTaxonomy: SecondLookTaxonomyCatalog }) {
+  const session = usePrivilegedSession();
+  const purgeExecuting = useRef(false);
+  const lifetime = useRef(new AbortController()), purgeGeneration = useRef(0), refreshGeneration = useRef(0);
+  useEffect(() => { const controller = new AbortController(); lifetime.current = controller; return () => { controller.abort(); purgeGeneration.current++; refreshGeneration.current++; }; }, [session]);
+  const corpusRequest = (init: RequestInit = {}) => session.request('corpus', init.method ?? 'GET', init.body ? JSON.parse(String(init.body)) : undefined, lifetime.current.signal);
   const [rows, setRows] = useState(initialRows);
   const [taxonomy, setTaxonomy] = useState(initialTaxonomy);
   const [filter, setFilter] = useState<Filter>("all");
@@ -87,7 +95,7 @@ export function SecondLookCorpusReview({ initialRows, coverageTarget, initialTax
   useEffect(() => {
     if (!purgeDialog) return;
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !purgeSaving) setPurgeDialog(null);
+      if (event.key === "Escape" && !purgeSaving) closePurge();
     };
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
@@ -117,7 +125,7 @@ export function SecondLookCorpusReview({ initialRows, coverageTarget, initialTax
     }
     setBusy(row.conceptId);
     try {
-      const response = await fetch("/api/developer/second-look", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const response = await corpusRequest({ method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       if (!response.ok) throw new Error((await response.json()).error ?? "Update failed.");
       await refreshRows();
     } catch (error) { window.alert(error instanceof Error ? error.message : "Update failed."); }
@@ -151,7 +159,7 @@ export function SecondLookCorpusReview({ initialRows, coverageTarget, initialTax
     setEditSaving(true);
     setEditError(null);
     try {
-      const response = await fetch("/api/developer/second-look", {
+      const response = await corpusRequest({
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -175,9 +183,11 @@ export function SecondLookCorpusReview({ initialRows, coverageTarget, initialTax
   }
 
   async function refreshRows() {
-    const refreshed = await fetch("/api/developer/second-look", { cache: "no-store" });
+    const generation = ++refreshGeneration.current;
+    const refreshed = await corpusRequest({ cache: "no-store" });
     if (!refreshed.ok) throw new Error("Updated, but the corpus could not be refreshed.");
     const payload = await refreshed.json();
+    if (generation !== refreshGeneration.current || lifetime.current.signal.aborted || session.blocked) return;
     setRows(payload.rows);
     setTaxonomy(payload.taxonomy);
   }
@@ -212,7 +222,7 @@ export function SecondLookCorpusReview({ initialRows, coverageTarget, initialTax
     }
     setBusy(candidate.id);
     try {
-      const response = await fetch("/api/developer/second-look", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const response = await corpusRequest({ method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       if (!response.ok) throw new Error((await response.json()).error ?? "Taxonomy update failed.");
       await refreshRows();
       setCandidateDrafts(current => { const next = { ...current }; delete next[candidate.id]; return next; });
@@ -222,17 +232,19 @@ export function SecondLookCorpusReview({ initialRows, coverageTarget, initialTax
 
   async function openPurge(row: SecondLookCorpusRow) {
     if (!row.contextScope) return;
+    const generation = ++purgeGeneration.current;
     setHelp(null);
     setBusy(row.conceptId);
     setPurgeDialog({ rowLabel: row.displayName, previews: [], selectedReviewEventId: "", confirmed: false, loading: true, error: null });
     try {
-      const response = await fetch("/api/developer/second-look", {
+      const response = await corpusRequest({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ conceptId: row.conceptId, contextScope: row.contextScope }),
       });
       if (!response.ok) throw new Error((await response.json()).error ?? "Purge preview failed.");
       const payload = await response.json() as { previews: SecondLookPurgePreview[] };
+      if (generation !== purgeGeneration.current || lifetime.current.signal.aborted) return;
       setPurgeDialog(current => current ? {
         ...current,
         previews: payload.previews,
@@ -240,26 +252,29 @@ export function SecondLookCorpusReview({ initialRows, coverageTarget, initialTax
         loading: false,
       } : null);
     } catch (error) {
+      if (generation !== purgeGeneration.current || lifetime.current.signal.aborted) return;
       setPurgeDialog(current => current ? { ...current, loading: false, error: error instanceof Error ? error.message : "Purge preview failed." } : null);
     } finally { setBusy(null); }
   }
 
+  function closePurge() { purgeGeneration.current++; setPurgeDialog(null); }
+
   async function executePurge() {
-    if (!purgeDialog?.confirmed || !purgeDialog.selectedReviewEventId || purgeSaving) return;
-    setPurgeSaving(true);
+    if (purgeExecuting.current || purgeDialog?.uncertain || !purgeDialog?.confirmed || !purgeDialog.selectedReviewEventId || purgeSaving) return;
+    purgeExecuting.current = true; setPurgeSaving(true);
     setPurgeDialog(current => current ? { ...current, error: null } : null);
     try {
-      const response = await fetch("/api/developer/second-look", {
+      const response = await corpusRequest({
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ reviewEventId: purgeDialog.selectedReviewEventId, confirmation: "PURGE" }),
       });
       if (!response.ok) throw new Error((await response.json()).error ?? "Review purge failed.");
       await refreshRows();
-      setPurgeDialog(null);
+      closePurge();
     } catch (error) {
-      setPurgeDialog(current => current ? { ...current, error: error instanceof Error ? error.message : "Review purge failed." } : null);
-    } finally { setPurgeSaving(false); }
+      setPurgeDialog(current => current ? { ...current, error: error instanceof Error ? error.message : "Review purge failed.", uncertain: error instanceof PrivilegedTransportError && error.code === "uncertain", confirmed: false } : null);
+    } finally { purgeExecuting.current = false; setPurgeSaving(false); }
   }
 
   function openHelp(topic: HelpTopic, event: ReactMouseEvent<HTMLButtonElement>) {
@@ -372,17 +387,17 @@ export function SecondLookCorpusReview({ initialRows, coverageTarget, initialTax
         </form>
       </section>
     </div>}
-    {purgeDialog && <div className="catalog-modal-backdrop" onMouseDown={event => { if (event.target === event.currentTarget && !purgeSaving) setPurgeDialog(null); }}>
+    {purgeDialog && <div className="catalog-modal-backdrop" onMouseDown={event => { if (event.target === event.currentTarget && !purgeSaving) closePurge(); }}>
       <section className="catalog-edit-modal purge-review-modal" role="dialog" aria-modal="true" aria-labelledby="purge-review-title">
         <div className="catalog-modal-header purge-modal-header">
           <div><span>Destructive maintenance</span><h2 id="purge-review-title">Purge source review</h2><p>{purgeDialog.rowLabel}</p></div>
-          <button type="button" aria-label="Close purge confirmation" disabled={purgeSaving} onClick={() => setPurgeDialog(null)}><X size={18} /></button>
+          <button type="button" aria-label="Close purge confirmation" disabled={purgeSaving} onClick={() => closePurge()}><X size={18} /></button>
         </div>
         <div className="purge-modal-content">
           {purgeDialog.loading ? <p className="purge-loading">Calculating the complete server-side deletion scope…</p> : purgeDialog.error && !purgeDialog.previews.length ? <div className="catalog-form-error" role="alert">{purgeDialog.error}</div> : <PurgeReviewContents dialog={purgeDialog} onChange={changes => setPurgeDialog({ ...purgeDialog, ...changes })} />}
           {purgeDialog.error && purgeDialog.previews.length > 0 && <div className="catalog-form-error" role="alert">{purgeDialog.error}</div>}
         </div>
-        <div className="catalog-modal-actions"><button type="button" className="secondary-button" disabled={purgeSaving} onClick={() => setPurgeDialog(null)}>Cancel</button><button type="button" className="danger-button" disabled={purgeSaving || purgeDialog.loading || !purgeDialog.confirmed || !purgeDialog.selectedReviewEventId} onClick={executePurge}><Trash2 size={14} /> {purgeSaving ? "Purging…" : "Permanently purge review data"}</button></div>
+        <div className="catalog-modal-actions"><button type="button" className="secondary-button" disabled={purgeSaving} onClick={() => closePurge()}>Cancel</button><button type="button" className="danger-button" disabled={purgeSaving || purgeDialog.uncertain || purgeDialog.loading || !purgeDialog.confirmed || !purgeDialog.selectedReviewEventId} onClick={executePurge}><Trash2 size={14} /> {purgeSaving ? "Purging…" : "Permanently purge review data"}</button></div>
       </section>
     </div>}
   </main>;

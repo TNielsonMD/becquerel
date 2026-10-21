@@ -1,3 +1,4 @@
+import { PrivilegedSessionProvider } from "@/lib/developer-database/browser-session";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -32,7 +33,7 @@ export default async function DeveloperLayout({ children }: Readonly<{ children:
           <Link href="/revisions"><ArrowLeft size={14} aria-hidden="true" /> Return to app</Link>
         </div>
       </aside>
-      <div className="developer-main">{children}</div>
+      <div className="developer-main"><PrivilegedSessionProvider userId={user.authUser.id}>{children}</PrivilegedSessionProvider></div>
     </div>
   );
 }

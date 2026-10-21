@@ -1,0 +1,56 @@
+{
+  "task": "Task 4E.5 privileged clinical APIs",
+  "startingCheckpoint": "fba821640d1691c48aa25d1d703d6d532975e838",
+  "historicalManifests": {
+    "source-fingerprints.json": "0b7a099a44e7a99a61e945267383207864ce27d250a15294db80139376d7f5bc",
+    "task3-auth-fingerprints.json": "9907200bb5f9d747ae7e2c4c403b43e497247f1bbbb540a0bc75512bffe8a966",
+    "task4a-backend-fingerprints.json": "ff1d77203e86cc222fed5dccacff4b694c41a0695e6b03fbd264c93fe1a6d18f",
+    "task4a1-cancellation-fingerprints.json": "3c8543e3c8434f757d26f33be6b324cc4ea5942c07b1065c5c97ec24afee3027",
+    "task4b-impression-fingerprints.json": "c765617c8358e2dfcd0a7d605b173f61d3eb5627b01e923134ec8a451193e924",
+    "task4c-review-fingerprints.json": "b5eee5bc3ab836f8bd6b295e7023909e390f83eb875417a068acb95222199544",
+    "task4c1-operation-fingerprints.json": "066bb6bf9325035fee89f2e6d27e6566217092b13b8ba6d0dc2ab384ebd05f70",
+    "task4c2-transaction-fingerprints.json": "f94604914a848d24ecc62249bb70b0d669f5204e2ac0d2cd127ab141a8dd06cd",
+    "task4d-auth-performance-fingerprints.json": "2f80825f8de8d1e3be762c4f30ddb4956e42d100864fb23f22c2bbef382e52ac",
+    "task4e1a-learn-fingerprints.json": "616b9104adf82703ff7c0d36f5648683cd65b6104f88b732bc27046dfa9f4d17",
+    "task4e2-ssr-fingerprints.json": "92745afe200f1725e93a2f1743453deef6247b83cc91f67376f72ced1188267f",
+    "task4e3-saved-resources-fingerprints.json": "12c9d9ac01cfa9fbd1ae70379c887c14db6e0e401147743f96461d5908640ace",
+    "task4e4-supporting-fingerprints.json": "ebfeec1b23905ab8e427bd57d208d412510780f63b41c8aded0572c6a5e55537"
+  },
+  "historicalFixtures": {
+    "tests/migration/fixtures/supporting-frozen-functions.json": "175b628645ac6e4e9687bcf7b113a935f24e5f42fc1f5a0c66d21be46180d036"
+  },
+  "files": {
+    "app/developer/database/[section]/page.tsx": "a56722dfe6a349356495284d829858365e60e89a88cc7adc943932c001b64706",
+    "app/developer/layout.tsx": "8d8ca9775fcf144b9dbcf2ef5d1ee961cbfc42ffa05a3304d71f60188ed88eca",
+    "backend/src/app.ts": "726d7777a9ce2a95951a9fad016abefe34cf008e1f3bc384eb5092675a267915",
+    "backend/src/privileged-cors.ts": "6eb04d1ebc27147d1d076f618f59a706b9c007074ca6f91e0e9c9ae9d109226f",
+    "backend/src/routes/privileged.ts": "e779027c626547b195dabbc561569e5a23d1de2f8afac5dc14e4771d89d1e747",
+    "components/DatabaseEditForm.tsx": "83ad3f6ca00af16bad6d5c27268a10c693dedda1decb4326b0906fdb19acd271",
+    "components/DeveloperClinicalWorkspace.tsx": "2a0e358ca4b5361befef0d087c69b4ff26d3a382ba0edb67af395717b939d4a1",
+    "components/DeveloperDatabase.tsx": "e22fbf27e22883119ba8b5087dde26639aea7b340f024da9f78a429563e0a71c",
+    "components/LearnPane.tsx": "30ea203b77a117d2615a62edb4989e1642f3316da56643a9cbab6252865c7678",
+    "components/SecondLookCorpusReview.tsx": "e103c0a84820d351bc97c9134a43466afc17c208ff8ba69b3103236ed707d432",
+    "lib/developer-database/browser-session.tsx": "2f31511ca1b59b67120ed7a248f48813cca234e9b8e7e16955418e96abb6d1fa",
+    "lib/developer-database/browser-state.ts": "1bf4d0e53ddf7468c0c00fc6adef1bdf52f5201febb61d79938ae0bb8b5fc8d2",
+    "lib/developer-database/browser-transport.ts": "183e8b90a001b0534fa0a56272dbc335cbab13fa75c246c196699314729a269b",
+    "lib/developer-database/clinical-data.ts": "b2836ff410dc243eea22e0d21e500fb53a0179a5343ab952625cd8a40540f31d",
+    "lib/developer-database/corpus-operations.ts": "89a7ce9748be0f4af1eac875d3f2a3005ab1f7861a1025d2900066fec658b953",
+    "lib/developer-database/page-access.ts": "fa22c126848267c4bea45f25fc9d1c7b6180aa8fd0b8fc4e328224ad9ee0ea27",
+    "lib/developer-database/privileged-contracts.ts": "a3138e833ca5cec16dbe2f706157097afaaf30aa0208e43e036e70bf3b44b131",
+    "lib/developer-database/repository.ts": "f07d4f5f6b98b07f90a1ecb72b61dd684cbf066d6ad75f9d5bbb5f2573da5b19",
+    "lib/second-look/catalog.ts": "bd7a6886d06f1d479ad6f8ddbd7b1d3597a06ff3c3cabf1bb64d591791cdcb96",
+    "lib/supporting/browser-hooks.tsx": "616b4ba02ce3e2148068e4be9010fc2a5e6c0b9eefcddb878a01f4be378c6e5f",
+    "scripts/migration-offline.mjs": "f1903d05f43da87572a98d943ee9dabe4cdcc9bf896c04825989a9bd541aee44",
+    "tests/migration/fixtures/known-browser-calls.json": "6ecebf854f3547fdd14770b49fddda74341cdf7b30c8d8fe0a838a40beabcfb7"
+  },
+  "functionOverrides": {
+    "ReadingRow": {
+      "previousSha256": "1896b0d6fe52c713cb1628817dbf35e555574703c0e0c8a02b89343cf486d020",
+      "sha256": "03fc1a0814768c5712244a774282cd3ef1ef7ef726e8c46874586e6d96a8687c"
+    },
+    "updateMapping": {
+      "previousSha256": "78acfe628f59533a859b492ae2ee2dc6618be7f679b8ddef73a51b6d28989b88",
+      "sha256": "698543c6049a5eee2691f04ad980270d2a5625e65d8b8f0483acbab0e3838e10"
+    }
+  }
+}

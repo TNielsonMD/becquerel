@@ -40,32 +40,6 @@
     "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
   },
   {
-    "file": "components/DatabaseEditForm.tsx",
-    "line": 38,
-    "caller": "submit",
-    "expression": "\"/api/developer/database\"",
-    "urls": [
-      "/api/developer/database"
-    ],
-    "method": "\"PATCH\"",
-    "fingerprint": "1751fa479b6f058c7eb8271059c65dcb1b5b8820e65b8b011e3f94a40ab73767",
-    "classification": "clinical-or-dynamic-review-required",
-    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
-  },
-  {
-    "file": "components/LearnPane.tsx",
-    "line": 97,
-    "caller": "updateMapping",
-    "expression": "\"/api/radiopaedia-mappings\"",
-    "urls": [
-      "/api/radiopaedia-mappings"
-    ],
-    "method": "\"PATCH\"",
-    "fingerprint": "1f73ccda153ff3b2ba1e012153dedd3c68c45a5f5d97b428c8fe104ba94ab6ae",
-    "classification": "clinical-or-dynamic-review-required",
-    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
-  },
-  {
     "file": "components/MemberManagement.tsx",
     "line": 38,
     "caller": "addMember",
@@ -118,80 +92,13 @@
     "future": "Vercel permitted; Azure consolidation optional"
   },
   {
-    "file": "components/SecondLookCorpusReview.tsx",
-    "line": 120,
-    "caller": "mutate",
-    "expression": "\"/api/developer/second-look\"",
-    "urls": [
-      "/api/developer/second-look"
-    ],
-    "method": "\"PATCH\"",
-    "fingerprint": "7ea6c47959d73fa8b1aacec8a301df1b2d4185959b047ea253e82d9d7063193f",
-    "classification": "clinical-or-dynamic-review-required",
-    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
-  },
-  {
-    "file": "components/SecondLookCorpusReview.tsx",
-    "line": 154,
-    "caller": "saveEdit",
-    "expression": "\"/api/developer/second-look\"",
-    "urls": [
-      "/api/developer/second-look"
-    ],
-    "method": "\"PATCH\"",
-    "fingerprint": "e22f4958299fdca6baedab6208afd0ceb46964ce386a9f0a1f76e6424443f8bf",
-    "classification": "clinical-or-dynamic-review-required",
-    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
-  },
-  {
-    "file": "components/SecondLookCorpusReview.tsx",
-    "line": 178,
-    "caller": "refreshRows",
-    "expression": "\"/api/developer/second-look\"",
-    "urls": [
-      "/api/developer/second-look"
-    ],
+    "file": "lib/developer-database/browser-transport.ts",
+    "line": 41,
+    "caller": "requestPrivileged",
+    "expression": "origin + privilegedPaths[operation].path + suffix",
+    "urls": [],
     "method": "GET",
-    "fingerprint": "6f723b280aa471fa5bc106e7321a468f398c3a918542c49f4edcd047acafed83",
-    "classification": "clinical-or-dynamic-review-required",
-    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
-  },
-  {
-    "file": "components/SecondLookCorpusReview.tsx",
-    "line": 215,
-    "caller": "mutateCandidate",
-    "expression": "\"/api/developer/second-look\"",
-    "urls": [
-      "/api/developer/second-look"
-    ],
-    "method": "\"PATCH\"",
-    "fingerprint": "7ea6c47959d73fa8b1aacec8a301df1b2d4185959b047ea253e82d9d7063193f",
-    "classification": "clinical-or-dynamic-review-required",
-    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
-  },
-  {
-    "file": "components/SecondLookCorpusReview.tsx",
-    "line": 229,
-    "caller": "openPurge",
-    "expression": "\"/api/developer/second-look\"",
-    "urls": [
-      "/api/developer/second-look"
-    ],
-    "method": "\"POST\"",
-    "fingerprint": "447e0c1eab12e967ed1e7a3d66ab3a996d2c03edcd7dc69cf941f7a44e71f208",
-    "classification": "clinical-or-dynamic-review-required",
-    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
-  },
-  {
-    "file": "components/SecondLookCorpusReview.tsx",
-    "line": 252,
-    "caller": "executePurge",
-    "expression": "\"/api/developer/second-look\"",
-    "urls": [
-      "/api/developer/second-look"
-    ],
-    "method": "\"DELETE\"",
-    "fingerprint": "465e14bc44cf08a97bf1492a592f8e08fad920543656bfc1ac03f6d414f922a4",
+    "fingerprint": "52d1133b2fa985307b859fb3f5ab0c2e491b352941ab6df15fd86d9c6d648385",
     "classification": "clinical-or-dynamic-review-required",
     "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
   },
@@ -226,7 +133,6 @@
     "method": "'POST'",
     "fingerprint": "5a3536d3e7f253d35f5269a7476b4bfe0ab4db00ea1064e7dd694929928fd03e",
     "classification": "clinical-or-dynamic-review-required",
-    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover",
-    "migrationNote": "Task 4E.4: fixed feedback/interaction/search operations to explicit backend origin; bearer-only; no relative fallback. Interactive/deployed browser gate remains."
+    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
   }
 ]

@@ -862,3 +862,33 @@ Copied-distribution compiled HTTP tests exercise normal feedback/events/search, 
 Initial validation issues were corrected without skips: platform AbortError text; a raw-socket test cleanup barrier; frozen-function selection; obsolete feedback 404 expectation; and a test-only TypeScript union narrowing. Final release suites were run after the last three shutdown/CORS checks were added.
 
 One connected-browser attempt could not reach executor loopback (ERR_CONNECTION_REFUSED); executor HTTP evidence succeeded. No visual/browser-CORS success is claimed. The Next source build uses synthetic configuration/font responses and branding placeholders. Actual browser flows, deployed CSP, Supabase/provider integration, concurrency and privacy safeguards remain staging gates.
+
+
+## Task 4E.5 — Newly executed privileged migration validation
+
+Starting checkpoint `fba821640d1691c48aa25d1d703d6d532975e838`, Node v24.21.0. Historical results above are unchanged.
+
+| Command | Passed | Fail / skip / TODO | Exit |
+|---|---:|---:|---:|
+| Targeted privileged backend, loopback preload + tsx --test | 138 | 0 / 0 / 0 | 0 |
+| Targeted browser/SSR/presentation/purge, offline preload + tsx --test | 60 | 0 / 0 / 0 | 0 |
+| `npm run test:backend` | 486 | 0 / 0 / 0 | 0 |
+| `npm run test:migration` | 793 (307 strict + 486 backend) | 0 / 0 / 0 | 0 |
+| `npm run test:offline`, run1 | 1052 + four scripts | 0 / 0 / 0 | 0 |
+| `npm run test:offline`, run2 | 1052 + four scripts | 0 / 0 / 0 | 0 |
+| `npm run typecheck -- --incremental false` | Pass | — | 0 |
+| `node node_modules/typescript/bin/tsc -p backend/tsconfig.json` | Pass | — | 0 |
+| `npm run backend:build` | Pass | — | 0 |
+| `node scripts/migration-frontend-build.mjs` | Pass | — | 0 |
+| `node scripts/migration-privileged-fingerprints.mjs` | 265 paths / 13 historical manifests / 22 deltas | — | 0 |
+| `git diff --check` | Pass | — | 0 |
+
+Exact targeted commands: `node --conditions=react-server --import ./tests/migration/backend/loopback-preload.mjs --import tsx --test tests/migration/privileged-backend.test.ts` and `node --conditions=react-server --import ./tests/migration/helpers/offline-preload.mjs --import tsx --test tests/migration/privileged-browser.test.ts tests/migration/privileged-ssr.test.ts tests/migration/privileged-presentation.test.ts tests/migration/privileged-purge.test.ts`. Suite commands/counts/diagnostics are preserved in `test-results.json.task4e5`. The test total increased199 from the newly executed853 baseline; totals overlap between targeted/migration/backend commands and must not be added together.
+
+New evidence includes all8 synthetic account classes, all10 database and12 corpus action variants, mapping parity, actual listening CORS/auth/body/timeout/disconnect/shutdown, actual historical purge SQL with rollback/retention/role restrictions/lost acknowledgement, an HTTP-to-SQL purge test and two copied-distribution compiled modes. Twenty-one exact real React legacy/current HTML comparisons protect seven database sections and query/detail states. The two intentionally changed Learn mapping functions have explicit reviewed hashes; the other41 original function hashes and historical fixture remain unchanged.
+
+Actual isolated browser testing succeeded: navigation/search, successful catalog save/refresh, failed save retaining input, corpus edit, article detail, Learn mapping verification, sign-out clearing and account switching. Displayed network evidence recorded24 backend requests/preflights, zero frontend API calls and zero unexpected dependency requests. Browser/provider/auth are synthetic fixtures; deployed browser/OAuth/Supabase/CSP and full destructive UI workflows remain staging gates. The temporary listener and tab were closed.
+
+Initial full validation found two obsolete source-level assertions tied to the old SSR/corpus implementation, corrected without weakening authorization/algorithm checks. Earlier fixture issues involved OR/in parsing, timestamp/JSON normalization, valid operation-ID length, SSR image stubs, CommonJS async entry, copied server-only marker and test-only TypeScript fields. An execution transport disconnection interrupted work; uncommitted files were preserved, access restored and validation resumed. No test was skipped, no network safeguard disabled and no timeout increased to hide a failure. Both final offline runs exited normally without unexpected outbound attempts, unhandled rejections or dangling-work failures.
+
+The Next build is the existing isolated production source build with synthetic public config/fonts and branding placeholders. Real multi-connection PostgreSQL concurrency, large-catalog capacity, actual provider/Supabase behavior, production CORS/CSP and Phase2 PHI controls remain gates. No production service, migration, deployment or main merge occurred.
