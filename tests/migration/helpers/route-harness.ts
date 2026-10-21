@@ -47,8 +47,8 @@ export class RouteHarness {
     id: randomUUID(), model: params.model, usage: { input_tokens: 100, output_tokens: 20, input_tokens_details: { cached_tokens: 10 }, output_tokens_details: { reasoning_tokens: 5 } },
     output_parsed: params.text.format.name === 'radiology_review' ? structuredClone(REVIEW) : { impression: ['Renal lesion.'], reconciliationAlerts: [] },
   });
-  rpc: (name: string, body: any) => any = (name, body) => {
-    if (name !== 'resolve_second_look_review_event') throw new Error(`Unexpected in-memory RPC: ${name}`);
+  persistenceStage: (stage: string, item?: Row) => Promise<void> = async () => {};
+  private resolveReviewEvent(body: any) {
     const rows = this.tables.review_events;
     const existing = rows.find(row => row.user_id === body.p_user_id && row.operation_id === body.p_operation_id);
     if (existing) return existing.id;
@@ -57,6 +57,30 @@ export class RouteHarness {
       canonical_study_type: body.p_canonical_study_type, modality: body.p_modality,
       body_region: body.p_body_region, context_tags: body.p_context_tags };
     rows.push(row); return row.id;
+  }
+  rpc: (name: string, body: any) => any = async (name, body) => {
+    if (name === 'resolve_second_look_review_event') return this.resolveReviewEvent(body);
+    if (name !== 'persist_second_look_review') throw new Error(`Unexpected in-memory RPC: ${name}`);
+    // Test double only: stage gates/failures run before an indivisible JS commit.
+    // Actual rollback/constraints are exercised separately by the real SQL suite.
+    await this.persistenceStage('event');
+    if (this.failures.has('second_look_exposures')) throw new Error('Synthetic exposure failure');
+    await this.persistenceStage('exposures');
+    for (const item of body.p_exposures) {
+      if (this.failures.has('second_look_user_utility_state')) throw new Error('Synthetic utility failure');
+      await this.persistenceStage('utility_insert', item); await this.persistenceStage('utility_update', item);
+    }
+    await this.persistenceStage('result');
+    const event = this.resolveReviewEvent(body);
+    for (const item of body.p_exposures) {
+      const { utility_state, ...row } = item;
+      const exposure = this.tables.second_look_exposures.find(e => e.review_event_id === event && e.second_look_concept_id === row.second_look_concept_id && e.context_scope === row.context_scope);
+      if (!exposure) this.tables.second_look_exposures.push({ ...row, review_event_id: event, user_id: body.p_user_id });
+      let state = this.tables.second_look_user_utility_state.find(e => e.user_id === body.p_user_id && e.second_look_concept_id === row.second_look_concept_id && e.context_scope === row.context_scope);
+      if (!state) { state = { user_id: body.p_user_id, second_look_concept_id: row.second_look_concept_id, context_scope: row.context_scope, utility_state, first_seen_at: body.p_seen_at }; this.tables.second_look_user_utility_state.push(state); }
+      Object.assign(state, { last_seen_at: body.p_seen_at, updated_at: body.p_seen_at });
+    }
+    return this.tables.second_look_exposures.filter(e => e.review_event_id === event && e.user_id === body.p_user_id).map(({ id, second_look_concept_id, context_scope }) => ({ id, second_look_concept_id, context_scope }));
   };
   private restore: (() => void)[] = [];
 
@@ -126,8 +150,8 @@ export class RouteHarness {
     // A terminal DB error exercises application fallback without SDK backoff timers.
     if (this.failures.has(table)) return json({ message: 'Synthetic database unavailable' }, 400);
     if (table.startsWith('rpc/')) {
-      try { return json(this.rpc(table.slice(4), body)); }
-      catch { return json({ message: 'Synthetic RPC rejected' }, 400); }
+      try { return json(await this.rpc(table.slice(4), body)); }
+      catch (error) { return json({ message: 'Synthetic RPC rejected', code: (error as { code?: string })?.code ?? 'P0001' }, 400); }
     }
     const rows = this.tables[table];
     if (!rows) throw new Error(`Unconfigured in-memory table: ${table}`);

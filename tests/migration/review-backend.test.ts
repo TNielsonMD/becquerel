@@ -86,7 +86,7 @@ function canonical(h: RouteHarness, value: any): any {
   for (const row of h.tables.member_api_requests) ids.set(row.id, 'api:' + row.user_id + ':' + row.feature);
   const walk = (item: any): any => {
     if (Array.isArray(item)) return item.map(walk);
-    if (item && typeof item === 'object') return Object.fromEntries(Object.entries(item).filter(([key]) => !['started_at', 'finished_at', 'duration_ms', 'updated_at', 'shown_at', 'last_seen_at', 'first_seen_at', 'created_at', 'provider_response_id'].includes(key)).map(([key, child]) => [key, key === 'id' && typeof child === 'string' && !ids.has(child) && !child.startsWith('sl-') && !child.startsWith('edit-') ? '<generated-row-id>' : key === 'feedbackId' && !ids.has(String(child)) ? '<transient-feedback-id>' : walk(child)]));
+    if (item && typeof item === 'object') return Object.fromEntries(Object.entries(item).filter(([key]) => !['p_seen_at', 'started_at', 'finished_at', 'duration_ms', 'updated_at', 'shown_at', 'last_seen_at', 'first_seen_at', 'created_at', 'provider_response_id'].includes(key)).map(([key, child]) => [key, key === 'id' && typeof child === 'string' && !ids.has(child) && !child.startsWith('sl-') && !child.startsWith('edit-') ? '<generated-row-id>' : key === 'feedbackId' && !ids.has(String(child)) ? '<transient-feedback-id>' : walk(child)]));
     return typeof item === 'string' ? ids.get(item) ?? item : item;
   };
   return walk(value);
@@ -155,12 +155,14 @@ for (const item of cases) test('Legacy/HTTP Review clinical, model and database 
 for (const [table, method] of [
   ['second_look_concept_aliases', 'GET'], ['second_look_concepts', 'POST'],
   ['second_look_taxonomy_values', 'GET'], ['second_look_taxonomy_values', 'POST'],
-  ['second_look_concept_applicability', 'GET'], ['rpc/resolve_second_look_review_event', 'POST'],
+  ['second_look_concept_applicability', 'GET'], ['rpc/persist_second_look_review', 'POST'],
   ['second_look_exposures', 'POST'], ['second_look_exposures', 'GET'],
   ['second_look_user_utility_state', 'GET'], ['second_look_user_utility_state', 'POST'], ['second_look_user_utility_state', 'PATCH'],
 ]) test('Second Look fail-open and partial-write parity: ' + table + '/' + method, options, () => fixture(async f => {
   f.model = async params => ({ ...(await f.h.provider(params)), output_parsed: { ...REVIEW, secondLook: [suggestion()] } });
   const before = structuredClone(f.h.tables), saved = console.error, messages: unknown[][] = [];
+  const internalStage = table === 'second_look_exposures' ? (method === 'POST' ? 'exposures' : 'result') : table === 'second_look_user_utility_state' && method !== 'GET' ? (method === 'POST' ? 'utility_insert' : 'utility_update') : undefined;
+  f.h.persistenceStage = async stage => { if (stage === internalStage) throw new Error('Synthetic transaction-stage failure'); };
   console.error = (...args) => { messages.push(args); };
   globalThis.fetch = async (url, init) => {
     const req = new Request(url, init);
@@ -256,12 +258,15 @@ function openReview(port: number, payload = input(), token = 'a') {
   const conn = openHttp(port, `POST /api/review HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer ${token}\r\nContent-Length: ${Buffer.byteLength(body)}\r\n\r\n${body}`);
   const observed = conn.response.catch(() => {}); return { ...conn, observed };
 }
-for (const [table, method] of [['second_look_concept_aliases', 'GET'], ['second_look_concepts', 'POST'], ['second_look_exposures', 'POST'], ['second_look_user_utility_state', 'POST']]) test('Cancellation observes committed work and stops later steps: ' + table, options, () => fixture(async f => {
+for (const [table, method, phase] of [['second_look_concept_aliases', 'GET', 'read'], ['second_look_concepts', 'POST', 'catalog'], ['rpc/persist_second_look_review', 'POST', 'before_acceptance'], ['rpc/persist_second_look_review', 'POST', 'after_commit']]) test('Cancellation observes atomic outcome and stops later steps: ' + phase, options, () => fixture(async f => {
   f.model = async params => ({ ...(await f.h.provider(params)), output_parsed: { ...REVIEW, secondLook: [suggestion()] } });
   const entered = deferred<AbortSignal>(), release = deferred();
   globalThis.fetch = async (url, init) => {
-    const req = new Request(url, init); const result = await f.h.fetch(req);
-    if (new URL(req.url).pathname === '/rest/v1/' + table && req.method === method) { assert.ok(init?.signal); entered.resolve(init.signal); await release.promise; }
+    const req = new Request(url, init);
+    const target = new URL(req.url).pathname === '/rest/v1/' + table && req.method === method;
+    if (target && phase === 'before_acceptance') { entered.resolve(req.signal); await release.promise; req.signal.throwIfAborted(); }
+    const result = await f.h.fetch(req);
+    if (target && phase !== 'before_acceptance') { entered.resolve(req.signal); await release.promise; }
     return result;
   };
   const conn = openReview(f.port);
@@ -270,26 +275,21 @@ for (const [table, method] of [['second_look_concept_aliases', 'GET'], ['second_
     conn.socket.destroy(new Error('Synthetic disconnect')); await conn.observed; await within(aborted);
     assert.ok(f.backend.application.pendingWork() > 0); release.resolve(); await within(f.backend.application.drain());
     assert.equal(ledger(f.h).outcome, 'failed'); assert.equal(ledger(f.h).failure_category, 'client_disconnect');
-    assert.equal(f.h.tables.member_model_usage.length, 1, 'Already returned provider usage survives later database cancellation.');
-    if (table === 'second_look_concepts') { assert.equal(f.h.tables.second_look_concepts.length, 1); assert.equal(f.h.tables.review_events.length, 0); }
-    if (table === 'second_look_exposures') { assert.equal(f.h.tables.second_look_exposures.length, 1); assert.equal(f.h.tables.second_look_user_utility_state.length, 0); }
+    assert.equal(f.h.tables.member_model_usage.length, 1);
+    const committed = phase === 'after_commit' ? 1 : 0;
+    assert.equal(f.h.tables.review_events.length, committed); assert.equal(f.h.tables.second_look_exposures.length, committed); assert.equal(f.h.tables.second_look_user_utility_state.length, committed);
+    if (phase === 'catalog') assert.equal(f.h.tables.second_look_concepts.length, 1);
   } finally { release.resolve(); await conn.observed; }
 }));
-test('Started utility siblings settle before a failure releases request tracking', options, () => fixture(async f => {
+test('A failing atomic persistence operation remains tracked until its dependent work settles', options, () => fixture(async f => {
   f.model = async params => ({ ...(await f.h.provider(params)), output_parsed: { ...REVIEW, secondLook: [suggestion('first_check'), suggestion('second_check')] } });
   const entered = deferred(), release = deferred(); let done = false;
-  globalThis.fetch = async (url, init) => {
-    const req = new Request(url, init);
-    if (new URL(req.url).pathname.endsWith('/second_look_user_utility_state') && req.method === 'POST') {
-      const row = await req.clone().json(); const key = f.h.tables.second_look_concepts.find(value => value.id === row.second_look_concept_id)!.concept_key;
-      if (key === 'first_check') return Response.json({ message: 'Synthetic isolated utility error' }, { status: 400 });
-      entered.resolve(); await release.promise;
-    }
-    return f.h.fetch(req);
-  };
+  f.h.persistenceStage = async stage => { if (stage === 'exposures') { entered.resolve(); await release.promise; throw new Error('Synthetic transaction failure'); } };
   const pending = post(f.port, input()).then(value => { done = true; return value; });
-  try { await within(entered.promise); assert.equal(done, false); assert.ok(f.backend.application.pendingWork() > 0); release.resolve(); assert.equal((await pending).status, 200); }
-  finally { release.resolve(); await pending; }
+  try {
+    await within(entered.promise); assert.equal(done, false); assert.ok(f.backend.application.pendingWork() > 0); release.resolve(); assert.equal((await pending).status, 200);
+    assert.equal(f.h.tables.review_events.length, 0); assert.equal(f.h.tables.second_look_exposures.length, 0); assert.equal(f.h.tables.second_look_user_utility_state.length, 0);
+  } finally { release.resolve(); await pending; }
 }));
 test('Client disconnect during parsing and a cancelled validated report cannot start inference', options, () => fixture(async f => {
   const authorized = deferred(); const policy = f.deps.authorizeUser;
@@ -323,7 +323,7 @@ test('Provider finishing after disconnect retains usage and cannot start Second 
 for (const forced of [false, true]) test('Review shutdown tracks accepted exposure writes; forced=' + forced, options, () => fixture(async f => {
   f.model = async params => ({ ...(await f.h.provider(params)), output_parsed: { ...REVIEW, secondLook: [suggestion()] } });
   const entered = deferred(), release = deferred();
-  globalThis.fetch = async (url, init) => { const req = new Request(url, init); const result = await f.h.fetch(req); if (new URL(req.url).pathname.endsWith('/second_look_exposures') && req.method === 'POST') { entered.resolve(); await release.promise; } return result; };
+  globalThis.fetch = async (url, init) => { const req = new Request(url, init); const result = await f.h.fetch(req); if (new URL(req.url).pathname.endsWith('/rpc/persist_second_look_review') && req.method === 'POST') { entered.resolve(); await release.promise; } return result; };
   const pending = post(f.port, input()).catch(() => null);
   try {
     await within(entered.promise); const shutdown = f.backend.shutdown();
@@ -338,7 +338,7 @@ test('Concurrent cancelled and successful users cannot exchange exposure or usag
   f.model = async params => ({ ...(await f.h.provider(params)), output_parsed: { ...REVIEW, secondLook: [suggestion(params.input[1].content.includes('SYNTHETIC_B') ? 'user_b_check' : 'user_a_check')] } });
   globalThis.fetch = async (url, init) => {
     const req = new Request(url, init);
-    const userAExposure = new URL(req.url).pathname.endsWith('/second_look_exposures') && req.method === 'POST' && (await req.clone().json())[0].user_id === USER_A;
+    const userAExposure = new URL(req.url).pathname.endsWith('/rpc/persist_second_look_review') && req.method === 'POST' && (await req.clone().json()).p_user_id === USER_A;
     const result = await f.h.fetch(req);
     if (userAExposure) { entered.resolve(init!.signal!); await release.promise; }
     return result;
@@ -354,7 +354,7 @@ test('Concurrent cancelled and successful users cannot exchange exposure or usag
 }));
 test('One user Second Look failure does not prevent another user successful persistence', options, () => fixture(async f => {
   f.model = async params => ({ ...(await f.h.provider(params)), output_parsed: { ...REVIEW, secondLook: [suggestion()] } });
-  globalThis.fetch = async (url, init) => { const req = new Request(url, init); if (new URL(req.url).pathname.endsWith('/second_look_exposures') && req.method === 'POST' && (await req.clone().json())[0].user_id === USER_A) return Response.json({ message: 'Synthetic isolated database error' }, { status: 400 }); return f.h.fetch(req); };
+  globalThis.fetch = async (url, init) => { const req = new Request(url, init); if (new URL(req.url).pathname.endsWith('/rpc/persist_second_look_review') && req.method === 'POST' && (await req.clone().json()).p_user_id === USER_A) return Response.json({ message: 'Synthetic isolated database error' }, { status: 400 }); return f.h.fetch(req); };
   const [a, b] = await Promise.all([post(f.port, input(), 'a'), post(f.port, input(), 'b')]);
   assert.equal(a.status, 200); assert.equal(b.status, 200); assertOwnership(f.h, b.body, USER_B); assert.equal(f.h.tables.second_look_exposures.length, 1);
 }));
@@ -375,7 +375,7 @@ test('Review accounting failure remains fail-open with sanitized diagnostics', o
 }));
 
 function clinicalCalls(h: RouteHarness) {
-  return h.calls.filter(call => call.table.startsWith('second_look_') || call.table === 'review_events' || call.table === 'rpc/resolve_second_look_review_event').map(call => canonical(h, { ...call, query: call.query.replace(/[0-9a-f]{8}-[0-9a-f-]{27}/g, '<query-uuid>') }));
+  return h.calls.filter(call => call.table.startsWith('second_look_') || call.table === 'review_events' || call.table === 'rpc/persist_second_look_review').map(call => canonical(h, { ...call, query: call.query.replace(/[0-9a-f]{8}-[0-9a-f-]{27}/g, '<query-uuid>') }));
 }
 
 test('Review service/model clinical source remains frozen outside exact optional transport additions', options, async () => {
@@ -389,7 +389,15 @@ test('Review service/model clinical source remains frozen outside exact optional
   }
 });
 test('Second Look complete module stays frozen outside transport and exact operation resolver replacement', options, async () => {
-  const source = await readFile('lib/second-look/phase1.ts', 'utf8');
+  const current = (await readFile('lib/second-look/phase1.ts', 'utf8')).split(/(?<=\n)/);
+  const delta = JSON.parse(await readFile('tests/migration/fixtures/second-look-transaction-delta.json', 'utf8'));
+  for (const part of [...delta].reverse()) {
+    assert.equal(current.slice(part.afterStart, part.afterStart + part.afterLength).join(''), part.after);
+    current.splice(part.afterStart, part.afterLength, ...part.before.split(/(?<=\n)/).filter(Boolean));
+  }
+  const source = current.join('');
+  const prior = JSON.parse(await readFile('docs/azure-migration/task4c1-operation-fingerprints.json', 'utf8')).files['lib/second-look/phase1.ts'];
+  assert.equal(createHash('sha256').update(source).digest('hex'), prior);
   const identity = JSON.parse(await readFile('tests/migration/fixtures/review-event-identity.json', 'utf8'));
   assert.ok(source.includes(identity.after));
   const normalized = source.replace(identity.after, identity.before)
@@ -426,7 +434,7 @@ test('Synthetic Review HTTP duration and stage timing contain operational number
     assert.equal(result.status, 200);
     samples.push({ totalLocalHttpMs: total, fullAuthorizationWithDoublesMs: authMs, ...Object.fromEntries([...result.headers['server-timing'].matchAll(/([a-z0-9_]+);dur=([0-9.]+)/g)].map(([, name, value]) => [name, Number(value)])) });
   }
-  await f.backend.application.drain(); await writeFile('/tmp/task4c-timing.json', JSON.stringify({ environment: 'Node24/macOS loopback synthetic verifier/provider/REST; no live model latency', samples }, null, 2) + '\n');
+  await f.backend.application.drain(); await writeFile('/tmp/task4c2-http-timing.json', JSON.stringify({ environment: 'Node24/macOS loopback synthetic verifier/provider/REST; no live model latency', samples }, null, 2) + '\n');
 }));
 
 test('Concurrent retries with the same legacy operation identity preserve exposure uniqueness', options, () => fixture(async f => {
@@ -473,10 +481,10 @@ test('Legacy and standalone share owned operation identity; partial exposure fai
   try { assert.equal((await f.h.call('review', input(), 'POST', headers)).status, 200); }
   finally { console.error = saved; }
   assert.equal(messages.length, 1); assert.match(String(messages[0][0]), /Second Look Phase I analytics failed/);
-  assert.equal(f.h.tables.review_events.length, 1); const id = f.h.tables.review_events[0].id;
+  assert.equal(f.h.tables.review_events.length, 0);
   f.h.failures.clear();
   const result = await post(f.port, input(), 'a', ['X-Becquerel-Trace-ID: ' + operation]);
-  assertOwnership(f.h, result.body); assert.equal(f.h.tables.review_events.length, 1); assert.equal(f.h.tables.review_events[0].id, id);
+  assertOwnership(f.h, result.body); assert.equal(f.h.tables.review_events.length, 1);
   f.h.member(USER_B);
   const b = await f.h.call('review', input(), 'POST', headers); assertOwnership(f.h, await b.json(), USER_B);
   assert.equal(f.h.tables.review_events.length, 2);
@@ -487,7 +495,7 @@ test('Disconnect after event commit retains owned identity for retry without lea
   f.model = async params => ({ ...(await f.h.provider(params)), output_parsed: { ...REVIEW, secondLook: [suggestion()] } });
   globalThis.fetch = async (input, init) => {
     const req = new Request(input, init); const response = await f.h.fetch(req);
-    if (intercept && new URL(req.url).pathname.endsWith('/rpc/resolve_second_look_review_event')) {
+    if (intercept && new URL(req.url).pathname.endsWith('/rpc/persist_second_look_review')) {
       intercept = false; committed.resolve();
       try { await cancelled(req.signal, deferred()); } finally { stopped.resolve(); }
     }
@@ -503,3 +511,116 @@ test('Disconnect after event commit retains owned identity for retry without lea
     assertOwnership(f.h, retry.body); assert.equal(f.h.tables.review_events.length, 1); assert.equal(f.h.tables.review_events[0].id, id);
   } finally { conn.socket.destroy(new Error('Synthetic cleanup')); await observed; }
 }));
+
+async function actualSqlPersistence(f: { h: RouteHarness }, run: (db: import('@electric-sql/pglite').PGlite) => Promise<void>) {
+  const { PGlite } = await import('@electric-sql/pglite');
+  const { initializeSecondLookDatabase } = await import('./helpers/second-look-database');
+  const db = new PGlite(); const previous = f.h.rpc;
+  try {
+    await initializeSecondLookDatabase(db);
+    f.h.rpc = async (name, body) => {
+      assert.equal(name, 'persist_second_look_review');
+      // Mirror only independently committed synthetic catalog prerequisites. The
+      // actual event/exposure/utility writes below execute the production SQL.
+      for (const row of f.h.tables.second_look_concepts) await db.query("insert into second_look_concepts(id,concept_key,display_name,default_severity) values($1,$2,$3,$4) on conflict(concept_key) do nothing", [row.id, row.concept_key, row.display_name ?? 'Synthetic concept', row.default_severity ?? 'high']);
+      const value = (await db.query<{ result: any }>('select persist_second_look_review($1,$2,$3,$4,$5,$6,$7::jsonb,$8::timestamptz) result', [body.p_user_id, body.p_operation_id, body.p_canonical_study_type, body.p_modality, body.p_body_region, body.p_context_tags, JSON.stringify(body.p_exposures), body.p_seen_at])).rows[0].result;
+      for (const table of ['review_events', 'second_look_exposures', 'second_look_user_utility_state']) f.h.tables[table] = (await db.query<Record<string, any>>('select * from ' + table)).rows;
+      return value;
+    };
+    await run(db);
+  } finally { f.h.rpc = previous; await db.close(); }
+}
+
+test('Legacy and standalone actual SQL parity preserves clinical values, owned IDs, feedback and accounting', options, () => fixture(async f => actualSqlPersistence(f, async db => {
+  f.model = async params => ({ ...(await f.h.provider(params)), output_parsed: { ...REVIEW, secondLook: [suggestion()] } });
+  const headers = { 'X-Becquerel-Trace-ID': 'actual-sql-parity-operation' };
+  const old = await f.h.call('review', input(), 'POST', headers); const oldBody = await old.json(); await f.h.flush();
+  const next = await post(f.port, input(), 'a', ['X-Becquerel-Trace-ID: actual-sql-parity-operation']); await f.backend.application.drain();
+  assert.equal(old.status, 200); assert.equal(next.status, 200); assert.deepEqual(next.body, oldBody);
+  assert.deepEqual(f.h.providerCalls[0], f.h.providerCalls[1]); assertOwnership(f.h, next.body);
+  assert.equal(f.h.tables.review_events.length, 1); assert.equal(f.h.tables.second_look_exposures.length, 1); assert.equal(f.h.tables.second_look_user_utility_state.length, 1);
+  await db.query("select record_second_look_feedback($1,$2,$3,'useful')", [USER_A, (next.body as any).secondLook[0].feedbackId, crypto.randomUUID()]);
+  assert.equal((await db.query('select * from second_look_feedback_events')).rows.length, 1);
+  assert.equal(f.h.tables.member_api_requests.length, 2); assert.equal(f.h.tables.member_model_usage.length, 2);
+})));
+
+for (const transport of ['legacy', 'standalone']) test('Actual SQL commit followed by lost ' + transport + ' response is safely reconciled on explicit retry', options, () => fixture(async f => actualSqlPersistence(f, async db => {
+  f.model = async params => ({ ...(await f.h.provider(params)), output_parsed: { ...REVIEW, secondLook: [suggestion()] } });
+  const rpc = f.h.rpc; let lose = true;
+  f.h.rpc = async (...args) => { const result = await rpc(...args); if (lose) { lose = false; throw new Error('Synthetic response lost AFTER commit'); } return result; };
+  const headers = { 'X-Becquerel-Trace-ID': 'uncertain-commit-operation' };
+  const saved = console.error, messages: unknown[][] = []; console.error = (...args) => messages.push(args);
+  let first: any;
+  try { first = transport === 'legacy' ? await (await f.h.call('review', input(), 'POST', headers)).json() : (await post(f.port, input(), 'a', ['X-Becquerel-Trace-ID: uncertain-commit-operation'])).body; }
+  finally { console.error = saved; }
+  await f.h.flush();
+  assert.equal(messages.length, transport === 'legacy' ? 1 : 0);
+  const committed = (await db.query<{ id: string }>('select id from second_look_exposures')).rows[0].id;
+  assert.notEqual(first.secondLook[0].feedbackId, committed, 'Fail-open does not invent receipt of an unknown committed ID.');
+  const retry = await post(f.port, input(), 'a', ['X-Becquerel-Trace-ID: uncertain-commit-operation']); await f.backend.application.drain();
+  assert.equal((retry.body as any).secondLook[0].feedbackId, committed); assertOwnership(f.h, retry.body);
+  assert.equal((await db.query('select * from review_events')).rows.length, 1); assert.equal((await db.query('select * from second_look_exposures')).rows.length, 1); assert.equal((await db.query('select * from second_look_user_utility_state')).rows.length, 1);
+  assert.equal(f.h.providerCalls.length, 2, 'Only explicit requests invoke the model; no persistence failure replays it.');
+  assert.equal(f.h.tables.member_model_usage.length, 2);
+})));
+
+for (const sameUser of [false, true]) test('Overlapping HTTP callers use actual SQL; duplicate operation same user=' + sameUser, options, () => fixture(async f => actualSqlPersistence(f, async db => {
+  const entered = deferred(), release = deferred(); let count = 0;
+  f.model = async params => { if (++count === 2) entered.resolve(); await release.promise; return { ...(await f.h.provider(params)), output_parsed: { ...REVIEW, secondLook: [suggestion()] } }; };
+  const pending = [post(f.port, input(), 'a', ['X-Becquerel-Trace-ID: sql-concurrent-operation']), post(f.port, input(), sameUser ? 'a' : 'b', ['X-Becquerel-Trace-ID: sql-concurrent-operation'])];
+  try {
+    await within(entered.promise); release.resolve(); const [a,b] = await Promise.all(pending);
+    assert.equal(a.status, 200); assert.equal(b.status, 200);
+    assertOwnership(f.h, a.body, USER_A); assertOwnership(f.h, b.body, sameUser ? USER_A : USER_B);
+    assert.equal((await db.query('select * from review_events')).rows.length, sameUser ? 1 : 2);
+    assert.equal((await db.query('select * from second_look_exposures')).rows.length, sameUser ? 1 : 2);
+    if (sameUser) assert.equal((a.body as any).secondLook[0].feedbackId, (b.body as any).secondLook[0].feedbackId);
+    else assert.notEqual((a.body as any).secondLook[0].feedbackId, (b.body as any).secondLook[0].feedbackId);
+  } finally { release.resolve(); await Promise.allSettled(pending); }
+})));
+
+test('Disconnect after actual SQL commit retains complete linked state and original feedback ID on retry', options, () => fixture(async f => actualSqlPersistence(f, async db => {
+  f.model = async params => ({ ...(await f.h.provider(params)), output_parsed: { ...REVIEW, secondLook: [suggestion()] } });
+  const entered = deferred(), aborted = deferred(); let intercept = true;
+  globalThis.fetch = async (url, init) => {
+    const req = new Request(url, init); const result = await f.h.fetch(req);
+    if (intercept && new URL(req.url).pathname.endsWith('/rpc/persist_second_look_review')) {
+      intercept = false; entered.resolve();
+      try { await cancelled(req.signal, deferred()); } finally { aborted.resolve(); }
+    }
+    return result;
+  };
+  const payload = JSON.stringify(input());
+  const conn = openHttp(f.port, `POST /api/review HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer a\r\nX-Becquerel-Trace-ID: actual-sql-disconnect-operation\r\nContent-Length: ${Buffer.byteLength(payload)}\r\n\r\n${payload}`);
+  const observed = conn.response.catch(() => undefined);
+  try {
+    await within(entered.promise); const id = (await db.query<{ id: string }>('select id from second_look_exposures')).rows[0].id;
+    conn.socket.destroy(new Error('Synthetic disconnect')); await observed; await within(aborted.promise); await f.backend.application.drain();
+    assert.equal(ledger(f.h).outcome, 'failed');
+    const retry = await post(f.port, input(), 'a', ['X-Becquerel-Trace-ID: actual-sql-disconnect-operation']);
+    assert.equal((retry.body as any).secondLook[0].feedbackId, id);
+    assert.equal(f.h.tables.review_events.length, 1); assert.equal(f.h.tables.second_look_exposures.length, 1); assert.equal(f.h.tables.second_look_user_utility_state.length, 1);
+  } finally { conn.socket.destroy(new Error('Synthetic cleanup')); await observed; }
+})));
+
+test('Actual SQL ownership violation fails closed in both routes instead of using clinical fail-open', options, () => fixture(async f => actualSqlPersistence(f, async db => {
+  f.model = async params => ({ ...(await f.h.provider(params)), output_parsed: { ...REVIEW, secondLook: [suggestion()] } });
+  const header = 'sql-ownership-operation'; assert.equal((await post(f.port, input(), 'a', ['X-Becquerel-Trace-ID: ' + header])).status, 200);
+  await db.query('update second_look_exposures set user_id=$1', [USER_B]);
+  const legacy = await f.h.call('review', input(), 'POST', { 'X-Becquerel-Trace-ID': header });
+  const node = await post(f.port, input(), 'a', ['X-Becquerel-Trace-ID: ' + header]);
+  assert.equal(legacy.status, 400); assert.equal(node.status, 400); assert.deepEqual(node.body, await legacy.json());
+  assert.ok(!f.events.some((event: any) => event.code === 'second_look_failed'));
+  assert.equal((await db.query<{ user_id: string }>('select user_id from second_look_exposures')).rows[0].user_id, USER_B);
+})));
+
+test('Persistence uses one batched mutation RPC for one or four selected items', options, async () => {
+  for (const count of [1, 4]) await fixture(async f => {
+    f.model = async params => ({ ...(await f.h.provider(params)), output_parsed: { ...REVIEW, secondLook: Array.from({ length: count }, (_, i) => suggestion('batch_check_' + i)) } });
+    const result = await post(f.port, input()); assert.equal(result.status, 200); assert.equal((result.body as any).secondLook.length, count);
+    const calls = f.h.calls.filter(call => call.table === 'rpc/persist_second_look_review');
+    assert.equal(calls.length, 1); assert.equal(calls[0].body.p_exposures.length, count);
+    assert.ok(!f.h.calls.some(call => ['review_events', 'second_look_exposures', 'second_look_user_utility_state'].includes(call.table) && call.method !== 'GET'));
+    assert.equal(f.h.calls.filter(call => ['second_look_user_utility_state', 'second_look_global_utility'].includes(call.table) && call.method === 'GET').length, 2);
+  });
+});

@@ -1,6 +1,7 @@
 import "server-only";
 
 import { randomUUID } from "node:crypto";
+import { authenticationQuery } from "@/lib/auth/cancellation";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { ReviewResponse, SecondLookItem } from "@/lib/types";
 import { contextRulesAllow, deriveSecondLookContext, isMetadataKey, type SecondLookContextRules } from "./context";
@@ -23,6 +24,10 @@ export function hasSecondLookAnalyticsConfiguration() {
   return Boolean((process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL) && process.env.SUPABASE_SERVICE_ROLE_KEY);
 }
 
+class SecondLookOwnershipError extends Error {
+  constructor() { super("Second Look persistence ownership violation."); this.name = "SecondLookOwnershipError"; }
+}
+
 export type SecondLookTransport = { signal?: AbortSignal; onError?: (error: unknown) => void };
 
 export async function applySecondLookPhase1Safely(
@@ -35,6 +40,7 @@ export async function applySecondLookPhase1Safely(
   if (!response.secondLook.length || !hasSecondLookAnalyticsConfiguration()) return response;
   return failOpenAnalytics(response, () => apply(response, input, transport?.signal), error => {
     transport?.signal?.throwIfAborted();
+    if (error instanceof SecondLookOwnershipError) throw error;
     if (transport?.onError) { transport.onError(error); return; }
     console.error("Second Look Phase I analytics failed; returning the clinical review unchanged.", error);
   });
@@ -121,18 +127,6 @@ export async function applySecondLookPhase1(
   if (!prelim.length) return { ...response, secondLook: [] };
 
   const eventContext = prelim[0].context;
-  // The submitted operation ID is scoped by verified user identity inside the RPC.
-  // Historical request_id remains a globally unique storage/correlation alias.
-  const { data: reviewEventId, error: eventError } = await db.rpc("resolve_second_look_review_event", {
-    p_user_id: userId,
-    p_operation_id: requestId,
-    p_canonical_study_type: eventContext.canonicalStudyType,
-    p_modality: eventContext.modality,
-    p_body_region: eventContext.bodyRegion,
-    p_context_tags: [...new Set(prelim.flatMap(entry => entry.context.contextTags))],
-  });
-  if (eventError || typeof reviewEventId !== "string") throw new Error("Review event identity unavailable.");
-  const reviewEvent = { id: reviewEventId };
 
   const conceptIds = [...new Set(prelim.map(entry => entry.concept.id))];
   const contextScopes = [...new Set(prelim.map(entry => entry.context.contextScope))];
@@ -163,8 +157,6 @@ export async function applySecondLookPhase1(
     const entry = prelim.find(value => value.item === candidate.item)!;
     return {
       id: randomUUID(),
-      review_event_id: reviewEvent.id,
-      user_id: userId,
       second_look_concept_id: candidate.conceptId,
       context_scope: candidate.contextScope,
       feedback_key: candidate.item.feedbackKey,
@@ -179,42 +171,29 @@ export async function applySecondLookPhase1(
       display_rank: displayIndex + 1,
       source: "model_generated",
       shown_at: now,
+      utility_state: candidate.utilityState,
     };
   });
-  const { error: exposureError } = await db.from("second_look_exposures").upsert(exposureRows, {
-    onConflict: "review_event_id,second_look_concept_id,context_scope",
-    ignoreDuplicates: true,
-  });
-  if (exposureError) throw exposureError;
-  const { data: exposures, error: exposureSelectError } = await db.from("second_look_exposures")
-    .select("id,second_look_concept_id,context_scope").eq("review_event_id", reviewEvent.id);
-  if (exposureSelectError) throw exposureSelectError;
-  const exposureMap = new Map((exposures ?? []).map(row => [`${row.second_look_concept_id}|${row.context_scope}`, row.id as string]));
-
-  const pendingWrites = selected.map(async candidate => {
-    const state = candidate.utilityState;
-    const { error: insertError } = await db.from("second_look_user_utility_state").upsert({
-      user_id: userId,
-      second_look_concept_id: candidate.conceptId,
-      context_scope: candidate.contextScope,
-      utility_state: state,
-      first_seen_at: now,
-      last_seen_at: now,
-      updated_at: now,
-    }, { onConflict: "user_id,second_look_concept_id,context_scope", ignoreDuplicates: true });
-    if (insertError) throw insertError;
-    const { error: updateError } = await db.from("second_look_user_utility_state").update({ last_seen_at: now, updated_at: now })
-      .eq("user_id", userId).eq("second_look_concept_id", candidate.conceptId).eq("context_scope", candidate.contextScope);
-    if (updateError) throw updateError;
-  });
-  if (signal) {
-    // Observe every already-started sibling before releasing request tracking.
-    // Cancellation still cannot roll back a mutation accepted remotely.
-    const settled = await Promise.allSettled(pendingWrites);
-    const failed = settled.find((value): value is PromiseRejectedResult => value.status === "rejected");
-    if (failed) throw failed.reason;
-    signal.throwIfAborted();
-  } else await Promise.all(pendingWrites);
+  signal?.throwIfAborted();
+  const { data: exposures, error: persistenceError } = await authenticationQuery(db.rpc("persist_second_look_review", {
+    p_user_id: userId,
+    p_operation_id: requestId,
+    p_canonical_study_type: eventContext.canonicalStudyType,
+    p_modality: eventContext.modality,
+    p_body_region: eventContext.bodyRegion,
+    p_context_tags: [...new Set(prelim.flatMap(entry => entry.context.contextTags))],
+    p_exposures: exposureRows,
+    p_seen_at: now,
+  }), signal);
+  signal?.throwIfAborted();
+  if (persistenceError?.code === "42501") throw new SecondLookOwnershipError();
+  if (persistenceError || !Array.isArray(exposures)) throw new Error("Second Look persistence unavailable.");
+  const exposureMap = new Map<string, string>();
+  for (const row of exposures) {
+    if (typeof row?.id !== "string" || typeof row?.second_look_concept_id !== "string" || typeof row?.context_scope !== "string") throw new Error("Second Look persistence unavailable.");
+    exposureMap.set(`${row.second_look_concept_id}|${row.context_scope}`, row.id);
+  }
+  if (selected.some(candidate => !exposureMap.has(`${candidate.conceptId}|${candidate.contextScope}`))) throw new Error("Second Look persistence unavailable.");
 
   return {
     ...response,

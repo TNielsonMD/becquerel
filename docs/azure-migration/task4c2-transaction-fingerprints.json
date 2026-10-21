@@ -1,0 +1,16 @@
+{
+  "algorithm": "sha256",
+  "historicalManifests": {
+    "source-fingerprints.json": "0b7a099a44e7a99a61e945267383207864ce27d250a15294db80139376d7f5bc",
+    "task3-auth-fingerprints.json": "9907200bb5f9d747ae7e2c4c403b43e497247f1bbbb540a0bc75512bffe8a966",
+    "task4a-backend-fingerprints.json": "ff1d77203e86cc222fed5dccacff4b694c41a0695e6b03fbd264c93fe1a6d18f",
+    "task4a1-cancellation-fingerprints.json": "3c8543e3c8434f757d26f33be6b324cc4ea5942c07b1065c5c97ec24afee3027",
+    "task4b-impression-fingerprints.json": "c765617c8358e2dfcd0a7d605b173f61d3eb5627b01e923134ec8a451193e924",
+    "task4c-review-fingerprints.json": "b5eee5bc3ab836f8bd6b295e7023909e390f83eb875417a068acb95222199544",
+    "task4c1-operation-fingerprints.json": "066bb6bf9325035fee89f2e6d27e6566217092b13b8ba6d0dc2ab384ebd05f70"
+  },
+  "files": {
+    "lib/second-look/phase1.ts": "a8002c3f23f53d771cd61cf71261cb665faee5a2207cc56bf09982db20c31e3a",
+    "supabase/migrations/20261021160000_second_look_atomic_persistence.sql": "b1e10cffc8515908e65dc56b6459583b6f647d0b39e6121eaceb7ec7184db257"
+  }
+}

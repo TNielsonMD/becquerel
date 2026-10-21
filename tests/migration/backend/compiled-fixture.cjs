@@ -38,7 +38,7 @@ globalThis.fetch = async (input, init) => {
       if (body.length !== 1 || body[0].input_tokens !== 100 || body[0].output_tokens !== 20) throw new Error('Compiled usage mismatch.');
       usageRows += body.length;
     }
-    if (url.pathname === '/rest/v1/rpc/resolve_second_look_review_event') {
+    if (url.pathname === '/rest/v1/rpc/persist_second_look_review') {
       const rows = tables.review_events;
       let row = rows.find(row => row.user_id === body.p_user_id && row.operation_id === body.p_operation_id);
       if (!row) {
@@ -47,7 +47,14 @@ globalThis.fetch = async (input, init) => {
           canonical_study_type: body.p_canonical_study_type, modality: body.p_modality, body_region: body.p_body_region, context_tags: body.p_context_tags };
         rows.push(row);
       }
-      return Response.json(row.id);
+      for (const item of body.p_exposures) {
+        const { utility_state, ...entry } = item;
+        if (!tables.second_look_exposures.some(e => e.review_event_id === row.id && e.second_look_concept_id === entry.second_look_concept_id && e.context_scope === entry.context_scope)) tables.second_look_exposures.push({ ...entry, review_event_id: row.id, user_id: body.p_user_id });
+        let state = tables.second_look_user_utility_state.find(s => s.user_id === body.p_user_id && s.second_look_concept_id === entry.second_look_concept_id && s.context_scope === entry.context_scope);
+        if (!state) { state = { user_id: body.p_user_id, second_look_concept_id: entry.second_look_concept_id, context_scope: entry.context_scope, utility_state, first_seen_at: body.p_seen_at }; tables.second_look_user_utility_state.push(state); }
+        Object.assign(state, { last_seen_at: body.p_seen_at, updated_at: body.p_seen_at });
+      }
+      return Response.json(tables.second_look_exposures.filter(e => e.review_event_id === row.id).map(({ id, second_look_concept_id, context_scope }) => ({ id, second_look_concept_id, context_scope })));
     }
     const table = tables[url.pathname.slice('/rest/v1/'.length)];
     if (!table) throw new Error('Unconfigured compiled table.');

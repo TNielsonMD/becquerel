@@ -1,6 +1,6 @@
 # Task 2 offline validation results
 
-**Current status after Task 4C.1: 422 passing tests plus four standalone scripts;
+**Current status after Task 4C.2: 451 passing tests plus four standalone scripts;
 zero failures or TODOs.** Earlier Task 2/2A/3 records remain below. Additive `task4A`, `task4A1`, `task4B` and `task4C`
 results preserve that history. All evidence is offline; deployed verification is
 still required. See AUTHENTICATION_BOUNDARY.md.
@@ -554,3 +554,27 @@ feedback links and both clinical paths. Six historical manifests remain byte-ide
 See OPERATION_IDENTITY_HARDENING.md for every changed file, root cause, deployment order,
 rollback strategy, validation commands and honest PGlite concurrency limits. New additive
 machine-readable evidence: test-results.json.task4C1. No commit/push or live migration.
+
+
+## Task 4C.2 — Second Look transaction integrity
+
+Historical Task 4C.1 results remain unchanged. From clean dd2c05e, the user-linked
+Second Look persistence path now calls one service-role-only invoker RPC that reuses
+the original user/operation resolver inside the transaction. Event, selected exposure
+batch and utility seen writes commit together; global catalogs/accounting remain separate.
+Ownership/privilege errors fail closed, while eligible database failures preserve the
+clinical fallback. Neither model calls nor ranking moved into SQL.
+
+Final validation: 27 targeted actual SQL/identity/feedback tests; 136 backend tests;
+105 migration-only tests (241 combined); 451 offline tests plus four scripts in EACH of
+two full runs; zero failures, skips or TODOs. Root/backend TypeScript, backend build,
+three separately targeted compiled artifact/SDK abort tests, diff whitespace, and the
+237-source additive fingerprint check pass. All seven historical manifests are intact.
+Actual commit/lost-receipt/retry and two fresh guarded Node-process retries are tested.
+
+The independent multi-connection PostgreSQL/pg_cancel_backend script is prepared but
+NOT RUN because psql/postgres are unavailable. PGlite serializes SQL connections; that
+staging gate remains explicit. See SECOND_LOOK_TRANSACTION_INTEGRITY.md for the complete
+write map, all changed files, commands, performance qualifications, deployment order,
+rollback and remaining limitations. Machine evidence: test-results.json.task4C2.
+No commit, push, migration application, Azure change, deployment or Task 4D work.

@@ -207,3 +207,22 @@ persist independently, and existing event/exposure/feedback UUIDs are preserved.
 OPERATION_IDENTITY_HARDENING.md for SQL/privilege changes, complete validation, mixed-version
 rollout limits and the required real PostgreSQL concurrency/deployment gates.
 Task 4C.2/4D has not begun; no commit, push, merge or deployment in Task 4C.1.
+
+
+## Task 4C.2 additive transaction update
+
+Current source checker: `node scripts/migration-transaction-fingerprints.mjs` — 237
+sources, seven byte-identical historical manifests, exactly two approved persistence
+paths. Shared Phase I retains Task 4C.1 (verified user_id, operation_id) identity and
+now calls `persist_second_look_review(uuid,text,text,text,text,text[],jsonb,timestamptz)`.
+That restricted invoker function calls the existing resolver and atomically persists
+event, exposures and utility seen state; the public Review schema/ranking stays unchanged.
+Apply the additive 20261021160000 migration AFTER Task 4C.1 and BEFORE deploying the
+new shared module. Old callers remain schema-compatible but nontransactional until updated.
+
+451 tests plus four scripts pass in both full offline runs. Real PostgreSQL contention,
+server cancellation, deployed PostgREST grants/cache/isolation and production rollout
+remain separate gates; the prepared local multi-connection script was not executed.
+See SECOND_LOOK_TRANSACTION_INTEGRITY.md and test-results.json.task4C2 for complete
+SQL/ownership/retry/uncertain-commit evidence and remaining partial-persistence limits.
+No production database, commit/push, deployment or Task 4D changes in this assignment.
