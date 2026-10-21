@@ -53,7 +53,7 @@ test("mode switching is centralized and clears report-specific state", async () 
 });
 
 test("preference architecture preserves Full Review feature values", async () => {
-  const auth = await readFile("lib/auth/authorized-user.ts", "utf8");
+  const auth = await readFile("lib/auth/authorization-policy.ts", "utf8");
   const route = await readFile("app/api/preferences/route.ts", "utf8");
   const migration = await readFile("supabase/migrations/20261003150000_impression_only_mode.sql", "utf8");
   assert.match(auth, /reviewMode: "full"/);

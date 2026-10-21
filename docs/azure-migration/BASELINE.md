@@ -1,0 +1,124 @@
+# Azure migration baseline
+
+This baseline freezes the existing application before backend extraction. It is not
+evidence of an Azure deployment, HIPAA compliance, or clinical validation.
+
+## Source and execution environment
+
+- Source commit: `924640fc13a46c0092fec2da14236f64d2fb2efc`.
+- Initial tracked working tree: clean. Pre-existing untracked files, preserved:
+  `latency-results/review-6.1-reasoning-lightweight.json` and `.md`.
+- Local execution: Node `v24.21.0`, npm `11.19.0`, macOS; production runtime unverified.
+- Package manager: npm; `package-lock.json` lockfile version 3. No installation,
+  dependency update, lockfile change, branch, commit, or deployment in Task 2.
+- Installed versions: Next `16.3.7`; React/React DOM `19.3.0`; TypeScript `5.9.3`;
+  OpenAI `6.49.0`; Supabase SSR `0.12.7`; Supabase JS `2.117.2`; tsx `4.23.15`;
+  PGlite `0.5.8`. These are installed package metadata, not inferred caret ranges.
+- Installed Next requires Node >=20.9.0. The root package does not pin runtime.
+- Deployment revision, actual production models/base URL/provider project,
+  Supabase region, deployed schema/grants and dashboard telemetry are **unverified**.
+
+## Safe commands
+
+```sh
+npm run test:migration
+npm run test:offline
+npm run baseline:check
+npm run typecheck -- --incremental false
+```
+
+Task 2 recorded four failing legacy suite commands. Task 2A corrected their stale
+test expectations and asynchronous teardown; `test:offline` now succeeds. The
+historical failures and maintenance results remain in TEST_RESULTS.md and JSON.
+Task 2 recorded explicitly pending bearer requirements. Task 3 activates all
+eleven as offline tests; real Supabase verification remains a deployment gate. Detailed commands/counts are in TEST_RESULTS.md and
+test-results.json. `--incremental false` avoids changing the existing build cache.
+
+Do not substitute live evaluations, benchmarks, verification or ingestion scripts.
+No production build was run: it loads Next environment/build integrations and
+Google font fetching, and an offline build guarantee was not established. The
+installed Next route-handler and `after()` guides were read before test work.
+
+## Clinical configuration mechanisms (production values unverified)
+
+| Feature | Source and frozen configuration |
+|---|---|
+| Full Review | `lib/review/service.ts`; `lib/ai/review.ts`; `OPENAI_REVIEW_MODEL` required; default reasoning `low`; one Responses structured call; `store:false`; no streaming |
+| Review prompt/schema | `lib/ai/prompts/reviewPrompt.ts`; `lib/ai/schemas/review.ts`; up to 4 Second Looks, Findings/integrity edits, up to 8 impression items, up to 4 lightweight Learn descriptors |
+| Impression Only | `lib/impression/service.ts`; `lib/ai/impression.ts`; `OPENAI_IMPRESSION_MODEL` fallback `gpt-6.1-sol`; `OPENAI_IMPRESSION_REASONING` fallback `medium`; separate structured JSON workflow |
+| Impression prompt/schema | `lib/ai/prompts/impressionPrompt.ts`, version 1.0.0; `lib/ai/schemas/impression.ts`; strict `impression` and max 2 `material_internal_contradiction` alerts |
+| Learn | `lib/learn/service.ts`; `lib/ai/learn.ts`; `OPENAI_LEARN_MODEL` required; reasoning `low`; prompt `lib/ai/prompts/learnPrompt.ts`; schema `lib/ai/schemas/learn.ts` |
+| Becqi | `lib/becqi/config.ts`, `prompt.ts`, `context.ts`, `service.ts`, `handler.ts`; model fallback `gpt-6.1-sol`, reasoning fallback `medium`; max output 8000; `store:false`; no tools; NDJSON |
+| Becqi bounds | 600000 actual body bytes; question max 12000 chars; max 20 history entries, 24000 chars/entry; server history budget 32000; total conversation budget 160000; oversize current case rejected whole |
+| Embeddings | `lib/radiographics/config.ts`, `embedding.ts`; default `text-embedding-3-small`, 1536 dimensions; `RADIOGRAPHICS_EMBEDDING_MODEL` override |
+| Second Look | `lib/second-look/*`; applicability/taxonomy/user utility/global coverage/ranking; default `SECOND_LOOK_PHASE1_COVERAGE_TARGET=.5`, clamped 0–1; fail-open unchanged review |
+| Rate limiting | `lib/becqi/rate-limit.ts`; defaults 10/min, 100/hour, 500/day; DB-backed one-generation lease, 5-minute crash expiry; overrides `BECQI_RATE_LIMIT_PER_*` |
+| Web search | `lib/becqi/search.ts`; effective mode disabled regardless of requested mode until approved provider exists |
+| Shared provider | `lib/ai/client.ts`; API key required for real mode; SDK environment overrides for base URL/project/organization may apply; no values inspected |
+| Timeouts/retries | Installed shared SDK defaults 10 minutes, 2 retries. Review/Impression/Learn set no per-call deadline/caller abort signal. Becqi overrides timeout 240000ms, retries 0, logging off, and propagates abort |
+| Mock mode | `MOCK_AI=true` OR missing API key enables mocks. Missing production configuration does not necessarily fail startup |
+
+Test-only synthetic model names are assigned only inside isolated child processes.
+They do not change production configuration or establish deployed model values.
+
+## Fingerprints and intentional updates
+
+`source-fingerprints.json` records SHA-256 for 218 files. Its roots include all
+tracked/nonignored files under app, components, lib and supabase plus the lockfile,
+Next/TypeScript configuration, proxy and AGENTS.md. This discovers new production
+files and detects changes/deletions; it is not a manually curated prompt list.
+No `.env` file is read. package.json is excluded because this task adds test scripts;
+dependency versions remain protected by the unchanged lockfile.
+
+```sh
+node scripts/migration-fingerprints.mjs          # compare, never updates
+node scripts/migration-fingerprints.mjs --write  # explicit reviewed rebaseline only
+```
+
+Compare before and after every extraction task. Review any fingerprint update in
+the same change as the intentional source modification; never regenerate merely to
+hide a failing check. This is a review aid, not a tamper-proof authorization system.
+
+## Persistence boundary
+
+| Data | Existing behavior | Executable evidence and limitation |
+|---|---|---|
+| Report/workspace and accepted edits | React plus user-scoped transient memory; no report-history write in inspected flow | Existing UI/memory helpers and new real Review handler; not browser or DB-wide non-persistence proof |
+| Becqi conversation | In-memory transcript; obsolete sessionStorage key removed; case changes retain history | Existing context/session helpers and route snapshot/stream tests; Task 2A corrected the stale mounting source assertion, not browser E2E validation |
+| Second Look | Model-derived candidate title/prompt text, generic context, events, exposures, feedback, utility | New real service + reduced REST double; real Phase I SQL in PGlite; not production schema validation |
+| Learn | Seed/process memory → durable Supabase → generation; failed persistence retains memory | Existing cache tests, new route cache/concurrency/outage tests; no cross-process deduplication proof |
+| Saved resources | User-scoped topics and article metadata; ordinary saves accept bounded free text | New current-handler ownership/dedup tests; not PHI detection |
+| Request/model ledger | User-linked timings, outcomes, model/token/cost, session metadata; no request body intended | New real tracking path with wire double and terminal stream tests |
+| Developer analytics | Aggregates and detailed user-linked exposures/topics/concept names read server-side | Existing tests plus source inventory; deployed data content unverified |
+
+Generic-key syntax and prompts are not PHI certification. Candidate titles and saved
+free text can contaminate persisted prose; profile/developer SSR can read it later.
+`lib/privacy/prepare.ts` bounds/decodes input; it does not remove PHI.
+
+## Known frozen operational limitations
+
+- Review trace IDs drive global event uniqueness but are short/random or caller supplied;
+  same trace can deduplicate exposure rows while still calling the model again.
+- Second Look writes span multiple calls; partial DB writes can precede fail-open.
+- Learn pending promises are process-local, not distributed locks.
+- Embedding calls do not participate in the normal model-usage recording helper.
+- Shared SDK/Second Look errors can log raw details; Becqi suppresses provider logs.
+- Next `after()` is not a durable queue; restarts can leave pending usage.
+- SSR Learn deep links can generate without the route's usage wrapper.
+- Historical documentation describing anonymous/localStorage feedback is stale.
+
+These findings are recorded, not fixed. See MIGRATION_ACCEPTANCE.md for later work.
+
+
+## Task 3 authentication delta
+
+The server-only bearer adapter is implemented locally; existing clinical routes and
+cookie entry points remain in use. See AUTHENTICATION_BOUNDARY.md for architecture,
+error contracts, Node launch conditions and offline-vs-deployed evidence.
+
+The original 218-file manifest remains frozen. `baseline:check` intentionally reports
+one modified authentication helper and two new authentication files. The separate
+`node scripts/migration-auth-fingerprints.mjs` comparison must succeed: it verifies
+217 unchanged original files, the reviewed auth extraction and the two new files.
+It also checks the historical manifest hash and rejects any unrelated source drift.
+No clinical prompt, model, schema, route or database source changed.

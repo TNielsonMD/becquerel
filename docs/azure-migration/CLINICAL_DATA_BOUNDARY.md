@@ -1,0 +1,113 @@
+# Clinical data boundary and destination inventory
+
+The current deployment still sends clinical data to Vercel. Passing the static
+guard means no unreviewed fetch-site changes, **not** that migration is complete.
+
+## Browser inventory
+
+Machine inventory: `tests/migration/fixtures/known-browser-calls.json` includes file,
+line, calling function, URL expression, candidate literal URLs, method expression,
+classification, future destination and call fingerprint. There are 26 fetch sites:
+21 clinical/dynamic sites and 5 permitted nonclinical sites. All currently rely on
+same-origin authentication cookies; future clinical requests require verified
+Supabase access-token headers to Azure.
+
+| Caller/source | Current destination/method | Payload classification; report/context? | Response / DB effects | Future |
+|---|---|---|---|---|
+| BecquerelApp.reviewReport | /api/review or /api/impression POST | Full report + options; **yes** | JSON; usage and Review Second Look writes | Direct Azure |
+| BecquerelApp.loadLearn | /api/learn POST | Case-derived generic keys; no raw report intended | JSON; cache/model/mapping/usage writes | Direct Azure |
+| BecquerelApp.sendSecondLookFeedback | /api/feedback POST | Case-linked exposure UUID and rating | JSON; feedback/state writes | Direct Azure |
+| BecquerelApp.toggleSaveTopic | /api/saved-topics POST/DELETE | Generic teaching prose intended; free text accepted | JSON; saved rows | Direct Azure |
+| BecquerelApp.toggleSaveArticle | /api/saved-articles POST/DELETE | Article metadata/IDs; free-text branches | JSON; saved rows | Direct Azure |
+| BecquerelApp.persistPreferences; ProfileSettings.save | /api/preferences PATCH (2 sites) | Preferences; no clinical prose | JSON; preferences writes | Vercel permitted |
+| BecqiPanel submit | /api/becqi POST | Question/history/full active case; **yes** | NDJSON; rate lease and usage | Direct Azure |
+| BecqiPanel resource state refresh | /api/saved-topics and /api/saved-articles GET (2 sites) | No body; user scoped | JSON; reads only apart from auth initialization | Direct Azure |
+| BecqiPanel.saveReference | dynamic endpoint POST | Callers supply saved-topic/article keys; enumerate both at cutover | JSON; saves | Direct Azure; no unresolved destination |
+| LearnPane search | /api/radiographics/search POST | Free-text query can contain clinical prose; **possible** | JSON; embedding and catalog reads | Direct Azure |
+| LearnPane mapping management | /api/radiopaedia-mappings PATCH | Mapping ID/action/URL | JSON; mapping writes | Direct Azure |
+| ProfileLibrary removeTopic/removeArticle | /api/saved-topics and /api/saved-articles DELETE (2 sites) | Resource IDs; no report | JSON; own row deletes | Direct Azure |
+| DatabaseEditForm | /api/developer/database PATCH | Privileged clinical catalog fields | JSON; catalog writes | Direct Azure |
+| SecondLookCorpusReview (6 sites) | /api/developer/second-look GET/PATCH/POST/DELETE | Clinical catalog/context IDs, prose and purge confirmation | JSON; reads/curation/purge | Direct Azure |
+| member-analytics/client.trackInteraction | /api/analytics/events POST | User-linked actions, exposure/topic keys | JSON; interaction writes; keepalive | Direct Azure |
+| MemberManagement (2 sites) | /api/developer/members POST/PATCH | Account/access metadata | JSON; allowlist writes | Vercel permitted |
+| ModelPricingForm | /api/developer/model-pricing POST | Model prices and date | JSON; prices/cost backfill | Vercel permitted |
+
+Auth/profile initialization can write for any authorized call. The table distinguishes
+the operation's additional reads/writes from those common side effects.
+
+## Non-browser-fetch paths
+
+| Path | Current processing and future requirement |
+|---|---|
+| app/revisions/page.tsx | Learn deep-link calls resolver/suggested reading during SSR; can call model and persist canonical/mapping data. Move generation/retrieval to Azure; preserve requested tab/topic |
+| app/profile/layout.tsx | Reads saved descriptions, summaries and article metadata into server props. Use shell + authorized direct Azure library retrieval |
+| app/developer/database/[section]/page.tsx and DeveloperDatabase | Reads Second Look corpus and model-derived names; topicDetail/articleDetail read content/abstracts. Move sensitive retrieval off Vercel |
+| app/developer/members pages; lib/member-analytics/data.ts | Detailed user-linked exposures, feedback, saved titles/concept names. Move retrieval off Vercel unless explicitly approved safe aggregates |
+| app/developer analytics/costs/system | Operational aggregate RPC; approve exact projection or fetch from Azure |
+| proxy.ts / lib/supabase/proxy.ts | Broad session refresh matcher includes clinical URLs. Retired handlers must not process bodies or relay to Azure |
+| auth callback / authorization | Nonclinical OAuth/session and profile provisioning; allowed only with bounded payloads and explicit secret plan |
+| External links/clipboard | Browser opens references and copies report; not an Azure proxy path. HTTP(S) link validation does not guarantee PHI-free URLs |
+
+No current application server actions or clinical rewrites were identified. Check
+again at cutover; existing absence is not a future guarantee. Hosting dashboard
+telemetry and old deployed artifacts were not inspected.
+
+## Static guard
+
+`scripts/migration-destinations.ts` uses the TypeScript AST, follows local runtime
+imports from use-client roots, skips type-only imports and scans fetch/globalThis.fetch/
+window.fetch calls. Comments, documentation and test fixtures are not source roots.
+Relative literals, conditional destinations and unresolved dynamic expressions are
+inventoried. Full call fingerprints form a **multiset**, so copying an identical
+fetch into another site is still detected. Line changes alone do not change hashes.
+Method/body changes require review. Known nonclinical endpoints are classified
+separately; dynamic destinations remain review-required, never silently assumed safe.
+
+```sh
+node --import tsx scripts/migration-destinations.ts        # compare only
+node --import tsx scripts/migration-destinations.ts --write # explicit reviewed update
+```
+
+Existing calls are allowed solely to establish baseline. New/changed calls fail
+until reviewed; deleted calls are permitted as migration progresses. Do not blindly
+rebaseline after adding a clinical request. Final acceptance must remove clinical
+allowances and check actual URLs/payloads through the browser.
+
+Limitations: this is a fetch-site guard, not whole-program dataflow analysis.
+Aliased/injected fetch, external-library transports, dynamic imports, sendBeacon,
+WebSocket, server actions, forms, RSC payloads, URL leakage, telemetry and hosting
+configuration require other review/network tests. It does not verify Supabase
+browser requests or guarantee that generic fields contain no PHI.
+
+## Future boundary acceptance
+
+1. Use synthetic markers in report, question/history/current case, generated saved
+   metadata and search input. Inspect browser request URLs/bodies, not just UI state.
+2. All clinical operations go directly to an explicit Azure origin with bearer auth;
+   no relative fallback, Vercel relay, rewrite, server action or server-side proxy.
+3. Vercel SSR/RSC/page props must not retrieve reports, answers or potentially
+   clinical-derived free text, including saved/developer views and Learn deep links.
+4. Capture diagnostics safely; never collect tokens or real content. Confirm browser,
+   Vercel, Azure and third-party telemetry do not record synthetic clinical markers.
+5. Remove clinical model credentials from all reachable Vercel deployments. Decide
+   separately how nonclinical profile provisioning/admin service-role access works.
+6. Azure outages/auth errors never trigger Vercel clinical processing. Reject safely.
+7. Test profile/developer navigation, new tab/reference opening, mode switch,
+   refresh, logout and case transitions with the same boundary checks.
+
+## Stale clients, cutover and rollback
+
+An old bundle can still POST a report to Vercel's edge before a disabled handler
+returns 410/other rejection. Handler retirement cannot retroactively prevent receipt.
+Neither redirects nor a Vercel proxy satisfy the intended direct-Azure design.
+
+Before cutover: introduce a nonclinical version gate in a prior release, require
+reload/re-authentication, allow users to finish/copy transient cases, enumerate and
+retire/protect historical deployment URLs. Old bundles lacking the gate cannot be
+remotely patched. Obtain approval for the residual receipt limitation; an absolute
+claim covering arbitrary/stale requests is not established by this migration.
+
+After cutover: retired endpoints perform no body parsing/model/database clinical
+work; no model secrets remain there. Validate fresh and intentionally stale tabs.
+Rollback stays on Azure (previous backend/frontend artifact with direct routing),
+or disables clinical operation. Never restore an old Vercel clinical implementation.

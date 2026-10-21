@@ -44,7 +44,8 @@ async function main() {
 
   const styles = await readFile("app/globals.css", "utf8");
   assert.match(styles, /--becquerel-clinical-text: 14px/);
-  assert.match(styles, /--becquerel-supporting-text: 12\.5px/);
+  // HEAD's reporting-readability update intentionally raised the supporting token.
+  assert.match(styles, /--becquerel-supporting-text: 14px/);
   assert.match(styles, /\.profile-sidebar \{[^}]*grid-auto-rows: 40px;[^}]*gap: 4px;/s);
 
   const app = await readFile("components/BecquerelApp.tsx", "utf8");

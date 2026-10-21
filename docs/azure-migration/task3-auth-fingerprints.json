@@ -1,0 +1,10 @@
+{
+  "algorithm": "sha256",
+  "originalManifestSha256": "0b7a099a44e7a99a61e945267383207864ce27d250a15294db80139376d7f5bc",
+  "purpose": "Task 3 reviewed auth-only delta; original historical manifest remains unchanged.",
+  "files": {
+    "lib/auth/authorized-user.ts": "82c23b30320d1474a1b38214ca9c0b18fe9a87a440b67022ce827bab64a140bf",
+    "lib/auth/authorization-policy.ts": "2482aa1f3ab8f3a0e1234e258e7be83be1daf504e01ed7bfd95392e53200f692",
+    "lib/auth/bearer-user.ts": "e31505c8c44c70474c7281c8b3cc9ea65d568b00897f44a5b9f5195dd0304568"
+  }
+}

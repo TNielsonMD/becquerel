@@ -1,0 +1,138 @@
+# Migration acceptance and next-phase gates
+
+## Readiness
+
+Task 2 established deterministic current-handler contracts; Task 2A resolved its
+legacy failures. Task 3 now implements the local bearer boundary described below.
+Production cutover is **not ready**:
+deployed bearer verification, independent backend, CORS/ingress, SSR removal, clinical review,
+stale-client decisions and deployment validation remain outstanding.
+
+## Evidence ladder
+
+1. Source fingerprints: detect reviewed-code drift, not correctness.
+2. Existing source/helper tests: useful but not deployed behavior.
+3. Current-handler tests: real logic with isolated auth-cookie/provider/REST doubles.
+4. PGlite: actual selected SQL with synthetic prerequisites; not production Supabase.
+5. Task 3 bearer tests: real adapter/shared policy with controlled verification and
+   SDK wire doubles; not deployed signature/revocation verification.
+6. Staging listening-server/browser/Supabase/model checks: future authorized work.
+
+Do not report TODO as passed, HTTP 200 as completed stream, or model variability as
+transport failure. No simulated future Azure server exists in this task.
+
+## Required technical gates
+
+| Area | Completion criterion |
+|---|---|
+| Clinical immutability | Reviewed fingerprint delta only; identical model/prompt/schema/request parameters and database contracts |
+| Deterministic parity | Same synthetic input/provider events produce exact clinical fields, status/error/cache semantics and side-effect relationships on old/new handlers; UUID/time compared structurally |
+| Authentication | Real verification rejects absent/expired/malformed/invalid-signature/wrong-project tokens; active membership rechecked; approved error policy for verifier outage/revocation |
+| Ownership | Verified user ID is authoritative for saves, exposure/feedback, usage and clinical activity; privileged clients never substitute for owner checks |
+| Permissions | Member cannot administer; developer gate and independent mapping gate preserved; changes in membership/permissions apply on next request |
+| CORS | Explicit production/staging origins, authenticated requests with Authorization and trace headers, safe unauthenticated preflight; no wildcard credential policy |
+| Streaming | Existing NDJSON parser receives early text through actual ingress; byte splits/order/resources/done/error tested; Stop/disconnect reaches provider and releases lease; no false ledger success |
+| Persistence | Actual isolated Supabase integration verifies ownership/RLS/RPC privileges, UUID deduplication and non-atomic partial failures; no production DB access |
+| Lifecycle | Keep chat across cases/ordinary navigation/external links; clear fresh visit/refresh; preserve current case snapshots and report state/undo; no transcript rehydration |
+| Boundaries | All CLINICAL_DATA_BOUNDARY.md criteria, including SSR/saved/developer/historical deployments and no fallback |
+| Operations | Graceful drain/restart accounting, health/readiness, secret separation, repeatable same-artifact deploy and Azure-only rollback rehearsed |
+
+Do not invent numeric performance or clinical pass thresholds. Existing hard
+contracts include report bounds 20–100000 chars, Second Look max4, Impression max8,
+reconciliation max2, current resource cap2, and Becqi configured limits. Hosting
+deadline changes, broader request limits or different HTTP error policies need review.
+
+## Clinical evaluation (not executed)
+
+Use existing `tests/golden/*.json`, `tests/impression/fixtures.ts`,
+`tests/becqi/fixtures.ts` and confirmed synthetic latency fixtures. Existing golden
+review fixtures cover chronic PE/ground glass, hypotension/negative PE and trauma
+with rib/abdominal-wall findings. They contain developer-authored expectations and
+require radiologist review; no automatic clinical pass is implied.
+
+Build a case-to-existing-expectation matrix for normal/no meaningful issue,
+significant omission, vascular finding, laterality, finding/impression contradiction,
+recommendation, Second Look, reconciliation, Learn and case-aware chat. Where a
+category is absent, mark missing and obtain a reviewed synthetic fixture; do not
+invent clinical expectations just to complete a checklist.
+
+Hold model identifier, reasoning, prompt/schema, fixture, feature flags, history,
+cache state and provider project/settings constant. Separate deterministic mock
+parity from live clinical assessment; never demand identical live prose as the sole
+criterion. Avoid duplicating real user traffic to compare hosts.
+
+Suggested blinded reviewer rubric, separately for each feature:
+
+- Supported findings, preserved uncertainty and no invented pathology.
+- Clinically meaningful errors/omissions caught without trivial rewriting.
+- Correct laterality/anatomy and safe handling of unresolved contradictions.
+- Appropriate Second Look priorities without asserting unseen imaging findings.
+- Concise supported impression; dedicated Impression Only remains independent.
+- Generic reusable Learn content; verified citations/resources only.
+- Becqi current-case authority, relevant history and no unauthorized workspace edits.
+
+Record equivalent / acceptable variation / material regression / cannot assess,
+reason and reviewer identity. Proposed safety gate: no unresolved material regression;
+developer/radiologist must approve the rubric, sample size and handling of variance.
+Do not claim the present deterministic suite establishes clinical quality.
+
+## Historical performance (not measured in Task 2)
+
+| Source | Historical observation | Conditions |
+|---|---|---|
+| latency-results/impression-latest.md | P50 2.396s; P95 4.294s; n50 | In-process dedicated service, synthetic; excludes browser/network/render |
+| latency-results/becqi-latest.md | Mean first text ~3.010s; P95 total ~23.806s; n10 | In-process real stream; excludes auth/rate-limit/browser/network/library |
+| latency-results/latest.md | Review P95 16.048s; combined Review/Learn P95 33.091s | Historical latency harness; different workflow/cache conditions |
+
+Do not combine these into an end-to-end baseline or promise improvement on Azure.
+Pre-existing untracked lightweight reasoning experiments are preserved, not used
+as an approved clinical/performance baseline.
+
+Future protocol: identical synthetic workload/configuration/provider project;
+record client/browser region, backend region/runtime, DB region, warm/cold state,
+cache state, timestamps and concurrency. Measure browser total, preflight/token
+refresh, backend auth, model, DB, first byte, first text, stream gap/continuity,
+completion, render and cancellation. Report P50/P90/P95 plus n, errors/timeouts,
+memory, concurrent requests and cancellation/lease latency. Use interleaved repeated
+runs and a separately approved load level; distinguish CPU/memory from model delay.
+Test silent reasoning/stalls near the platform idle timeout rather than assume the
+240-second Becqi timer fits ingress. Approval required for thresholds/sample size.
+
+## Original Task 3 brief (historical; local completion below)
+
+Prerequisites: review this baseline and existing failures; decide verifier strategy
+(initially Supabase getUser(token) for parity), expected outage statuses, revocation
+semantics and whether caller userId is rejected or ignored. The TODO status 400 for
+spoofed IDs is a proposed strict contract; current Review strips unknown fields.
+
+Likely files: a new server-only bearer adapter under `lib/auth/`, a minimal reviewed
+extraction of existing verified-user membership/provisioning if necessary,
+`tests/migration/future-bearer.test.ts`, and baseline/API documentation updates.
+
+Constraints: preserve current cookie authorization and all existing production route
+call sites; do not add Azure routing, an independent backend, frontend fetch changes,
+database migrations, caching of active membership, prompt/model/schema changes,
+new rate-limit behavior, deployments or production credential use.
+
+Tests: controlled verifier responses plus actual selected verification code against
+local cryptographic fixtures where applicable; missing/invalid/expired/wrong issuer,
+audience and signature; active/unapproved/deactivated users; permission changes;
+profile/default preference parity; service-role isolation; safe errors; cookie path
+regressions. Bind only genuinely implemented scenarios out of TODO. Update reviewed
+fingerprints explicitly for intentional auth source changes. No live production Auth.
+
+
+## Task 3 local completion and Task 4 handoff
+
+See AUTHENTICATION_BOUNDARY.md and the Task 3 validation record in TEST_RESULTS.md.
+The two transports now share membership/provisioning policy; developer/mapping
+permissions reuse existing helpers. No clinical HTTP endpoint has switched to bearer.
+
+Task 4 can create a minimal independently runnable Node entry/build path with one
+nonclinical authenticated identity endpoint and safe error mapping. Keep frontend
+and existing routes unchanged. First prove server-only imports, malformed/duplicate
+raw-header rejection, identity isolation, membership freshness, independent privilege
+gates, owner predicates, cancellation/deadlines and offline HTTP tests. Extract
+clinical adapters in separate small tasks while retaining frozen business logic.
+Staging Supabase verification and eventual CORS/ingress/SSR/stale-client data-boundary
+work remain mandatory before production cutover. No Azure resources are present.

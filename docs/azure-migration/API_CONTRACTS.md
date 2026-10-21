@@ -1,0 +1,100 @@
+# Current API regression contracts
+
+## Evidence levels and harness boundaries
+
+New tests import **actual current exported route handlers**. They execute real
+validation, membership/provisioning, services, prompts/schemas, Second Look,
+resource lookup and usage tracking. The harness replaces only Next cookie access,
+`after()`, provider I/O, and Supabase wire transport. It is not a listening HTTP
+server, deployed Vercel, an Azure adapter, a JWT verifier or a production database.
+The new PGlite test separately executes the unmodified Phase I SQL.
+
+`route-harness.ts` uses process-local CommonJS cache substitution supported by this
+repository's tsx setup. Tests in each file are sequential; different files get
+isolated Node test processes. No runtime dependencies are added. Reduced REST
+double semantics are not evidence of PostgreSQL/RLS behavior. Unknown endpoints,
+tables/operators fail; predicates/projections cover only exercised cases.
+
+No clinical prose is normalized. Dynamic UUIDs/timestamps are checked by relation,
+identity ownership and structural expectations rather than exact snapshots.
+Provider IDs in canned events are synthetic. Tests compare exact clinical fields
+for deterministic provider output. No future-Azure transport parity is claimed.
+
+## Common transport/authentication
+
+- Current handlers use Next cookie authentication, then active allowlist membership.
+  Missing/invalid user → 401; inactive/unapproved → 403; allowlist outage → 500.
+  Auth error bodies are generic; no provider/database text is returned there.
+- Browser JSON requests normally send Content-Type application/json. Current routes
+  parse `request.json()` without enforcing that header: valid JSON with text/plain
+  is accepted. Do not invent a baseline 415 requirement.
+- Existing handlers still require cookie authentication. Task 3 adds an unconnected
+  bearer boundary; its executable offline contracts and remaining deployment gates
+  are documented in AUTHENTICATION_BOUNDARY.md. No current route accepts bearer
+  authentication merely because that module now exists.
+- Trace headers on Review/Impression/Learn are optional; diagnostic response headers
+  depend on environment. No trace/timestamp normalization hides clinical content.
+- The table lists exported methods. Next's synthesized OPTIONS/HEAD/405 behavior
+  is a framework/deployed test requirement; direct invocation does not establish it.
+
+## Endpoint matrix
+
+All paths map to `app/api/<path>/route.ts`.
+
+| Path/method | Request → response | Errors/cache | Side effects | Evidence |
+|---|---|---|---|---|
+| review POST | report 20–100000 chars, required secondLook/majorEditsOnly options → secondLook, edits, impression, learnTopics, studyTags JSON | Parse/provider/schema failure 400, generic error; no-store,max-age=0 | Authorization/profile defaults, concepts/taxonomy/events/exposures/utility, usage | primary-routes: real model contract, inclusive bounds, disabled flags, side effects/dedup, fail-open/errors |
+| impression POST | Strict report-only object → impression ≤8, reconciliationAlerts ≤2; category material_internal_contradiction | 400 generic failure; no-store,max-age=0 | Authorization and request/model ledger only | primary-routes: dedicated model/prompt/reasoning, strict input/output, limits and safe errors |
+| learn POST | Strict topicKeys array 1–4, strings 1–120; normalized alphabetic keys → topics, cache hits/misses, suggestedReading | 400 generic failure; no-store,max-age=0 | Missing canonical generation/persistence; candidate mappings; usage | primary-routes: seeds/durable/cache miss/concurrency/outage/model failure |
+| becqi POST | Strict message/sessionId/turnNumber plus optional reviewMode/history/shownResourceIds/caseContext → NDJSON | 400 malformed, 413 oversized, 429 with Retry-After, safe model/timeout errors; no-store,max-age=0 | DB lease/windows, final usage/accounting | becqi-streaming: actual route + real service, progressive parser, cancellation, safe errors, resource/case paths |
+| radiographics/search POST | Strict query 2–180 → results array | Invalid request 400; retrieval failure can return 200 empty results; no-store | Query embedding, catalog RPC/abstract reads | auxiliary-routes: actual embedding-call parameters and fallback |
+| feedback POST | Strict exposureId/clientEventId UUIDs, useful/not_useful → ok,persisted | 400 safe failure; no-store | Ownership-checking RPC; immutable event/state/compatibility feedback | auxiliary route forwarding + actual RPC/PGlite ownership/uniqueness |
+| analytics/events POST | Strict UUID/action plus optional exposure/topic key → ok | Ownership/topic/shape failures 400; success no-store | Deduplicated interaction upsert | auxiliary-routes: cross-user exposure rejection, idempotent UUID and strict input |
+| saved-topics GET/POST/DELETE | Own keys/topics; ordinary save accepts key/title/description/icon; Becqi save resolves canonical key; delete key | Bad save/delete 400; read DB error 500; explicit no-store absent | Own row read/upsert/delete | auxiliary-routes: owner isolation, dedup, canonical-only Becqi branch, caller ID rejection |
+| saved-articles GET/POST/DELETE | Own keys; catalog save resolves ID; PubMed save resolves PMID; other sources accept bounded metadata | Bad save/delete 400; read DB error 500; explicit no-store absent | Own saved rows; catalog/PubMed lookup | auxiliary-routes: catalog/owner/dedup/free-text branch; existing Becqi resource tests cover mocked PubMed |
+| radiopaedia-mappings PATCH | verify/reject/edit mapping, optional corrected URL → mapping | Membership then independent mapping permission; denial403; mutation400 | Status/URL/verifier writes | auxiliary-routes verifies separate permission and actor; existing normalization tests |
+| developer/database PATCH | Discriminated catalog mutation → ok | Developer gate, independent mapping gate, same-origin enforcement;403/400; success no-store | Catalog mutations | Real-route denials/origin checks; existing mutation-double success coverage; complete authorized wire coverage deferred |
+| developer/second-look GET/POST/DELETE/PATCH | Corpus; purge preview; confirmed purge; taxonomy/concept curation | Developer403;400/404/500 depending path; no-store success | Privileged reads/purge/curation/audit | Real-route unauthorized/member rejection; existing SQL/source purge and taxonomy tests; authorized integration deferred |
+| preferences GET/PATCH | Nonclinical preferences | Member required | Own preferences | Existing auth/source tests only; not new full-route contract |
+| developer/members GET/POST/PATCH | Membership identity/status | Developer required | Allowlist writes | Existing source checks; not new full-route contract |
+| developer/model-pricing POST | Price/effective date/optional backfill | Developer required | Pricing and historical cost updates | Existing cost/helper/source tests; not new full-route contract |
+
+## NDJSON sequence and terminal semantics
+
+Content-Type is `application/x-ndjson`, not SSE. Events are newline-terminated JSON:
+`delta{text}`, optional `resources{sources,topics,resources}`, terminal `done`, or
+`error{code,message}`. Resources use actual verified catalog metadata and the current
+default cap of two; discovery can bypass the model completely.
+
+Before streaming, errors use JSON HTTP status. Once headers are sent, a provider
+failure retains HTTP 200 but emits error, never done. The ledger must reflect the
+terminal failed outcome rather than infer success from those initial headers.
+
+The incremental test pauses provider generation after the first delta, passes each
+byte separately through the existing client parser, verifies first text arrives
+before completion, then releases the remaining stream. This protects UTF-8,
+ordering, terminal usage and delayed ledger persistence. Separate tests exercise
+consumer cancellation, incoming request abort, incomplete provider terminal usage,
+lease release and case snapshots. It does not prove Azure flush/backpressure.
+
+## SSR Learn contract
+
+`deep-link.test.ts` calls real `RevisionsPage` with a client component marker and
+redirect double. It checks seeded and generated `initialLearn` props, Learn tab,
+saved-key reads and preference/mode gating. It demonstrates model execution without
+an API call/request ledger wrapper on a cache miss. It does not render a browser.
+
+Future behavior: preserve the visible requested topic/tab through authenticated
+browser-to-Azure loading, with Vercel handling only the shell. Test navigation,
+loading/error states, refresh, feature gating and authentication in staging.
+
+## Explicit remaining gaps
+
+- Full listening-server method negotiation, HTTP compression/buffering, connection
+  teardown, CORS, cookies, proxy and timeout behavior.
+- Actual Supabase deployment state, all later migrations together, database failure
+  races, durable restart accounting, real service-role grants and load concurrency.
+- Separate-process Learn cache retrieval/dedup and complete catalog-hit Learn reads.
+- Browser-rendered lifecycle, profile/developer SSR removal, full authorized curation.
+- Provider clinical behavior: canned contradictions protect routing and schema, not
+  the model's ability to identify contradictions.

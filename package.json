@@ -32,7 +32,10 @@
     "test:member-analytics": "node --conditions=react-server --import tsx --test tests/member-analytics/*.test.ts",
     "test:becqi": "node --conditions=react-server --import tsx --test tests/becqi/*.test.ts",
     "benchmark:becqi": "node --conditions=react-server --env-file=.env.local --import tsx scripts/benchmark-becqi.ts",
-    "test:revisions-ui": "node --import tsx --test tests/ui/*.test.tsx"
+    "test:revisions-ui": "node --import tsx --test tests/ui/*.test.tsx",
+    "test:migration": "node scripts/migration-offline.mjs migration",
+    "test:offline": "node scripts/migration-offline.mjs all",
+    "baseline:check": "node scripts/migration-fingerprints.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
