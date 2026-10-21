@@ -1,5 +1,7 @@
 "use client";
 
+import { useBrowserLearn } from "@/lib/learn/use-browser-learn";
+
 import { RevisionsRightColumn } from "@/components/RevisionsRightColumn";
 import { useActiveCaseContext } from "@/lib/case-context/use-active-case";
 import { trackInteraction } from "@/lib/member-analytics/client";
@@ -41,14 +43,13 @@ type Props = {
   initialActiveTab: "revisions" | "learn";
   initialSavedTopics: string[];
   initialSavedArticles: string[];
-  initialLearn?: LearnResponse | null;
   initialTypography: TypographyPreferences;
 };
 
 type AppliedChange = { before: string; after: string; label: string; editId?: string; impression?: boolean };
 type WorkspaceSnapshot = { guideDismissed?: boolean; undo?: AppliedChange[]; appliedEdits?: string[]; impressionApplied?: boolean; report: string; originalReport: string; analyzedReport: string; caseGeneration: number; review: ReviewResponse | null; impressionOnly: ImpressionOnlyResponse | null; learn: LearnResponse | null; activeTab: 'revisions' | 'learn'; reviewMode: ReviewMode; secondLookFeedback: Record<string, SecondLookFeedbackValue | undefined>; caseContext: ActiveCaseContext | null; reviewError: string; };
 
-export function BecquerelApp({ userId, displayName, initialTheme, initialOptions, initialLearnEnabled, initialReviewMode, initialActiveTab, initialSavedTopics, initialSavedArticles, initialLearn = null, initialTypography }: Props) {
+export function BecquerelApp({ userId, displayName, initialTheme, initialOptions, initialLearnEnabled, initialReviewMode, initialActiveTab, initialSavedTopics, initialSavedArticles, initialTypography }: Props) {
   const memory = useWorkspaceMemory();
   const [restored] = useState(() => memory?.read<WorkspaceSnapshot>(userId, 'workspace'));
   const compatible = restored?.reviewMode === initialReviewMode;
@@ -58,9 +59,7 @@ export function BecquerelApp({ userId, displayName, initialTheme, initialOptions
   const [caseGeneration, setCaseGeneration] = useState(restored?.caseGeneration ?? 0);
   const [review, setReview] = useState<ReviewResponse | null>(compatible ? restored?.review ?? null : null);
   const [impressionOnly, setImpressionOnly] = useState<ImpressionOnlyResponse | null>(compatible ? restored?.impressionOnly ?? null : null);
-  const [learn, setLearn] = useState<LearnResponse | null>(initialLearn ?? (compatible ? restored?.learn ?? null : null));
   const [reviewing, setReviewing] = useState(false);
-  const [learning, setLearning] = useState(false);
   const [activeTab, setActiveTab] = useState<"revisions" | "learn">(initialReviewMode === "full" && initialLearnEnabled ? (initialActiveTab === "learn" ? "learn" : restored?.activeTab ?? initialActiveTab) : "revisions");
   const [theme, setTheme] = useState<ThemeName>(initialTheme);
   const [options, setOptions] = useState<ReviewOptions>(initialOptions);
@@ -73,7 +72,6 @@ export function BecquerelApp({ userId, displayName, initialTheme, initialOptions
   const [savedArticles, setSavedArticles] = useState<Set<string>>(new Set(initialSavedArticles));
   const [secondLookFeedback, setSecondLookFeedback] = useState<Record<string, SecondLookFeedbackValue | undefined>>(compatible ? restored?.secondLookFeedback ?? {} : {});
   const reviewTrace = useRef<ClientLatencyTrace | null>(null);
-  const learnTrace = useRef<ClientLatencyTrace | null>(null);
   const requestGeneration = useRef(0);
   const [undo, setUndo] = useState<AppliedChange[]>(restored?.undo ?? []);
   const [appliedEdits, setAppliedEdits] = useState<string[]>(restored?.appliedEdits ?? []);
@@ -84,15 +82,12 @@ export function BecquerelApp({ userId, displayName, initialTheme, initialOptions
 
   const caseContext = useActiveCaseContext({ report, original: originalReport, review, impressionOnly, reviewMode }, caseGeneration, restored?.caseContext);
   const workspaceTab = reviewMode === "full" && learnEnabled ? activeTab : "revisions";
+  const { learn, learning, learnError, retryLearn, resetLearn, cachedCaseLearn } = useBrowserLearn({ userId, context: `${caseGeneration}:${requestGeneration.current}`, reviewMode, enabled: learnEnabled, activeTab: workspaceTab, topicKeys: review ? learnTopicKeys(review) : [], initialCaseLearn: compatible ? restored?.learn ?? null : null, onTab: setActiveTab });
   const reviewState = reviewStateFor(report, analyzedReport, reviewing, Boolean(reviewError), Boolean(review || impressionOnly));
   useEffect(() => {
-    memory?.write<WorkspaceSnapshot>(userId, 'workspace', { report, originalReport, analyzedReport, caseGeneration, review, impressionOnly, learn, activeTab, reviewMode, secondLookFeedback, caseContext, guideDismissed, undo, appliedEdits, impressionApplied, reviewError: reviewing ? 'Review interrupted by navigation. Review again.' : reviewError });
-  }, [memory, userId, report, originalReport, analyzedReport, caseGeneration, review, impressionOnly, learn, activeTab, reviewMode, secondLookFeedback, caseContext, reviewError, reviewing, guideDismissed, undo, appliedEdits, impressionApplied]);
+    memory?.write<WorkspaceSnapshot>(userId, 'workspace', { report, originalReport, analyzedReport, caseGeneration, review, impressionOnly, learn: cachedCaseLearn, activeTab, reviewMode, secondLookFeedback, caseContext, guideDismissed, undo, appliedEdits, impressionApplied, reviewError: reviewing ? 'Review interrupted by navigation. Review again.' : reviewError });
+  }, [memory, userId, report, originalReport, analyzedReport, caseGeneration, review, impressionOnly, cachedCaseLearn, activeTab, reviewMode, secondLookFeedback, caseContext, reviewError, reviewing, guideDismissed, undo, appliedEdits, impressionApplied]);
 
-
-  useEffect(() => {
-    if (initialLearn && reviewMode === "full" && learnEnabled) { setLearn(initialLearn); setActiveTab("learn"); }
-  }, [initialLearn]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -120,17 +115,6 @@ export function BecquerelApp({ userId, displayName, initialTheme, initialOptions
     });
   }, [impressionOnly]);
 
-  useEffect(() => {
-    if (!learn || !learnTrace.current) return;
-    const trace = learnTrace.current;
-    requestAnimationFrame(() => {
-      trace.marks.renderComplete = performance.now() - trace.origin;
-      trace.marks.firstUsefulContent = trace.marks.renderComplete;
-      publishClientTrace(trace);
-      learnTrace.current = null;
-    });
-  }, [learn]);
-
   async function savePreferences(nextTheme: ThemeName, nextOptions: ReviewOptions, nextTypography: TypographyPreferences, nextReviewMode = reviewMode, nextLearnEnabled = learnEnabled) {
     const response = await fetch("/api/preferences", {
       method: "PATCH", headers: { "Content-Type": "application/json" },
@@ -153,6 +137,7 @@ export function BecquerelApp({ userId, displayName, initialTheme, initialOptions
 
   function changeLearnEnabled(next: boolean) {
     const previous = learnEnabled;
+    if (next !== learnEnabled) resetLearn();
     setLearnEnabled(next);
     void savePreferences(theme, options, typography, reviewMode, next).catch(() => setLearnEnabled(previous));
   }
@@ -165,14 +150,12 @@ export function BecquerelApp({ userId, displayName, initialTheme, initialOptions
     setCaseGeneration(current => current + 1);
     setReview(null);
     setImpressionOnly(null);
-    setLearn(null);
+    resetLearn();
     setReviewError("");
     setReviewing(false);
-    setLearning(false);
     setActiveTab("revisions");
     setSecondLookFeedback({});
     reviewTrace.current = null;
-    learnTrace.current = null;
   }
 
   function changeReviewMode(next: ReviewMode) {
@@ -211,14 +194,14 @@ export function BecquerelApp({ userId, displayName, initialTheme, initialOptions
     setOriginalReport("");
     setAnalyzedReport('');
     setCaseGeneration(current => current + 1);
-    setReview(null); setImpressionOnly(null); setLearn(null);
-    setReviewing(false); setLearning(false); setReviewError(""); setSecondLookFeedback({});
+    setReview(null); setImpressionOnly(null); resetLearn();
+    setReviewing(false); setReviewError(""); setSecondLookFeedback({});
   }
 
   function changeReport(next: string) {
     if (report.trim() && !next.trim()) startNewReport();
     requestGeneration.current++;
-    setReview(null); setImpressionOnly(null); setLearn(null); setReviewError(''); setReviewing(false); setLearning(false); setResolution(null);
+    setReview(null); setImpressionOnly(null); resetLearn(); setReviewError(''); setReviewing(false); setResolution(null);
     setUndo([]); setAppliedEdits([]); setImpressionApplied(false); setApplicationMessage('');
     setReport(next);
   }
@@ -239,7 +222,7 @@ export function BecquerelApp({ userId, displayName, initialTheme, initialOptions
     setReview(null);
     setImpressionOnly(null);
     setActiveTab("revisions");
-    setLearn(null); // Learn is intentionally lazy and tied to the latest review.
+    resetLearn(); // Learn is intentionally lazy and tied to the latest review.
 
     try {
       trace.marks.requestStart = performance.now() - trace.origin;
@@ -266,39 +249,9 @@ export function BecquerelApp({ userId, displayName, initialTheme, initialOptions
     }
   }
 
-  async function loadLearn() {
-    const topicKeys = review ? learnTopicKeys(review) : [];
-    if (!learnEnabled || !review || learn || learning || topicKeys.length === 0) return;
-    const trace = createClientTrace("learn");
-    learnTrace.current = trace;
-    setLearning(true);
-    const generation = requestGeneration.current;
-    try {
-      trace.marks.requestStart = performance.now() - trace.origin;
-      const response = await fetch("/api/learn", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "X-Becquerel-Trace-ID": trace.requestId },
-        cache: "no-store",
-        body: JSON.stringify({ topicKeys }),
-      });
-      trace.marks.firstResponse = performance.now() - trace.origin;
-      trace.serverTiming = response.headers.get("server-timing");
-      if (!response.ok) throw new Error("Learn failed");
-      const nextLearn = await response.json() as LearnResponse;
-      trace.marks.fullResponse = performance.now() - trace.origin;
-      trace.marks.renderBegin = performance.now() - trace.origin;
-      if (generation === requestGeneration.current) setLearn(nextLearn);
-    } catch {
-      // Learn can be retried; report results stay intact.
-    } finally {
-      if (generation === requestGeneration.current) setLearning(false);
-    }
-  }
-
   function changeTab(tab: "revisions" | "learn") {
     if (tab === "learn" && (reviewMode !== "full" || !learnEnabled)) return;
     setActiveTab(tab);
-    if (tab === "learn" && reviewMode === "full") void loadLearn();
   }
 
   function commitChange(next: string, label: string, editId?: string, impression?: boolean) {
@@ -348,12 +301,11 @@ export function BecquerelApp({ userId, displayName, initialTheme, initialOptions
     setCaseGeneration(current => current + 1);
     setReview(null);
     setImpressionOnly(null);
-    setLearn(null);
+    resetLearn();
     setReviewError("");
     setActiveTab("revisions");
     setSecondLookFeedback({});
     setReviewing(false);
-    setLearning(false);
   }
 
   function toggleSaveTopic(topic: LearnTopic) {
@@ -433,7 +385,7 @@ export function BecquerelApp({ userId, displayName, initialTheme, initialOptions
         {reviewMode === "full" && <RevisionsPane review={review} report={report} reviewState={reviewState} appliedEdits={appliedEdits} options={options} loading={reviewing} onApplyEdit={applyEdit} onApplyAll={applyAll} secondLookFeedback={secondLookFeedback} onSecondLookFeedback={voteSecondLook} />}
         <RevisionsRightColumn impressionProps={{ impression: (reviewMode === "full" ? review : impressionOnly)?.impression ?? [], reviewState, applied: impressionApplied, reconciliationAlerts: reviewMode === "impression_only" ? impressionOnly?.reconciliationAlerts ?? [] : [], loading: reviewing, error: reviewError, onApplyAll: applyAll }} becqiProps={{ reviewMode, caseContext, userId }}/>
       </div>
-      {workspaceTab === "learn" && <div className="workspace learn-workspace"><section className="results-pane learn-results"><LearnPane onReviewReport={() => changeTab("revisions")} learn={learn} loading={learning} hasReview={Boolean(review) || Boolean(learn)} hasTopics={Boolean(review && learnTopicKeys(review).length) || Boolean(learn?.topics.length)} savedTopics={savedTopics} savedArticles={savedArticles} onToggleTopic={toggleSaveTopic} onToggleArticle={toggleSaveArticle}/></section></div>}
+      {workspaceTab === "learn" && <div className="workspace learn-workspace"><section className="results-pane learn-results"><LearnPane onReviewReport={() => changeTab("revisions")} learn={learn} loading={learning} error={learnError} onRetry={retryLearn} hasReview={Boolean(review) || Boolean(learn)} hasTopics={Boolean(review && learnTopicKeys(review).length) || Boolean(learn?.topics.length)} savedTopics={savedTopics} savedArticles={savedArticles} onToggleTopic={toggleSaveTopic} onToggleArticle={toggleSaveArticle}/></section></div>}
       {pendingFeature && <ExitImpressionOnlyDialog feature={pendingFeature} onCancel={() => setPendingFeature(null)} onContinue={continueFeatureIntent} />}
       {resolution && <ResolveReportDialog title={'edit' in resolution ? 'Resolve finding before applying' : 'Resolve impression before applying'} original={'edit' in resolution ? resolution.edit.originalText : report.match(/IMPRESSION\s*:[\s\S]*$/i)?.[0] ?? 'No existing impression'} advice={'edit' in resolution ? `${resolution.edit.replacementText}\n${resolution.edit.why}` : resolution.impression.join('\n')} onCancel={() => setResolution(null)} onConfirm={confirmResolution}/>}
     </main>

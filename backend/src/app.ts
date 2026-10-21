@@ -1,3 +1,4 @@
+import { handleLearnCors, learnCorsOrigins } from './learn-cors';
 import type { RequestListener } from 'node:http';
 import { requireBearerAuthorizedUser, type BearerDependencies } from '../../lib/auth/bearer-user';
 import { review, reviewOperationId } from './routes/review';
@@ -11,6 +12,7 @@ export type ApplicationOptions = {
   authenticationDeadlineMs?: number;
   impressionDeadlineMs?: number;
   reviewDeadlineMs?: number;
+  learnAllowedOrigins?: readonly string[];
   learnDeadlineMs?: number;
   learnGenerationDeadlineMs?: number;
   diagnostic?: Diagnostics;
@@ -32,6 +34,7 @@ export function createApplication(options: ApplicationOptions = {}) {
   for (const value of [learnDeadline, learnGenerationDeadline]) {
     if (!Number.isSafeInteger(value) || value < 1 || value > 180_000) throw new Error('Invalid Learn deadline.');
   }
+  const learnOrigins = learnCorsOrigins(options.learnAllowedOrigins ?? (process.env.BECQUEREL_LEARN_ALLOWED_ORIGINS?.split(',').map(value => value.trim()).filter(Boolean) ?? []));
   const controllers = new Set<AbortController>();
   const work = new Set<Promise<unknown>>();
   let stopping = false;
@@ -49,6 +52,7 @@ export function createApplication(options: ApplicationOptions = {}) {
     const clinical = path === '/api/impression' || isReview || isLearn;
     const requestDeadline = isLearn ? learnDeadline : isReview ? reviewDeadline : clinicalDeadline;
     if (path !== '/health' && path !== '/auth/me' && !clinical) return reject(response, 404, 'not_found');
+    if (isLearn && !handleLearnCors(request, response, learnOrigins)) return;
     const method = clinical ? 'POST' : 'GET';
     if (request.method !== method) return reject(response, 405, 'method_not_allowed', method);
     if (!clinical && hasUnexpectedBody(request)) return reject(response, 400, 'unexpected_body');

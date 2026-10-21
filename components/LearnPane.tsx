@@ -9,6 +9,7 @@ import type { LearnResponse, LearnTopic, SuggestedReadingResource } from "@/lib/
 import { LearnLoadingSkeleton } from "./LoadingSkeleton";
 
 type Props = {
+  error?: string; onRetry?: () => void;
   learn: LearnResponse | null; loading: boolean; hasReview: boolean; hasTopics: boolean;
   savedTopics: Set<string>; savedArticles: Set<string>;
   onReviewReport?: () => void;
@@ -16,7 +17,7 @@ type Props = {
   onToggleArticle: (resource: SuggestedReadingResource) => void;
 };
 
-export function LearnPane({ onReviewReport, learn, loading, hasReview, hasTopics, savedTopics, savedArticles, onToggleTopic, onToggleArticle }: Props) {
+export function LearnPane({ onReviewReport, learn, loading, error, onRetry, hasReview, hasTopics, savedTopics, savedArticles, onToggleTopic, onToggleArticle }: Props) {
   const [query, setQuery] = useState("");
   const [searching, setSearching] = useState(false);
   const [searchResults, setSearchResults] = useState<SuggestedReadingResource[] | null>(null);
@@ -50,6 +51,7 @@ export function LearnPane({ onReviewReport, learn, loading, hasReview, hasTopics
   if (searching) return shell(<p role="status" className="learn-empty">Searching educational articles…</p>);
   if (searchResults !== null) return shell(<SearchResults topics={topicMatches} resources={searchResults} savedArticles={savedArticles} onToggleArticle={onToggleArticle} query={searchedQuery} />);
   if (loading) return shell(<LearnLoadingSkeleton />);
+  if (error) return shell(<section className="learn-card"><p role="alert" className="learn-empty">{error}</p><div className="learn-empty-actions">{onRetry && <button type="button" className="secondary-button" onClick={onRetry}>Retry Learn</button>}</div>{onward}</section>);
   if (!hasReview) return shell(<section className="learn-card"><div className="learn-empty">Search articles above, or run a report review to generate case-linked learning.</div>{onward}</section>);
   if (!hasTopics) return shell(<section className="learn-card"><div className="learn-empty">No high-value learning topics were identified for this report.</div>{onward}</section>);
   if (!learn) return shell(<section className="learn-card"><div className="learn-empty">Learning content could not be loaded.</div>{onward}</section>);
