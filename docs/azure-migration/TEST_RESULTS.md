@@ -914,3 +914,31 @@ Starting commit `c9a758d2bd9b195def9492736844b8db9263074f`. Member overview/deta
 | git diff --check |pass|—|0|
 
 Five exact baseline/current React HTML comparisons; immutable loader contract scenarios and unchanged metric/SQL/presenter checks; actual listening and copied-distribution HTTP checks. Interactive synthetic browser workflows verified member controls, filters, details, safe failure/retry, cancellation navigation and auth-scope clearing, with zero sensitive frontend API requests and zero unexpected requests. No live services. New totals are newly executed, not copied historical results. Test setup/source-assertion corrections and remaining staging gates are recorded in the focused document and JSON.
+
+
+## Task 4F — Becqi streaming integration (newly executed)
+
+Starting3d2879ec3120c2030c26b86a0214dfe70c5d9e89; WIPc908bbfb9eb92b571eff37adf6b4a4e7a59a0550 was preserved before long validation. Historical1157+4 baseline was rerun before implementation.
+
+| Command | Passed | Failed | Skipped/TODO | Status |
+|---|---:|---:|---:|---|
+| Targeted client/execution/immutable parity/legacy suites |85|0|0|pass|
+| Targeted listening Becqi including copied compiled SDK HTTP |35|0|0|pass|
+| npm run test:backend |589|0|0|pass|
+| npm run test:migration |980 (391 migration+589 backend)|0|0|pass|
+| npm run test:offline, validated run1 |1239+4 assertion scripts|0|0|pass|
+| npm run test:offline, validated run2 |1239+4 assertion scripts|0|0|pass|
+| npm run typecheck -- --incremental false |—|0|—|pass|
+| node_modules/.bin/tsc -p backend/tsconfig.json |—|0|—|pass|
+| npm run backend:build |—|0|—|pass|
+| node scripts/migration-frontend-build.mjs |—|0|—|pass; isolated fonts/config/pixels|
+| node scripts/migration-becqi-fingerprints.mjs |275 paths;15 historical manifests;16 deltas|0|—|pass|
+| git diff --check |—|0|—|pass|
+
+Targeted commands use existing network-blocking preloads (`helpers/offline-preload.mjs`, or `backend/loopback-preload.mjs` for explicitly registered local listeners) and tsx/react-server conditions. Exact runner-expanded commands and suite durations are in test-results.json.task4f. No external dependency requests, unhandled rejections or dangling test work were reported. Copied compiled test executes outside Next and repository distribution paths, including actual installed OpenAI SSE decoding and Supabase wire shapes with synthetic transports. Existing other-route compiled tests are retained.
+
+Interactive browser: real panel+separate loopback backend, first text before gated terminal, case A→B snapshot retention, minimize/reopen, Stop and subsequent request, resource fallback, canonical card/save and account clearing passed.0 frontend API calls,0 unexpected dependency calls. Deployed combined Review/Learn/navigation and original-branding visual QA remain gates.
+
+Synthetic5-sample listening HTTP observations: first-delta median0.784ms (range0.705–2.018); total median1.193ms (range1.074–2.789). Gate was closed when first frame arrived in every sample; three frames per request. These are local fake-provider/Auth/database measurements, not clinical/provider/Azure latency evidence or before/after speed claims. Slow TCP test additionally verified bounded production under write(false).
+
+Initial full run found two incomplete new-checker fixture references and two old route-absence assertions. Corrected explicitly; final twice-green records retain the first failure record. New blank-output failure, safe pre-header HTTP mapping, bounded frame validation, once-only scoped lease cleanup and retained late known usage are documented integrity repairs. Clinical response/model/prompt/SQL/ranking remain frozen. See BECQI_STREAMING_BACKEND.md.

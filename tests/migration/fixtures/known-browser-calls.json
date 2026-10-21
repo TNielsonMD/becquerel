@@ -1,18 +1,5 @@
 [
   {
-    "file": "components/BecqiPanel.tsx",
-    "line": 80,
-    "caller": "submit",
-    "expression": "'/api/becqi'",
-    "urls": [
-      "/api/becqi"
-    ],
-    "method": "'POST'",
-    "fingerprint": "0fc041cd97d608b7458fb86df069fbae23e999183b7876b11707f691c3845764",
-    "classification": "clinical-or-dynamic-review-required",
-    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
-  },
-  {
     "file": "components/BecquerelApp.tsx",
     "line": 120,
     "caller": "savePreferences",
@@ -92,8 +79,21 @@
     "future": "Vercel permitted; Azure consolidation optional"
   },
   {
+    "file": "lib/becqi/browser-transport.ts",
+    "line": 15,
+    "caller": "requestBecqi",
+    "expression": "origin+'/api/becqi'",
+    "urls": [
+      "/api/becqi"
+    ],
+    "method": "'POST'",
+    "fingerprint": "0ba1751d553572b12161b915a1abea005183fcd9db6115ec4d93cf8803eeb508",
+    "classification": "clinical-or-dynamic-review-required",
+    "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
+  },
+  {
     "file": "lib/developer-database/browser-transport.ts",
-    "line": 41,
+    "line": 43,
     "caller": "requestPrivileged",
     "expression": "origin + privilegedPaths[operation].path + suffix",
     "urls": [],
