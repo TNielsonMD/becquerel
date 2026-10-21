@@ -1,0 +1,18 @@
+{
+  "algorithm": "sha256",
+  "historicalManifests": {
+    "source-fingerprints.json": "0b7a099a44e7a99a61e945267383207864ce27d250a15294db80139376d7f5bc",
+    "task3-auth-fingerprints.json": "9907200bb5f9d747ae7e2c4c403b43e497247f1bbbb540a0bc75512bffe8a966",
+    "task4a-backend-fingerprints.json": "ff1d77203e86cc222fed5dccacff4b694c41a0695e6b03fbd264c93fe1a6d18f",
+    "task4a1-cancellation-fingerprints.json": "3c8543e3c8434f757d26f33be6b324cc4ea5942c07b1065c5c97ec24afee3027",
+    "task4b-impression-fingerprints.json": "c765617c8358e2dfcd0a7d605b173f61d3eb5627b01e923134ec8a451193e924"
+  },
+  "files": {
+    "backend/src/app.ts": "75405aa5dd16926fc4c643ed0e43c97e6abdd4d96dca765ce6f516530af127e7",
+    "backend/src/routes/review.ts": "ba63ef0c63baffc6a6a2056f947935056cf7ca1230d32308438f48d3778c3100",
+    "lib/ai/review.ts": "c16dd51a746ad9b803be00ef50db658a65d84ee6cfbb77000650eda0c20a4a89",
+    "lib/review/service.ts": "be4d0dd91e36fd15b7ef9f5fd4b0d8979cc1cf3f9b3867adc9123ea14c248e9a",
+    "lib/second-look/phase1.ts": "7669827e243d7c18b020e99459a39eb9f5df236f0c3d6ca53715e2030cb59696",
+    "scripts/migration-offline.mjs": "84bc943a53ac59ab062ca93efde0c70c0d8064d71c91113edc438d1cec15e5ec"
+  }
+}

@@ -1,5 +1,6 @@
 import type { RequestListener } from 'node:http';
 import { requireBearerAuthorizedUser, type BearerDependencies } from '../../lib/auth/bearer-user';
+import { review, reviewOperationId } from './routes/review';
 import { impression } from './routes/impression';
 import { afterResponseScheduler } from './clinical/accounting';
 import { authenticationError, authorizationHeader, hasUnexpectedBody, json, reject, type Diagnostics } from './http';
@@ -8,6 +9,7 @@ export type ApplicationOptions = {
   authDependencies?: BearerDependencies;
   authenticationDeadlineMs?: number;
   impressionDeadlineMs?: number;
+  reviewDeadlineMs?: number;
   diagnostic?: Diagnostics;
 };
 
@@ -19,6 +21,8 @@ export function createApplication(options: ApplicationOptions = {}) {
   // allow its full ~30 minute budget plus body/auth/transport margin.
   const clinicalDeadline = options.impressionDeadlineMs ?? 32 * 60 * 1000;
   if (!Number.isSafeInteger(clinicalDeadline) || clinicalDeadline < 1 || clinicalDeadline > 2147482647) throw new Error('Invalid impression deadline.');
+  const reviewDeadline = options.reviewDeadlineMs ?? 32 * 60 * 1000;
+  if (!Number.isSafeInteger(reviewDeadline) || reviewDeadline < 1 || reviewDeadline > 2147482647) throw new Error('Invalid review deadline.');
   const controllers = new Set<AbortController>();
   const work = new Set<Promise<unknown>>();
   let stopping = false;
@@ -31,7 +35,9 @@ export function createApplication(options: ApplicationOptions = {}) {
   const handler: RequestListener = (request, response) => {
     if (stopping) return reject(response, 503, 'shutting_down');
     const path = (request.url ?? '').split('?')[0];
-    const clinical = path === '/api/impression';
+    const isReview = path === '/api/review';
+    const clinical = path === '/api/impression' || isReview;
+    const requestDeadline = isReview ? reviewDeadline : clinicalDeadline;
     if (path !== '/health' && path !== '/auth/me' && !clinical) return reject(response, 404, 'not_found');
     const method = clinical ? 'POST' : 'GET';
     if (request.method !== method) return reject(response, 405, 'method_not_allowed', method);
@@ -50,12 +56,12 @@ export function createApplication(options: ApplicationOptions = {}) {
     const authorization = track(requireBearerAuthorizedUser(header, options.authDependencies, controller.signal));
     // Abort supported transports and prevent later policy steps; retain any
     // non-cooperative operation in tracked work until it actually settles.
-    let phase: 'authentication' | 'impression' = 'authentication';
+    let phase: 'authentication' | 'impression' | 'review' = 'authentication';
     let expire!: () => void;
     let timer!: ReturnType<typeof setTimeout>;
     let disconnect!: () => void;
     const ended = new Promise<'disconnected' | 'deadline'>(resolve => {
-      expire = () => { resolve('deadline'); controller.abort(phase === 'authentication' ? 'authentication_timeout' : 'impression_timeout'); };
+      expire = () => { resolve('deadline'); controller.abort(phase === 'authentication' ? 'authentication_timeout' : phase === 'review' ? 'review_timeout' : 'impression_timeout'); };
       timer = setTimeout(expire, deadline);
       disconnect = () => { resolve('disconnected'); if (!response.writableEnded) controller.abort('client_disconnect'); };
       response.once('close', disconnect);
@@ -65,13 +71,16 @@ export function createApplication(options: ApplicationOptions = {}) {
       const user = await authorization;
       if (!clinical) return { user };
       controller.signal.throwIfAborted();
-      phase = 'impression'; clearTimeout(timer); timer = setTimeout(expire, clinicalDeadline);
+      phase = isReview ? 'review' : 'impression'; clearTimeout(timer); timer = setTimeout(expire, requestDeadline);
+      if (isReview) {
+        try { reviewOperationId(request); } catch { return { result: Response.json({ error: { code: 'invalid_trace_id', message: 'Request unavailable.' } }, { status: 400 }) }; }
+      }
       const socket = request.socket;
       const previousTimeout = socket.timeout ?? 0;
-      socket.setTimeout(clinicalDeadline + 1000);
+      socket.setTimeout(requestDeadline + 1000);
       const restoreTimeout = () => { response.off('finish', restoreTimeout); response.off('close', restoreTimeout); if (!socket.destroyed) socket.setTimeout(previousTimeout); };
       response.once('finish', restoreTimeout); response.once('close', restoreTimeout);
-      const result = await impression(request, user.authUser.id, controller.signal, afterResponseScheduler(response, track, diagnostic), diagnostic);
+      const result = await (isReview ? review : impression)(request, user.authUser.id, controller.signal, afterResponseScheduler(response, track, diagnostic), diagnostic);
       return { result };
     })());
     // Keep the controller registered for the complete pipeline, not just authentication.
@@ -80,7 +89,7 @@ export function createApplication(options: ApplicationOptions = {}) {
       try {
         const result = await Promise.race([pipeline, ended]);
         if (result === 'disconnected') return;
-        if (result === 'deadline') return reject(response, phase === 'authentication' ? 503 : 504, phase === 'authentication' ? 'authentication_timeout' : 'impression_timeout');
+        if (result === 'deadline') return reject(response, phase === 'authentication' ? 503 : 504, phase === 'authentication' ? 'authentication_timeout' : phase === 'review' ? 'review_timeout' : 'impression_timeout');
         if (result.result !== undefined) {
           for (const name of ['Server-Timing', 'X-Becquerel-Trace-ID']) {
             const value = result.result.headers.get(name); if (value) response.setHeader(name, value);

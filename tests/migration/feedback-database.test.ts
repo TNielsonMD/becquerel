@@ -22,6 +22,10 @@ test('actual Phase I SQL enforces feedback owner, event/exposure uniqueness, RLS
     const event = '00000000-0000-4000-8000-000000000008';
     await db.query(`insert into second_look_concepts(id,concept_key,display_name,default_severity) values($1,'synthetic_check','Synthetic check','high')`, [concept]);
     await db.query(`insert into review_events(id,user_id,request_id,canonical_study_type,modality,body_region) values($1,$2,'synthetic-review-id','ct_abdomen','ct','abdomen')`, [review, USER_A]);
+    await assert.rejects(db.query(`insert into review_events(id,user_id,request_id,canonical_study_type,modality,body_region) values($1,$2,'synthetic-review-id','ct_abdomen','ct','abdomen')`, [crypto.randomUUID(), USER_B]), /unique constraint/);
+    // These writes are independent statements, not a route-wide transaction.
+    assert.equal((await db.query('select * from review_events')).rows.length, 1);
+    assert.equal((await db.query('select * from second_look_exposures')).rows.length, 0);
     const exposureSql = `insert into second_look_exposures(id,review_event_id,user_id,second_look_concept_id,context_scope,feedback_key,finding_key,canonical_study_type,modality,body_region,severity,confidence,model_rank,display_rank) values($1,$2,$3,$4,'ct|abdomen|mass','mass__synthetic_check','mass','ct_abdomen','ct','abdomen','high','possible',1,1)`;
     await db.query(exposureSql, [EXPOSURE, review, USER_A, concept]);
     await assert.rejects(db.query(exposureSql, [crypto.randomUUID(), review, USER_A, concept]), /unique constraint/);

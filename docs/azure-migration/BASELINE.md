@@ -162,3 +162,11 @@ and unchanged. The Task 4A.1 checker now deliberately reports these ten later ch
 The two modified clinical source files contain optional signal plumbing only; finite
 normalization tests reproduce their original hashes. Prompts/config/schema/pricing and
 unrelated clinical code remain frozen. See IMPRESSION_BACKEND_INTEGRATION.md.
+
+## Task 4C active comparison
+
+Run `node scripts/migration-review-fingerprints.mjs`: 235 paths, exactly six reviewed
+integration files, all five historical manifests preserved. Task 4B's old checker now
+correctly lists those six new differences. Optional Review service/model/Phase I
+transport additions have finite original-source digest checks. Impression, auth,
+prompts, schemas, taxonomy/ranking, pricing and SQL remain unchanged.

@@ -150,9 +150,10 @@ test('HTTP concurrent users remain isolated in both verification completion orde
   assert.equal(((await request(port, '/auth/me', ['Authorization: Bearer b'])).body as any).userId, USER_B);
   safe(await request(port, '/auth/me'), 401);
 }));
-test('HTTP routes/methods/bodies/CORS are explicit; no clinical endpoints, forwarding or arbitrary file serving', deadline, () => fixture(async ({ port, deps }) => {
+test('HTTP routing is explicit; only approved clinical endpoints and no forwarding/file serving', deadline, () => fixture(async ({ port, deps }) => {
   deps.verifyToken = async () => { assert.fail('Rejected ingress must not authorize'); };
-  for (const path of ['/api/review', '/review', '/impression', '/becqi', '/learn', '/.env', '/auth/me/', '/unknown', 'http://other.invalid/health']) safe(await request(port, path), 404);
+  for (const path of [ '/review', '/impression', '/becqi', '/learn', '/.env', '/auth/me/', '/unknown', 'http://other.invalid/health']) safe(await request(port, path), 404);
+  for (const path of ['/api/review', '/api/impression']) { const rejected = await request(port, path); safe(rejected, 405); assert.equal(rejected.headers.allow, 'POST'); }
   for (const path of ['/health', '/auth/me']) {
     const method = await request(port, path, [], 'POST'); safe(method, 405); assert.equal(method.headers.allow, 'GET');
     const options = await request(port, path, ['Origin: https://untrusted.invalid'], 'OPTIONS'); safe(options, 405);
@@ -298,6 +299,12 @@ test('Reproducible compiled artifact starts independently; real CLI and controll
           if (controlled) {
             assert.deepEqual(clinical.body, { impression: ['Synthetic compiled impression.'], reconciliationAlerts: [] });
             assert.equal(clinical.headers['cache-control'], 'no-store, max-age=0');
+            const reviewBody = JSON.stringify({ report: 'SYNTHETIC compiled CT abdomen. A renal mass is described.', options: { secondLook: true, majorEditsOnly: true } });
+            const reviewed = await request(port, '/api/review', ['Authorization: Bearer synthetic-compiled-token', 'Content-Length: ' + Buffer.byteLength(reviewBody)], 'POST', reviewBody);
+            assert.equal(reviewed.status, 200); assert.deepEqual((reviewed.body as any).impression, ['Synthetic compiled review.']);
+            assert.equal((reviewed.body as any).secondLook.length, 1); assert.equal((reviewed.body as any).secondLook[0].utilityState, 'unrated');
+            assert.match((reviewed.body as any).secondLook[0].feedbackId, /^[0-9a-f-]{36}$/);
+
           }
           child.kill(signal);
           const [code] = await within(exited); assert.equal(code, 0, stderr);
@@ -418,7 +425,7 @@ test('Forced shutdown aborts cooperative authentication and retains bounded/idem
   } finally { socket.destroy(); await backend.shutdown(); await within(backend.application.drain()); revoke(); await h.close(); }
 });
 
-test('Compiled real OpenAI SDK cancels its intercepted fetch after clinical client disconnect', { timeout: 15000 }, async () => {
+for (const feature of ['impression', 'review']) test('Compiled real OpenAI SDK cancels its intercepted fetch after clinical client disconnect: ' + feature, { timeout: 15000 }, async () => {
   const build = spawnSync(process.execPath, ['backend/build.mjs'], { env: { PATH: process.env.PATH, NODE_ENV: 'test' }, encoding: 'utf8', timeout: 10000 });
   assert.equal(build.status, 0, build.stderr);
   const directory = await mkdtemp(join(tmpdir(), 'becquerel-compiled-abort-')); await cp('backend/dist', directory, { recursive: true });
@@ -429,8 +436,8 @@ test('Compiled real OpenAI SDK cancels its intercepted fetch after clinical clie
   const exited = once(child, 'exit'); let revoke = () => {};
   try {
     const port = await within(ready.promise); revoke = await allowBackendPort(port);
-    const body = JSON.stringify({ report: 'SYNTHETIC compiled cancellation. No patient information.' });
-    const conn = openHttp(port, `POST /api/impression HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer synthetic-compiled-token\r\nContent-Length: ${Buffer.byteLength(body)}\r\n\r\n${body}`);
+    const body = JSON.stringify({ report: 'SYNTHETIC compiled cancellation. No patient information.', ...(feature === 'review' ? { options: { secondLook: true, majorEditsOnly: true } } : {}) });
+    const conn = openHttp(port, `POST /api/${feature} HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer synthetic-compiled-token\r\nContent-Length: ${Buffer.byteLength(body)}\r\n\r\n${body}`);
     const observed = conn.response.catch(() => {});
     await within(provider.promise); conn.socket.destroy(new Error('Synthetic client disconnect')); await observed;
     await within(cancelled.promise); child.kill('SIGTERM'); const [code] = await within(exited);

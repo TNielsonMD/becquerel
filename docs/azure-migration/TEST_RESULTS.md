@@ -1,7 +1,7 @@
 # Task 2 offline validation results
 
-**Current status after Task 4B: 352 passing tests plus four standalone scripts;
-zero failures or TODOs.** Earlier Task 2/2A/3 records remain below. Additive `task4A`, `task4A1` and `task4B`
+**Current status after Task 4C: 410 passing tests plus four standalone scripts;
+zero failures or TODOs.** Earlier Task 2/2A/3 records remain below. Additive `task4A`, `task4A1`, `task4B` and `task4C`
 results preserve that history. All evidence is offline; deployed verification is
 still required. See AUTHENTICATION_BOUNDARY.md.
 
@@ -521,3 +521,20 @@ checkpoint; no deployment or redirect.
 See IMPRESSION_BACKEND_INTEGRATION.md for exact commands, legacy/new contracts,
 file inventory, development failures resolved, numeric synthetic timing and limitations.
 Machine results are additive at test-results.json.task4B.
+
+## Task 4C — standalone Full Review and Second Look
+
+All previous results remain historical. Final: 410 tests plus four standalone scripts,
+twice; zero failures/skips/TODOs. Backend 124; migration 76 + 124 = 200. Targeted existing
+Second Look: 71; existing handler/SQL: 15; Review architecture script passed. Root/backend
+TypeScript, backend build, copied compiled SDK/clinical/database smoke and diff check pass.
+All 352 previous tests retained; 56 new Review tests, one additional compiled abort case
+and one new fingerprint mutation test added. Seventeen success and eleven partial-failure
+parity cases compare clinical output, parameters, linked DB state and accounting.
+
+Current checker: migration-review-fingerprints.mjs (235 paths); all five historical
+manifests intact. Older commands intentionally report subsequent approved changes.
+Exact results, commands, file scope, timing and known limitations are in
+FULL_REVIEW_BACKEND_INTEGRATION.md and additive test-results.json.task4C.
+Validation preceded the user-authorized Task 4C commit/push. No merge, production
+change or Task 4D optimization occurred.

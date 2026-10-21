@@ -9,7 +9,8 @@ import type { ReviewOptions, ReviewResponse } from "@/lib/types";
 import { traceStage, traceStageSync } from "@/lib/latency/trace";
 
 
-export async function reviewReport(input: { report: string; options: ReviewOptions }, forceReal = false, onTelemetry?: (telemetry: ReviewTelemetry) => void, config?: ReviewRunConfig) {
+export async function reviewReport(input: { report: string; options: ReviewOptions }, forceReal = false, onTelemetry?: (telemetry: ReviewTelemetry) => void, config?: ReviewRunConfig, signal?: AbortSignal) {
+    signal?.throwIfAborted();
     const { integrityHints, knowledge } = traceStageSync("review.preprocessing", "server", () => ({
       integrityHints: detectIntegrityIssues(input.report),
       knowledge: retrieveRelevantKnowledge(input.report),
@@ -23,7 +24,7 @@ export async function reviewReport(input: { report: string; options: ReviewOptio
           majorEditsOnly: input.options.majorEditsOnly,
           integrityHints,
           knowledge,
-        }, onTelemetry, config);
+        }, onTelemetry, config, signal);
 
     return traceStage("review.postprocessing", "server", async () => {
     const seenTopics = new Set<string>();

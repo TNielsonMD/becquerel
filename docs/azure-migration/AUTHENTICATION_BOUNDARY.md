@@ -205,3 +205,11 @@ accounting. Existing Vercel handlers still use their unchanged cookie pathway.
 Request cancellation extends through the clinical pipeline using the same controller;
 accounting is tracked separately so disconnect does not erase recorded usage.
 No authentication policy, credential configuration or browser session changed.
+
+## Task 4C integration status
+
+Standalone Review now uses the same unchanged bearer identity and active membership
+policy as Impression. Verified authUser.id owns events, exposures, utility and accounting.
+No auth implementation, getUser verification, permission/provisioning behavior or cookie
+semantics changed. Auth optimization remains Task 4D. Caller trace IDs are operation
+metadata and never identity proof; existing global collision behavior is documented.

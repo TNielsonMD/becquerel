@@ -139,3 +139,14 @@ JSON is accepted regardless of Content-Type, preserving legacy behavior. Caller 
 and role fields are not accepted. Server trace IDs are generated rather than reflected.
 See IMPRESSION_BACKEND_INTEGRATION.md for the complete compatibility matrix and
 interrupted-request accounting. Other clinical endpoints remain absent.
+
+## Task 4C — standalone POST /api/review
+
+Requires the unchanged bearer/membership boundary. Reuses strict report character
+bounds but preserves Review's stripping of unknown outer/options fields, requiring
+boolean secondLook and majorEditsOnly. Calls the original Review service and full
+Second Look Phase I. Complete JSON/no-store and legacy generic 400 are preserved.
+Task 4B body/encoding/auth/admission conventions apply. Review adds 504 review_timeout
+and 400 invalid_trace_id. Valid x-becquerel-trace-id/x-r-aid-trace-id operation IDs are
+preserved for existing deduplication, bounded to 1–128 safe ASCII characters. See
+FULL_REVIEW_BACKEND_INTEGRATION.md for database, ownership and collision limitations.

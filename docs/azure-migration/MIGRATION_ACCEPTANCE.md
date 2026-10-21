@@ -180,3 +180,15 @@ Historical manifests remain intact and the additive 234-path checker passes.
 Vercel remains active; no frontend redirect or Azure deployment exists. No live model,
 real Supabase, clinical equivalence or PHI compliance claim is made. Task 4C is a separate
 Full Review integration gate, not implemented here. Details: IMPRESSION_BACKEND_INTEGRATION.md.
+
+## Task 4C local completion
+
+Standalone Full Review/Second Look and Impression run locally with the existing
+services. Seventeen success parity cases, eleven partial-failure parity cases, real
+HTTP lifecycle/ownership tests, isolated SQL constraints and compiled actual SDK/Phase I
+smoke/abort tests pass. Full offline twice: 410 tests plus four scripts, zero failures,
+skips or TODOs. Backend 124; migration 76 + 124. Root/backend TypeScript and build pass.
+Current additive checker passes 235 paths; five historical manifests remain intact.
+No Vercel/frontend/deployment/SQL changes or Task 4D optimization. Remaining database
+partial-write, global operation-ID collision, privacy and staging gates are explicit in
+FULL_REVIEW_BACKEND_INTEGRATION.md. Task 4C was validated before the user authorized its migration-branch checkpoint.

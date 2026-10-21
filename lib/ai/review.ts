@@ -26,7 +26,8 @@ export async function runReviewModel(input: {
   majorEditsOnly: boolean;
   integrityHints: IntegrityHint[];
   knowledge: ReturnType<typeof import("@/lib/radiology/knowledge").retrieveRelevantKnowledge>;
-}, onTelemetry?: (telemetry: ReviewTelemetry) => void, config?: ReviewRunConfig): Promise<ReviewModelOutput> {
+}, onTelemetry?: (telemetry: ReviewTelemetry) => void, config?: ReviewRunConfig, signal?: AbortSignal): Promise<ReviewModelOutput> {
+  signal?.throwIfAborted();
   const openai = getOpenAIClient();
   const model = config?.model ?? process.env.OPENAI_REVIEW_MODEL;
   if (!model) throw new Error("OPENAI_REVIEW_MODEL is not configured.");
@@ -66,7 +67,7 @@ export async function runReviewModel(input: {
     text: {
       format: zodTextFormat(ReviewModelSchema, "radiology_review"),
     },
-  }), modelTimingMetadata);
+  }, ...(signal ? [{ signal }] : [])), modelTimingMetadata);
   recordModelUsage(response);
   modelTimingMetadata.inputTokens = response.usage?.input_tokens ?? null;
   modelTimingMetadata.cachedInputTokens = response.usage?.input_tokens_details?.cached_tokens ?? null;

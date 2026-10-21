@@ -1,5 +1,14 @@
 # Phase 1 / Task 4A — independent Node backend foundation
 
+## Task 4C current status amendment
+
+Current artifact supports GET /health, GET /auth/me, POST /api/impression and
+POST /api/review with full Second Look Phase I. Existing historical foundation
+sections remain below. See FULL_REVIEW_BACKEND_INTEGRATION.md for the current
+clinical lifecycle, database effects and limitations. Active comparison:
+`node scripts/migration-review-fingerprints.mjs` (235 paths). No deployment or
+frontend cutover occurred. Task 4C is included in the user-authorized migration-branch checkpoint.
+
 ## Task 4B current status amendment
 
 POST /api/impression now runs locally alongside GET /health and GET /auth/me.

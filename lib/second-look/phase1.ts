@@ -23,13 +23,19 @@ export function hasSecondLookAnalyticsConfiguration() {
   return Boolean((process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL) && process.env.SUPABASE_SERVICE_ROLE_KEY);
 }
 
+export type SecondLookTransport = { signal?: AbortSignal; onError?: (error: unknown) => void };
+
 export async function applySecondLookPhase1Safely(
   response: ReviewResponse,
   input: { report: string; userId: string; requestId: string },
   apply: typeof applySecondLookPhase1 = applySecondLookPhase1,
+  transport?: SecondLookTransport,
 ) {
+  transport?.signal?.throwIfAborted();
   if (!response.secondLook.length || !hasSecondLookAnalyticsConfiguration()) return response;
-  return failOpenAnalytics(response, () => apply(response, input), error => {
+  return failOpenAnalytics(response, () => apply(response, input, transport?.signal), error => {
+    transport?.signal?.throwIfAborted();
+    if (transport?.onError) { transport.onError(error); return; }
     console.error("Second Look Phase I analytics failed; returning the clinical review unchanged.", error);
   });
 }
@@ -37,8 +43,10 @@ export async function applySecondLookPhase1Safely(
 export async function applySecondLookPhase1(
   response: ReviewResponse,
   { report, userId, requestId }: { report: string; userId: string; requestId: string },
+  signal?: AbortSignal,
 ) {
-  const db = createAdminClient();
+  signal?.throwIfAborted();
+  const db = createAdminClient(signal);
   const validItems = response.secondLook.filter(item => isMetadataKey(item.associationKey) && isMetadataKey(item.findingKey) && isMetadataKey(item.feedbackKey));
   if (!validItems.length) return response;
 
@@ -184,7 +192,7 @@ export async function applySecondLookPhase1(
   if (exposureSelectError) throw exposureSelectError;
   const exposureMap = new Map((exposures ?? []).map(row => [`${row.second_look_concept_id}|${row.context_scope}`, row.id as string]));
 
-  await Promise.all(selected.map(async candidate => {
+  const pendingWrites = selected.map(async candidate => {
     const state = candidate.utilityState;
     const { error: insertError } = await db.from("second_look_user_utility_state").upsert({
       user_id: userId,
@@ -199,7 +207,15 @@ export async function applySecondLookPhase1(
     const { error: updateError } = await db.from("second_look_user_utility_state").update({ last_seen_at: now, updated_at: now })
       .eq("user_id", userId).eq("second_look_concept_id", candidate.conceptId).eq("context_scope", candidate.contextScope);
     if (updateError) throw updateError;
-  }));
+  });
+  if (signal) {
+    // Observe every already-started sibling before releasing request tracking.
+    // Cancellation still cannot roll back a mutation accepted remotely.
+    const settled = await Promise.allSettled(pendingWrites);
+    const failed = settled.find((value): value is PromiseRejectedResult => value.status === "rejected");
+    if (failed) throw failed.reason;
+    signal.throwIfAborted();
+  } else await Promise.all(pendingWrites);
 
   return {
     ...response,

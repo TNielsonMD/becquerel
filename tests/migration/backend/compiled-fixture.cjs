@@ -7,7 +7,10 @@ process.env.SUPABASE_URL = 'https://compiled-db.invalid';
 process.env.SUPABASE_SERVICE_ROLE_KEY = 'synthetic-compiled-key';
 process.env.OPENAI_API_KEY = 'synthetic-compiled-key';
 process.env.MOCK_AI = 'false';
+process.env.OPENAI_REVIEW_MODEL = 'synthetic-compiled-review';
 const cancelMode = process.argv[3] === 'cancel-provider';
+const tables = Object.fromEntries(['second_look_concepts', 'second_look_concept_aliases', 'second_look_taxonomy_values', 'second_look_taxonomy_aliases', 'second_look_concept_applicability', 'second_look_user_utility_state', 'second_look_global_utility', 'review_events', 'second_look_exposures', 'member_api_requests', 'member_model_usage', 'model_pricing'].map(name => [name, []]));
+tables.second_look_taxonomy_values = ['modality', 'body_region'].map(dimension => ({ id: crypto.randomUUID(), dimension, key: 'other', status: 'active', display_name: 'Other' }));
 let modelCalls = 0, ledgerFinal = 0, usageRows = 0;
 globalThis.fetch = async (input, init) => {
   const req = new Request(input, init); const url = new URL(req.url);
@@ -19,14 +22,14 @@ globalThis.fetch = async (input, init) => {
       if (req.signal.aborted) abort();
     });
     const body = await req.json();
-    if (body.store !== false || body.text.format.name !== 'radiology_impression_only') throw new Error('Compiled provider contract mismatch.');
-    return Response.json({ id: 'compiled-response', object: 'response', status: 'completed', model: body.model,
-      output: [{ type: 'message', id: 'compiled-message', role: 'assistant', status: 'completed', content: [{ type: 'output_text', text: JSON.stringify({ impression: ['Synthetic compiled impression.'], reconciliationAlerts: [] }), annotations: [] }] }],
+    if (body.store !== false || !['radiology_impression_only', 'radiology_review'].includes(body.text.format.name)) throw new Error('Compiled provider contract mismatch.');
+    const output = body.text.format.name === 'radiology_review' ? { secondLook: [{ feedbackKey: 'renal_mass__venous_extension', findingKey: 'renal_mass', associationKey: 'venous_extension', title: 'Synthetic compiled check.', reason: 'Synthetic consideration.', priority: 'high', confidence: 'needs_image_confirmation' }], edits: [], impression: ['Synthetic compiled review.'], learnTopics: [{ topicKey: 'renal_mass', title: 'Renal Mass' }] } : { impression: ['Synthetic compiled impression.'], reconciliationAlerts: [] };
+    return Response.json({ id: 'compiled-response' , object: 'response', status: 'completed', model: body.model,
+      output: [{ type: 'message', id: 'compiled-message', role: 'assistant', status: 'completed', content: [{ type: 'output_text', text: JSON.stringify(output), annotations: [] }] }],
       usage: { input_tokens: 100, output_tokens: 20, input_tokens_details: { cached_tokens: 10 }, output_tokens_details: { reasoning_tokens: 5 } } });
   }
   if (url.origin === 'https://compiled-db.invalid' && url.pathname.startsWith('/rest/v1/')) {
-    if (req.method === 'GET') return Response.json([]);
-    const body = await req.json();
+    const body = ['POST', 'PATCH'].includes(req.method) ? await req.json() : undefined;
     if (url.pathname.endsWith('/member_api_requests') && req.method === 'PATCH') {
       if (body.user_id !== user.id || body.outcome !== (cancelMode ? 'failed' : 'success') || body.model_calls !== 1) throw new Error('Compiled ledger mismatch.');
       ledgerFinal++;
@@ -35,7 +38,28 @@ globalThis.fetch = async (input, init) => {
       if (body.length !== 1 || body[0].input_tokens !== 100 || body[0].output_tokens !== 20) throw new Error('Compiled usage mismatch.');
       usageRows += body.length;
     }
-    return Response.json([]);
+    const table = tables[url.pathname.slice('/rest/v1/'.length)];
+    if (!table) throw new Error('Unconfigured compiled table.');
+    const matches = row => [...url.searchParams].every(([key, value]) => {
+      if (['select', 'on_conflict', 'order', 'limit', 'columns'].includes(key)) return true;
+      if (key === 'or') return [...value.matchAll(/(concept_key|id)\.in\.\(([^)]*)\)/g)].some(([, column, list]) => list.split(',').includes(String(row[column])));
+      if (value.startsWith('eq.')) return String(row[key]) === value.slice(3);
+      if (value.startsWith('in.')) return value.slice(4,-1).split(',').includes(String(row[key]));
+      if (value.startsWith('lte.')) return true;
+      throw new Error('Unsupported compiled filter.');
+    });
+    let selected = table.filter(matches);
+    if (req.method === 'POST') {
+      selected = [];
+      for (const row of Array.isArray(body) ? body : [body]) {
+        const keys = (url.searchParams.get('on_conflict') || 'id').split(',');
+        const existing = table.find(item => keys.every(key => row[key] != null && row[key] === item[key]));
+        if (existing) { if (!(req.headers.get('prefer') || '').includes('ignore-duplicates')) Object.assign(existing, row); selected.push(existing); }
+        else { const created = { id: crypto.randomUUID(), ...row }; table.push(created); selected.push(created); }
+      }
+    } else if (req.method === 'PATCH') selected.forEach(row => Object.assign(row, body));
+    if (req.headers.get('accept')?.includes('vnd.pgrst.object')) return selected.length === 1 ? Response.json(selected[0]) : Response.json({ code: 'PGRST116', details: '0 rows' }, { status: 406 });
+    return Response.json(selected);
   }
   throw new Error('Unexpected compiled fixture destination.');
 };
@@ -52,7 +76,7 @@ let closing = false;
 const shutdown = () => {
   if (closing) return;
   closing = true;
-  backend.shutdown().then(({ forced }) => process.exit(forced || modelCalls !== 1 || ledgerFinal !== 1 || usageRows !== (cancelMode ? 0 : 1) ? 1 : 0), () => process.exit(1));
+  backend.shutdown().then(({ forced }) => process.exit(forced || modelCalls !== (cancelMode ? 1 : 2) || ledgerFinal !== (cancelMode ? 1 : 2) || usageRows !== (cancelMode ? 0 : 2) || (!cancelMode && (tables.review_events.length !== 1 || tables.second_look_exposures.length !== 1 || tables.second_look_user_utility_state.length !== 1)) ? 1 : 0), () => process.exit(1));
 };
 process.on('SIGTERM', shutdown); process.on('SIGINT', shutdown);
 backend.listen().then(({ port }) => process.send({ event: 'ready', port }), () => process.exit(1));
