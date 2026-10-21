@@ -11745,5 +11745,1623 @@
       "missing PHI scrubber/server enforcement",
       "stale Vercel clients/endpoints and model-pricing backfill remain separate boundary work"
     ]
+  },
+  "task4g1": {
+    "startingCommit": "c2613dae001a86e42de0a159aff0ab752fc1e3f6",
+    "branch": "codex/azure-migration-auth-boundary",
+    "wipCheckpoint": "cbff6f48ab27c1cb67adb7bc316791997c880f29",
+    "baseline": {
+      "node": "v24.21.0",
+      "mode": "all",
+      "results": [
+        {
+          "suite": "architecture",
+          "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx scripts/test-review-architecture.ts",
+          "result": "pass",
+          "tests": null,
+          "passed": null,
+          "failed": null,
+          "skipped": null,
+          "todo": null,
+          "durationMs": 285,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "auth",
+          "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx scripts/test-auth.ts",
+          "result": "pass",
+          "tests": null,
+          "passed": null,
+          "failed": null,
+          "skipped": null,
+          "todo": null,
+          "durationMs": 80,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "learn-workspace",
+          "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx scripts/test-learn-workspace.ts",
+          "result": "pass",
+          "tests": null,
+          "passed": null,
+          "failed": null,
+          "skipped": null,
+          "todo": null,
+          "durationMs": 77,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "radiopaedia",
+          "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx scripts/test-radiopaedia.ts",
+          "result": "pass",
+          "tests": null,
+          "passed": null,
+          "failed": null,
+          "skipped": null,
+          "todo": null,
+          "durationMs": 79,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "impression",
+          "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/impression/impression.test.ts",
+          "result": "pass",
+          "tests": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "durationMs": 129,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "second-look",
+          "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/second-look/phase1.test.ts tests/second-look/purge.test.ts tests/second-look/taxonomy.test.ts",
+          "result": "pass",
+          "tests": 71,
+          "passed": 71,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "durationMs": 146,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "learn-cache",
+          "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/learn-cache/repository.test.ts",
+          "result": "pass",
+          "tests": 2,
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "durationMs": 176,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "becqi",
+          "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/becqi/api.test.ts tests/becqi/catalog-save.test.ts tests/becqi/context.test.ts tests/becqi/database.test.ts tests/becqi/internal-resources.test.ts tests/becqi/resources.test.ts tests/becqi/session.test.ts",
+          "result": "pass",
+          "tests": 39,
+          "passed": 39,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "durationMs": 1085,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "member-analytics",
+          "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/member-analytics/metrics.test.ts tests/member-analytics/tracking.test.ts",
+          "result": "pass",
+          "tests": 14,
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "durationMs": 191,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "developer-console",
+          "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/developer-console/analytics.test.ts tests/developer-console/costs.test.ts tests/developer-console/system.test.ts",
+          "result": "pass",
+          "tests": 8,
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "durationMs": 136,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "developer-database",
+          "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/developer-database/catalog.test.ts tests/developer-database/data.test.ts tests/developer-database/mutations.test.ts",
+          "result": "pass",
+          "tests": 19,
+          "passed": 19,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "durationMs": 167,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "radiographics",
+          "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/radiographics/enrichment.test.ts tests/radiographics/manifest.test.ts tests/radiographics/metadata.test.ts tests/radiographics/migration.test.ts tests/radiographics/normalize.test.ts tests/radiographics/parser.test.ts tests/radiographics/retrieval.test.ts",
+          "result": "pass",
+          "tests": 28,
+          "passed": 28,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "durationMs": 307,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "ui",
+          "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/ui/learn-browser.test.tsx tests/ui/paced-reveal.test.tsx tests/ui/report-application.test.tsx tests/ui/revisions.test.tsx",
+          "result": "pass",
+          "tests": 71,
+          "passed": 71,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "durationMs": 309,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "migration",
+          "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/migration/auth-cancellation.test.ts tests/migration/auth-performance.test.ts tests/migration/auxiliary-routes.test.ts tests/migration/becqi-browser.test.ts tests/migration/becqi-execution.test.ts tests/migration/becqi-parity.test.ts tests/migration/becqi-streaming.test.ts tests/migration/boundary-guard.test.ts tests/migration/deep-link.test.ts tests/migration/developer-analytics-browser.test.ts tests/migration/developer-analytics-parity.test.ts tests/migration/developer-analytics-ssr.test.ts tests/migration/feedback-database.test.ts tests/migration/future-bearer.test.ts tests/migration/jwt-verification.test.ts tests/migration/learn-lifecycle.test.ts tests/migration/operation-identity.test.ts tests/migration/primary-routes.test.ts tests/migration/privileged-browser.test.ts tests/migration/privileged-presentation.test.ts tests/migration/privileged-purge.test.ts tests/migration/privileged-ssr.test.ts tests/migration/saved-resources-database.test.ts tests/migration/saved-resources-ssr.test.ts tests/migration/saved-resources-state.test.ts tests/migration/second-look-transaction.test.ts tests/migration/supporting-browser.test.ts tests/migration/supporting-source.test.ts tests/migration/supporting-unconfigured.test.ts",
+          "result": "pass",
+          "tests": 391,
+          "passed": 391,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "durationMs": 5424,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "backend",
+          "command": "node --conditions=react-server --import tests/migration/backend/loopback-preload.mjs --import tsx --test --test-concurrency=1 tests/migration/backend.test.ts tests/migration/impression-backend.test.ts tests/migration/review-backend.test.ts tests/migration/learn-backend.test.ts tests/migration/learn-boundary-backend.test.ts tests/migration/saved-resources-backend.test.ts tests/migration/supporting-backend.test.ts tests/migration/privileged-backend.test.ts tests/migration/developer-analytics-backend.test.ts tests/migration/becqi-backend.test.ts",
+          "result": "pass",
+          "tests": 589,
+          "passed": 589,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "durationMs": 15964,
+          "diagnostic": null,
+          "failureDetails": []
+        }
+      ]
+    },
+    "initialBackendResults": {
+      "node": "v24.21.0",
+      "mode": "backend",
+      "results": [
+        {
+          "suite": "backend",
+          "command": "node --conditions=react-server --import tests/migration/backend/loopback-preload.mjs --import tsx --test --test-concurrency=1 tests/migration/backend.test.ts tests/migration/impression-backend.test.ts tests/migration/review-backend.test.ts tests/migration/learn-backend.test.ts tests/migration/learn-boundary-backend.test.ts tests/migration/saved-resources-backend.test.ts tests/migration/supporting-backend.test.ts tests/migration/privileged-backend.test.ts tests/migration/developer-analytics-backend.test.ts tests/migration/becqi-backend.test.ts tests/migration/primary-backend.test.ts",
+          "result": "fail",
+          "tests": 625,
+          "passed": 622,
+          "failed": 3,
+          "skipped": 0,
+          "todo": 0,
+          "durationMs": 17010,
+          "diagnostic": null,
+          "failureDetails": [
+            "\u2716 Content-Type compatibility, compressed-body rejection, exact methods and unknown routes (10.087166ms)",
+            "\u2716 Other routes receive no CORS allowance: /api/review (3.222417ms)",
+            "\u2716 Other routes receive no CORS allowance: /api/impression (1.447417ms)",
+            "\u2716 failing tests:",
+            "\u2716 Content-Type compatibility, compressed-body rejection, exact methods and unknown routes (10.087166ms)",
+            "  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+            "\u2716 Other routes receive no CORS allowance: /api/review (3.222417ms)",
+            "  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+            "\u2716 Other routes receive no CORS allowance: /api/impression (1.447417ms)",
+            "  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
+          ]
+        }
+      ]
+    },
+    "initialMigrationResults": {
+      "node": "v24.21.0",
+      "mode": "migration",
+      "results": [
+        {
+          "suite": "migration",
+          "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/migration/auth-cancellation.test.ts tests/migration/auth-performance.test.ts tests/migration/auxiliary-routes.test.ts tests/migration/becqi-browser.test.ts tests/migration/becqi-execution.test.ts tests/migration/becqi-parity.test.ts tests/migration/becqi-streaming.test.ts tests/migration/boundary-guard.test.ts tests/migration/deep-link.test.ts tests/migration/developer-analytics-browser.test.ts tests/migration/developer-analytics-parity.test.ts tests/migration/developer-analytics-ssr.test.ts tests/migration/feedback-database.test.ts tests/migration/future-bearer.test.ts tests/migration/jwt-verification.test.ts tests/migration/learn-lifecycle.test.ts tests/migration/operation-identity.test.ts tests/migration/primary-browser.test.ts tests/migration/primary-routes.test.ts tests/migration/primary-source.test.ts tests/migration/privileged-browser.test.ts tests/migration/privileged-presentation.test.ts tests/migration/privileged-purge.test.ts tests/migration/privileged-ssr.test.ts tests/migration/saved-resources-database.test.ts tests/migration/saved-resources-ssr.test.ts tests/migration/saved-resources-state.test.ts tests/migration/second-look-transaction.test.ts tests/migration/supporting-browser.test.ts tests/migration/supporting-source.test.ts tests/migration/supporting-unconfigured.test.ts",
+          "result": "fail",
+          "tests": 464,
+          "passed": 463,
+          "failed": 1,
+          "skipped": 0,
+          "todo": 0,
+          "durationMs": 5358,
+          "diagnostic": null,
+          "failureDetails": [
+            "\u2716 Clinical UI, saved controls, Learn generation/readings and ranking functions retain pre-task source (84.581541ms)",
+            "\u2716 failing tests:",
+            "\u2716 Clinical UI, saved controls, Learn generation/readings and ranking functions retain pre-task source (84.581541ms)",
+            "  AssertionError [ERR_ASSERTION]: components/BecquerelApp.tsx:changeOptions"
+          ]
+        },
+        {
+          "suite": "backend",
+          "command": "node --conditions=react-server --import tests/migration/backend/loopback-preload.mjs --import tsx --test --test-concurrency=1 tests/migration/backend.test.ts tests/migration/impression-backend.test.ts tests/migration/review-backend.test.ts tests/migration/learn-backend.test.ts tests/migration/learn-boundary-backend.test.ts tests/migration/saved-resources-backend.test.ts tests/migration/supporting-backend.test.ts tests/migration/privileged-backend.test.ts tests/migration/developer-analytics-backend.test.ts tests/migration/becqi-backend.test.ts tests/migration/primary-backend.test.ts",
+          "result": "pass",
+          "tests": 625,
+          "passed": 625,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "durationMs": 16658,
+          "diagnostic": null,
+          "failureDetails": []
+        }
+      ]
+    },
+    "initialOfflineResults": {
+      "node": "v24.21.0",
+      "mode": "all",
+      "results": [
+        {
+          "suite": "architecture",
+          "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx scripts/test-review-architecture.ts",
+          "result": "pass",
+          "tests": null,
+          "passed": null,
+          "failed": null,
+          "skipped": null,
+          "todo": null,
+          "durationMs": 230,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "auth",
+          "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx scripts/test-auth.ts",
+          "result": "pass",
+          "tests": null,
+          "passed": null,
+          "failed": null,
+          "skipped": null,
+          "todo": null,
+          "durationMs": 63,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "learn-workspace",
+          "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx scripts/test-learn-workspace.ts",
+          "result": "pass",
+          "tests": null,
+          "passed": null,
+          "failed": null,
+          "skipped": null,
+          "todo": null,
+          "durationMs": 59,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "radiopaedia",
+          "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx scripts/test-radiopaedia.ts",
+          "result": "pass",
+          "tests": null,
+          "passed": null,
+          "failed": null,
+          "skipped": null,
+          "todo": null,
+          "durationMs": 65,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "impression",
+          "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/impression/impression.test.ts",
+          "result": "pass",
+          "tests": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "durationMs": 106,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "second-look",
+          "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/second-look/phase1.test.ts tests/second-look/purge.test.ts tests/second-look/taxonomy.test.ts",
+          "result": "pass",
+          "tests": 71,
+          "passed": 71,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "durationMs": 109,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "learn-cache",
+          "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/learn-cache/repository.test.ts",
+          "result": "pass",
+          "tests": 2,
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "durationMs": 167,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "becqi",
+          "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/becqi/api.test.ts tests/becqi/catalog-save.test.ts tests/becqi/context.test.ts tests/becqi/database.test.ts tests/becqi/internal-resources.test.ts tests/becqi/resources.test.ts tests/becqi/session.test.ts",
+          "result": "pass",
+          "tests": 39,
+          "passed": 39,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "durationMs": 1061,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "member-analytics",
+          "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/member-analytics/metrics.test.ts tests/member-analytics/tracking.test.ts",
+          "result": "pass",
+          "tests": 14,
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "durationMs": 159,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "developer-console",
+          "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/developer-console/analytics.test.ts tests/developer-console/costs.test.ts tests/developer-console/system.test.ts",
+          "result": "pass",
+          "tests": 8,
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "durationMs": 99,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "developer-database",
+          "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/developer-database/catalog.test.ts tests/developer-database/data.test.ts tests/developer-database/mutations.test.ts",
+          "result": "pass",
+          "tests": 19,
+          "passed": 19,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "durationMs": 147,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "radiographics",
+          "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/radiographics/enrichment.test.ts tests/radiographics/manifest.test.ts tests/radiographics/metadata.test.ts tests/radiographics/migration.test.ts tests/radiographics/normalize.test.ts tests/radiographics/parser.test.ts tests/radiographics/retrieval.test.ts",
+          "result": "pass",
+          "tests": 28,
+          "passed": 28,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "durationMs": 250,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "ui",
+          "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/ui/learn-browser.test.tsx tests/ui/paced-reveal.test.tsx tests/ui/report-application.test.tsx tests/ui/revisions.test.tsx",
+          "result": "pass",
+          "tests": 71,
+          "passed": 71,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "durationMs": 238,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "migration",
+          "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/migration/auth-cancellation.test.ts tests/migration/auth-performance.test.ts tests/migration/auxiliary-routes.test.ts tests/migration/becqi-browser.test.ts tests/migration/becqi-execution.test.ts tests/migration/becqi-parity.test.ts tests/migration/becqi-streaming.test.ts tests/migration/boundary-guard.test.ts tests/migration/deep-link.test.ts tests/migration/developer-analytics-browser.test.ts tests/migration/developer-analytics-parity.test.ts tests/migration/developer-analytics-ssr.test.ts tests/migration/feedback-database.test.ts tests/migration/future-bearer.test.ts tests/migration/jwt-verification.test.ts tests/migration/learn-lifecycle.test.ts tests/migration/operation-identity.test.ts tests/migration/primary-browser.test.ts tests/migration/primary-routes.test.ts tests/migration/primary-source.test.ts tests/migration/privileged-browser.test.ts tests/migration/privileged-presentation.test.ts tests/migration/privileged-purge.test.ts tests/migration/privileged-ssr.test.ts tests/migration/saved-resources-database.test.ts tests/migration/saved-resources-ssr.test.ts tests/migration/saved-resources-state.test.ts tests/migration/second-look-transaction.test.ts tests/migration/supporting-browser.test.ts tests/migration/supporting-source.test.ts tests/migration/supporting-unconfigured.test.ts",
+          "result": "pass",
+          "tests": 464,
+          "passed": 464,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "durationMs": 5162,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "backend",
+          "command": "node --conditions=react-server --import tests/migration/backend/loopback-preload.mjs --import tsx --test --test-concurrency=1 tests/migration/backend.test.ts tests/migration/impression-backend.test.ts tests/migration/review-backend.test.ts tests/migration/learn-backend.test.ts tests/migration/learn-boundary-backend.test.ts tests/migration/saved-resources-backend.test.ts tests/migration/supporting-backend.test.ts tests/migration/privileged-backend.test.ts tests/migration/developer-analytics-backend.test.ts tests/migration/becqi-backend.test.ts tests/migration/primary-backend.test.ts",
+          "result": "fail",
+          "tests": 625,
+          "passed": 624,
+          "failed": 1,
+          "skipped": 0,
+          "todo": 0,
+          "durationMs": 17836,
+          "diagnostic": null,
+          "failureDetails": [
+            "\u2716 review actual failure oversized retains CORS and sanitization (4.067959ms)",
+            "\u2716 failing tests:",
+            "\u2716 review actual failure oversized retains CORS and sanitization (4.067959ms)"
+          ]
+        }
+      ]
+    },
+    "initialFailureResolution": "Three old method/CORS assertions now require closed primary policy for missing/unapproved origins; six historical UI request-lifecycle hashes are preserved with additive reviewed overrides while remaining hashes stay frozen. Oversize fixture originally sent less than the actual1MiB bound, then exposed an early-close write race when writing the rejected body; primary CORS test now exercises declared oversize rejection without sending payload, while existing body suites retain counted-stream bounds. No guards weakened.",
+    "backend": {
+      "node": "v24.21.0",
+      "mode": "backend",
+      "results": [
+        {
+          "suite": "backend",
+          "command": "node --conditions=react-server --import tests/migration/backend/loopback-preload.mjs --import tsx --test --test-concurrency=1 tests/migration/backend.test.ts tests/migration/impression-backend.test.ts tests/migration/review-backend.test.ts tests/migration/learn-backend.test.ts tests/migration/learn-boundary-backend.test.ts tests/migration/saved-resources-backend.test.ts tests/migration/supporting-backend.test.ts tests/migration/privileged-backend.test.ts tests/migration/developer-analytics-backend.test.ts tests/migration/becqi-backend.test.ts tests/migration/primary-backend.test.ts",
+          "result": "pass",
+          "tests": 628,
+          "passed": 628,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "durationMs": 18138,
+          "diagnostic": null,
+          "failureDetails": []
+        }
+      ]
+    },
+    "migration": {
+      "node": "v24.21.0",
+      "mode": "migration",
+      "results": [
+        {
+          "suite": "migration",
+          "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/migration/auth-cancellation.test.ts tests/migration/auth-performance.test.ts tests/migration/auxiliary-routes.test.ts tests/migration/becqi-browser.test.ts tests/migration/becqi-execution.test.ts tests/migration/becqi-parity.test.ts tests/migration/becqi-streaming.test.ts tests/migration/boundary-guard.test.ts tests/migration/deep-link.test.ts tests/migration/developer-analytics-browser.test.ts tests/migration/developer-analytics-parity.test.ts tests/migration/developer-analytics-ssr.test.ts tests/migration/feedback-database.test.ts tests/migration/future-bearer.test.ts tests/migration/jwt-verification.test.ts tests/migration/learn-lifecycle.test.ts tests/migration/operation-identity.test.ts tests/migration/primary-browser.test.ts tests/migration/primary-routes.test.ts tests/migration/primary-source.test.ts tests/migration/privileged-browser.test.ts tests/migration/privileged-presentation.test.ts tests/migration/privileged-purge.test.ts tests/migration/privileged-ssr.test.ts tests/migration/saved-resources-database.test.ts tests/migration/saved-resources-ssr.test.ts tests/migration/saved-resources-state.test.ts tests/migration/second-look-transaction.test.ts tests/migration/supporting-browser.test.ts tests/migration/supporting-source.test.ts tests/migration/supporting-unconfigured.test.ts",
+          "result": "pass",
+          "tests": 464,
+          "passed": 464,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "durationMs": 5660,
+          "diagnostic": null,
+          "failureDetails": []
+        },
+        {
+          "suite": "backend",
+          "command": "node --conditions=react-server --import tests/migration/backend/loopback-preload.mjs --import tsx --test --test-concurrency=1 tests/migration/backend.test.ts tests/migration/impression-backend.test.ts tests/migration/review-backend.test.ts tests/migration/learn-backend.test.ts tests/migration/learn-boundary-backend.test.ts tests/migration/saved-resources-backend.test.ts tests/migration/supporting-backend.test.ts tests/migration/privileged-backend.test.ts tests/migration/developer-analytics-backend.test.ts tests/migration/becqi-backend.test.ts tests/migration/primary-backend.test.ts",
+          "result": "pass",
+          "tests": 628,
+          "passed": 628,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "durationMs": 17465,
+          "diagnostic": null,
+          "failureDetails": []
+        }
+      ]
+    },
+    "offlineRuns": [
+      {
+        "node": "v24.21.0",
+        "mode": "all",
+        "results": [
+          {
+            "suite": "architecture",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx scripts/test-review-architecture.ts",
+            "result": "pass",
+            "tests": null,
+            "passed": null,
+            "failed": null,
+            "skipped": null,
+            "todo": null,
+            "durationMs": 132,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "auth",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx scripts/test-auth.ts",
+            "result": "pass",
+            "tests": null,
+            "passed": null,
+            "failed": null,
+            "skipped": null,
+            "todo": null,
+            "durationMs": 63,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "learn-workspace",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx scripts/test-learn-workspace.ts",
+            "result": "pass",
+            "tests": null,
+            "passed": null,
+            "failed": null,
+            "skipped": null,
+            "todo": null,
+            "durationMs": 79,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "radiopaedia",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx scripts/test-radiopaedia.ts",
+            "result": "pass",
+            "tests": null,
+            "passed": null,
+            "failed": null,
+            "skipped": null,
+            "todo": null,
+            "durationMs": 102,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "impression",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/impression/impression.test.ts",
+            "result": "pass",
+            "tests": 7,
+            "passed": 7,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 92,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "second-look",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/second-look/phase1.test.ts tests/second-look/purge.test.ts tests/second-look/taxonomy.test.ts",
+            "result": "pass",
+            "tests": 71,
+            "passed": 71,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 100,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "learn-cache",
+            "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/learn-cache/repository.test.ts",
+            "result": "pass",
+            "tests": 2,
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 147,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "becqi",
+            "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/becqi/api.test.ts tests/becqi/catalog-save.test.ts tests/becqi/context.test.ts tests/becqi/database.test.ts tests/becqi/internal-resources.test.ts tests/becqi/resources.test.ts tests/becqi/session.test.ts",
+            "result": "pass",
+            "tests": 39,
+            "passed": 39,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 933,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "member-analytics",
+            "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/member-analytics/metrics.test.ts tests/member-analytics/tracking.test.ts",
+            "result": "pass",
+            "tests": 14,
+            "passed": 14,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 160,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "developer-console",
+            "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/developer-console/analytics.test.ts tests/developer-console/costs.test.ts tests/developer-console/system.test.ts",
+            "result": "pass",
+            "tests": 8,
+            "passed": 8,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 94,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "developer-database",
+            "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/developer-database/catalog.test.ts tests/developer-database/data.test.ts tests/developer-database/mutations.test.ts",
+            "result": "pass",
+            "tests": 19,
+            "passed": 19,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 128,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "radiographics",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/radiographics/enrichment.test.ts tests/radiographics/manifest.test.ts tests/radiographics/metadata.test.ts tests/radiographics/migration.test.ts tests/radiographics/normalize.test.ts tests/radiographics/parser.test.ts tests/radiographics/retrieval.test.ts",
+            "result": "pass",
+            "tests": 28,
+            "passed": 28,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 230,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "ui",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/ui/learn-browser.test.tsx tests/ui/paced-reveal.test.tsx tests/ui/report-application.test.tsx tests/ui/revisions.test.tsx",
+            "result": "pass",
+            "tests": 71,
+            "passed": 71,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 227,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "migration",
+            "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/migration/auth-cancellation.test.ts tests/migration/auth-performance.test.ts tests/migration/auxiliary-routes.test.ts tests/migration/becqi-browser.test.ts tests/migration/becqi-execution.test.ts tests/migration/becqi-parity.test.ts tests/migration/becqi-streaming.test.ts tests/migration/boundary-guard.test.ts tests/migration/deep-link.test.ts tests/migration/developer-analytics-browser.test.ts tests/migration/developer-analytics-parity.test.ts tests/migration/developer-analytics-ssr.test.ts tests/migration/feedback-database.test.ts tests/migration/future-bearer.test.ts tests/migration/jwt-verification.test.ts tests/migration/learn-lifecycle.test.ts tests/migration/operation-identity.test.ts tests/migration/primary-browser.test.ts tests/migration/primary-routes.test.ts tests/migration/primary-source.test.ts tests/migration/privileged-browser.test.ts tests/migration/privileged-presentation.test.ts tests/migration/privileged-purge.test.ts tests/migration/privileged-ssr.test.ts tests/migration/saved-resources-database.test.ts tests/migration/saved-resources-ssr.test.ts tests/migration/saved-resources-state.test.ts tests/migration/second-look-transaction.test.ts tests/migration/supporting-browser.test.ts tests/migration/supporting-source.test.ts tests/migration/supporting-unconfigured.test.ts",
+            "result": "pass",
+            "tests": 464,
+            "passed": 464,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 5366,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "backend",
+            "command": "node --conditions=react-server --import tests/migration/backend/loopback-preload.mjs --import tsx --test --test-concurrency=1 tests/migration/backend.test.ts tests/migration/impression-backend.test.ts tests/migration/review-backend.test.ts tests/migration/learn-backend.test.ts tests/migration/learn-boundary-backend.test.ts tests/migration/saved-resources-backend.test.ts tests/migration/supporting-backend.test.ts tests/migration/privileged-backend.test.ts tests/migration/developer-analytics-backend.test.ts tests/migration/becqi-backend.test.ts tests/migration/primary-backend.test.ts",
+            "result": "pass",
+            "tests": 628,
+            "passed": 628,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 17307,
+            "diagnostic": null,
+            "failureDetails": []
+          }
+        ]
+      },
+      {
+        "node": "v24.21.0",
+        "mode": "all",
+        "results": [
+          {
+            "suite": "architecture",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx scripts/test-review-architecture.ts",
+            "result": "pass",
+            "tests": null,
+            "passed": null,
+            "failed": null,
+            "skipped": null,
+            "todo": null,
+            "durationMs": 127,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "auth",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx scripts/test-auth.ts",
+            "result": "pass",
+            "tests": null,
+            "passed": null,
+            "failed": null,
+            "skipped": null,
+            "todo": null,
+            "durationMs": 58,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "learn-workspace",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx scripts/test-learn-workspace.ts",
+            "result": "pass",
+            "tests": null,
+            "passed": null,
+            "failed": null,
+            "skipped": null,
+            "todo": null,
+            "durationMs": 59,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "radiopaedia",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx scripts/test-radiopaedia.ts",
+            "result": "pass",
+            "tests": null,
+            "passed": null,
+            "failed": null,
+            "skipped": null,
+            "todo": null,
+            "durationMs": 55,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "impression",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/impression/impression.test.ts",
+            "result": "pass",
+            "tests": 7,
+            "passed": 7,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 96,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "second-look",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/second-look/phase1.test.ts tests/second-look/purge.test.ts tests/second-look/taxonomy.test.ts",
+            "result": "pass",
+            "tests": 71,
+            "passed": 71,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 105,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "learn-cache",
+            "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/learn-cache/repository.test.ts",
+            "result": "pass",
+            "tests": 2,
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 156,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "becqi",
+            "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/becqi/api.test.ts tests/becqi/catalog-save.test.ts tests/becqi/context.test.ts tests/becqi/database.test.ts tests/becqi/internal-resources.test.ts tests/becqi/resources.test.ts tests/becqi/session.test.ts",
+            "result": "pass",
+            "tests": 39,
+            "passed": 39,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 942,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "member-analytics",
+            "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/member-analytics/metrics.test.ts tests/member-analytics/tracking.test.ts",
+            "result": "pass",
+            "tests": 14,
+            "passed": 14,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 162,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "developer-console",
+            "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/developer-console/analytics.test.ts tests/developer-console/costs.test.ts tests/developer-console/system.test.ts",
+            "result": "pass",
+            "tests": 8,
+            "passed": 8,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 92,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "developer-database",
+            "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/developer-database/catalog.test.ts tests/developer-database/data.test.ts tests/developer-database/mutations.test.ts",
+            "result": "pass",
+            "tests": 19,
+            "passed": 19,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 125,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "radiographics",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/radiographics/enrichment.test.ts tests/radiographics/manifest.test.ts tests/radiographics/metadata.test.ts tests/radiographics/migration.test.ts tests/radiographics/normalize.test.ts tests/radiographics/parser.test.ts tests/radiographics/retrieval.test.ts",
+            "result": "pass",
+            "tests": 28,
+            "passed": 28,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 228,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "ui",
+            "command": "node --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/ui/learn-browser.test.tsx tests/ui/paced-reveal.test.tsx tests/ui/report-application.test.tsx tests/ui/revisions.test.tsx",
+            "result": "pass",
+            "tests": 71,
+            "passed": 71,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 215,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "migration",
+            "command": "node --conditions=react-server --import tests/migration/helpers/offline-preload.mjs --import tsx --test tests/migration/auth-cancellation.test.ts tests/migration/auth-performance.test.ts tests/migration/auxiliary-routes.test.ts tests/migration/becqi-browser.test.ts tests/migration/becqi-execution.test.ts tests/migration/becqi-parity.test.ts tests/migration/becqi-streaming.test.ts tests/migration/boundary-guard.test.ts tests/migration/deep-link.test.ts tests/migration/developer-analytics-browser.test.ts tests/migration/developer-analytics-parity.test.ts tests/migration/developer-analytics-ssr.test.ts tests/migration/feedback-database.test.ts tests/migration/future-bearer.test.ts tests/migration/jwt-verification.test.ts tests/migration/learn-lifecycle.test.ts tests/migration/operation-identity.test.ts tests/migration/primary-browser.test.ts tests/migration/primary-routes.test.ts tests/migration/primary-source.test.ts tests/migration/privileged-browser.test.ts tests/migration/privileged-presentation.test.ts tests/migration/privileged-purge.test.ts tests/migration/privileged-ssr.test.ts tests/migration/saved-resources-database.test.ts tests/migration/saved-resources-ssr.test.ts tests/migration/saved-resources-state.test.ts tests/migration/second-look-transaction.test.ts tests/migration/supporting-browser.test.ts tests/migration/supporting-source.test.ts tests/migration/supporting-unconfigured.test.ts",
+            "result": "pass",
+            "tests": 464,
+            "passed": 464,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 5317,
+            "diagnostic": null,
+            "failureDetails": []
+          },
+          {
+            "suite": "backend",
+            "command": "node --conditions=react-server --import tests/migration/backend/loopback-preload.mjs --import tsx --test --test-concurrency=1 tests/migration/backend.test.ts tests/migration/impression-backend.test.ts tests/migration/review-backend.test.ts tests/migration/learn-backend.test.ts tests/migration/learn-boundary-backend.test.ts tests/migration/saved-resources-backend.test.ts tests/migration/supporting-backend.test.ts tests/migration/privileged-backend.test.ts tests/migration/developer-analytics-backend.test.ts tests/migration/becqi-backend.test.ts tests/migration/primary-backend.test.ts",
+            "result": "pass",
+            "tests": 628,
+            "passed": 628,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "durationMs": 17421,
+            "diagnostic": null,
+            "failureDetails": []
+          }
+        ]
+      }
+    ],
+    "targeted": {
+      "transport": 70,
+      "sourceAndHistoricalFunctions": 4,
+      "listeningAndCopiedCompiled": 39,
+      "failures": 0,
+      "skips": 0,
+      "todos": 0
+    },
+    "staticAndBuild": {
+      "rootTypecheck": "pass",
+      "backendTypecheck": "pass",
+      "backendBuild": "pass",
+      "copiedCompiledHttp": "pass; both primary routes/CORS, actual SDK structured response, Second Look persistence and accounting; existing cancellation/shutdown compiled suites retained",
+      "isolatedFrontendBuild": "pass; synthetic config/fonts/pixels, original branding staging gate",
+      "diffCheck": "pass"
+    },
+    "fingerprints": {
+      "currentCommand": "node scripts/migration-primary-fingerprints.mjs",
+      "protectedPaths": 279,
+      "preservedHistoricalManifests": 16,
+      "reviewedPaths": 8,
+      "functionOverrides": [
+        "changeOptions",
+        "resetWorkspaceForModeChange",
+        "startNewReport",
+        "changeReport",
+        "reviewReport",
+        "clearSession"
+      ],
+      "historicalCheckerAfter": "Expected Task4F mismatch for7 explicitly approved primary paths; new checker is eighth reviewed path"
+    },
+    "browserEvidenceInitial": {
+      "frontClinical": 0,
+      "network": [
+        {
+          "path": "/api/saved-topics",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/saved-articles",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/saved-topics",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/saved-articles",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/review",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/review",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/feedback",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/feedback",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/learn",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/learn",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/becqi",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/becqi",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/review",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/review",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/review",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/impression",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/impression",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/saved-topics",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/saved-articles",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/saved-topics",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/saved-articles",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/review",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/review",
+          "method": "POST",
+          "status": 400
+        },
+        {
+          "path": "/api/review",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/review",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/review",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/review",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/impression",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/saved-topics",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/saved-articles",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/saved-topics",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/saved-articles",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/review",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/review",
+          "method": "OPTIONS",
+          "status": 204
+        }
+      ],
+      "models": [
+        {
+          "n": 1,
+          "kind": "radiology_review",
+          "label": "A"
+        },
+        {
+          "n": 2,
+          "kind": "radiology_review",
+          "label": "A"
+        },
+        {
+          "n": 3,
+          "kind": "radiology_review",
+          "label": "B"
+        },
+        {
+          "n": 4,
+          "kind": "radiology_impression_only",
+          "label": "B"
+        },
+        {
+          "n": 5,
+          "kind": "radiology_review",
+          "label": "B"
+        },
+        {
+          "n": 6,
+          "kind": "radiology_review",
+          "label": "B"
+        },
+        {
+          "n": 7,
+          "kind": "radiology_review",
+          "label": "B"
+        },
+        {
+          "n": 8,
+          "kind": "radiology_review",
+          "label": "A"
+        },
+        {
+          "n": 9,
+          "kind": "radiology_impression_only",
+          "label": "B"
+        },
+        {
+          "n": 10,
+          "kind": "radiology_review",
+          "label": "B"
+        },
+        {
+          "n": 11,
+          "kind": "radiology_review",
+          "label": "B"
+        }
+      ],
+      "pending": [],
+      "unexpected": 0,
+      "events": [
+        {
+          "user": "00000000-0000-4000-8000-000000000001",
+          "operation": "b281c2c8-526d-4caa-b182-315629372768"
+        },
+        {
+          "user": "00000000-0000-4000-8000-000000000001",
+          "operation": "f3d54cc8-f766-4d37-9cad-84b10c094989"
+        },
+        {
+          "user": "00000000-0000-4000-8000-000000000002",
+          "operation": "99fc4d63-44ce-4243-a696-f9ca6981ab03"
+        }
+      ],
+      "exposures": [
+        {
+          "user": "00000000-0000-4000-8000-000000000001",
+          "id": "44bf3b9c-98eb-4d50-8d97-9fa7f6062419",
+          "review": "a35e622e-2a05-42ab-8ca7-f620599d4b3a"
+        },
+        {
+          "user": "00000000-0000-4000-8000-000000000001",
+          "id": "031e9536-d63e-43ab-8e25-4194a3b49ba9",
+          "review": "680189f0-d6ef-4587-b5d8-b581b0b97fcc"
+        },
+        {
+          "user": "00000000-0000-4000-8000-000000000002",
+          "id": "b604a8d6-c42c-42d4-9fcd-9a46ccc0b8c3",
+          "review": "e52adaf9-5e61-487e-8c5e-a82b2c19366f"
+        }
+      ],
+      "feedback": 1,
+      "usage": 11
+    },
+    "browserEvidenceFinal": {
+      "frontClinical": 0,
+      "network": [
+        {
+          "path": "/api/saved-topics",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/saved-articles",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/saved-topics",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/saved-articles",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/review",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/review",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/review",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/impression",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/impression",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/saved-topics",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/saved-articles",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/saved-topics",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/saved-articles",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/impression",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/impression",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "OPTIONS",
+          "status": 204
+        },
+        {
+          "path": "/api/analytics/events",
+          "method": "POST",
+          "status": 200
+        }
+      ],
+      "models": [
+        {
+          "n": 1,
+          "kind": "radiology_review",
+          "label": "A"
+        },
+        {
+          "n": 2,
+          "kind": "radiology_review",
+          "label": "B"
+        },
+        {
+          "n": 3,
+          "kind": "radiology_impression_only",
+          "label": "B"
+        },
+        {
+          "n": 4,
+          "kind": "radiology_impression_only",
+          "label": "B"
+        }
+      ],
+      "pending": [],
+      "unexpected": 0,
+      "events": [
+        {
+          "user": "00000000-0000-4000-8000-000000000001",
+          "operation": "0c019742-b604-4960-9906-79b0dd0689d2"
+        }
+      ],
+      "exposures": [
+        {
+          "user": "00000000-0000-4000-8000-000000000001",
+          "id": "9554b59c-84ad-4838-bbe2-9c3fd8760498",
+          "review": "ba6a7b71-eed6-42dd-a3cb-fc35efc5f609"
+        }
+      ],
+      "feedback": 0,
+      "usage": 4,
+      "additionalUiVerification": "Impression Only apply impression and Undo passed on final built source."
+    },
+    "browserScope": "Actual StrictMode BecquerelApp and separate real Node listener with controlled session/provider/database/framework/image adapters. Full Review/apply/Undo/feedback/Learn/Becqi/Impression/races/options/navigation/signout/manual retry passed; final rebuilt source repeated critical current-case/duplicate/account/Impression checks. Not deployed OAuth/branding/ingress validation.",
+    "syntheticTiming": {
+      "environment": "Synthetic Auth/provider/database, actual loopback Node HTTP; no external timing; firstResponse covers complete HTTP buffer in this controlled raw transport",
+      "samples": [
+        {
+          "operation": "review",
+          "firstResponseMs": 3.2129999999999654,
+          "fullResponseMs": 3.263084000000049,
+          "totalMs": 3.264499999999998
+        },
+        {
+          "operation": "review",
+          "firstResponseMs": 0.9787910000000011,
+          "fullResponseMs": 1.0029159999999138,
+          "totalMs": 1.0034579999999096
+        },
+        {
+          "operation": "review",
+          "firstResponseMs": 2.655208000000016,
+          "fullResponseMs": 2.678666000000021,
+          "totalMs": 2.679208000000017
+        },
+        {
+          "operation": "review",
+          "firstResponseMs": 0.8395000000000437,
+          "fullResponseMs": 0.8617920000000368,
+          "totalMs": 0.8622920000000249
+        },
+        {
+          "operation": "review",
+          "firstResponseMs": 0.9461659999999483,
+          "fullResponseMs": 0.9708749999999782,
+          "totalMs": 0.9714159999999765
+        },
+        {
+          "operation": "impression",
+          "firstResponseMs": 0.9605000000000246,
+          "fullResponseMs": 0.9927920000000086,
+          "totalMs": 0.9932499999999891
+        },
+        {
+          "operation": "impression",
+          "firstResponseMs": 1.0119999999999436,
+          "fullResponseMs": 1.0312909999998965,
+          "totalMs": 1.0372079999999642
+        },
+        {
+          "operation": "impression",
+          "firstResponseMs": 3.136874999999918,
+          "fullResponseMs": 3.1752500000000055,
+          "totalMs": 3.1759159999999156
+        },
+        {
+          "operation": "impression",
+          "firstResponseMs": 0.8382080000000087,
+          "fullResponseMs": 0.8543750000000045,
+          "totalMs": 0.855083000000036
+        },
+        {
+          "operation": "impression",
+          "firstResponseMs": 0.6340420000000222,
+          "fullResponseMs": 0.6492499999999382,
+          "totalMs": 0.6499579999999696
+        }
+      ]
+    },
+    "syntheticTimingSummary": {
+      "review": {
+        "medianMs": 1.0034579999999096,
+        "minMs": 0.8622920000000249,
+        "maxMs": 3.264499999999998
+      },
+      "impression": {
+        "medianMs": 0.9932499999999891,
+        "minMs": 0.6499579999999696,
+        "maxMs": 3.1759159999999156
+      }
+    },
+    "remainingGates": [
+      "real Azure full-JSON32min-versus-idle behavior/deadline policy",
+      "real cold/warm/provider/Supabase latency and cancellation billing",
+      "noncooperative work/accepted mutations/forced-exit accounting uncertainty",
+      "model-pricing backfill Task4G2",
+      "legacy route/stale-client retirement Task4G4",
+      "PHI scrubber/server enforcement and deployment logging/retention review"
+    ]
   }
 }

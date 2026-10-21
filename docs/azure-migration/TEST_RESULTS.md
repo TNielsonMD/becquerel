@@ -942,3 +942,36 @@ Interactive browser: real panel+separate loopback backend, first text before gat
 Synthetic5-sample listening HTTP observations: first-delta median0.784ms (range0.705–2.018); total median1.193ms (range1.074–2.789). Gate was closed when first frame arrived in every sample; three frames per request. These are local fake-provider/Auth/database measurements, not clinical/provider/Azure latency evidence or before/after speed claims. Slow TCP test additionally verified bounded production under write(false).
 
 Initial full run found two incomplete new-checker fixture references and two old route-absence assertions. Corrected explicitly; final twice-green records retain the first failure record. New blank-output failure, safe pre-header HTTP mapping, bounded frame validation, once-only scoped lease cleanup and retained late known usage are documented integrity repairs. Clinical response/model/prompt/SQL/ranking remain frozen. See BECQI_STREAMING_BACKEND.md.
+
+
+## Task 4G.1 — Primary clinical browser integration (newly executed)
+
+Startingc2613dae001a86e42de0a159aff0ab752fc1e3f6, WIPcbff6f48ab27c1cb67adb7bc316791997c880f29 pushed before long validation. Fresh baseline1239 tests+4 scripts passed. Historical results remain; new machine evidence is test-results.json.task4g1.
+
+| Command | Passed | Failed | Skips/TODO | Result |
+|---|---:|---:|---:|---|
+| Targeted primary-browser.test.ts |70|0|0|pass|
+| Targeted primary-source/supporting-source tests |4|0|0|pass|
+| Targeted primary-backend.test.ts including copied compiled HTTP |39|0|0|pass|
+| npm run test:backend |628|0|0|pass|
+| npm run test:migration |1092 (464 strict+628 backend)|0|0|pass|
+| npm run test:offline, final1 |1351+4 assertion scripts|0|0|pass|
+| npm run test:offline, final2 |1351+4 assertion scripts|0|0|pass|
+| npm run typecheck -- --incremental false |—|0|—|pass|
+| node_modules/.bin/tsc -p backend/tsconfig.json |—|0|—|pass|
+| npm run backend:build |—|0|—|pass|
+| node scripts/migration-frontend-build.mjs |—|0|—|pass; isolated config/fonts/pixels|
+| node scripts/migration-primary-fingerprints.mjs |279 paths;16 manifests;8 reviewed paths|0|—|pass|
+| git diff --check |—|0|—|pass|
+
+Targeted invocations use node --conditions=react-server --import ./tests/migration/helpers/offline-preload.mjs --import tsx --test (primary-browser/source/supporting-source), or backend/loopback-preload.mjs for primary-backend. Full runner-expanded commands and actual durations are stored in task4g1. Copied distribution tests execute outside Next/source checkout with actual SDK decoding and controlled wire I/O, retain original compiled other-route tests and final shutdown assertions. No unexpected external calls, unhandled rejections or dangling work reported; network-blocking policy unchanged.
+
+Actual React browser: direct cross-origin Review and Impression, one model from double click, loading/results, edits/impression/Undo, feedback, Learn/Becqi, obsolete case/clear/mode/options/navigation/signout/account/delayed-token races and explicit retry verified with gates. Final rebuilt source repeated critical scenarios. Both browser records show0 frontend clinical API requests and0 unexpected dependencies. Full deployed OAuth/ingress/original-branding QA is a staging gate.
+
+Initial failures are retained in the machine record. Updated method/CORS expectations for newly enabled primary endpoints; preserved historical function hashes with exactly6 approved primary lifecycle overrides; fixed the new oversize CORS fixture to use the actual1MiB declared bound without a racing unnecessary body write. Existing counted-body tests still run. No production clinical/auth/model/SQL changes.
+
+The old4F checker intentionally reports7 approved primary changes, not a newly green historical baseline. New8-path additive manifest includes the checker itself;16 prior manifests and historical fixtures remain unchanged. Browser inventory remains11 sites, replacing only the relative primary call. See PRIMARY_CLINICAL_BROWSER_INTEGRATION.md for exact contracts, deadlines and remaining gates.
+
+Synthetic loopback review:5 samples, total median1.003ms, range0.862–3.264ms.
+Synthetic loopback impression:5 samples, total median0.993ms, range0.650–3.176ms.
+These use synthetic instant Auth/provider/database. The raw HTTP adapter returns a fully buffered HTTP result, so its firstResponse is not real TTFB. No production/Azure latency improvement is claimed. Existing32min primary deadlines/provider retries are unchanged; actual App Service idle/latency calibration remains a production-cutover gate.
