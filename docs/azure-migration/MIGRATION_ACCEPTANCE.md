@@ -305,3 +305,7 @@ cancellation, accepted database mutation completion, late-accounting loss on for
 and multi-instance cache behavior. Task 4E.2 is a separate authorized step: existing
 Revisions SSR and Vercel Learn routes still process Learn content. The clean Vercel
 clinical boundary has not been established by this integration. No deployment occurred.
+
+Local reconstruction acceptance passed: 582 tests + four scripts twice, 85 targeted
+Learn tests, TypeScript/build/compiled runtime and 238-path comparison. Ready for review
+and separately authorized Task 4E.2. No staging/deployed acceptance is implied.

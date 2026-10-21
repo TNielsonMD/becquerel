@@ -1,0 +1,42 @@
+{
+  "environment": "Node 24 cloud loopback; synthetic provider/database; no external latency measured",
+  "samples": [
+    {
+      "topicKeys": [
+        "cirrhosis"
+      ],
+      "totalLocalHttpMs": 8.297018000000207,
+      "timing": "learn_request_parse_1;dur=0.6, learn_descriptor_processing_2;dur=0.0, learn_initial_cache_lookup_3;dur=0.0, learn_topic_merge_4;dur=0.2, learn_topic_resolution_total_5;dur=0.3, learn_db_radiopaedia_permission_6;dur=0.2, learn_suggested_reading_catalog_check_7;dur=0.3, radiopaedia_db_mapping_lookup_8;dur=0.3, radiopaedia_db_mapping_candidate_upsert_9;dur=0.3, radiopaedia_db_mapping_refresh_10;dur=0.2, learn_suggested_reading_total_11;dur=1.4"
+    },
+    {
+      "topicKeys": [
+        "synthetic_durable_timing"
+      ],
+      "totalLocalHttpMs": 6.160566999999901,
+      "timing": "learn_request_parse_1;dur=0.4, learn_descriptor_processing_2;dur=0.0, learn_db_canonical_topic_lookup_3;dur=0.2, learn_initial_cache_lookup_4;dur=0.3, learn_topic_merge_5;dur=0.0, learn_topic_resolution_total_6;dur=0.4, learn_db_radiopaedia_permission_7;dur=0.2, learn_suggested_reading_catalog_check_8;dur=0.1, radiopaedia_db_mapping_lookup_9;dur=0.3, radiopaedia_db_mapping_candidate_upsert_10;dur=0.2, radiopaedia_db_mapping_refresh_11;dur=0.1, learn_suggested_reading_total_12;dur=1.5"
+    },
+    {
+      "topicKeys": [
+        "synthetic_educational_topic"
+      ],
+      "totalLocalHttpMs": 8.981498000000101,
+      "timing": "learn_request_parse_1;dur=0.9, learn_descriptor_processing_2;dur=0.0, learn_db_canonical_topic_lookup_3;dur=0.1, learn_initial_cache_lookup_4;dur=0.2, learn_db_canonical_topic_lookup_5;dur=0.1, learn_cache_recheck_6;dur=0.1, learn_model_api_and_sdk_parse_7;dur=0.4, learn_schema_validation_8;dur=0.0, learn_generated_topic_validation_9;dur=0.0, learn_db_canonical_topic_upsert_10;dur=0.6, learn_canonical_topic_save_11;dur=0.6, learn_topic_merge_12;dur=0.1, learn_topic_resolution_total_13;dur=1.6, learn_db_radiopaedia_permission_14;dur=0.3, learn_suggested_reading_catalog_check_15;dur=0.1, radiopaedia_db_mapping_lookup_16;dur=0.4, learn_suggested_reading_total_17;dur=0.9"
+    },
+    {
+      "topicKeys": [
+        "synthetic_educational_topic"
+      ],
+      "totalLocalHttpMs": 6.827421999999842,
+      "timing": "learn_request_parse_1;dur=0.7, learn_descriptor_processing_2;dur=0.0, learn_initial_cache_lookup_3;dur=0.0, learn_topic_merge_4;dur=0.0, learn_topic_resolution_total_5;dur=0.1, learn_db_radiopaedia_permission_6;dur=0.2, learn_suggested_reading_catalog_check_7;dur=0.1, radiopaedia_db_mapping_lookup_8;dur=0.2, learn_suggested_reading_total_9;dur=1.2"
+    },
+    {
+      "topicKeys": [
+        "synthetic_first_topic",
+        "synthetic_second_topic"
+      ],
+      "totalLocalHttpMs": 11.209637999999813,
+      "timing": "learn_request_parse_1;dur=0.9, learn_descriptor_processing_2;dur=0.0, learn_db_canonical_topic_lookup_3;dur=0.3, learn_initial_cache_lookup_4;dur=0.4, learn_db_canonical_topic_lookup_5;dur=0.3, learn_cache_recheck_6;dur=0.5, learn_model_api_and_sdk_parse_7;dur=0.4, learn_schema_validation_8;dur=0.0, learn_generated_topic_validation_9;dur=0.0, learn_db_canonical_topic_upsert_10;dur=0.6, learn_canonical_topic_save_11;dur=0.6, learn_topic_merge_12;dur=0.0, learn_db_canonical_topic_lookup_13;dur=0.2, learn_cache_recheck_14;dur=0.9, learn_model_api_and_sdk_parse_15;dur=0.3, learn_schema_validation_16;dur=0.0, learn_generated_topic_validation_17;dur=0.0, learn_db_canonical_topic_upsert_18;dur=0.3, learn_canonical_topic_save_19;dur=0.4, learn_topic_merge_20;dur=0.0, learn_topic_resolution_total_21;dur=4.1, learn_db_radiopaedia_permission_22;dur=0.6, learn_suggested_reading_catalog_check_23;dur=0.1, radiopaedia_db_mapping_lookup_24;dur=0.3, learn_suggested_reading_total_25;dur=0.8"
+    }
+  ],
+  "evidence": "One synthetic fixture run; not external Supabase/OpenAI/Azure latency; no percentile claim."
+}

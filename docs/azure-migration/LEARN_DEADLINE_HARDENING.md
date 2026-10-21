@@ -112,3 +112,30 @@ behavior. Accounting can still be lost on a forced process exit, as with the exi
 non-durable scheduler; no persistent worker or queue is introduced.
 
 The old Next.js Learn and Revisions SSR behavior remains. Task 4E.2 is not implemented.
+
+## Executed local timing sample
+
+One fixture run (Node 24.19.0, Linux loopback, zero external network; provider/database
+responses are controlled in-process). Complete samples and Server-Timing phases are
+in `task4e1a-learn-synthetic-timing.json`. These observations do not establish typical
+Learn latency or a staging percentile.
+
+| Scenario | Total local HTTP ms | Suggested-reading phase ms |
+| --- | ---: | ---: |
+| Seeded hit | 8.297 | 1.4 |
+| Durable hit | 6.161 | 1.5 |
+| Single topic / memory repeat | 8.981 | 0.9 |
+| Single topic / memory repeat | 6.827 | 1.2 |
+| Two sequential topics | 11.210 | 0.8 |
+
+Deadline tests use explicit provider/database gates; 40–100 ms test overrides exercise
+the same bounded policy without a three-minute sleep. The independent shared timer is
+also tested with a controlled 100-ms clock, including non-cooperative completion.
+
+## Final acceptance
+
+85 targeted Learn tests, 212 backend tests and 582 offline tests plus four scripts
+(twice) passed. Five selected compiled tests, root/backend TypeScript, explicit build,
+238-path comparison and diff check passed. All test commands/counts are newly executed
+and recorded in TEST_RESULTS.md. Ready for local approval and separate Task 4E.2;
+staging limits and non-cooperative physical-work caveats above remain open.

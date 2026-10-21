@@ -94,7 +94,7 @@ const parityCases = [
   { name: 'catalog-results', keys: ['cirrhosis', 'renal_mass'], catalog: true },
   { name: 'embedding-fallback', keys: ['cirrhosis'], catalog: true, embeddingFailure: true },
   { name: 'search-fallback', keys: ['cirrhosis'], catalog: true, searchFailure: true },
-  ...['candidate', 'approved', 'rejected'].flatMap(status => [false, true].map(manager => ({ name: `${status}-${manager}`, keys: ['cirrhosis'], status, manager }))),
+  ...['candidate', 'verified', 'rejected'].flatMap(status => [false, true].map(manager => ({ name: `${status}-${manager}`, keys: ['cirrhosis'], status, manager }))),
   { name: 'provider-failure', keys: ['synthetic_educational_topic'], providerFailure: true },
   { name: 'schema-failure', keys: ['synthetic_educational_topic'], schemaFailure: true },
   { name: 'key-failure', keys: ['synthetic_educational_topic'], keyFailure: true },
@@ -129,6 +129,12 @@ for (const item of parityCases) test('Legacy/Node exact Learn JSON, model, usage
   });
   const legacy = await capture(true), node = await capture(false);
   assert.deepEqual(node, legacy);
+  if (item.name === 'catalog-results') assert.ok(node.body.suggestedReading.some((row: any) => row.id === '20000000-0000-4000-8000-000000000001' && row.source === 'radiographics' && row.abstractExcerpt === 'Synthetic useful abstract.'));
+  if ('status' in item) {
+    const mapping = node.body.suggestedReading.find((row: any) => row.source === 'radiopaedia');
+    if (item.status === 'rejected') assert.equal(mapping, undefined);
+    else { assert.equal(mapping.radiopaediaStatus, item.status); assert.equal(mapping.canManageMapping, item.manager); }
+  }
   assert.equal(node.status, /failure/.test(item.name) ? 400 : 200);
   for (const call of node.model) { assert.equal(call.store, false); assert.deepEqual(call.reasoning, { effort: 'low' }); assert.equal(call.text.format.name, 'canonical_radiology_learning_topics'); }
 });
@@ -278,7 +284,8 @@ test('Learn model changes are restricted to optional cancellation, with complete
 
 test('Synthetic Learn phase timings are recorded as local fixture measurements only', options, () => fixture(async f => {
   const samples = [];
-  for (const topicKeys of [['cirrhosis'], ['synthetic_educational_topic'], ['synthetic_educational_topic'], ['synthetic_first_topic', 'synthetic_second_topic']]) {
+  const { topicKey, title, ...content } = canonical('synthetic_durable_timing'); f.h.tables.knowledge_topics.push({ topic_key: topicKey, title, content });
+  for (const topicKeys of [['cirrhosis'], ['synthetic_durable_timing'], ['synthetic_educational_topic'], ['synthetic_educational_topic'], ['synthetic_first_topic', 'synthetic_second_topic']]) {
     const start = performance.now(), response = await post(f.port, { topicKeys }); assert.equal(response.status, 200); samples.push({ topicKeys, totalLocalHttpMs: performance.now() - start, timing: response.headers['server-timing'] ?? null });
   }
   await writeFile('/tmp/becquerel-learn-synthetic-timing.json', JSON.stringify({ environment: 'Node 24 cloud loopback; synthetic provider/database; no external latency measured', samples }, null, 2));

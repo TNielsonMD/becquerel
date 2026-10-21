@@ -1,5 +1,7 @@
 # Task 4E.1 — reconstructed standalone Learn integration
 
+**Final local validation complete: 582 tests + four scripts, twice; ready for review.**
+
 Starting checkpoint: `75d6497520a5e2b6356324733d7d19e5db987a47`, branch
 `codex/azure-migration-auth-boundary`, repository `TNielsonMD/becquerel`.
 This is an authorized reconstruction of work lost before commit, not a recovery
@@ -91,3 +93,33 @@ ledger times and equivalent mapping IDs/save keys are normalized. Clinical/educa
 content, cache metadata, ordering, privileges and model settings are compared exactly.
 Actual compiled artifacts are copied outside the repository and exercised without
 Next.js using controlled Supabase/OpenAI wire responses. No live service is involved.
+
+
+## Final validation and reviewed file scope
+
+Initial WIP validation above is historical. Final: 85 targeted Learn tests; 212 backend;
+372 migration/backend; 582 offline + four scripts twice; five selected compiled tests.
+Root/backend TypeScript, explicit build, 238-path comparison and diff check pass.
+Full commands, machine results and staging limitations are in TEST_RESULTS.md.
+
+| Production file | Authorized change |
+| --- | --- |
+| `backend/src/routes/learn.ts` | New complete-JSON adapter, body bound, fresh mapping permission, creator-work accounting |
+| `backend/src/app.ts` | Learn admission and independent 1..180000-ms deadline options; existing lifecycle reused |
+| `backend/src/clinical/body.ts` | Optional smaller limit, existing 1-MiB default preserved |
+| `lib/learn/service.ts` | Managed shared work, independent waiters/deadline, observation and cleanup |
+| `lib/learn/topicRepository.ts` | Optional signal and cancellation checkpoints |
+| `lib/ai/learn.ts` | Optional model signal only; original normalized source hash matches |
+| `lib/learn/suggestedReading.ts` | Optional signal and draining already-started siblings |
+| `lib/radiographics/embedding.ts` | Optional model signal/checkpoints, original embedding parameters |
+| `lib/radiographics/search.ts` | Optional embedding/PostgREST cancellation, original search arguments |
+| `lib/radiopaedia/topicMapping.ts` | Optional resolver cancellation; original normalized source hash matches |
+
+Test changes: new `tests/migration/learn-backend.test.ts`, `learn-lifecycle.test.ts` and
+`backend/compiled-learn-fixture.cjs`; updated `auth-cancellation.test.ts`,
+`boundary-guard.test.ts`, `impression-backend.test.ts`, `review-backend.test.ts`.
+Tooling: updated `scripts/migration-offline.mjs`; new `migration-learn-fingerprints.mjs`.
+Documentation: this document, LEARN_DEADLINE_HARDENING.md, BASELINE.md, API_CONTRACTS.md,
+MIGRATION_ACCEPTANCE.md, TEST_RESULTS.md, test-results.json,
+task4e1a-learn-fingerprints.json and task4e1a-learn-synthetic-timing.json.
+No other production sources, dependency files or historical manifests changed.

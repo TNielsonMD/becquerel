@@ -1,3 +1,8 @@
+> **Current Task 4E.1/4E.1A reconstruction: 582 passing tests + four standalone scripts,
+> full offline suite passed twice; zero failures/skips/TODOs.** Historical records below
+> remain unchanged in meaning. See the final reconstruction section and machine-readable
+> `test-results.json.task4E1Reconstruction.finalValidation` for this run's evidence.
+
 # Task 2 offline validation results
 
 **Current status after Task 4C.2: 451 passing tests plus four standalone scripts;
@@ -680,3 +685,65 @@ Compiled Learn synthetic HTTP test passed, including independent HTTP/shared tim
 and late usage. Backend TypeScript and build passed. Initial source comparison passes
 238 paths/nine historical manifests. Full post-reconstruction validation is pending
 at this WIP checkpoint; final executed results will be appended, preserving this record.
+
+
+## Task 4E.1 + 4E.1A reconstruction — final validated results
+
+Starting revision `75d6497520a5e2b6356324733d7d19e5db987a47`; preservation checkpoint
+`9a436a37af4fc64e7530336d601ab4c723676533`. Node v24.19.0/npm 11.9.0, Linux cloud.
+These are newly executed results, distinct from the lost workspace's 557/59/196 reports.
+
+| Executed command/check | Passed | Failed | Skipped/TODO | Exit |
+| --- | ---: | ---: | ---: | ---: |
+| Targeted Learn HTTP + resolver lifecycle (command below) | 85 | 0 | 0/0 | 0 |
+| `npm run test:backend -- --results /tmp/becquerel-backend-accepted.json` | 212 | 0 | 0/0 | 0 |
+| `npm run test:migration -- --results /tmp/becquerel-migration-final.json` | 372 (160 migration + 212 backend) | 0 | 0/0 | 0 |
+| `npm run test:offline -- --results /tmp/becquerel-offline-accepted-1.json` | 582 + 4 scripts | 0 | 0/0 | 0 |
+| `npm run test:offline -- --results /tmp/becquerel-offline-accepted-2.json` | 582 + 4 scripts | 0 | 0/0 | 0 |
+| `npm run typecheck -- --incremental false` | static check | 0 | — | 0 |
+| `node node_modules/typescript/bin/tsc -p backend/tsconfig.json` | static check | 0 | — | 0 |
+| `npm run backend:build` | build | 0 | — | 0 |
+| Selected compiled HTTP tests (command below) | 5 | 0 | 0/0 | 0 |
+| `node scripts/migration-learn-fingerprints.mjs` | 238 paths / 9 historical manifests | 0 | — | 0 |
+| `git diff --check` | clean | 0 | — | 0 |
+
+```sh
+node --conditions=react-server --import ./tests/migration/backend/loopback-preload.mjs --import tsx --test --test-concurrency=1 tests/migration/learn-backend.test.ts tests/migration/learn-lifecycle.test.ts
+node --conditions=react-server --import ./tests/migration/backend/loopback-preload.mjs --import tsx --test --test-concurrency=1 --test-name-pattern='[Cc]ompiled' tests/migration/backend.test.ts tests/migration/learn-backend.test.ts
+```
+
+The final offline runs took 57599 ms and 51986 ms across suite subprocesses.
+Baseline: 496 tests + four scripts. Added: 75 Learn HTTP/contract tests, ten resolver/SDK
+lifecycle tests and one additive-fingerprint adversarial test = 86 additional tests.
+The 22 valid/failure legacy-versus-Node cases and eight strict-input comparisons assert
+complete content/status/accounting parity; catalog results and schema-valid candidate,
+verified/rejected mapping behavior are explicitly checked. An initial fixture review
+corrected `approved` to the real `verified` database status before both final full runs.
+The migration command preceded that test-fixture-only review; both final full offline
+runs and the final backend/targeted runs exercise the reviewed fixtures.
+
+Compiled artifacts were copied to fresh directories outside the repository and executed
+without Next.js. Tests cover health/auth, existing Review/Impression, Learn generation,
+sharing/disconnect, independent deadlines, late usage, revocation and shutdown. Real SDK
+JSON parsing and getUser wire transports use controlled synthetic responses. No real
+Auth/model/database service was contacted. Offline guard code and loopback allowlisting
+are unchanged; existing adversarial guard tests still fail child processes on swallowed
+unexpected external attempts. No unhandled rejections or dangling handles were observed.
+
+The runner adds Learn only to the loopback backend group and serializes backend test
+files because compiled suites rebuild/copy the same dist directory. Request-concurrency
+tests remain concurrent. Existing unknown-route assertions now expect Learn GET 405;
+other unknown routes retain 404. The catalog/mapping source-normalization guard admits
+only optional cancellation plumbing; the original normalized hashes still match.
+
+Clinical prompts/models/schemas, auth implementation, Vercel routes/SSR, frontend,
+Second Look identity and atomic SQL, pricing/accounting and dependency manifests remain
+unchanged. Ten production Learn/transport files plus the test runner form the reviewed
+11-path overlay; all nine historical manifests remain byte-identical. Source and file
+rationales are in `task4e1a-learn-fingerprints.json` and LEARN_BACKEND_INTEGRATION.md.
+No Azure resources, production database operations, frontend cutover or merge occurred.
+
+Remaining gates: real Learn latency/ingress calibration; SDK non-cooperative retry waits;
+late accounting durability on forced exit; multi-instance cache behavior; separate
+Task 4E.2 SSR/browser-direct integration. Local Task 4E.1/4E.1A reconstruction is ready
+for approval. Task 4E.2 is not implemented.

@@ -247,3 +247,8 @@ historical, not this run's results. New additive evidence:
 All nine prior manifests remain unchanged. Production changes are restricted to ten
 Learn/transport files; the eleventh overlay entry is the offline runner. See the Learn
 integration/deadline documents and additive test-result record for validation status.
+
+Final reconstructed baseline: 582 tests + four standalone scripts, full offline suite
+passed twice with zero failures/skips/TODOs. 85 targeted Learn tests, 212 backend,
+372 migration/backend, five selected compiled tests; root/backend TypeScript, build
+and 238-path comparison pass. See additive test-results.json evidence.
