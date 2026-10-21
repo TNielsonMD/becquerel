@@ -150,3 +150,18 @@ Task 4B body/encoding/auth/admission conventions apply. Review adds 504 review_t
 and 400 invalid_trace_id. Valid x-becquerel-trace-id/x-r-aid-trace-id operation IDs are
 preserved for existing deduplication, bounded to 1–128 safe ASCII characters. See
 FULL_REVIEW_BACKEND_INTEGRATION.md for database, ownership and collision limitations.
+
+
+## Task 4C.1 additive operation-identity update
+
+Current checker: `node scripts/migration-operation-fingerprints.mjs` (236 sources;
+all six historical manifests preserved). UUIDv4 replaces the 24-bit browser/server
+generators. Review operation identity is (verified user_id, operation_id); historical
+request_id remains a unique storage alias. Both Review paths use the shared resolver.
+The additive migration must be applied before deploying that adapter; nothing has been
+applied remotely. Same-user retries deduplicate, different users with identical IDs
+persist independently, and existing event/exposure/feedback UUIDs are preserved.
+422 tests plus four scripts pass; full offline suite passes twice. See
+OPERATION_IDENTITY_HARDENING.md for SQL/privilege changes, complete validation, mixed-version
+rollout limits and the required real PostgreSQL concurrency/deployment gates.
+Task 4C.2/4D has not begun; no commit, push, merge or deployment in Task 4C.1.

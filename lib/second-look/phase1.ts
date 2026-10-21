@@ -121,19 +121,18 @@ export async function applySecondLookPhase1(
   if (!prelim.length) return { ...response, secondLook: [] };
 
   const eventContext = prelim[0].context;
-  const eventId = randomUUID();
-  const { error: eventInsertError } = await db.from("review_events").upsert({
-    id: eventId,
-    user_id: userId,
-    request_id: requestId,
-    canonical_study_type: eventContext.canonicalStudyType,
-    modality: eventContext.modality,
-    body_region: eventContext.bodyRegion,
-    context_tags: [...new Set(prelim.flatMap(entry => entry.context.contextTags))],
-  }, { onConflict: "request_id", ignoreDuplicates: true });
-  if (eventInsertError) throw eventInsertError;
-  const { data: reviewEvent, error: eventError } = await db.from("review_events").select("id").eq("request_id", requestId).eq("user_id", userId).single();
-  if (eventError || !reviewEvent) throw eventError ?? new Error("Review event could not be resolved.");
+  // The submitted operation ID is scoped by verified user identity inside the RPC.
+  // Historical request_id remains a globally unique storage/correlation alias.
+  const { data: reviewEventId, error: eventError } = await db.rpc("resolve_second_look_review_event", {
+    p_user_id: userId,
+    p_operation_id: requestId,
+    p_canonical_study_type: eventContext.canonicalStudyType,
+    p_modality: eventContext.modality,
+    p_body_region: eventContext.bodyRegion,
+    p_context_tags: [...new Set(prelim.flatMap(entry => entry.context.contextTags))],
+  });
+  if (eventError || typeof reviewEventId !== "string") throw new Error("Review event identity unavailable.");
+  const reviewEvent = { id: reviewEventId };
 
   const conceptIds = [...new Set(prelim.map(entry => entry.concept.id))];
   const contextScopes = [...new Set(prelim.map(entry => entry.context.contextScope))];

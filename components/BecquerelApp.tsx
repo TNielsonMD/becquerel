@@ -450,7 +450,7 @@ type ClientLatencyTrace = {
 
 function createClientTrace(kind: ClientLatencyTrace["kind"]): ClientLatencyTrace {
   return {
-    requestId: `BECQUEREL-LATENCY-${crypto.getRandomValues(new Uint8Array(3)).reduce((value, byte) => value + byte.toString(16).padStart(2, "0"), "").toUpperCase()}`,
+    requestId: crypto.randomUUID(),
     kind,
     origin: performance.now(),
     marks: { clickOrLoadStart: 0 },

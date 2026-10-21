@@ -1,0 +1,17 @@
+{
+  "algorithm": "sha256",
+  "historicalManifests": {
+    "source-fingerprints.json": "0b7a099a44e7a99a61e945267383207864ce27d250a15294db80139376d7f5bc",
+    "task3-auth-fingerprints.json": "9907200bb5f9d747ae7e2c4c403b43e497247f1bbbb540a0bc75512bffe8a966",
+    "task4a-backend-fingerprints.json": "ff1d77203e86cc222fed5dccacff4b694c41a0695e6b03fbd264c93fe1a6d18f",
+    "task4a1-cancellation-fingerprints.json": "3c8543e3c8434f757d26f33be6b324cc4ea5942c07b1065c5c97ec24afee3027",
+    "task4b-impression-fingerprints.json": "c765617c8358e2dfcd0a7d605b173f61d3eb5627b01e923134ec8a451193e924",
+    "task4c-review-fingerprints.json": "b5eee5bc3ab836f8bd6b295e7023909e390f83eb875417a068acb95222199544"
+  },
+  "files": {
+    "components/BecquerelApp.tsx": "89e8a889c42e776e6e9a7b72a8cd25441838bbfd3e2a864c6c5cb0244fc7639b",
+    "lib/latency/trace.ts": "35b9ad5e1a25e6f9b2b84f7fe29a638ae55ef13f335bcd2895dc0a19843b9843",
+    "lib/second-look/phase1.ts": "ec76b2f5d7bef970c256c64eb81ace8840a96f173c6bf21fea077a892f93ad55",
+    "supabase/migrations/20261021150000_review_operation_identity.sql": "c229c18008b9b3e925b95a0b9b6e8f5020db94560d57659bd4fa100468809dae"
+  }
+}

@@ -1,6 +1,6 @@
 # Task 2 offline validation results
 
-**Current status after Task 4C: 410 passing tests plus four standalone scripts;
+**Current status after Task 4C.1: 422 passing tests plus four standalone scripts;
 zero failures or TODOs.** Earlier Task 2/2A/3 records remain below. Additive `task4A`, `task4A1`, `task4B` and `task4C`
 results preserve that history. All evidence is offline; deployed verification is
 still required. See AUTHENTICATION_BOUNDARY.md.
@@ -538,3 +538,19 @@ Exact results, commands, file scope, timing and known limitations are in
 FULL_REVIEW_BACKEND_INTEGRATION.md and additive test-results.json.task4C.
 Validation preceded the user-authorized Task 4C commit/push. No merge, production
 change or Task 4D optimization occurred.
+
+
+## Task 4C.1 — operation identity maintenance
+
+All prior Task 4C records remain historical evidence. Task 4C.1 begins from clean,
+remote-matched 3033c4adb12ee382b059191cc497b1cbfb1f3927. Final results: 128 backend,
+84 migration-only (212 combined), 422 offline tests plus four assertion scripts;
+full offline suite passed twice, zero failures/skips/TODOs. Targeted actual SQL/generator/
+feedback suites: 8 passing. Root/backend TypeScript, backend build, compiled HTTP smoke
+and disconnect cases, 236-path additive fingerprint comparison and diff whitespace pass.
+
+New UUIDv4 generation and user-scoped operation resolution preserve historical event/
+feedback links and both clinical paths. Six historical manifests remain byte-identical.
+See OPERATION_IDENTITY_HARDENING.md for every changed file, root cause, deployment order,
+rollback strategy, validation commands and honest PGlite concurrency limits. New additive
+machine-readable evidence: test-results.json.task4C1. No commit/push or live migration.

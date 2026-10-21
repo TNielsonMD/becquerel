@@ -192,3 +192,18 @@ Current additive checker passes 235 paths; five historical manifests remain inta
 No Vercel/frontend/deployment/SQL changes or Task 4D optimization. Remaining database
 partial-write, global operation-ID collision, privacy and staging gates are explicit in
 FULL_REVIEW_BACKEND_INTEGRATION.md. Task 4C was validated before the user authorized its migration-branch checkpoint.
+
+
+## Task 4C.1 additive operation-identity update
+
+Current checker: `node scripts/migration-operation-fingerprints.mjs` (236 sources;
+all six historical manifests preserved). UUIDv4 replaces the 24-bit browser/server
+generators. Review operation identity is (verified user_id, operation_id); historical
+request_id remains a unique storage alias. Both Review paths use the shared resolver.
+The additive migration must be applied before deploying that adapter; nothing has been
+applied remotely. Same-user retries deduplicate, different users with identical IDs
+persist independently, and existing event/exposure/feedback UUIDs are preserved.
+422 tests plus four scripts pass; full offline suite passes twice. See
+OPERATION_IDENTITY_HARDENING.md for SQL/privilege changes, complete validation, mixed-version
+rollout limits and the required real PostgreSQL concurrency/deployment gates.
+Task 4C.2/4D has not begun; no commit, push, merge or deployment in Task 4C.1.

@@ -47,7 +47,17 @@ export class RouteHarness {
     id: randomUUID(), model: params.model, usage: { input_tokens: 100, output_tokens: 20, input_tokens_details: { cached_tokens: 10 }, output_tokens_details: { reasoning_tokens: 5 } },
     output_parsed: params.text.format.name === 'radiology_review' ? structuredClone(REVIEW) : { impression: ['Renal lesion.'], reconciliationAlerts: [] },
   });
-  rpc: (name: string, body: any) => any = name => { throw new Error(`Unexpected in-memory RPC: ${name}`); };
+  rpc: (name: string, body: any) => any = (name, body) => {
+    if (name !== 'resolve_second_look_review_event') throw new Error(`Unexpected in-memory RPC: ${name}`);
+    const rows = this.tables.review_events;
+    const existing = rows.find(row => row.user_id === body.p_user_id && row.operation_id === body.p_operation_id);
+    if (existing) return existing.id;
+    const row = { id: randomUUID(), user_id: body.p_user_id, operation_id: body.p_operation_id,
+      request_id: rows.some(row => row.request_id === body.p_operation_id) ? randomUUID() : body.p_operation_id,
+      canonical_study_type: body.p_canonical_study_type, modality: body.p_modality,
+      body_region: body.p_body_region, context_tags: body.p_context_tags };
+    rows.push(row); return row.id;
+  };
   private restore: (() => void)[] = [];
 
   install() {

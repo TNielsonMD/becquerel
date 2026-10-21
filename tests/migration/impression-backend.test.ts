@@ -90,7 +90,7 @@ for (const item of cases) test('Legacy/listening Node complete-JSON and model/ac
   assert.equal(next.status, old.status); assert.deepEqual(next.body, oldJson); assert.deepEqual(next.body, output);
   assert.equal(next.headers['cache-control'], old.headers.get('cache-control'));
   assert.match(next.headers['content-type'], /^application\/json/);
-  assert.match(next.headers['x-becquerel-trace-id'], /^BECQUEREL-LATENCY-[A-F0-9]{6}$/);
+  assert.match(next.headers['x-becquerel-trace-id'], /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
   assert.deepEqual(f.h.providerCalls.at(-1), oldCall);
   assert.equal(oldCall.store, false); assert.equal(oldCall.stream, undefined);
   assert.deepEqual(normalize(ledger(f.h)), oldLedger);

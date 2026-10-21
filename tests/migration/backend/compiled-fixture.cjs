@@ -38,6 +38,17 @@ globalThis.fetch = async (input, init) => {
       if (body.length !== 1 || body[0].input_tokens !== 100 || body[0].output_tokens !== 20) throw new Error('Compiled usage mismatch.');
       usageRows += body.length;
     }
+    if (url.pathname === '/rest/v1/rpc/resolve_second_look_review_event') {
+      const rows = tables.review_events;
+      let row = rows.find(row => row.user_id === body.p_user_id && row.operation_id === body.p_operation_id);
+      if (!row) {
+        row = { id: crypto.randomUUID(), user_id: body.p_user_id, operation_id: body.p_operation_id,
+          request_id: rows.some(row => row.request_id === body.p_operation_id) ? crypto.randomUUID() : body.p_operation_id,
+          canonical_study_type: body.p_canonical_study_type, modality: body.p_modality, body_region: body.p_body_region, context_tags: body.p_context_tags };
+        rows.push(row);
+      }
+      return Response.json(row.id);
+    }
     const table = tables[url.pathname.slice('/rest/v1/'.length)];
     if (!table) throw new Error('Unconfigured compiled table.');
     const matches = row => [...url.searchParams].every(([key, value]) => {

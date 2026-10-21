@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { randomBytes } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import { performance } from "node:perf_hooks";
 
 export type LatencyMetadata = Record<string, string | number | boolean | null | undefined>;
@@ -33,8 +33,8 @@ export function createLatencyTrace(kind: LatencyTrace["kind"], requestId = creat
   return { requestId, kind, startedAt: new Date().toISOString(), events: [], diagnostics: { sdkRetries: 0, sdkTimeouts: 0, sdkRetryReasons: [] }, now: () => performance.now() - origin };
 }
 
-export function createLatencyRequestId() {
-  return `BECQUEREL-LATENCY-${randomBytes(3).toString("hex").toUpperCase()}`;
+export function createLatencyRequestId(): string {
+  return randomUUID();
 }
 
 export function currentLatencyTrace() {
