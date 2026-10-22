@@ -178,3 +178,8 @@ New validation:1351 tests+4 scripts in each of two full offline runs;628 backend
 ## Task 4G.2 resumption boundary (2026-10-21; validation pending)
 
 Model-pricing/backfill is sensitive operational processing. The new form sends a fixed-operation bearer request directly to the configured backend; the relative pricing destination is removed from the browser inventory. Vercel receives no pricing/backfill request from this client. The legacy cookie endpoint remains for deployed clients, pending the later endpoint-retirement task. No new relay/fallback, browser service-role key, SQL selector or browser persistence is added. Historical usage and pricing calculations stay in the shared server-only service. Full HTTP/browser validation is still required; see MODEL_PRICING_BACKFILL_MIGRATION.md.
+
+
+## Task 4G.2 local completion — 2026-10-21
+
+The new model-pricing client is verified backend-direct through the fixed privileged transport. Rendered Chrome observed zero frontend pricing requests and zero unexpected app destinations; actual Node listeners separately verify bearer authorization and CORS. Pricing is sensitive operational metadata, not a permitted Vercel destination. Legacy handlers remain for existing releases; this is not a global boundary audit, stale-client retirement or deployed PHI/CSP validation. Those gates remain separately scoped.

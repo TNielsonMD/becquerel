@@ -318,3 +318,8 @@ New validation:1351 tests+4 scripts in each of two full offline runs;628 backend
 ## Task 4G.2 resumption checkpoint (2026-10-21)
 
 Authoritative remote WIP: `b4353f93347e49f40849748bdc99639aa660bf67`, parent/last fully validated checkpoint: `29e8482e176a0c9143f0e9b034218c2a8b2601ea`. Retrieved through GitHub because terminal DNS is unavailable. Source blob, tree and commit identities were verified; full missing history back to the existing local checkout was restored without changing either pre-existing dirty checkout. Task 4G.1 checker passes on the exact archived validated checkpoint (279 paths). New pricing checker passes on 283 paths, fourteen reviewed deltas and seventeen immutable historical manifests. No existing manifest was rewritten. Status remains validation pending because actual loopback listeners are denied.
+
+
+## Task 4G.2 local completion — 2026-10-21
+
+Actual starting remote/local commit was `2ae52105ec2f7df0b28579f81668a93072419076`; available `96ea08d` has the identical tree, so no recovery cherry-pick/reset was needed. WIP `21d75e71e4f66dd79b5419ca9f1a6af228b5f9db` was pushed before final validation. Current pricing protection covers 284 paths, 17 unchanged historical manifests and 15 explicit reviewed source/tooling paths, including the isolated frontend build's file-URL correction for spaced paths. The prior primary checker independently passes its exact `29e8482` checkpoint (279 paths). Both final full offline runs pass 1,448 tests plus four assertion scripts. Earlier failed records remain historical evidence.

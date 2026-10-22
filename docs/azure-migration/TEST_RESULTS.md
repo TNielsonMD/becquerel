@@ -988,3 +988,32 @@ Source: remote WIP b4353f93347e49f40849748bdc99639aa660bf67; fully validated par
 - Root/backend TypeScript, backend build and isolated frontend production build pass. Historical primary fingerprint checker passes on the exact validated source (279 paths); pricing checker passes on 283 paths with seventeen historical manifests preserved. Git connectivity and diff whitespace checks pass.
 
 Not a validated completion checkpoint. Actual pricing HTTP behavior, copied compiled pricing HTTP coverage and real React/browser mutation/lifecycle acceptance remain open. No remote update, deployment or merge. Full machine-readable attempt records are additive under task4g2Resumption in test-results.json. See MODEL_PRICING_BACKFILL_MIGRATION.md and TASK4G2_RESUMPTION_REPORT.md.
+
+
+## Task 4G.2 local completion — newly executed 2026-10-21
+
+This supersedes the blocked completion status above; prior evidence remains intact. The actual starting checkout and fetched remote head were `2ae5210`; the available `96ea08d` commit has the identical tree. WIP `21d75e7` was safely pushed before final validation.
+
+| Command/check | Passed | Failed | Skipped/TODO | Result |
+| --- | ---: | ---: | ---: | --- |
+| Targeted pricing SQL + transport | 71 | 0 | 0 | pass |
+| Rendered Chrome pricing lifecycle/deadline | 8 | 0 | 0 | pass |
+| Focused pricing HTTP/runtime, included in backend | 13 | 0 | 0 | pass; 3 copied CJS/SQL modes |
+| npm run test:backend | 643 | 0 | 0 | pass |
+| npm run test:migration | 1189 | 0 | 0 | pass; 546 migration + 643 backend |
+| npm run test:offline, final 1 | 1448 + 4 scripts | 0 | 0 | pass |
+| npm run test:offline, final 2 | 1448 + 4 scripts | 0 | 0 | pass |
+| npm run typecheck -- --incremental false | — | 0 | — | pass |
+| node node_modules/typescript/bin/tsc -p backend/tsconfig.json | — | 0 | — | pass |
+| npm run backend:build | — | 0 | — | pass |
+| node scripts/migration-frontend-build.mjs | — | 0 | — | pass; isolated synthetic public config/fonts/branding fallback |
+| Historical primary checker on exact 29e8482 archive | 279 paths | 0 | — | pass; 16 historical manifests |
+| node scripts/migration-pricing-fingerprints.mjs | 284 paths | 0 | — | pass; 17 historical manifests, 15 reviewed paths |
+| Browser AST destination inventory | 10 known sites | 0 | — | pass; zero unreviewed changes |
+| git diff --check | — | 0 | — | pass |
+
+Machine record: `test-results.json.task4g2LocalCompletion`, including both final run expansions/durations and diagnostic corrections. Existing outbound guards remain active. HTTP listeners/Chrome/Git required permission outside the execution sandbox; the listener check then succeeded. No security tests were disabled. No unexpected app/dependency requests, unhandled rejections or dangling final test work were observed.
+
+Chrome used the existing bundled Playwright Core 1.62.1 via `BECQUEREL_BROWSER_TEST_MODULE` and installed Chrome 156.0.8078.48. Set that variable to an available module or provide resolvable `playwright-core`; optional `BECQUEREL_TEST_CHROME` selects an executable. Missing tooling fails acceptance rather than skips tests. The full commands were `npm run test:offline -- --results /tmp/4g2-offline-final-1.json` and the corresponding `-2.json`, with that module override.
+
+The copied distribution runs outside the repository/Next with actual SDK Auth and pricing service against the historical PGlite SQL schema. The real React browser uses synthetic identity/fetch only and separately verifies direct requests, double submission, safe errors, explicit verification, analytics refresh, retained controls, sign-out/account/unmount and actual deadline/late-response behavior. These are local acceptance results, not deployed Supabase/Azure, multi-connection PostgreSQL, ingress, CSP/OAuth, PHI controls or forced-exit accounting approval. See `TASK4G2_LOCAL_COMPLETION_REPORT.md`.

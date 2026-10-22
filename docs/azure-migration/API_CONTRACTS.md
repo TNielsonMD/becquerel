@@ -300,3 +300,8 @@ New validation:1351 tests+4 scripts in each of two full offline runs;628 backend
 ## Task 4G.2 resumption — validation pending (2026-10-21)
 
 The direct backend `POST /api/developer/model-pricing` and retained cookie adapter share the exact legacy pricing schema/service. Success remains `{ok:true,updated:number}`. Strict validation/duplicate conflicts are confirmed 400 rejections; standalone 503 failures, 504 deadlines and lost/malformed acknowledgements are uncertain and never automatically replayed. See [MODEL_PRICING_BACKFILL_MIGRATION.md](MODEL_PRICING_BACKFILL_MIGRATION.md) for field mappings, partial persistence, capacity and operator verification. Actual listening HTTP/compiled/browser acceptance remains blocked by local listener permissions.
+
+
+## Task 4G.2 local completion — 2026-10-21
+
+Task 4G.2 direct pricing acceptance now passes actual HTTP and copied production CJS tests. Strict six-field input, duplicate version rejection, `{ok:true,updated:number}` acknowledged-statement counting, conditional null-cost updates and uncertainty contracts are unchanged. Eight rendered Chrome tests verify direct pricing and analytics refresh. Details and authorized read-only recovery SQL: MODEL_PRICING_BACKFILL_MIGRATION.md. Legacy cookie routing remains available for deployed clients.

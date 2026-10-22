@@ -37,3 +37,8 @@ Even a minimal Node HTTP server cannot bind 127.0.0.1 in this execution sandbox:
 Resume in an execution environment that permits loopback listeners. Execute/fix the new pricing HTTP tests, finish copied standalone compiled pricing HTTP tests and real React/browser pricing lifecycle tests, then run the complete offline suite twice with zero failures, skipped tests or TODOs. Revalidate root/backend TypeScript, backend/frontend builds, the additive checker, browser AST destinations and git diff --check. Only then create and push a validated completion commit, with a remote-head concurrency check. Do not deploy Azure or merge main.
 
 The changes are retained as a local validation-pending checkpoint. The remote branch remains at its verified input WIP; no remote write is claimed.
+
+
+## Subsequent local completion — 2026-10-21
+
+The blocked report above is retained as historical evidence. The later local session recovered its exact tree from remote `2ae5210`, resolved execution-sandbox listener access, completed HTTP/Chrome/copied-runtime validation and passed both complete offline runs. See [the completion report](TASK4G2_LOCAL_COMPLETION_REPORT.md) and `test-results.json.task4g2LocalCompletion` for newly executed evidence.

@@ -393,3 +393,8 @@ New validation:1351 tests+4 scripts in each of two full offline runs;628 backend
 - Root/backend TypeScript, backend/frontend source builds and non-listening test coverage pass.
 - Required full offline runs remain failing at the backend stage because this environment denies loopback listeners (`EPERM`). Actual pricing HTTP, copied compiled pricing HTTP and React/browser mutation/lifecycle acceptance are not validated.
 - Do not mark this task validated, deploy, merge, retire legacy endpoints or promote a completion commit until every remaining gate passes.
+
+
+## Task 4G.2 local completion — 2026-10-21
+
+All Task 4G.2 local gates now pass: real pricing HTTP/SQL, rendered React browser lifecycle, copied standalone production distribution, root/backend TypeScript, both builds, destination inventory and fingerprints. Two complete offline runs each pass 1,448 tests plus four assertion scripts with zero failures/skips/TODOs. Operator uncertainty/recovery and remaining real PostgreSQL/Azure ingress/shutdown risks are documented. Task 4G.3 may be separately authorized; it has not begun. No deployment or main merge occurred.
