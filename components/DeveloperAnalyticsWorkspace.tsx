@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
 import { usePrivilegedSession } from '@/lib/developer-database/browser-session';
 import type { AnalyticsData } from '@/lib/member-analytics/types';
@@ -19,6 +19,8 @@ const descriptions = {analytics:'Product usage and retention',costs:'Usage spend
 export function DeveloperAnalyticsWorkspace({kind,memberId,query,refreshKey,deployment}: Props) {
  const session = usePrivilegedSession(), [retry,setRetry] = useState(0);
  const key = JSON.stringify([session.owner,kind,memberId,query,refreshKey,retry]);
+ const latestKey=useRef(key);latestKey.current=key;
+ const alive=useRef(false);useEffect(()=>{alive.current=true;return()=>{alive.current=false;};},[]);
  const [state,setState] = useState<{key:string;value?:Result;error?:string;missing?:boolean}>();
  useEffect(() => {
   if (session.blocked) return;
@@ -38,13 +40,20 @@ export function DeveloperAnalyticsWorkspace({kind,memberId,query,refreshKey,depl
   return () => { active=false;controller.abort(); };
  // key includes all request inputs by value; unrelated parent renders must not reload history.
  },[key,session,session.blocked]);
+ async function refreshPricingAnalytics(){
+  const response=await session.request('memberAnalytics','GET',{});
+  if(!response.ok)throw new Error('Analytics unavailable.');
+  const value=await response.json();if(!value.data||!Array.isArray(value.data.members)||value.data.warnings?.length)throw new Error('Analytics incomplete.');
+  if(!alive.current||session.blocked||latestKey.current!==key)throw new Error('Analytics scope changed.');
+  setState({key,value});
+ }
  if(session.blocked)return <section role="alert">Developer analytics are unavailable. Sign in with an authorized developer account.</section>;
  const current = state?.key === key ? state : undefined;
  const controls = <button type="button" onClick={()=>setRetry(n=>n+1)}>Refresh analytics</button>;
  if(current?.missing)return <main><h1>Member not found</h1><Link href="/developer/members">← All members</Link></main>;
  if(!current?.value)return <section aria-busy={!current?.error}><h1>{titles[kind]}</h1><p role={current?.error?'alert':'status'}>{current?.error??'Loading analytics…'}</p>{current?.error&&controls}</section>;
  const value=current.value;
- if(kind==='members')return <>{controls}<MemberAnalyticsList data={value.data as AnalyticsData}/></>;
+ if(kind==='members')return <>{controls}<MemberAnalyticsList data={value.data as AnalyticsData} onPricingRefresh={refreshPricingAnalytics}/></>;
  if(kind==='member'){
   const data=value.data as AnalyticsData,member=data.members.find(m=>m.id===memberId);
   return member?<>{controls}<MemberAnalytics key={key} data={data} member={member}/></>:<p>Member not found.</p>;

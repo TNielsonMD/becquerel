@@ -1,5 +1,6 @@
 import { z } from 'zod';
 export const privilegedPaths = {
+  modelPricing: { path: '/api/developer/model-pricing', methods: ['POST'] },
   memberAnalytics: { path: '/api/developer/member-analytics', methods: ['GET'] },
   console: { path: '/api/developer/console', methods: ['GET'] },
   catalog: { path: '/api/developer/database/catalog', methods: ['GET'] },

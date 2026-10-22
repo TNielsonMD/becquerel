@@ -1,3 +1,4 @@
+import { MODEL_PRICING_DEADLINE_MS } from '../../lib/member-analytics/model-pricing-contract';
 import {handlePrimaryCors} from './primary-cors';
 import { becqi } from './routes/becqi';
 import { writeBecqiResponse } from './streaming';
@@ -27,6 +28,7 @@ export type ApplicationOptions = {
   reviewDeadlineMs?: number;
   developerAllowedOrigins?: readonly string[];
   developerDeadlineMs?: number;
+  modelPricingDeadlineMs?: number;
   supportAllowedOrigins?: readonly string[];
   feedbackDeadlineMs?: number;
   interactionDeadlineMs?: number;
@@ -67,6 +69,8 @@ export function createApplication(options: ApplicationOptions = {}) {
   const developerOrigins = learnCorsOrigins(options.developerAllowedOrigins ?? (process.env.BECQUEREL_DEVELOPER_ALLOWED_ORIGINS?.split(',').map(value => value.trim()).filter(Boolean) ?? []));
   const developerDeadline = options.developerDeadlineMs ?? 30_000;
   if (!Number.isSafeInteger(developerDeadline) || developerDeadline < 1 || developerDeadline > 60_000) throw new Error('Invalid privileged deadline.');
+  const pricingDeadline = options.modelPricingDeadlineMs ?? MODEL_PRICING_DEADLINE_MS;
+  if (!Number.isSafeInteger(pricingDeadline) || pricingDeadline < 1 || pricingDeadline > MODEL_PRICING_DEADLINE_MS) throw new Error('Invalid model pricing deadline.');
   const becqiOrigins=learnCorsOrigins(options.becqiAllowedOrigins??(process.env.BECQUEREL_BECQI_ALLOWED_ORIGINS?.split(',').map(v=>v.trim()).filter(Boolean)??[]));
   const becqiDeadline=options.becqiDeadlineMs??240_000;
   if(!Number.isSafeInteger(becqiDeadline)||becqiDeadline<1||becqiDeadline>240_000)throw new Error('Invalid Becqi deadline.');
@@ -150,7 +154,15 @@ export function createApplication(options: ApplicationOptions = {}) {
         return {streamed:true};
       }
       if (privileged) {
-        controller.signal.throwIfAborted(); phase = 'privileged'; clearTimeout(timer); timer = setTimeout(expire, developerDeadline);
+        controller.signal.throwIfAborted(); phase = 'privileged'; clearTimeout(timer);
+        const budget = privileged === 'modelPricing' ? pricingDeadline : developerDeadline;
+        timer = setTimeout(expire, budget);
+        if (privileged === 'modelPricing') {
+          const socket = request.socket, previous = socket.timeout ?? 0;
+          socket.setTimeout(budget + 1000);
+          const restore = () => { response.off('finish', restore); response.off('close', restore); if (!socket.destroyed) socket.setTimeout(previous); };
+          response.once('finish', restore); response.once('close', restore);
+        }
         return { result: await privilegedRoute(request, privileged, user, controller.signal) };
       }
       if (support) {

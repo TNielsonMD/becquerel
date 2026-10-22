@@ -10,6 +10,7 @@ const require=createRequire(resolve('package.json')),Module=require('node:module
 function stub(name:string,value:any){const id=require.resolve(name);require.cache[id]={id,filename:id,loaded:true,exports:value} as any;}
 stub('next/link',{__esModule:true,default:({href,children,...props}:any)=><a href={href} {...props}>{children}</a>});
 stub('next/navigation',{useRouter:()=>({refresh(){},push(){}})});
+stub('./lib/developer-database/browser-session.tsx',{usePrivilegedSession:()=>({blocked:false})});
 const data=consoleFixture(),filters={scope:'all',range:'30',grain:'daily',page:1,sort:'month',workflow:'all'};
 const member={id:'00000000-0000-4000-8000-000000000001',email:'synthetic@example.invalid',firstName:'Synthetic',lastName:'Member',isActive:true,isDeveloper:false,createdAt:data.meta.now,userId:'u1',displayName:'Synthetic Member',accountCreatedAt:data.meta.now,lastSignIn:null,firstSignIn:null,preferences:null};
 const analytics={members:[member],requests:[],usage:[],interactions:[],exposures:[],feedback:[],topics:[],articles:[],concepts:[],trackingSince:data.meta.now,warnings:[],now:data.meta.now};

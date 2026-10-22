@@ -1,3 +1,5 @@
+import { modelPricingSchema } from '../../../lib/member-analytics/model-pricing-contract';
+import { saveModelPricing, ModelPricingError } from '../../../lib/member-analytics/model-pricing-service';
 import type { IncomingMessage } from 'node:http';
 import { requireBearerPermission, type BearerAuthorizedUser } from '../../../lib/auth/bearer-user';
 import { createAdminClient } from '../../../lib/supabase/admin';
@@ -48,6 +50,11 @@ export async function privilegedRoute(request: IncomingMessage, operation: Privi
     if ((request.url ?? '').includes('?')) throw new BodyError(400, 'unexpected_query');
     const body = await readClinicalJson(request, signal, 32 * 1024);
     signal.throwIfAborted();
+    if (operation === 'modelPricing') {
+      const parsed = modelPricingSchema.safeParse(body);
+      if (!parsed.success) return Response.json({ error: { code: 'pricing_validation', message: 'Check the model, UTC date and nonnegative prices.' } }, { status: 400, headers });
+      return Response.json(await saveModelPricing(createAdminClient(signal), parsed.data, signal), { headers });
+    }
     if (operation === 'database') {
       const parsed = MutationSchema.safeParse(body);
       if (!parsed.success) return Response.json({ error: 'Check the form and required confirmation.' }, { status: 400, headers });
@@ -75,6 +82,10 @@ export async function privilegedRoute(request: IncomingMessage, operation: Privi
   } catch (error) {
     signal.throwIfAborted();
     if (error instanceof Error && error.name === 'BearerAuthorizationError') throw error;
+    if (operation === 'modelPricing' && !(error instanceof BodyError)) {
+      const duplicate = error instanceof ModelPricingError && error.code === 'pricing_duplicate';
+      return Response.json({ error: { code: duplicate ? 'pricing_duplicate' : 'pricing_uncertain', message: duplicate ? 'Price could not be saved. This model and effective date may already exist.' : 'Pricing may have partially completed. Check saved pricing history and refresh analytics before another explicit action.' } }, { status: duplicate ? 400 : 503, headers });
+    }
     if (operation === 'memberAnalytics' || operation === 'console') return Response.json({ error: 'Analytics data is temporarily unavailable.' }, { status: error instanceof ZodError || error instanceof BodyError ? 400 : 503, headers });
     if (error instanceof BodyError) return Response.json({ error: { code: error.code, message: 'Request unavailable.' } }, { status: error.status, headers });
     return Response.json({ error: operation === 'database' ? failure : operation === 'mapping' ? 'Mapping could not be updated.' : 'Catalog data is temporarily unavailable.' }, { status: 400, headers });

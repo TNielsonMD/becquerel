@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, normalize } from 'node:path';
 
-const nonclinical = new Set(['/api/preferences', '/api/developer/members', '/api/developer/model-pricing']);
+const nonclinical = new Set(['/api/preferences', '/api/developer/members']);
 export type Destination = { file: string; line: number; caller: string; expression: string; urls: string[]; method: string; fingerprint: string; classification: string; future: string };
 export function scanSource(file: string, source: string): Destination[] {
   const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, file.endsWith('tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);

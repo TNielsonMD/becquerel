@@ -9,7 +9,7 @@ import { collectInventory, scanSource, newCalls } from '../../scripts/migration-
 test('browser AST guard reports known current calls separately and rejects new/changed fetch sites', () => {
   const known = JSON.parse(readFileSync('tests/migration/fixtures/known-browser-calls.json', 'utf8'));
   const current = collectInventory();
-  assert.equal(current.length, 11, 'Eight privileged relative fetches replaced by one fixed-operation direct transport.');
+  assert.equal(current.length, 10, 'Eight privileged relative fetches replaced by one fixed-operation direct transport.');
   assert.equal(current.filter(call => call.file === 'lib/developer-database/browser-transport.ts').length, 1);
   assert.equal(current.filter(call => call.file === 'lib/supporting/browser-transport.ts').length, 1);
   assert.deepEqual(newCalls(current, known), [], 'Review additions explicitly; existing allowance is NOT a clean Vercel boundary.');
@@ -29,7 +29,7 @@ test('AST analysis excludes comments/strings and classifies permitted nonclinica
 });
 
 test('production/configuration fingerprints match preserved historical baselines plus reviewed cancellation delta', () => {
-  assert.match(execFileSync(process.execPath, ['scripts/migration-primary-fingerprints.mjs'], { encoding: 'utf8' }), /Task 4G\.1 sources match/);
+  assert.match(execFileSync(process.execPath, ['scripts/migration-pricing-fingerprints.mjs'], { encoding: 'utf8' }), /Task 4G\.2 sources match/);
 });
 
 test('offline guard fails closed even when a test catches fetch/TCP/HTTPS exceptions', () => {
@@ -59,7 +59,7 @@ test('Task 3 source comparison rejects unrelated drift, altered auth, deleted an
 });
 
 test('Task 4A source comparison retains backend protection with an explicit cancellation delta', () => {
-  assert.match(execFileSync(process.execPath, ['scripts/migration-primary-fingerprints.mjs'], { encoding: 'utf8' }), /Task 4G\.1 sources match/);
+  assert.match(execFileSync(process.execPath, ['scripts/migration-pricing-fingerprints.mjs'], { encoding: 'utf8' }), /Task 4G\.2 sources match/);
   const { compareBackendSources } = createRequire(resolve('package.json'))('./scripts/migration-backend-fingerprints.mjs');
   const manifest = JSON.parse(readFileSync('docs/azure-migration/task4a-backend-fingerprints.json', 'utf8'));
   assert.deepEqual(compareBackendSources(manifest, manifest.files), []);
