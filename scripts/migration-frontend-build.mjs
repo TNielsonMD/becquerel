@@ -2,6 +2,7 @@ import { spawnSync, execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync, mkdtempSync, mkdirSync, copyFileSync, symlinkSync, rmSync } from 'node:fs';
 import { resolve, join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
+import { pathToFileURL } from 'node:url';
 // Source build in an isolated copy, with synthetic config, fonts and branding pixels.
 // Four large binary branding blobs cannot be read by the connected UTF-8 GitHub
 // transport. Their committed Git identities are preserved; visual asset QA is a gate.
@@ -17,7 +18,7 @@ try {
   }
   for (const path of images) if (!existsSync(join(destination,path))) {mkdirSync(dirname(join(destination,path)),{recursive:true});writeFileSync(join(destination,path),pixel);}
   symlinkSync(resolve('node_modules'),join(destination,'node_modules'),'dir');
-  const env = { NODE_ENV:'production', NEXT_TELEMETRY_DISABLED:'1', TZ:'UTC', NEXT_PUBLIC_SUPABASE_URL:'https://frontend-build.invalid', NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'synthetic-public-key', NEXT_PUBLIC_BECQUEREL_API_ORIGIN:'https://backend-build.invalid', NEXT_FONT_GOOGLE_MOCKED_RESPONSES:join(destination,'tests/migration/frontend/font-mock.cjs'), NODE_OPTIONS:`--import ${join(root,'tests/migration/helpers/offline-preload.mjs')}` };
+  const env = { NODE_ENV:'production', NEXT_TELEMETRY_DISABLED:'1', TZ:'UTC', NEXT_PUBLIC_SUPABASE_URL:'https://frontend-build.invalid', NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'synthetic-public-key', NEXT_PUBLIC_BECQUEREL_API_ORIGIN:'https://backend-build.invalid', NEXT_FONT_GOOGLE_MOCKED_RESPONSES:join(destination,'tests/migration/frontend/font-mock.cjs'), NODE_OPTIONS:`--import=${pathToFileURL(join(root,'tests/migration/helpers/offline-preload.mjs')).href}` };
   for (const key of ['PATH','HOME','TMPDIR','TMP','TEMP','LANG']) if(process.env[key]) env[key]=process.env[key];
   const result=spawnSync(process.execPath,[join(root,'node_modules/next/dist/bin/next'),'build','--webpack'],{cwd:destination,env,stdio:'inherit',timeout:120000});
   status=result.status===0&&!result.error?0:1;

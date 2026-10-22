@@ -21,7 +21,7 @@ const mode = process.argv[2] ?? 'all';
 if (!['existing', 'migration', 'all', 'backend'].includes(mode)) throw new Error('Use existing, migration, backend, or all.');
 const selected = mode === 'existing' ? legacy : mode === 'migration' ? [...migration, ...backend] : mode === 'backend' ? backend : [...legacy, ...migration, ...backend];
 const env = { NODE_ENV: 'test', MOCK_AI: 'true', TZ: 'UTC' };
-for (const key of ['PATH', 'HOME', 'TMPDIR', 'TEMP', 'TMP', 'SystemRoot', 'LANG']) if (process.env[key]) env[key] = process.env[key];
+for (const key of ['PATH', 'HOME', 'TMPDIR', 'TEMP', 'TMP', 'SystemRoot', 'LANG', 'BECQUEREL_BROWSER_TEST_MODULE', 'BECQUEREL_TEST_CHROME']) if (process.env[key]) env[key] = process.env[key];
 const results = [];
 for (const [name, args, server] of selected) {
   const preload = name === 'backend' ? 'tests/migration/backend/loopback-preload.mjs' : 'tests/migration/helpers/offline-preload.mjs';

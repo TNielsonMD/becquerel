@@ -68,6 +68,45 @@ test('Pricing deadline returns readable uncertainty, drains late insert and stop
 },{modelPricingDeadlineMs:100}));
 test('Pricing client disconnect after insert never rolls back or begins a scan',()=>fixture(async f=>{
  const entered=deferred(),release=deferred();f.setAfter(async c=>{if(c.method==='POST'){entered.resolve();await release.promise;}});
+ const disconnected=deferred();f.backend.server.once('connection',socket=>socket.once('close',()=>disconnected.resolve()));
  const body=JSON.stringify(PRICING_INPUT),connection=openHttp(f.port,`POST ${path} HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer a\r\nContent-Length: ${Buffer.byteLength(body)}\r\nConnection: close\r\n\r\n${body}`);
- const response=connection.response.catch(()=>{});await entered.promise;connection.socket.destroy();await response;release.resolve();await f.backend.application.drain();assert.equal(f.calls.length,1);assert.equal((await f.db.query('select * from model_pricing')).rows.length,1);
+ const response=connection.response.catch(()=>{});await entered.promise;connection.socket.destroy();await response;await disconnected.promise;release.resolve();await f.backend.application.drain();assert.equal(f.calls.length,1);assert.equal((await f.db.query('select * from model_pricing')).rows.length,1);
 }));
+
+for(const mode of ['normal','pending','lost'])test('Copied compiled pricing runtime with historical SQL: '+mode,{timeout:20000},async()=>{
+ const {mkdtemp,cp,rm}=await import('node:fs/promises'),{tmpdir}=await import('node:os'),{join,resolve}=await import('node:path'),{fork}=await import('node:child_process'),{createRequire}=await import('node:module');
+ const directory=await mkdtemp(join(tmpdir(),'becquerel-compiled-pricing-'));let child:ReturnType<typeof fork>|undefined;
+ try{
+  await cp('backend/dist',directory,{recursive:true});
+  child=fork(resolve('tests/migration/backend/compiled-pricing-fixture.cjs'),[join(directory,'backend.cjs'),createRequire(resolve('package.json')).resolve('@electric-sql/pglite'),resolve('supabase/migrations/20261004120000_member_analytics.sql'),mode],{cwd:directory,execArgv:['--conditions=react-server','--import',resolve('tests/migration/backend/loopback-preload.mjs')],env:{NODE_ENV:'test',PATH:process.env.PATH},stdio:['ignore','pipe','pipe','ipc']});
+  let output='';child.stderr!.on('data',x=>output+=x);child.stdout!.on('data',x=>output+=x);
+  const messages:any[]=[],waiters:(()=>void)[]=[];child.on('message',m=>{messages.push(m);waiters.splice(0).forEach(fn=>fn());});const exited=new Promise<number|null>(r=>child!.once('exit',r));
+  async function event(name:string,predicate=(x:any)=>true):Promise<any>{for(;;){const i=messages.findIndex(x=>x.event===name&&predicate(x));if(i>=0)return messages.splice(i,1)[0];await Promise.race([new Promise<void>(r=>waiters.push(r)),exited.then(()=>{throw Error('Compiled fixture exited: '+output);})]);}}
+  let seq=0;async function command(command:string){const id=++seq;child!.send({command,id});return event('reply',x=>x.id===id);}
+  const {port}=await event('ready'),revoke=(await import('./backend/loopback-preload.mjs' as string)).allowBackendPort(port);
+  try{
+   const preflight=await request(port,path,['Origin: '+origin,'Access-Control-Request-Method: POST','Access-Control-Request-Headers: authorization,content-type'],'OPTIONS');assert.equal(preflight.status,204);assert.equal((await command('state')).authCalls,0);
+   assert.equal((await call(port,PRICING_INPUT,'invalid')).status,401);
+   assert.equal((await call(port,{...PRICING_INPUT,actor:'forged'})).status,400);
+   const pending=call(port);
+   if(mode==='pending')await event('mutation_pending');
+   const response=await pending;
+   assert.equal(response.status,mode==='normal'?200:mode==='pending'?504:503);assert.equal(response.headers['access-control-allow-origin'],origin);assert.doesNotMatch(response.text,/SECRET_SQL/);
+   if(mode==='pending'){assert.ok((await command('state')).pending>0);await command('release');}
+   const state=await command('drain');assert.equal(state.prices.length,1);assert.equal(state.inserts,1);assert.equal(state.pending,0);assert.equal(state.unexpected,0);
+   assert.equal(state.usage[0].estimated_cost_usd===null,mode!=='normal');if(mode==='normal'){assert.deepEqual(response.body,{ok:true,updated:1});assert.equal(Number(state.usage[0].estimated_cost_usd),.00025);assert.equal((await call(port)).status,400);}
+   await command('revoke');assert.equal((await call(port,{...PRICING_INPUT,effectiveFrom:'2026-11-01T00:00:00Z'})).status,403);
+   assert.equal((await call(port,{...PRICING_INPUT,model:'user-b',backfill:false},'b')).status,mode==='normal'?200:mode==='lost'?503:504);
+   if(mode==='pending')await command('release');await command('drain');await command('stop');const stopped=await call(port);assert.equal(stopped.status,503);assert.equal(stopped.headers['access-control-allow-origin'],origin);
+   child.send({command:'shutdown'});assert.equal((await event('stopped')).forced,false);assert.equal(await exited,0);assert.doesNotMatch(output,/SECRET_SQL|synthetic-private|unhandled/i);
+  }finally{revoke();}
+ }finally{if(child&&child.exitCode===null){child.kill('SIGKILL');await new Promise(r=>child!.once('exit',r));}await rm(directory,{recursive:true,force:true});}
+});
+
+for(const forced of [false,true])test('Pricing in-flight shutdown tracks durable insert; forced='+forced,()=>fixture(async f=>{
+ const entered=deferred(),release=deferred();f.setAfter(async c=>{if(c.method==='POST'){entered.resolve();await release.promise;}});
+ const response=call(f.port).catch(()=>null);await entered.promise;assert.ok(f.backend.application.pendingWork()>0);
+ const shutdown=f.backend.shutdown();
+ if(forced){assert.equal((await shutdown).forced,true);release.resolve();}else{release.resolve();assert.equal((await shutdown).forced,false);}
+ await response;await f.backend.application.drain();assert.equal((await f.db.query('select * from model_pricing')).rows.length,1);assert.equal(f.calls.filter(c=>c.method==='POST').length,1);if(forced)assert.equal(f.calls.length,1);
+},{shutdownGraceMs:forced?50:1000}));

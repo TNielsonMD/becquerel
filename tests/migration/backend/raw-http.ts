@@ -13,8 +13,18 @@ export function readResponse(socket: Socket): Promise<HttpResult> {
     let data = '';
     socket.setTimeout(5000, () => socket.destroy(new Error('Local HTTP test deadline exceeded.')));
     socket.on('data', chunk => { data += chunk.toString('utf8'); if (data.length > 128 * 1024) socket.destroy(new Error('Unexpectedly large test response.')); });
-    socket.once('error', reject);
-    socket.once('end', () => {
+    socket.once('error', error => {
+      // macOS can reset a connection after an early rejection of unread body bytes.
+      // Accept only a fully framed response already received, never a partial result.
+      const split = data.indexOf('\r\n\r\n');
+      const length = split < 0 ? null : data.slice(0, split).match(/(?:^|\r\n)content-length: (\d+)/i);
+      if (length && Buffer.byteLength(data.slice(split + 4)) === Number(length[1])) finish();
+      else reject(error);
+    });
+    socket.once('close', () => {
+      if (!socket.readableEnded) reject(new Error('Local HTTP connection closed before a complete response.'));
+    });
+    function finish() {
       try {
         const split = data.indexOf('\r\n\r\n');
         assert.ok(split >= 0, 'Expected a complete HTTP response');
@@ -24,7 +34,8 @@ export function readResponse(socket: Socket): Promise<HttpResult> {
         const text = data.slice(split + 4);
         resolve({ status, headers, body: text ? JSON.parse(text) : null, text });
       } catch (error) { reject(error); }
-    });
+    }
+    socket.once('end', finish);
   });
 }
 export function request(port: number, path = '/health', headers: string[] = [], method = 'GET', body = '') {

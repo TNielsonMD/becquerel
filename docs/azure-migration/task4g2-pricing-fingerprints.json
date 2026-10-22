@@ -32,8 +32,9 @@
     "lib/member-analytics/model-pricing-contract.ts": "2782ed660db8ca8bd39b97fac60b213869b6549e3a4c62bfe1fbcc2dbe43333f",
     "lib/member-analytics/model-pricing-service.ts": "5a46af8c4af165f658da10bc8dd82674e2113c1137478e59d68112da5207fa13",
     "scripts/migration-destinations.ts": "c5fac4ad4099081f82e558b4de7bbb6e22080914cdee09a3e1e7fe2721c35006",
-    "scripts/migration-offline.mjs": "e5080735b94447df1661b0fc3263413c1d3647f15d4bee8d89a70818b0399acb",
+    "scripts/migration-offline.mjs": "2e768539866b7d36d124531266cc3f3b3d7a9ec58d16436806bc570134639436",
     "tests/migration/fixtures/known-browser-calls.json": "7f53fe512bb6e7a458481ae98e7f21ebafdeba5cecbe46340f0630c48891707e",
-    "scripts/migration-pricing-fingerprints.mjs": "7ba067f9da5ec3d50cc332c9c0bb20cba8f7c0601ccc41a19a3287bd0733a441"
+    "scripts/migration-pricing-fingerprints.mjs": "927bc660c272663d2614b00adc03e5923250165a14adda485a4c6203f61e9630",
+    "scripts/migration-frontend-build.mjs": "69def255c52b31d22a9fd001e83f3ecfb5c0da3ac5ad823884a2277cdd0c2955"
   }
 }
