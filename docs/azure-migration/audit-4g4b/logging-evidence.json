@@ -1,0 +1,71 @@
+[
+  {
+    "category": "report",
+    "markerInOutput": false,
+    "codes": [
+      "openai_sdk_error",
+      "openai_sdk_warning",
+      "legacy_catalog_mutation_uncertain"
+    ]
+  },
+  {
+    "category": "case_context",
+    "markerInOutput": false,
+    "codes": [
+      "openai_sdk_error",
+      "openai_sdk_warning",
+      "legacy_catalog_mutation_uncertain"
+    ]
+  },
+  {
+    "category": "access_token",
+    "markerInOutput": false,
+    "codes": [
+      "openai_sdk_error",
+      "openai_sdk_warning",
+      "legacy_catalog_mutation_uncertain"
+    ]
+  },
+  {
+    "category": "refresh_token",
+    "markerInOutput": false,
+    "codes": [
+      "openai_sdk_error",
+      "openai_sdk_warning",
+      "legacy_catalog_mutation_uncertain"
+    ]
+  },
+  {
+    "category": "sql",
+    "markerInOutput": false,
+    "codes": [
+      "openai_sdk_error",
+      "openai_sdk_warning",
+      "legacy_catalog_mutation_uncertain"
+    ]
+  },
+  {
+    "category": "provider_body",
+    "markerInOutput": false,
+    "codes": [
+      "openai_sdk_error",
+      "openai_sdk_warning",
+      "legacy_catalog_mutation_uncertain"
+    ]
+  },
+  {
+    "category": "operational_id",
+    "markerInOutput": false,
+    "codes": [
+      "openai_sdk_error",
+      "openai_sdk_warning",
+      "legacy_catalog_mutation_uncertain"
+    ]
+  },
+  {
+    "legacyHandlers": true,
+    "partialMutationPreserved": true,
+    "uncertainStatus": 503,
+    "rawMarkerInResponse": false
+  }
+]

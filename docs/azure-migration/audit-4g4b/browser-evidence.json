@@ -1,0 +1,181 @@
+{
+  "records": [
+    {
+      "origin": "https://frontend.invalid",
+      "path": "/",
+      "queryKeys": [],
+      "markerInURL": false,
+      "method": "GET",
+      "type": "document",
+      "runtime": "frontend",
+      "status": 200
+    },
+    {
+      "origin": "https://backend.invalid",
+      "path": "/api/saved-topics",
+      "queryKeys": [],
+      "markerInURL": false,
+      "method": "GET",
+      "type": "fetch",
+      "runtime": "backend",
+      "status": 200
+    },
+    {
+      "origin": "https://backend.invalid",
+      "path": "/api/saved-articles",
+      "queryKeys": [],
+      "markerInURL": false,
+      "method": "GET",
+      "type": "fetch",
+      "runtime": "backend",
+      "status": 200
+    },
+    {
+      "origin": "https://radiopaedia.org",
+      "path": "/articles/renal-cell-carcinoma",
+      "queryKeys": [],
+      "markerInURL": false,
+      "method": "GET",
+      "type": "document",
+      "runtime": "external",
+      "status": 200
+    },
+    {
+      "origin": "https://pubs.rsna.org",
+      "path": "/doi/10.1148/rg.230022",
+      "queryKeys": [],
+      "markerInURL": false,
+      "method": "GET",
+      "type": "document",
+      "runtime": "external",
+      "status": 200
+    },
+    {
+      "origin": "https://acsearch.acr.org",
+      "path": "/list/TopicNarrativePdf",
+      "queryKeys": [
+        "topicId"
+      ],
+      "markerInURL": false,
+      "method": "GET",
+      "type": "document",
+      "runtime": "external",
+      "status": 200
+    },
+    {
+      "origin": "https://backend.invalid",
+      "path": "/api/saved-articles",
+      "queryKeys": [],
+      "markerInURL": false,
+      "method": "POST",
+      "type": "fetch",
+      "runtime": "backend",
+      "status": 200
+    },
+    {
+      "origin": "https://pubs.rsna.org",
+      "path": "/doi/10.1148/rg.230022",
+      "queryKeys": [],
+      "markerInURL": false,
+      "method": "GET",
+      "type": "document",
+      "runtime": "external",
+      "status": 200
+    },
+    {
+      "origin": "https://pubmed.ncbi.nlm.nih.gov",
+      "path": "/12345678/",
+      "queryKeys": [],
+      "markerInURL": false,
+      "method": "GET",
+      "type": "document",
+      "runtime": "external",
+      "status": 200
+    },
+    {
+      "origin": "https://frontend.invalid",
+      "path": "/brand/becquerel-mark.png",
+      "queryKeys": [],
+      "markerInURL": false,
+      "method": "GET",
+      "type": "image",
+      "runtime": "frontend",
+      "status": 200
+    },
+    {
+      "origin": "https://backend.invalid",
+      "path": "/api/library",
+      "queryKeys": [],
+      "markerInURL": false,
+      "method": "GET",
+      "type": "fetch",
+      "runtime": "backend",
+      "status": 200
+    },
+    {
+      "origin": "https://radiopaedia.org",
+      "path": "/articles/renal-cell-carcinoma",
+      "queryKeys": [],
+      "markerInURL": false,
+      "method": "GET",
+      "type": "document",
+      "runtime": "external",
+      "status": 200
+    },
+    {
+      "origin": "https://pubmed.ncbi.nlm.nih.gov",
+      "path": "/12345678/",
+      "queryKeys": [],
+      "markerInURL": false,
+      "method": "GET",
+      "type": "document",
+      "runtime": "external",
+      "status": 200
+    },
+    {
+      "origin": "https://acsearch.acr.org",
+      "path": "/docs/70546/Narrative/",
+      "queryKeys": [],
+      "markerInURL": false,
+      "method": "GET",
+      "type": "document",
+      "runtime": "external",
+      "status": 200
+    },
+    {
+      "origin": "https://pubs.rsna.org",
+      "path": "/doi/10.1148/rg.230022",
+      "queryKeys": [],
+      "markerInURL": false,
+      "method": "GET",
+      "type": "document",
+      "runtime": "external",
+      "status": 200
+    },
+    {
+      "origin": "https://backend.invalid",
+      "path": "/api/saved-articles",
+      "queryKeys": [],
+      "markerInURL": false,
+      "method": "DELETE",
+      "type": "fetch",
+      "runtime": "backend",
+      "status": 200
+    },
+    {
+      "origin": "https://backend.invalid",
+      "path": "/api/library",
+      "queryKeys": [],
+      "markerInURL": false,
+      "method": "GET",
+      "type": "fetch",
+      "runtime": "backend",
+      "status": 200
+    }
+  ],
+  "unexpected": 0,
+  "pageErrors": 0,
+  "unsafeExternalNavigations": 0,
+  "automaticExternalNavigations": 0,
+  "saveAndRemove": true
+}

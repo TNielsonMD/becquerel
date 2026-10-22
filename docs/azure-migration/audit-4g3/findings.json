@@ -352,5 +352,52 @@
         "F003-F009 remain unchanged/open"
       ]
     }
+  ],
+  "task4g4bRemediations": [
+    {
+      "finding": "F003",
+      "originalFindingCommit": "c5e2e844da79dc32b4e75dd0f443c1c9ce90c8da",
+      "remediationCommit": "1585e4826e25947c56c5ef0f5225f87c30422544",
+      "status": "PASS for narrowly tested local pathway; historical finding preserved",
+      "evidence": [
+        "../audit-4g4b/browser-evidence.json",
+        "../audit-4g4b/transport-regression-evidence.json",
+        "../TASK4G4B_SECURITY_HARDENING.md"
+      ],
+      "limitations": [
+        "Shape/provenance validation is not PHI scrubbing or publication existence/redirect certification.",
+        "E6 deployed behavior NOT VERIFIED; no deployment or endpoint retirement occurred."
+      ]
+    },
+    {
+      "finding": "F005",
+      "originalFindingCommit": "c5e2e844da79dc32b4e75dd0f443c1c9ce90c8da",
+      "remediationCommit": "1585e4826e25947c56c5ef0f5225f87c30422544",
+      "status": "PASS for narrowly tested local pathway; historical finding preserved",
+      "evidence": [
+        "../audit-4g4b/logging-evidence.json",
+        "../audit-4g4b/validation.json",
+        "../TASK4G4B_SECURITY_HARDENING.md"
+      ],
+      "limitations": [
+        "Only identified diagnostic/legacy-response pathways are closed; deployed APM/log retention not certified.",
+        "E6 deployed behavior NOT VERIFIED; no deployment or endpoint retirement occurred."
+      ]
+    },
+    {
+      "finding": "F009",
+      "originalFindingCommit": "c5e2e844da79dc32b4e75dd0f443c1c9ce90c8da",
+      "remediationCommit": "1585e4826e25947c56c5ef0f5225f87c30422544",
+      "status": "PASS for narrowly tested local pathway; historical finding preserved",
+      "evidence": [
+        "../audit-4g4b/http-evidence.json",
+        "../audit-4g4b/validation.json",
+        "../TASK4G4B_SECURITY_HARDENING.md"
+      ],
+      "limitations": [
+        "Local listening HTTP and actual Chrome only; Azure ingress/graceful stopping remains a staging gate.",
+        "E6 deployed behavior NOT VERIFIED; no deployment or endpoint retirement occurred."
+      ]
+    }
   ]
 }

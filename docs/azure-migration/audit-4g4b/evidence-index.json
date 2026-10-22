@@ -1,0 +1,53 @@
+{
+  "task": "4G.4B",
+  "validatedSourceCommit": "1585e4826e25947c56c5ef0f5225f87c30422544",
+  "historicalEvidence": "Prior indexes describe their original checkpoint; their bytes remain unchanged. Findings append-only semantic preservation is enforced by the source guard.",
+  "originalFindingsSha256": "7f918aebeb3087718483a17a06d23e9cc875b1d7ff38450aa28e36f51f334ecc",
+  "currentFindingsSha256": "67d103ee90bec99edb5b8b44cc49024126b5c2a3c62fcdadf8f85a9acd169708",
+  "artifacts": [
+    {
+      "path": "baseline-browser.json",
+      "sha256": "65f276e621d4b7ec27ea3d8bb0679c34d7482453010a311689c2334895bc3043"
+    },
+    {
+      "path": "baseline-deterministic.json",
+      "sha256": "aa3cecb40c6aa60ffb4208bc77d641ad882f287fb2d0c7cafc865e784cb52e70"
+    },
+    {
+      "path": "baseline-http.json",
+      "sha256": "e5c399d61cb294177c1b0e98570aa20e8c0118f0ce573c2dea648cf293da69a8"
+    },
+    {
+      "path": "browser-evidence.json",
+      "sha256": "be229790606f8cc08bc747f0a2563f426ee641449756597c919e3112208b0ec8"
+    },
+    {
+      "path": "http-evidence.json",
+      "sha256": "f63539e798559d5c986d52d19355397428cd9662f55f8818e1ef12a1ba889827"
+    },
+    {
+      "path": "logging-evidence.json",
+      "sha256": "8493efa1beb24b0a833bd9eda36743c4616d7c4936854b385adec6366eadaa7d"
+    },
+    {
+      "path": "navigation-browser-evidence.json",
+      "sha256": "9aabb3026b6467f9358ae367beaf565fdb8cc68c4c7275426a30fdf0001696ed"
+    },
+    {
+      "path": "navigation-runtime-evidence.json",
+      "sha256": "4d9525d1b04acc163a57b5eef0c4eeefe3acc00d5bce708e3bd9de05be98b5f1"
+    },
+    {
+      "path": "source-checkpoint.json",
+      "sha256": "4f78ae1b8d3e4a539051a1fe04380b29528c724c288040934bb900d7070c0888"
+    },
+    {
+      "path": "transport-regression-evidence.json",
+      "sha256": "bf1ee54d8d1467538e98da0dd1e81ff2ecca110e2e0a6f364aa931b234ae6b39"
+    },
+    {
+      "path": "validation.json",
+      "sha256": "7ff9be714f3c7a24f20931596ccfa3c23844524f8438d2ca00a885be35b6369c"
+    }
+  ]
+}
