@@ -188,3 +188,9 @@ The new model-pricing client is verified backend-direct through the fixed privil
 ## Task 4G.3 boundary audit — 2026-10-21
 
 Two High active new-client findings remain: Learn topic navigation URLs (F001) and developer query/Flight serialization (F002). All nineteen sensitive API paths are backend-direct without fallback, but the broader Vercel clinical-derived boundary fails until navigation/serialization is remediated. Thirteen legacy sensitive Next handlers remain expected exposure. F009 separately records four unreadable Learn/resource shutdown CORS errors. No production behavior changed. See TASK4G3_BOUNDARY_AUDIT.md and audit-4g3/findings.json.
+
+## Task 4G.4A navigation addendum
+
+The historical 4G.3 URL/Flight failures remain recorded. New Learn/Becqi/Library topic links now carry only `/revisions?tab=learn`; selected keys live in transient user/tab workspace memory. Developer search, filter, detail and pagination state likewise remains browser-owned; Database/Analytics/Costs/System server shells no longer forward searchParams. Existing nineteen sensitive API destinations remain backend-direct. See [the navigation contract and execution evidence](TASK4G4A_NAVIGATION_BOUNDARY.md).
+
+Local source/browser/production-Next closure is restricted to the corrected new-client pathway. An old sensitive URL has already been submitted before hydration and may still be echoed by Next; its legacy/stale-client handling belongs to 4G.4C. Existing account-member UUID routes are a narrow, authenticated account-administration exception, justified field by field in the new contract. F003–F009, deployment verification, de-identification and private-beta gates remain open. No platform or auth policy changed.

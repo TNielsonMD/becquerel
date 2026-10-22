@@ -14397,5 +14397,32 @@
     "deployment": false,
     "mainMerge": false,
     "task4g4Implemented": false
+  },
+  "task4g4aNavigationBoundary": {
+    "validatedSourceCommit": "b62c1210493393c657dc095198d73a38ce717556",
+    "fullRuns": [
+      {
+        "tests": 1528,
+        "scripts": 4,
+        "failed": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      {
+        "tests": 1528,
+        "scripts": 4,
+        "failed": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    ],
+    "migrationTests": 626,
+    "backendTests": 643,
+    "focusedTests": 79,
+    "evidence": "audit-4g4a/validation.json",
+    "F001": "PASS for corrected new-client pathway",
+    "F002": "PASS for corrected new-client pathway",
+    "legacyURLs": "Explicit residual for 4G.4C",
+    "deployment": "NOT VERIFIED"
   }
 }

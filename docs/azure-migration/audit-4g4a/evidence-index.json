@@ -1,0 +1,18 @@
+{
+  "task": "4G.4A",
+  "validatedSourceCommit": "b62c1210493393c657dc095198d73a38ce717556",
+  "artifactsSha256": {
+    "baseline-browser.json": "1a53051c098c135cbdbdf133f5fdcbdba550b733f44d1507b95c1098d0ea64bd",
+    "baseline-next.json": "1c6b07f1a367d2c025b1497fe4962a93a30c6f9523167676da41e15b51d3accd",
+    "browser-network-evidence.json": "80528d8f5bef029ac222110e8c8607cd6ff908b2542e8442fceb0d7120c7a696",
+    "build-runtime-evidence.json": "1212c9bc7b96bdb93232441d22832624e674ee49153a84f58eb4e58aaec1f55f",
+    "source-checkpoint.json": "e8bec9f126581879a6801470e940cff7357c295148d0cb05b715c1959e396c73",
+    "transport-regression-evidence.json": "65f276e621d4b7ec27ea3d8bb0679c34d7482453010a311689c2334895bc3043",
+    "validation.json": "2400a6b22c1aec18547fedc1ca3342ec448dc299e39a71f6e5d87b1c03bbbb38"
+  },
+  "currentFindingsRegisterSha256": "7f918aebeb3087718483a17a06d23e9cc875b1d7ff38450aa28e36f51f334ecc",
+  "originalFindingsSha256": "3ddd63585e41e3b099eeda72e441ae70f7409ac7a059397856e96ac2cab1c9a5",
+  "report": "../TASK4G4A_NAVIGATION_BOUNDARY.md",
+  "historicalIndex": "../audit-4g3/evidence-index.json",
+  "deployedEvidence": "NOT VERIFIED"
+}

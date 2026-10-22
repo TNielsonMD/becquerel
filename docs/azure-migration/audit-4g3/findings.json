@@ -316,5 +316,41 @@
       "blocksCutover": true,
       "blocksStarting4G4": false
     }
+  ],
+  "task4g4aRemediations": [
+    {
+      "finding": "F001",
+      "originalFindingCommit": "c5e2e844da79dc32b4e75dd0f443c1c9ce90c8da",
+      "remediationCommit": "b62c1210493393c657dc095198d73a38ce717556",
+      "status": "PASS for corrected new-client pathway; historical finding preserved",
+      "evidence": [
+        "../audit-4g4a/validation.json",
+        "../audit-4g4a/browser-network-evidence.json",
+        "../audit-4g4a/build-runtime-evidence.json",
+        "../TASK4G4A_NAVIGATION_BOUNDARY.md"
+      ],
+      "limitations": [
+        "Legacy sensitive URLs already reach Vercel and may be echoed by Next; 4G.4C gate",
+        "Local synthetic production Next/Chrome only; deployed E6 not verified",
+        "F003-F009 remain unchanged/open"
+      ]
+    },
+    {
+      "finding": "F002",
+      "originalFindingCommit": "c5e2e844da79dc32b4e75dd0f443c1c9ce90c8da",
+      "remediationCommit": "b62c1210493393c657dc095198d73a38ce717556",
+      "status": "PASS for corrected new-client pathway; historical finding preserved",
+      "evidence": [
+        "../audit-4g4a/validation.json",
+        "../audit-4g4a/browser-network-evidence.json",
+        "../audit-4g4a/build-runtime-evidence.json",
+        "../TASK4G4A_NAVIGATION_BOUNDARY.md"
+      ],
+      "limitations": [
+        "Legacy sensitive URLs already reach Vercel and may be echoed by Next; 4G.4C gate",
+        "Local synthetic production Next/Chrome only; deployed E6 not verified",
+        "F003-F009 remain unchanged/open"
+      ]
+    }
   ]
 }

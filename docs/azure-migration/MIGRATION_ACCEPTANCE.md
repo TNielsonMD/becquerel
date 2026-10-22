@@ -403,3 +403,9 @@ All Task 4G.2 local gates now pass: real pricing HTTP/SQL, rendered React browse
 ## Task 4G.3 boundary audit — 2026-10-21
 
 Task 4G.3 audit is complete with open findings. Gates A/B/C FAIL for the strict complete data boundary; direct sensitive API routing passes. Gate D retirement inventory/plan PASS; E deployed staging and F HIPAA/private-beta remain NOT VERIFIED. Completed audit does not resolve findings or authorize cutover. Proceed to separately authorized boundary remediation/4G.4; no retirement implemented.
+
+## Task 4G.4A navigation remediation addendum
+
+Acceptance for F001/F002 requires marker-free **new-generated** Learn and developer navigation, HTML, Flight and prefetch, correct direct-backend content/controls, transient owner isolation and unchanged clinical/backend/auth/SQL/pricing bytes. The real production Next/Chrome fixture and additive source guard supply local evidence in [Task 4G.4A](TASK4G4A_NAVIGATION_BOUNDARY.md); the final validation JSON records both complete offline runs and exact commands. Historical manifests/checkers are evaluated unchanged at the original checkpoint, while the new exact navigation delta guards current source.
+
+Legacy bookmarked/manual sensitive URLs are explicitly outside the new-path closure: receipt cannot be undone and remains a 4G.4C gate. Source closure does not authorize deployment/cutover. E6 Vercel/Azure/Supabase/CSP/logging checks, F003–F009, PHI controls and Reporting Signature remain required. No 4G.4B implementation, legacy retirement, deployment or main merge occurred.
