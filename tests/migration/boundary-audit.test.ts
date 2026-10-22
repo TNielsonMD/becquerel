@@ -23,8 +23,8 @@ const senders:Record<string,(d:any,s:AbortSignal)=>Promise<unknown>>={
  becqi:(d,s)=>requestBecqi(JSON.stringify({question:marker}),s,USER_A,d),
 };
 test('Audit historical source guards and current reviewed navigation delta',()=>{
- assert.match(execFileSync(process.execPath,['scripts/audit4g4b/historical.mjs'],{encoding:'utf8'}),/344 unchanged/);
- assert.match(execFileSync(process.execPath,['scripts/audit4g4b/checkpoint.mjs'],{encoding:'utf8'}),/Security checkpoint/);
+ assert.match(execFileSync(process.execPath,['scripts/audit4g4c/historical.mjs'],{encoding:'utf8'}),/344 unchanged/);
+ assert.match(execFileSync(process.execPath,['scripts/audit4g4c/checkpoint.mjs'],{encoding:'utf8'}),/Readiness checkpoint/);
 });
 
 for(const [name,source,runtime,kind]of [
