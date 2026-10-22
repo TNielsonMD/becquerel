@@ -22,10 +22,11 @@ const senders:Record<string,(d:any,s:AbortSignal)=>Promise<unknown>>={
  developer:(d,s)=>requestPrivileged('modelPricing','POST',pricing,USER_A,s,d),
  becqi:(d,s)=>requestBecqi(JSON.stringify({question:marker}),s,USER_A,d),
 };
-test('Audit production source unchanged and independent inventory exact',()=>{
- assert.ok(assertProductionUnchanged()===272);const current=inventory(),saved=JSON.parse(readFileSync('docs/azure-migration/audit-4g3/source-inventory.json','utf8'));assert.deepEqual(current,saved);assert.equal(current.routes.filter(r=>r.entry==='route.ts').length,16);assert.equal(current.sourceFiles,239);
- assert.match(execFileSync(process.execPath,['scripts/migration-pricing-fingerprints.mjs'],{encoding:'utf8'}),/284 paths/);assert.match(execFileSync(process.execPath,['scripts/audit4g3/checkpoint.mjs'],{encoding:'utf8'}),/byte-preserved historical manifests/);
+test('Audit historical source guards and current reviewed navigation delta',()=>{
+ assert.match(execFileSync(process.execPath,['scripts/audit4g4a/historical.mjs'],{encoding:'utf8'}),/344 unchanged/);
+ assert.match(execFileSync(process.execPath,['scripts/audit4g4a/checkpoint.mjs'],{encoding:'utf8'}),/Navigation checkpoint/);
 });
+
 for(const [name,source,runtime,kind]of [
  ['relative report request',`fetch('/api/review',{body:report})`,'browser','relative-api'],
  ['dynamic destination',`fetch(userEndpoint,{body:report})`,'browser','dynamic-or-external-transport'],
@@ -53,7 +54,7 @@ h.stubModule('next/navigation',{redirect:()=>{throw Error('REDIRECT');},notFound
 for(const [path,name]of [['./components/BecquerelApp.tsx','BecquerelApp'],['./components/ProfileWorkspace.tsx','ProfileWorkspace'],['./components/DeveloperAnalyticsWorkspace.tsx','DeveloperAnalyticsWorkspace'],['./components/DeveloperClinicalWorkspace.tsx','DeveloperClinicalWorkspace']])h.stubModule(path,{[name]:function ClientBoundary(){}});
 after(async()=>{await h.close();writeFileSync('/tmp/4g3-deterministic-evidence.json',JSON.stringify(evidence,null,2)+'\n');});
 for(const path of ['revisions/page.tsx','profile/layout.tsx','developer/analytics/page.tsx','developer/costs/page.tsx','developer/system/page.tsx','developer/database/[section]/page.tsx'])test('Audit executed SSR projections '+path,async()=>{
- h.calls=[];const entry=requireLocal('./app/'+path).default,result=await entry({children:null,params:Promise.resolve({section:'learn'}),searchParams:Promise.resolve({q:marker,range:marker})});const serialized=JSON.stringify(result),present=serialized.includes(marker),developer=path.startsWith('developer/');assert.equal(present,developer);assert.ok(h.calls.every(c=>['allowed_users','profiles','user_preferences'].includes(c.table)));evidence.push({test:'SSR projection',path,markerSerialized:present,finding:developer?'F002':null,source:'executed production server entry; client boundary replaced only'});
+ h.calls=[];const entry=requireLocal('./app/'+path).default,result=await entry({children:null,params:Promise.resolve({section:'learn'}),searchParams:Promise.resolve({q:marker,range:marker})});const serialized=JSON.stringify(result),present=serialized.includes(marker),developer=path.startsWith('developer/');assert.equal(present,false);assert.ok(h.calls.every(c=>['allowed_users','profiles','user_preferences'].includes(c.table)));evidence.push({test:'SSR projection',path,markerSerialized:present,finding:developer?'F002 remediated':null,source:'executed production server entry; client boundary replaced only'});
 });
 test('Audit raw-error logging demonstrates legacy Second Look sink; backend supplies sanitizer',async()=>{
  const {applySecondLookPhase1Safely}=requireLocal('./lib/second-look/phase1.ts'),logs:any[]=[];const old=console.error;console.error=(...args)=>logs.push(args);

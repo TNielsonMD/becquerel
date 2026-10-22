@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useRouter, usePathname } from "next/navigation";
+import { ViewLink, ViewForm, PrivateViewProvider, usePrivateView } from "./PrivateNavigation";
+import { viewTarget } from "@/lib/ui/private-navigation";
 import { DatabaseEditForm } from "./DatabaseEditForm";
 import type { articleDetail, topicDetail } from "@/lib/developer-database/clinical-data";
 import {
@@ -32,7 +33,7 @@ const status = (s: string) =>
 const queryValue = (v: string | string[] | undefined) =>
   typeof v === "string" ? v : "";
 const url = (section: string, params: Record<string, string>) =>
-  `${base}/${section}?${new URLSearchParams(params)}`;
+  viewTarget(`${base}/${section}`, params);
 function Badge({ children }: { children: React.ReactNode }) {
   return <span className="database-badge">{children}</span>;
 }
@@ -95,9 +96,8 @@ function Controls({
   filters: [string, string][];
   hidden?: Record<string, string>;
 }) {
-  const router = useRouter(), pathname = usePathname();
   return (
-    <form method="get" className="analytics-controls database-controls" onSubmit={event => { event.preventDefault(); const values = new URLSearchParams(); for (const [key, value] of new FormData(event.currentTarget)) if (typeof value === 'string') values.append(key, value); router.push(`${pathname}?${values}`); }}>
+    <ViewForm className="analytics-controls database-controls">
       <label>
         Search
         <input
@@ -123,7 +123,7 @@ function Controls({
         <input type="hidden" name={k} value={v} key={k} />
       ))}
       <button type="submit">Search</button>
-    </form>
+    </ViewForm>
   );
 }
 function Pages({
@@ -155,11 +155,11 @@ function Pages({
     });
   return (
     <div className="console-pagination">
-      {page > 1 && <Link href={href(page - 1)}>← Previous</Link>}
+      {page > 1 && <ViewLink target={href(page - 1)}>← Previous</ViewLink>}
       <span>
         {total} results · Page {page} of {pages}
       </span>
-      {page < pages && <Link href={href(page + 1)}>Next →</Link>}
+      {page < pages && <ViewLink target={href(page + 1)}>Next →</ViewLink>}
     </div>
   );
 }
@@ -286,7 +286,7 @@ function ConceptLinks({ c, d }: { c: Concept; d: Catalog }) {
             const item = d.concepts.find((x) => x.id === id)!;
             return (
               <li key={id}>
-                <Link href={url("concepts", { detail: id })}>{item.name}</Link>{" "}
+                <ViewLink target={url("concepts", { detail: id })}>{item.name}</ViewLink>{" "}
                 · {status(item.status)}
               </li>
             );
@@ -302,9 +302,9 @@ function ConceptLinks({ c, d }: { c: Concept; d: Catalog }) {
             const m = d.mappings.find((x) => x.id === id)!;
             return (
               <li key={id}>
-                <Link href={url("radiopaedia", { detail: id })}>
+                <ViewLink target={url("radiopaedia", { detail: id })}>
                   {m.canonical_topic} · {status(m.status)}
-                </Link>
+                </ViewLink>
               </li>
             );
           })}
@@ -317,9 +317,9 @@ function ConceptLinks({ c, d }: { c: Concept; d: Catalog }) {
         <ul>
           {c.articles.slice(0, 50).map((id) => (
             <li key={id}>
-              <Link href={url("radiographics", { detail: id })}>
+              <ViewLink target={url("radiographics", { detail: id })}>
                 {d.articles.find((a) => a.id === id)?.title}
-              </Link>
+              </ViewLink>
             </li>
           ))}
         </ul>
@@ -330,9 +330,9 @@ function ConceptLinks({ c, d }: { c: Concept; d: Catalog }) {
       )}
       {c.articles.length > 50 && (
         <p>
-          <Link href={url("radiographics", { concept: c.id })}>
+          <ViewLink target={url("radiographics", { concept: c.id })}>
             View all {c.articles.length} associated articles
-          </Link>
+          </ViewLink>
         </p>
       )}
       <h3>Learn</h3>
@@ -340,9 +340,9 @@ function ConceptLinks({ c, d }: { c: Concept; d: Catalog }) {
         <ul>
           {c.learnKeys.map((key) => (
             <li key={key}>
-              <Link href={url("learn", { detail: key })}>
+              <ViewLink target={url("learn", { detail: key })}>
                 {d.topics.find((t) => t.key === key)?.title}
-              </Link>
+              </ViewLink>
             </li>
           ))}
         </ul>
@@ -354,15 +354,15 @@ function ConceptLinks({ c, d }: { c: Concept; d: Catalog }) {
         <ul>
           {c.classificationIds.map((id) => (
             <li key={id}>
-              <Link
-                href={url("classifications", {
+              <ViewLink
+                target={url("classifications", {
                   detail: id,
                   dimension: d.classifications.find((t) => t.id === id)!
                     .dimension,
                 })}
               >
                 {d.classifications.find((t) => t.id === id)?.display_name}
-              </Link>
+              </ViewLink>
             </li>
           ))}
         </ul>
@@ -372,7 +372,7 @@ function ConceptLinks({ c, d }: { c: Concept; d: Catalog }) {
     </>
   );
 }
-export function DeveloperDatabase({
+function DatabaseView({
   section,
   d,
   query,
@@ -553,8 +553,8 @@ export function DeveloperDatabase({
       <>
         <div className="analytics-kpis database-kpis">
           {stats.map(([name, count, s, f]) => (
-            <Link
-              href={url(s, {
+            <ViewLink
+              target={url(s, {
                 filter: f,
                 ...(name === "Study classifications"
                   ? { dimension: "all" }
@@ -567,21 +567,21 @@ export function DeveloperDatabase({
             >
               <span>{name}</span>
               <strong>{count}</strong>
-            </Link>
+            </ViewLink>
           ))}
         </div>
         <Heading title="Knowledge health">
           <ul className="database-health">
             {health.map(([name, count, s, f]) => (
               <li key={name}>
-                <Link
-                  href={url(s, {
+                <ViewLink
+                  target={url(s, {
                     filter: f,
                     ...(s === "classifications" ? { dimension: "all" } : {}),
                   })}
                 >
                   <strong>{count}</strong> {name}
-                </Link>
+                </ViewLink>
               </li>
             ))}
             <li>
@@ -659,7 +659,7 @@ export function DeveloperDatabase({
             {p.rows.map((c) => (
               <tr key={c.id}>
                 <td>
-                  <Link href={url("concepts", { detail: c.id })}>{c.name}</Link>
+                  <ViewLink target={url("concepts", { detail: c.id })}>{c.name}</ViewLink>
                   <small>
                     {c.source === "literature"
                       ? "Literature vocabulary"
@@ -678,9 +678,9 @@ export function DeveloperDatabase({
                 ) : (
                   <td>
                     {c.secondLook.length ? (
-                      <Link href={url("concepts", { detail: c.secondLook[0] })}>
+                      <ViewLink target={url("concepts", { detail: c.secondLook[0] })}>
                         Linked
-                      </Link>
+                      </ViewLink>
                     ) : (
                       "—"
                     )}
@@ -688,8 +688,8 @@ export function DeveloperDatabase({
                 )}
                 <td>
                   {section === "references" ? (
-                    <Link
-                      href={url("radiopaedia", {
+                    <ViewLink
+                      target={url("radiopaedia", {
                         q: c.name,
                         detail: c.mappingIds[0] ?? "",
                       })}
@@ -703,27 +703,27 @@ export function DeveloperDatabase({
                           ? "Verified"
                           : "Unverified"
                         : "Missing"}
-                    </Link>
+                    </ViewLink>
                   ) : (
-                    <Link href={url("radiographics", { concept: c.id })}>
+                    <ViewLink target={url("radiographics", { concept: c.id })}>
                       {c.articles.length} articles
-                    </Link>
+                    </ViewLink>
                   )}
                 </td>
                 <td>
                   {section === "references" ? (
-                    <Link href={url("radiographics", { concept: c.id })}>
+                    <ViewLink target={url("radiographics", { concept: c.id })}>
                       {c.articles.length} articles
-                    </Link>
+                    </ViewLink>
                   ) : (
-                    <Link
-                      href={url("radiopaedia", {
+                    <ViewLink
+                      target={url("radiopaedia", {
                         q: c.name,
                         detail: c.mappingIds[0] ?? "",
                       })}
                     >
                       {hasMapping(c, d) ? "Mapped" : "Missing"}
-                    </Link>
+                    </ViewLink>
                   )}
                 </td>
                 {section === "concepts" && (
@@ -731,9 +731,9 @@ export function DeveloperDatabase({
                 )}
                 <td>
                   {c.learnKeys.length ? (
-                    <Link href={url("learn", { detail: c.learnKeys[0] })}>
+                    <ViewLink target={url("learn", { detail: c.learnKeys[0] })}>
                       {c.learnKeys.length} topics
-                    </Link>
+                    </ViewLink>
                   ) : (
                     "Not cached"
                   )}
@@ -742,9 +742,9 @@ export function DeveloperDatabase({
                   <>
                     <td>
                       {c.classificationIds.length ? (
-                        <Link href={url("concepts", { detail: c.id })}>
+                        <ViewLink target={url("concepts", { detail: c.id })}>
                           {c.classificationIds.length} rules
-                        </Link>
+                        </ViewLink>
                       ) : (
                         "—"
                       )}
@@ -948,14 +948,14 @@ export function DeveloperDatabase({
             {p.rows.map((r) => (
               <tr key={r.id}>
                 <td>
-                  <Link
-                    href={url("radiopaedia", {
+                  <ViewLink
+                    target={url("radiopaedia", {
                       detail: r.id,
                       filter: r.m ? "all" : "missing",
                     })}
                   >
                     {r.name}
-                  </Link>
+                  </ViewLink>
                 </td>
                 <td>
                   <code>{r.m?.radiopaedia_slug ?? "No mapping yet"}</code>
@@ -1039,14 +1039,14 @@ export function DeveloperDatabase({
                       </span>
                     )
                   ) : (
-                    <Link
-                      href={url("radiopaedia", {
+                    <ViewLink
+                      target={url("radiopaedia", {
                         detail: r.id,
                         filter: "missing",
                       })}
                     >
                       Add mapping
-                    </Link>
+                    </ViewLink>
                   )}
                 </td>
               </tr>
@@ -1162,7 +1162,7 @@ export function DeveloperDatabase({
             {p.rows.map((a) => (
               <tr key={a.id}>
                 <td>
-                  <Link href={url(section, { detail: a.id })}>{a.title}</Link>
+                  <ViewLink target={url(section, { detail: a.id })}>{a.title}</ViewLink>
                 </td>
                 <td>
                   {a.publication_year ?? "Not recorded"}
@@ -1229,9 +1229,9 @@ export function DeveloperDatabase({
                   <ul>
                     {selected.relationships.slice(0, 50).map((r) => (
                       <li key={r.conceptId}>
-                        <Link href={url("concepts", { detail: r.conceptId })}>
+                        <ViewLink target={url("concepts", { detail: r.conceptId })}>
                           {d.concepts.find((c) => c.id === r.conceptId)?.name}
-                        </Link>{" "}
+                        </ViewLink>{" "}
                         · {r.importance} · {r.source}
                       </li>
                     ))}
@@ -1244,9 +1244,9 @@ export function DeveloperDatabase({
                   .filter((t) => t.articleIds.includes(selected.id))
                   .map((t) => (
                     <p key={t.key}>
-                      <Link href={url("learn", { detail: t.key })}>
+                      <ViewLink target={url("learn", { detail: t.key })}>
                         {t.title}
-                      </Link>
+                      </ViewLink>
                     </p>
                   ))}
                 <p>
@@ -1305,13 +1305,13 @@ export function DeveloperDatabase({
             ["study_type", "Study Type"],
             ["context_tag", "Context"],
           ].map(([v, l]) => (
-            <Link
+            <ViewLink
               key={v}
               aria-current={v === dim ? "page" : undefined}
-              href={url(section, { dimension: v })}
+              target={url(section, { dimension: v })}
             >
               {l}
-            </Link>
+            </ViewLink>
           ))}
         </nav>
         <Controls
@@ -1339,9 +1339,9 @@ export function DeveloperDatabase({
             {p.rows.map((t) => (
               <tr key={t.id}>
                 <td>
-                  <Link href={url(section, { detail: t.id, dimension: dim })}>
+                  <ViewLink target={url(section, { detail: t.id, dimension: dim })}>
                     {t.display_name}
-                  </Link>
+                  </ViewLink>
                 </td>
                 <td>{t.key}</td>
                 <td>{t.aliases.join(", ") || "No aliases"}</td>
@@ -1420,9 +1420,9 @@ export function DeveloperDatabase({
               <ul>
                 {[...new Set(selected.conceptIds)].map((id) => (
                   <li key={id}>
-                    <Link href={url("concepts", { detail: id })}>
+                    <ViewLink target={url("concepts", { detail: id })}>
                       {d.concepts.find((c) => c.id === id)?.name}
-                    </Link>
+                    </ViewLink>
                   </li>
                 ))}
               </ul>
@@ -1513,7 +1513,7 @@ export function DeveloperDatabase({
             {p.rows.map((t) => (
               <tr key={t.key}>
                 <td>
-                  <Link href={url(section, { detail: t.key })}>{t.title}</Link>
+                  <ViewLink target={url(section, { detail: t.key })}>{t.title}</ViewLink>
                 </td>
                 <td>
                   {t.source}
@@ -1578,9 +1578,9 @@ export function DeveloperDatabase({
             {selected.conceptIds.length ? (
               selected.conceptIds.map((id) => (
                 <p key={id}>
-                  <Link href={url("concepts", { detail: id })}>
+                  <ViewLink target={url("concepts", { detail: id })}>
                     {d.concepts.find((c) => c.id === id)?.name}
-                  </Link>
+                  </ViewLink>
                 </p>
               ))
             ) : (
@@ -1590,9 +1590,9 @@ export function DeveloperDatabase({
             {selected.mappingIds.length ? (
               selected.mappingIds.map((id) => (
                 <p key={id}>
-                  <Link href={url("radiopaedia", { detail: id })}>
+                  <ViewLink target={url("radiopaedia", { detail: id })}>
                     {d.mappings.find((m) => m.id === id)?.canonical_topic}
-                  </Link>
+                  </ViewLink>
                 </p>
               ))
             ) : (
@@ -1602,9 +1602,9 @@ export function DeveloperDatabase({
             {selected.articleIds.length ? (
               selected.articleIds.slice(0, 50).map((id) => (
                 <p key={id}>
-                  <Link href={url("radiographics", { detail: id })}>
+                  <ViewLink target={url("radiographics", { detail: id })}>
                     {d.articles.find((a) => a.id === id)?.title}
-                  </Link>
+                  </ViewLink>
                 </p>
               ))
             ) : (
@@ -1646,3 +1646,5 @@ export function DeveloperDatabase({
     </main>
   );
 }
+
+export function DeveloperDatabase(props: Parameters<typeof DatabaseView>[0]) { const view = usePrivateView(`${base}/${props.section}`); return <PrivateViewProvider value={view}>{view.history}<DatabaseView {...props}/></PrivateViewProvider>; }

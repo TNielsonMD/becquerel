@@ -1,10 +1,12 @@
 'use client';
+import { usePrivateView } from './PrivateNavigation';
 import { useEffect, useState } from 'react';
 import { usePrivilegedSession } from '@/lib/developer-database/browser-session';
 import type { Section } from '@/lib/developer-database/navigation';
 import { DeveloperDatabase } from './DeveloperDatabase';
 import { SecondLookCorpusReview } from './SecondLookCorpusReview';
-export function DeveloperClinicalWorkspace({ section, query }: { section: Section; query: Record<string, string | string[] | undefined> }) {
+export function DeveloperClinicalWorkspace({ section }: { section: Section }) {
+  const { query } = usePrivateView(`/developer/database/${section}`);
   const session = usePrivilegedSession();
   const [data, setData] = useState<any>(null), [details, setDetails] = useState<any>(null), [error, setError] = useState(''), [attempt, setAttempt] = useState(0);
   const key = JSON.stringify([session.owner, section, query]), [loadedKey, setLoadedKey] = useState('');

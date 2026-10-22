@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState, useRef } from 'react';
+import { usePrivateView, PrivateViewProvider } from './PrivateNavigation';
 import Link from 'next/link';
 import { usePrivilegedSession } from '@/lib/developer-database/browser-session';
 import type { AnalyticsData } from '@/lib/member-analytics/types';
@@ -16,7 +17,8 @@ type Props = { kind: Kind; memberId?: string; query?: Record<string,string|strin
 type Result = {data: AnalyticsData;memberId:string|null}|{data:ConsoleData;filters:ConsoleFilters};
 const titles = {members:'Member usage overview',member:'Member insights',analytics:'Analytics',costs:'Costs',system:'System'};
 const descriptions = {analytics:'Product usage and retention',costs:'Usage spend and unit economics',system:'Health, latency and failures'};
-export function DeveloperAnalyticsWorkspace({kind,memberId,query,refreshKey,deployment}: Props) {
+export function DeveloperAnalyticsWorkspace({kind,memberId,refreshKey,deployment}: Props) {
+ const view = usePrivateView(`/developer/${kind}`), query = view.query;
  const session = usePrivilegedSession(), [retry,setRetry] = useState(0);
  const key = JSON.stringify([session.owner,kind,memberId,query,refreshKey,retry]);
  const latestKey=useRef(key);latestKey.current=key;
@@ -59,5 +61,5 @@ export function DeveloperAnalyticsWorkspace({kind,memberId,query,refreshKey,depl
   return member?<>{controls}<MemberAnalytics key={key} data={data} member={member}/></>:<p>Member not found.</p>;
  }
  const {data,filters}=value as {data:ConsoleData;filters:ConsoleFilters};
- return <ConsoleShell title={titles[kind]} description={descriptions[kind]} data={data}>{controls}{kind==='analytics'?<DeveloperAnalytics data={data} filters={filters}/>:kind==='costs'?<DeveloperCosts data={data} filters={filters}/>:<DeveloperSystem data={data} filters={filters} deployment={deployment??{environment:'unknown',commit:null}}/>}</ConsoleShell>;
+ return <PrivateViewProvider value={view}>{view.history}<ConsoleShell title={titles[kind]} description={descriptions[kind]} data={data}>{controls}{kind==='analytics'?<DeveloperAnalytics data={data} filters={filters}/>:kind==='costs'?<DeveloperCosts data={data} filters={filters}/>:<DeveloperSystem data={data} filters={filters} deployment={deployment??{environment:'unknown',commit:null}}/>}</ConsoleShell></PrivateViewProvider>;
 }

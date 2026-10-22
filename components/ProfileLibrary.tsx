@@ -5,6 +5,7 @@ import type { SavedTopicRow, SavedArticleRow } from "@/lib/library/browser-state
 export type { SavedTopicRow, SavedArticleRow } from "@/lib/library/browser-state";
 import { normalizeTechnicalNames } from '@/lib/ui/editorial';
 import { useState } from "react";
+import { TopicLink } from "./PrivateNavigation";
 import Link from "next/link";
 import { ArrowLeft, BookOpen, Trash2, ExternalLink, FileText, RefreshCw } from "lucide-react";
 import { Header } from "@/components/Header";
@@ -34,7 +35,7 @@ export function ProfileLibrary({ displayName, preferences, userId, enabled = tru
         <label className="library-search">Search Library<input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Title, topic, source, or year"/></label>
         <section className="library-section" aria-labelledby="saved-topics-heading">
           <div className="library-section-heading"><div><h2 id="saved-topics-heading"><BookOpen size={17} /> Saved Topics</h2><p>Topics you saved from Learn or Becqi for later review.</p></div><span>{topics.length}</span></div>
-          {visibleTopics.length ? <div className="library-grid">{visibleTopics.map(topic => <article className="library-card" key={topic.id}><span className="library-card-icon"><BookOpen size={18} /></span><div><h3>{normalizeTechnicalNames(topic.title)}</h3><p>{topic.description}</p></div><div className="library-card-actions"><Link className="secondary-button" href={`/revisions?tab=learn&topic=${encodeURIComponent(topic.topic_key)}`}>Open topic</Link><button className="secondary-button danger-text" type="button" aria-label={`Remove ${normalizeTechnicalNames(topic.title)} from saved topics`} disabled={resources.pending.has(`topics:${topic.topic_key}`)} onClick={() => void removeTopic(topic)}><Trash2 size={14} /> Remove</button></div></article>)}</div> : <LibraryEmpty label={needle ? "No matching saved topics" : "No saved topics yet"} description="Save topics from Learn to build your personal radiology study library." />}
+          {visibleTopics.length ? <div className="library-grid">{visibleTopics.map(topic => <article className="library-card" key={topic.id}><span className="library-card-icon"><BookOpen size={18} /></span><div><h3>{normalizeTechnicalNames(topic.title)}</h3><p>{topic.description}</p></div><div className="library-card-actions"><TopicLink className="secondary-button" topicKey={topic.topic_key} userId={userId}>Open topic</TopicLink><button className="secondary-button danger-text" type="button" aria-label={`Remove ${normalizeTechnicalNames(topic.title)} from saved topics`} disabled={resources.pending.has(`topics:${topic.topic_key}`)} onClick={() => void removeTopic(topic)}><Trash2 size={14} /> Remove</button></div></article>)}</div> : <LibraryEmpty label={needle ? "No matching saved topics" : "No saved topics yet"} description="Save topics from Learn to build your personal radiology study library." />}
         </section>
         <section className="library-section" aria-labelledby="saved-articles-heading">
           <div className="library-section-heading"><div><h2 id="saved-articles-heading"><FileText size={17} /> Saved Articles</h2><p>Saved reading from Suggested Reading and related educational references.</p></div><span>{articles.length}</span></div>

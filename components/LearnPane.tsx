@@ -3,6 +3,7 @@
 import { useOptionalPrivilegedSession } from "@/lib/developer-database/browser-session";
 import { useOptionalSavedResources } from "@/lib/library/use-saved-resources";
 import { normalizeTechnicalNames } from '@/lib/ui/editorial';
+import { TopicLink } from "./PrivateNavigation";
 import Link from "next/link";
 import { useInteractionTracking, useLiteratureSearch } from "@/lib/supporting/browser-hooks";
 import { useId, useEffect, useState, type FormEvent, type ReactNode } from "react";
@@ -71,7 +72,7 @@ function CaseLinkedTopics({ topics, saved, onToggleTopic }: { topics: LearnTopic
   return <section className="learn-card case-topics-card"><SectionHeader icon={<BookOpen size={18} />} title="Case-linked Topics" subtitle="Key learning topics from this case. Review high-yield concepts and related findings." />
     <div className="learn-topic-list">{topics.map((topic, index) => { const expanded = openTopic === topic.id; const description = topic.imagingPearls[0] ?? topic.associations[0]?.finding ?? null;
       return <article className="learn-topic" key={topic.id}><div className="learn-number">{index + 1}</div><div className="learn-topic-copy"><h3>{normalizeTechnicalNames(topic.title)}</h3>{description && <p>{description}</p>}{expanded && <div className="topic-expanded">{topic.mimics.length > 0 && <p><strong>Important mimics:</strong> {topic.mimics.join("; ")}</p>}{topic.managementImplications.length > 0 && <p><strong>Management relevance:</strong> {topic.managementImplications.join("; ")}</p>}</div>}</div>
-        <div className="learn-row-actions"><button className="secondary-button" type="button" aria-expanded={expanded} onClick={() => { if (!expanded) trackInteraction("learn_open", undefined, topic.topicKey); setOpenTopic(expanded ? null : topic.id); }}>Show details <ChevronDown size={14} /></button><Link className="secondary-button" href={`/revisions?tab=learn&topic=${encodeURIComponent(topic.topicKey)}`}>Open topic</Link><SaveButton isSaved={saved.has(topic.topicKey)} title={normalizeTechnicalNames(topic.title)} onToggle={() => onToggleTopic(topic)} /></div></article>; })}</div></section>;
+        <div className="learn-row-actions"><button className="secondary-button" type="button" aria-expanded={expanded} onClick={() => { if (!expanded) trackInteraction("learn_open", undefined, topic.topicKey); setOpenTopic(expanded ? null : topic.id); }}>Show details <ChevronDown size={14} /></button><TopicLink className="secondary-button" topicKey={topic.topicKey}>Open topic</TopicLink><SaveButton isSaved={saved.has(topic.topicKey)} title={normalizeTechnicalNames(topic.title)} onToggle={() => onToggleTopic(topic)} /></div></article>; })}</div></section>;
 }
 
 function SuggestedReading({ resources, saved, onToggleArticle }: { resources: SuggestedReadingResource[]; saved: Set<string>; onToggleArticle: Props["onToggleArticle"] }) {

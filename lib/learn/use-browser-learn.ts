@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from 'react';
+import { usePrivateNavigation } from '@/components/PrivateNavigation';
 import { useSearchParams } from 'next/navigation';
 import { createClient } from '../supabase/client';
 import type { LearnResponse, ReviewMode } from '../types';
@@ -11,6 +12,7 @@ type Options = { userId: string; context: string; reviewMode: ReviewMode; enable
 
 /** Only case-linked content joins existing tab-local workspace memory. */
 export function useBrowserLearn(options: Options) {
+  const navigation = usePrivateNavigation(options.userId), opened = navigation?.topic(options.userId);
   const search = useSearchParams().toString();
   const [state, setState] = useState(idleLearnState), [intent, setIntent] = useState<Intent>({ source: 'case', topicKeys: [] });
   const [initialized, setInitialized] = useState(false), [blocked, setBlocked] = useState(false);
@@ -43,16 +45,17 @@ export function useBrowserLearn(options: Options) {
   const previousContext = useRef({ userId: options.userId, context: options.context, reviewMode: options.reviewMode, enabled: options.enabled });
   useEffect(() => {
     const previous = previousContext.current;
-    if (previous.userId !== options.userId || previous.context !== options.context || previous.reviewMode !== options.reviewMode || previous.enabled !== options.enabled) { loader.reset(); caseCache.current = null; updateIntent({ source: 'case', topicKeys: [] }); }
+    if (previous.userId !== options.userId || previous.context !== options.context || previous.reviewMode !== options.reviewMode || previous.enabled !== options.enabled) { navigation?.clearTopic(options.userId); loader.reset(); caseCache.current = null; updateIntent({ source: 'case', topicKeys: [] }); }
     previousContext.current = { userId: options.userId, context: options.context, reviewMode: options.reviewMode, enabled: options.enabled };
   }, [options.userId, options.context, options.reviewMode, options.enabled, loader]);
   useEffect(() => {
-    // Parse URL topic only after hydration; never pass it through server props.
+    // Legacy topic URLs remain a temporary explicit exception; new links use memory.
     const location = parseLearnLocation(search); setInitialized(true);
     if (location.tab === 'revisions') latest.current.options.onTab('revisions');
     if (location.tab === 'learn' && latest.current.options.reviewMode === 'full' && latest.current.options.enabled) latest.current.options.onTab('learn');
+    if (opened) { latest.current.options.onTab('learn'); updateIntent({ source: 'deep', topicKeys: opened.topicKeys }); return; }
     updateIntent(location.topicKeys || location.invalid ? { source: 'deep', topicKeys: location.topicKeys ?? [], invalid: location.invalid } : { source: 'case', topicKeys: [] });
-  }, [search, options.userId]);
+  }, [search, options.userId, opened]);
   const topicIdentity = JSON.stringify(options.topicKeys);
   useEffect(() => {
     if (intent !== latest.current.intent) return;
@@ -64,7 +67,7 @@ export function useBrowserLearn(options: Options) {
     if (target.source === 'case' && cache?.userId === target.userId && cache.context === target.context && JSON.stringify(cache.response.topics.map(topic => topic.topicKey)) === JSON.stringify(topicKeys)) loader.restore(cache.response, target);
     else void loader.load(target);
   }, [initialized, blocked, options.userId, options.context, options.reviewMode, options.enabled, options.activeTab, topicIdentity, intent, loader]);
-  function resetLearn() { loader.reset(); caseCache.current = null; updateIntent({ source: 'case', topicKeys: [] }); }
+  function resetLearn() { navigation?.clearTopic(options.userId); loader.reset(); caseCache.current = null; updateIntent({ source: 'case', topicKeys: [] }); }
   function retryLearn() { const target = loader.state().target; if (target && !blocked) void loader.load(target, true); }
   const eligible = options.reviewMode === 'full' && options.enabled, wantedKeys = intent.source === 'deep' ? intent.topicKeys : options.topicKeys;
   const valid = state.target && state.target.userId === options.userId && state.target.context === options.context && state.target.source === intent.source && JSON.stringify(state.target.topicKeys) === JSON.stringify(wantedKeys);

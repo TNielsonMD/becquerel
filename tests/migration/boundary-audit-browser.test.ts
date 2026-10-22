@@ -49,11 +49,11 @@ test('Audit Chrome production transports resolve all nineteen backend destinatio
 test('Audit Chrome actual report editor sends report only to independent backend',()=>fixture(async({page,requests}:any)=>{
  const editor=page.locator('textarea').first();await editor.fill(marker+' SYNTHETIC FINDINGS: A renal lesion is described. IMPRESSION: Renal lesion.');await page.locator('.review-button').click();await page.getByText('Synthetic impression',{exact:true}).first().waitFor();const reports=requests.filter((r:any)=>r.path==='/api/review');assert.equal(reports.length,1);assert.equal(reports[0].receiver,'independent backend fixture');assert.equal(reports[0].markerInBody,true);assert.equal(reports[0].markerInURL,false);
 }));
-test('Audit Chrome documents F001 clinical-derived topic in actual Learn navigation',()=>fixture(async({page,requests}:any)=>{
- await page.evaluate(()=>(window as any).audit.mount('learn'));await page.getByRole('link',{name:'Open topic',exact:true}).click();assert.ok(requests.some((r:any)=>r.receiver==='synthetic Vercel navigation'&&r.markerInURL));
+test('Audit Chrome F001 new Learn navigation contains no topic',()=>fixture(async({page,requests}:any)=>{
+ await page.evaluate(()=>(window as any).audit.mount('learn'));await page.getByRole('link',{name:'Open topic',exact:true}).click();assert.ok(!requests.some((r:any)=>r.receiver==='synthetic Vercel navigation'&&r.markerInURL));
 }));
-test('Audit Chrome documents F002 actual developer search navigation',()=>fixture(async({page,requests}:any)=>{
- await page.evaluate(()=>(window as any).audit.mount('database'));await page.locator('[name=q]').fill(marker);await page.locator('form').first().evaluate((f:HTMLFormElement)=>f.requestSubmit());await page.waitForURL(/q=/);assert.ok(requests.some((r:any)=>r.receiver==='synthetic Vercel navigation'&&r.markerInURL));
+test('Audit Chrome F002 developer search stays browser-owned',()=>fixture(async({page,requests}:any)=>{
+ await page.evaluate(()=>(window as any).audit.mount('database'));await page.locator('[name=q]').fill(marker);await page.locator('form').first().evaluate((f:HTMLFormElement)=>f.requestSubmit());await page.waitForTimeout(30);assert.ok(!page.url().includes('q='));assert.ok(!requests.some((r:any)=>r.receiver==='synthetic Vercel navigation'&&r.markerInURL));
 }));
 test('Audit Chrome documents F003 crafted external citation retains context despite noreferrer',()=>fixture(async({page,requests}:any)=>{
  await page.evaluate(()=>(window as any).audit.mount('external'));const link=page.getByRole('link',{name:'Synthetic source'});assert.equal(await link.getAttribute('rel'),'noreferrer');const opened=contextPopup(page);await link.click();await opened;assert.ok(requests.some((r:any)=>r.receiver==='controlled adversarial external navigation'&&r.markerInURL));
