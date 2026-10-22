@@ -1,0 +1,148 @@
+{
+  "simulation": false,
+  "records": [
+    {
+      "path": "/api/review",
+      "active": true,
+      "status": 200,
+      "cookieAuthorizationExecuted": true,
+      "providerInvoked": true,
+      "embeddingInvoked": false,
+      "databaseExecuted": true,
+      "backgroundLedger": true,
+      "rawContentPersistedInEvidence": false
+    },
+    {
+      "path": "/api/impression",
+      "active": true,
+      "status": 200,
+      "cookieAuthorizationExecuted": true,
+      "providerInvoked": true,
+      "embeddingInvoked": false,
+      "databaseExecuted": true,
+      "backgroundLedger": true,
+      "rawContentPersistedInEvidence": false
+    },
+    {
+      "path": "/api/becqi",
+      "active": true,
+      "status": 200,
+      "cookieAuthorizationExecuted": true,
+      "providerInvoked": true,
+      "embeddingInvoked": false,
+      "databaseExecuted": true,
+      "backgroundLedger": true,
+      "rawContentPersistedInEvidence": false
+    },
+    {
+      "path": "/api/learn",
+      "active": true,
+      "status": 200,
+      "cookieAuthorizationExecuted": true,
+      "providerInvoked": false,
+      "embeddingInvoked": false,
+      "databaseExecuted": true,
+      "backgroundLedger": true,
+      "rawContentPersistedInEvidence": false
+    },
+    {
+      "path": "/api/feedback",
+      "active": true,
+      "status": 200,
+      "cookieAuthorizationExecuted": true,
+      "providerInvoked": false,
+      "embeddingInvoked": false,
+      "databaseExecuted": true,
+      "backgroundLedger": false,
+      "rawContentPersistedInEvidence": false
+    },
+    {
+      "path": "/api/analytics/events",
+      "active": true,
+      "status": 200,
+      "cookieAuthorizationExecuted": true,
+      "providerInvoked": false,
+      "embeddingInvoked": false,
+      "databaseExecuted": true,
+      "backgroundLedger": false,
+      "rawContentPersistedInEvidence": false
+    },
+    {
+      "path": "/api/radiographics/search",
+      "active": true,
+      "status": 200,
+      "cookieAuthorizationExecuted": true,
+      "providerInvoked": false,
+      "embeddingInvoked": true,
+      "databaseExecuted": true,
+      "backgroundLedger": false,
+      "rawContentPersistedInEvidence": false
+    },
+    {
+      "path": "/api/saved-topics",
+      "active": true,
+      "status": 200,
+      "cookieAuthorizationExecuted": true,
+      "providerInvoked": false,
+      "embeddingInvoked": false,
+      "databaseExecuted": true,
+      "backgroundLedger": false,
+      "rawContentPersistedInEvidence": false
+    },
+    {
+      "path": "/api/saved-articles",
+      "active": true,
+      "status": 200,
+      "cookieAuthorizationExecuted": true,
+      "providerInvoked": false,
+      "embeddingInvoked": false,
+      "databaseExecuted": true,
+      "backgroundLedger": false,
+      "rawContentPersistedInEvidence": false
+    },
+    {
+      "path": "/api/developer/database",
+      "active": true,
+      "status": 200,
+      "cookieAuthorizationExecuted": true,
+      "providerInvoked": false,
+      "embeddingInvoked": false,
+      "databaseExecuted": true,
+      "backgroundLedger": false,
+      "rawContentPersistedInEvidence": false
+    },
+    {
+      "path": "/api/developer/second-look",
+      "active": true,
+      "status": 200,
+      "cookieAuthorizationExecuted": true,
+      "providerInvoked": false,
+      "embeddingInvoked": false,
+      "databaseExecuted": true,
+      "backgroundLedger": false,
+      "rawContentPersistedInEvidence": false
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "active": true,
+      "status": 200,
+      "cookieAuthorizationExecuted": true,
+      "providerInvoked": false,
+      "embeddingInvoked": false,
+      "databaseExecuted": true,
+      "backgroundLedger": false,
+      "rawContentPersistedInEvidence": false
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "active": true,
+      "status": 200,
+      "cookieAuthorizationExecuted": true,
+      "providerInvoked": false,
+      "embeddingInvoked": false,
+      "databaseExecuted": true,
+      "backgroundLedger": false,
+      "rawContentPersistedInEvidence": false
+    }
+  ]
+}

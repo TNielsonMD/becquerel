@@ -1,0 +1,1466 @@
+{
+  "simulationOnly": true,
+  "activeRoutesModified": false,
+  "framework": "Actual production Next in disposable retirement copy",
+  "records": [
+    {
+      "path": "/api/review",
+      "method": "GET",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/review",
+      "method": "GET",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/review",
+      "method": "POST",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/review",
+      "method": "POST",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/review",
+      "method": "PATCH",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/review",
+      "method": "PATCH",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/review",
+      "method": "DELETE",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/review",
+      "method": "DELETE",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/review",
+      "method": "PUT",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/review",
+      "method": "PUT",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/review",
+      "method": "HEAD",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/review",
+      "method": "HEAD",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/review",
+      "method": "OPTIONS",
+      "sessionCookie": false,
+      "status": 204,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/review",
+      "method": "OPTIONS",
+      "sessionCookie": true,
+      "status": 204,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/review",
+      "suffix": "",
+      "method": "POST",
+      "case": "oversized-declared-partial",
+      "status": 410
+    },
+    {
+      "path": "/api/review",
+      "suffix": "/",
+      "method": "POST",
+      "case": "oversized-declared-partial",
+      "status": 410
+    },
+    {
+      "path": "/api/impression",
+      "method": "GET",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/impression",
+      "method": "GET",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/impression",
+      "method": "POST",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/impression",
+      "method": "POST",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/impression",
+      "method": "PATCH",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/impression",
+      "method": "PATCH",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/impression",
+      "method": "DELETE",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/impression",
+      "method": "DELETE",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/impression",
+      "method": "PUT",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/impression",
+      "method": "PUT",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/impression",
+      "method": "HEAD",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/impression",
+      "method": "HEAD",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/impression",
+      "method": "OPTIONS",
+      "sessionCookie": false,
+      "status": 204,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/impression",
+      "method": "OPTIONS",
+      "sessionCookie": true,
+      "status": 204,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/impression",
+      "suffix": "",
+      "method": "POST",
+      "case": "oversized-declared-partial",
+      "status": 410
+    },
+    {
+      "path": "/api/impression",
+      "suffix": "/",
+      "method": "POST",
+      "case": "oversized-declared-partial",
+      "status": 410
+    },
+    {
+      "path": "/api/becqi",
+      "method": "GET",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/becqi",
+      "method": "GET",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/becqi",
+      "method": "POST",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/becqi",
+      "method": "POST",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/becqi",
+      "method": "PATCH",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/becqi",
+      "method": "PATCH",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/becqi",
+      "method": "DELETE",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/becqi",
+      "method": "DELETE",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/becqi",
+      "method": "PUT",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/becqi",
+      "method": "PUT",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/becqi",
+      "method": "HEAD",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/becqi",
+      "method": "HEAD",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/becqi",
+      "method": "OPTIONS",
+      "sessionCookie": false,
+      "status": 204,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/becqi",
+      "method": "OPTIONS",
+      "sessionCookie": true,
+      "status": 204,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/becqi",
+      "suffix": "",
+      "method": "POST",
+      "case": "oversized-declared-partial",
+      "status": 410
+    },
+    {
+      "path": "/api/becqi",
+      "suffix": "/",
+      "method": "POST",
+      "case": "oversized-declared-partial",
+      "status": 410
+    },
+    {
+      "path": "/api/learn",
+      "method": "GET",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/learn",
+      "method": "GET",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/learn",
+      "method": "POST",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/learn",
+      "method": "POST",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/learn",
+      "method": "PATCH",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/learn",
+      "method": "PATCH",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/learn",
+      "method": "DELETE",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/learn",
+      "method": "DELETE",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/learn",
+      "method": "PUT",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/learn",
+      "method": "PUT",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/learn",
+      "method": "HEAD",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/learn",
+      "method": "HEAD",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/learn",
+      "method": "OPTIONS",
+      "sessionCookie": false,
+      "status": 204,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/learn",
+      "method": "OPTIONS",
+      "sessionCookie": true,
+      "status": 204,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/learn",
+      "suffix": "",
+      "method": "POST",
+      "case": "oversized-declared-partial",
+      "status": 410
+    },
+    {
+      "path": "/api/learn",
+      "suffix": "/",
+      "method": "POST",
+      "case": "oversized-declared-partial",
+      "status": 410
+    },
+    {
+      "path": "/api/feedback",
+      "method": "GET",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/feedback",
+      "method": "GET",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/feedback",
+      "method": "POST",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/feedback",
+      "method": "POST",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/feedback",
+      "method": "PATCH",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/feedback",
+      "method": "PATCH",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/feedback",
+      "method": "DELETE",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/feedback",
+      "method": "DELETE",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/feedback",
+      "method": "PUT",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/feedback",
+      "method": "PUT",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/feedback",
+      "method": "HEAD",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/feedback",
+      "method": "HEAD",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/feedback",
+      "method": "OPTIONS",
+      "sessionCookie": false,
+      "status": 204,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/feedback",
+      "method": "OPTIONS",
+      "sessionCookie": true,
+      "status": 204,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/feedback",
+      "suffix": "",
+      "method": "POST",
+      "case": "oversized-declared-partial",
+      "status": 410
+    },
+    {
+      "path": "/api/feedback",
+      "suffix": "/",
+      "method": "POST",
+      "case": "oversized-declared-partial",
+      "status": 410
+    },
+    {
+      "path": "/api/analytics/events",
+      "method": "GET",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/analytics/events",
+      "method": "GET",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/analytics/events",
+      "method": "POST",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/analytics/events",
+      "method": "POST",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/analytics/events",
+      "method": "PATCH",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/analytics/events",
+      "method": "PATCH",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/analytics/events",
+      "method": "DELETE",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/analytics/events",
+      "method": "DELETE",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/analytics/events",
+      "method": "PUT",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/analytics/events",
+      "method": "PUT",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/analytics/events",
+      "method": "HEAD",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/analytics/events",
+      "method": "HEAD",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/analytics/events",
+      "method": "OPTIONS",
+      "sessionCookie": false,
+      "status": 204,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/analytics/events",
+      "method": "OPTIONS",
+      "sessionCookie": true,
+      "status": 204,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/analytics/events",
+      "suffix": "",
+      "method": "POST",
+      "case": "oversized-declared-partial",
+      "status": 410
+    },
+    {
+      "path": "/api/analytics/events",
+      "suffix": "/",
+      "method": "POST",
+      "case": "oversized-declared-partial",
+      "status": 410
+    },
+    {
+      "path": "/api/radiographics/search",
+      "method": "GET",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiographics/search",
+      "method": "GET",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiographics/search",
+      "method": "POST",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiographics/search",
+      "method": "POST",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiographics/search",
+      "method": "PATCH",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiographics/search",
+      "method": "PATCH",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiographics/search",
+      "method": "DELETE",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiographics/search",
+      "method": "DELETE",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiographics/search",
+      "method": "PUT",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiographics/search",
+      "method": "PUT",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiographics/search",
+      "method": "HEAD",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiographics/search",
+      "method": "HEAD",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiographics/search",
+      "method": "OPTIONS",
+      "sessionCookie": false,
+      "status": 204,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiographics/search",
+      "method": "OPTIONS",
+      "sessionCookie": true,
+      "status": 204,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiographics/search",
+      "suffix": "",
+      "method": "POST",
+      "case": "oversized-declared-partial",
+      "status": 410
+    },
+    {
+      "path": "/api/radiographics/search",
+      "suffix": "/",
+      "method": "POST",
+      "case": "oversized-declared-partial",
+      "status": 410
+    },
+    {
+      "path": "/api/saved-topics",
+      "method": "GET",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-topics",
+      "method": "GET",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-topics",
+      "method": "POST",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-topics",
+      "method": "POST",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-topics",
+      "method": "PATCH",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-topics",
+      "method": "PATCH",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-topics",
+      "method": "DELETE",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-topics",
+      "method": "DELETE",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-topics",
+      "method": "PUT",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-topics",
+      "method": "PUT",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-topics",
+      "method": "HEAD",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-topics",
+      "method": "HEAD",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-topics",
+      "method": "OPTIONS",
+      "sessionCookie": false,
+      "status": 204,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-topics",
+      "method": "OPTIONS",
+      "sessionCookie": true,
+      "status": 204,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-topics",
+      "suffix": "",
+      "method": "POST",
+      "case": "oversized-declared-partial",
+      "status": 410
+    },
+    {
+      "path": "/api/saved-topics",
+      "suffix": "/",
+      "method": "POST",
+      "case": "oversized-declared-partial",
+      "status": 410
+    },
+    {
+      "path": "/api/saved-articles",
+      "method": "GET",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-articles",
+      "method": "GET",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-articles",
+      "method": "POST",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-articles",
+      "method": "POST",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-articles",
+      "method": "PATCH",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-articles",
+      "method": "PATCH",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-articles",
+      "method": "DELETE",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-articles",
+      "method": "DELETE",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-articles",
+      "method": "PUT",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-articles",
+      "method": "PUT",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-articles",
+      "method": "HEAD",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-articles",
+      "method": "HEAD",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-articles",
+      "method": "OPTIONS",
+      "sessionCookie": false,
+      "status": 204,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-articles",
+      "method": "OPTIONS",
+      "sessionCookie": true,
+      "status": 204,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-articles",
+      "suffix": "",
+      "method": "POST",
+      "case": "oversized-declared-partial",
+      "status": 410
+    },
+    {
+      "path": "/api/saved-articles",
+      "suffix": "/",
+      "method": "POST",
+      "case": "oversized-declared-partial",
+      "status": 410
+    },
+    {
+      "path": "/api/developer/database",
+      "method": "GET",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/database",
+      "method": "GET",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/database",
+      "method": "POST",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/database",
+      "method": "POST",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/database",
+      "method": "PATCH",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/database",
+      "method": "PATCH",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/database",
+      "method": "DELETE",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/database",
+      "method": "DELETE",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/database",
+      "method": "PUT",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/database",
+      "method": "PUT",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/database",
+      "method": "HEAD",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/database",
+      "method": "HEAD",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/database",
+      "method": "OPTIONS",
+      "sessionCookie": false,
+      "status": 204,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/database",
+      "method": "OPTIONS",
+      "sessionCookie": true,
+      "status": 204,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/database",
+      "suffix": "",
+      "method": "PATCH",
+      "case": "oversized-declared-partial",
+      "status": 410
+    },
+    {
+      "path": "/api/developer/database",
+      "suffix": "/",
+      "method": "PATCH",
+      "case": "oversized-declared-partial",
+      "status": 410
+    },
+    {
+      "path": "/api/developer/second-look",
+      "method": "GET",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/second-look",
+      "method": "GET",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/second-look",
+      "method": "POST",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/second-look",
+      "method": "POST",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/second-look",
+      "method": "PATCH",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/second-look",
+      "method": "PATCH",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/second-look",
+      "method": "DELETE",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/second-look",
+      "method": "DELETE",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/second-look",
+      "method": "PUT",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/second-look",
+      "method": "PUT",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/second-look",
+      "method": "HEAD",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/second-look",
+      "method": "HEAD",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/second-look",
+      "method": "OPTIONS",
+      "sessionCookie": false,
+      "status": 204,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/second-look",
+      "method": "OPTIONS",
+      "sessionCookie": true,
+      "status": 204,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/second-look",
+      "suffix": "",
+      "method": "POST",
+      "case": "oversized-declared-partial",
+      "status": 410
+    },
+    {
+      "path": "/api/developer/second-look",
+      "suffix": "/",
+      "method": "POST",
+      "case": "oversized-declared-partial",
+      "status": 410
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "method": "GET",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "method": "GET",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "method": "POST",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "method": "POST",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "method": "PATCH",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "method": "PATCH",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "method": "DELETE",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "method": "DELETE",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "method": "PUT",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "method": "PUT",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "method": "HEAD",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "method": "HEAD",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "method": "OPTIONS",
+      "sessionCookie": false,
+      "status": 204,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "method": "OPTIONS",
+      "sessionCookie": true,
+      "status": 204,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "suffix": "",
+      "method": "PATCH",
+      "case": "oversized-declared-partial",
+      "status": 410
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "suffix": "/",
+      "method": "PATCH",
+      "case": "oversized-declared-partial",
+      "status": 410
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "method": "GET",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "method": "GET",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "method": "POST",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "method": "POST",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "method": "PATCH",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "method": "PATCH",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "method": "DELETE",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "method": "DELETE",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "method": "PUT",
+      "sessionCookie": false,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "method": "PUT",
+      "sessionCookie": true,
+      "status": 405,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "method": "HEAD",
+      "sessionCookie": false,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "method": "HEAD",
+      "sessionCookie": true,
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "method": "OPTIONS",
+      "sessionCookie": false,
+      "status": 204,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "method": "OPTIONS",
+      "sessionCookie": true,
+      "status": 204,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "suffix": "",
+      "method": "POST",
+      "case": "oversized-declared-partial",
+      "status": 410
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "suffix": "/",
+      "method": "POST",
+      "case": "oversized-declared-partial",
+      "status": 410
+    }
+  ],
+  "authDatabaseEffects": 0,
+  "unexpectedDependencies": 0,
+  "rawContentPersisted": false
+}

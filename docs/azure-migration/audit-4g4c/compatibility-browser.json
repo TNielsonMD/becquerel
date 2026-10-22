@@ -1,0 +1,17 @@
+{
+  "simulationOnly": true,
+  "productionIntegration": false,
+  "copyReportImpressionConversation": true,
+  "pendingRequestSurvivesUpgrade": true,
+  "lateCompletionPreserved": true,
+  "submissions": 1,
+  "automaticReplay": 0,
+  "automaticReload": 0,
+  "deliberateReloadConfirmation": true,
+  "storageWrites": 0,
+  "networkRequests": 1,
+  "compatibilityNetworkRequests": 0,
+  "unexpectedDestinations": 0,
+  "pageErrors": 0,
+  "rawWorkspacePersisted": false
+}

@@ -1,0 +1,261 @@
+{
+  "records": [
+    {
+      "path": "/api/learn",
+      "phase": "active",
+      "status": 400,
+      "readableCORS": true
+    },
+    {
+      "path": "/api/library",
+      "phase": "active",
+      "status": 200,
+      "readableCORS": true
+    },
+    {
+      "path": "/api/saved-topics",
+      "phase": "active",
+      "status": 200,
+      "readableCORS": true
+    },
+    {
+      "path": "/api/saved-articles",
+      "phase": "active",
+      "status": 200,
+      "readableCORS": true
+    },
+    {
+      "path": "/api/learn",
+      "phase": "stopping",
+      "case": "valid",
+      "status": 204,
+      "readableCORS": true
+    },
+    {
+      "path": "/api/learn",
+      "phase": "stopping",
+      "case": "wrong-method",
+      "status": 400,
+      "readableCORS": true
+    },
+    {
+      "path": "/api/learn",
+      "phase": "stopping",
+      "case": "unexpected-header",
+      "status": 400,
+      "readableCORS": true
+    },
+    {
+      "path": "/api/learn",
+      "phase": "stopping",
+      "case": "duplicate-header",
+      "status": 400,
+      "readableCORS": true
+    },
+    {
+      "path": "/api/learn",
+      "phase": "stopping",
+      "case": "private-network",
+      "status": 400,
+      "readableCORS": true
+    },
+    {
+      "path": "/api/learn",
+      "phase": "stopping",
+      "case": "disallowed-origin",
+      "status": 403,
+      "readableCORS": false
+    },
+    {
+      "path": "/api/learn",
+      "phase": "stopping",
+      "status": 503,
+      "readableCORS": true,
+      "deniedStatus": 403,
+      "missingOrigin": 503,
+      "wrongMethod": 503
+    },
+    {
+      "path": "/api/library",
+      "phase": "stopping",
+      "case": "valid",
+      "status": 204,
+      "readableCORS": true
+    },
+    {
+      "path": "/api/library",
+      "phase": "stopping",
+      "case": "wrong-method",
+      "status": 400,
+      "readableCORS": true
+    },
+    {
+      "path": "/api/library",
+      "phase": "stopping",
+      "case": "unexpected-header",
+      "status": 400,
+      "readableCORS": true
+    },
+    {
+      "path": "/api/library",
+      "phase": "stopping",
+      "case": "duplicate-header",
+      "status": 400,
+      "readableCORS": true
+    },
+    {
+      "path": "/api/library",
+      "phase": "stopping",
+      "case": "private-network",
+      "status": 400,
+      "readableCORS": true
+    },
+    {
+      "path": "/api/library",
+      "phase": "stopping",
+      "case": "disallowed-origin",
+      "status": 403,
+      "readableCORS": false
+    },
+    {
+      "path": "/api/library",
+      "phase": "stopping",
+      "status": 503,
+      "readableCORS": true,
+      "deniedStatus": 403,
+      "missingOrigin": 503,
+      "wrongMethod": 503
+    },
+    {
+      "path": "/api/saved-topics",
+      "phase": "stopping",
+      "case": "valid",
+      "status": 204,
+      "readableCORS": true
+    },
+    {
+      "path": "/api/saved-topics",
+      "phase": "stopping",
+      "case": "wrong-method",
+      "status": 400,
+      "readableCORS": true
+    },
+    {
+      "path": "/api/saved-topics",
+      "phase": "stopping",
+      "case": "unexpected-header",
+      "status": 400,
+      "readableCORS": true
+    },
+    {
+      "path": "/api/saved-topics",
+      "phase": "stopping",
+      "case": "duplicate-header",
+      "status": 400,
+      "readableCORS": true
+    },
+    {
+      "path": "/api/saved-topics",
+      "phase": "stopping",
+      "case": "private-network",
+      "status": 400,
+      "readableCORS": true
+    },
+    {
+      "path": "/api/saved-topics",
+      "phase": "stopping",
+      "case": "disallowed-origin",
+      "status": 403,
+      "readableCORS": false
+    },
+    {
+      "path": "/api/saved-topics",
+      "phase": "stopping",
+      "status": 503,
+      "readableCORS": true,
+      "deniedStatus": 403,
+      "missingOrigin": 503,
+      "wrongMethod": 503
+    },
+    {
+      "path": "/api/saved-articles",
+      "phase": "stopping",
+      "case": "valid",
+      "status": 204,
+      "readableCORS": true
+    },
+    {
+      "path": "/api/saved-articles",
+      "phase": "stopping",
+      "case": "wrong-method",
+      "status": 400,
+      "readableCORS": true
+    },
+    {
+      "path": "/api/saved-articles",
+      "phase": "stopping",
+      "case": "unexpected-header",
+      "status": 400,
+      "readableCORS": true
+    },
+    {
+      "path": "/api/saved-articles",
+      "phase": "stopping",
+      "case": "duplicate-header",
+      "status": 400,
+      "readableCORS": true
+    },
+    {
+      "path": "/api/saved-articles",
+      "phase": "stopping",
+      "case": "private-network",
+      "status": 400,
+      "readableCORS": true
+    },
+    {
+      "path": "/api/saved-articles",
+      "phase": "stopping",
+      "case": "disallowed-origin",
+      "status": 403,
+      "readableCORS": false
+    },
+    {
+      "path": "/api/saved-articles",
+      "phase": "stopping",
+      "status": 503,
+      "readableCORS": true,
+      "deniedStatus": 403,
+      "missingOrigin": 503,
+      "wrongMethod": 503
+    },
+    {
+      "path": "/api/learn",
+      "phase": "Chrome stopping",
+      "status": 503,
+      "readableBody": true
+    },
+    {
+      "path": "/api/library",
+      "phase": "Chrome stopping",
+      "status": 503,
+      "readableBody": true
+    },
+    {
+      "path": "/api/saved-topics",
+      "phase": "Chrome stopping",
+      "status": 503,
+      "readableBody": true
+    },
+    {
+      "path": "/api/saved-articles",
+      "phase": "Chrome stopping",
+      "status": 503,
+      "readableBody": true
+    }
+  ],
+  "noNewAuthDatabaseOrProviderWorkAfterStopping": true,
+  "pendingWorkAtEnd": 0,
+  "unhandledRejections": 0,
+  "browserUnexpectedDestinations": 0,
+  "rawBodiesPersisted": false
+}

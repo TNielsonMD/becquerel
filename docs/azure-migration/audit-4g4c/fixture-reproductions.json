@@ -1,0 +1,29 @@
+{
+  "historicalLearn": {
+    "reproducedInDisposableCopy": true,
+    "condition": "Clear report, allow its existing private-topic effect to select Learn, then immediate second fill targets hidden editor",
+    "correction": "Wait for Learn active tab and explicitly return to Review before filling Case B",
+    "historicalFixtureBytesPreserved": true,
+    "currentAndFutureNavigationGroupsPass": 35
+  },
+  "compiledBecqi": {
+    "observedDuringSeparateBackendRun": {
+      "tests": 643,
+      "passed": 642,
+      "failed": 1
+    },
+    "deterministicReproduction": "150ms delay after first-delta assertion exceeds the old shared 100ms cancel/deadline fixture budget; actual timeout differs from expected interrupted",
+    "correction": "Separate normal, cancellation and timeout child scenarios; original 100ms deadline test retained; add timeout-ledger assertion",
+    "sameInjectedDelayAfterFix": "PASS",
+    "productionTimeoutsChanged": false,
+    "testsExcluded": false
+  },
+  "otherFixtureCorrections": [
+    "Use a stable cookie harness across cached module imports and existing base DB fixture for account/ledger filters",
+    "Use the real corpus rows contract rather than a guessed concepts field",
+    "Use literal init-script JavaScript for controlled clipboard boundary",
+    "Test oversized full unread in-memory body and oversized declared/partial HTTP body; early full-upload EPIPE is a transport behavior, not clinical processing",
+    "Use actual installed Next unstable_doesMiddlewareMatch export; fixture import/generator syntax corrected before final validation"
+  ],
+  "rawExceptionsPersisted": false
+}

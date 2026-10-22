@@ -1,0 +1,786 @@
+{
+  "simulationOnly": true,
+  "activeRoutesModified": false,
+  "records": [
+    {
+      "path": "/api/review",
+      "scenario": "anonymous",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/review",
+      "scenario": "session",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/review",
+      "scenario": "invalid-json",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/review",
+      "scenario": "oversized-declared-partial",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/review",
+      "scenario": "method-GET",
+      "status": 405
+    },
+    {
+      "path": "/api/review",
+      "scenario": "method-POST",
+      "status": 410
+    },
+    {
+      "path": "/api/review",
+      "scenario": "method-PATCH",
+      "status": 405
+    },
+    {
+      "path": "/api/review",
+      "scenario": "method-DELETE",
+      "status": 405
+    },
+    {
+      "path": "/api/review",
+      "scenario": "method-PUT",
+      "status": 405
+    },
+    {
+      "path": "/api/review",
+      "scenario": "method-HEAD",
+      "status": 410
+    },
+    {
+      "path": "/api/review",
+      "scenario": "method-OPTIONS",
+      "status": 204
+    },
+    {
+      "path": "/api/impression",
+      "scenario": "anonymous",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/impression",
+      "scenario": "session",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/impression",
+      "scenario": "invalid-json",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/impression",
+      "scenario": "oversized-declared-partial",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/impression",
+      "scenario": "method-GET",
+      "status": 405
+    },
+    {
+      "path": "/api/impression",
+      "scenario": "method-POST",
+      "status": 410
+    },
+    {
+      "path": "/api/impression",
+      "scenario": "method-PATCH",
+      "status": 405
+    },
+    {
+      "path": "/api/impression",
+      "scenario": "method-DELETE",
+      "status": 405
+    },
+    {
+      "path": "/api/impression",
+      "scenario": "method-PUT",
+      "status": 405
+    },
+    {
+      "path": "/api/impression",
+      "scenario": "method-HEAD",
+      "status": 410
+    },
+    {
+      "path": "/api/impression",
+      "scenario": "method-OPTIONS",
+      "status": 204
+    },
+    {
+      "path": "/api/becqi",
+      "scenario": "anonymous",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/becqi",
+      "scenario": "session",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/becqi",
+      "scenario": "invalid-json",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/becqi",
+      "scenario": "oversized-declared-partial",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/becqi",
+      "scenario": "method-GET",
+      "status": 405
+    },
+    {
+      "path": "/api/becqi",
+      "scenario": "method-POST",
+      "status": 410
+    },
+    {
+      "path": "/api/becqi",
+      "scenario": "method-PATCH",
+      "status": 405
+    },
+    {
+      "path": "/api/becqi",
+      "scenario": "method-DELETE",
+      "status": 405
+    },
+    {
+      "path": "/api/becqi",
+      "scenario": "method-PUT",
+      "status": 405
+    },
+    {
+      "path": "/api/becqi",
+      "scenario": "method-HEAD",
+      "status": 410
+    },
+    {
+      "path": "/api/becqi",
+      "scenario": "method-OPTIONS",
+      "status": 204
+    },
+    {
+      "path": "/api/learn",
+      "scenario": "anonymous",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/learn",
+      "scenario": "session",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/learn",
+      "scenario": "invalid-json",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/learn",
+      "scenario": "oversized-declared-partial",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/learn",
+      "scenario": "method-GET",
+      "status": 405
+    },
+    {
+      "path": "/api/learn",
+      "scenario": "method-POST",
+      "status": 410
+    },
+    {
+      "path": "/api/learn",
+      "scenario": "method-PATCH",
+      "status": 405
+    },
+    {
+      "path": "/api/learn",
+      "scenario": "method-DELETE",
+      "status": 405
+    },
+    {
+      "path": "/api/learn",
+      "scenario": "method-PUT",
+      "status": 405
+    },
+    {
+      "path": "/api/learn",
+      "scenario": "method-HEAD",
+      "status": 410
+    },
+    {
+      "path": "/api/learn",
+      "scenario": "method-OPTIONS",
+      "status": 204
+    },
+    {
+      "path": "/api/feedback",
+      "scenario": "anonymous",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/feedback",
+      "scenario": "session",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/feedback",
+      "scenario": "invalid-json",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/feedback",
+      "scenario": "oversized-declared-partial",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/feedback",
+      "scenario": "method-GET",
+      "status": 405
+    },
+    {
+      "path": "/api/feedback",
+      "scenario": "method-POST",
+      "status": 410
+    },
+    {
+      "path": "/api/feedback",
+      "scenario": "method-PATCH",
+      "status": 405
+    },
+    {
+      "path": "/api/feedback",
+      "scenario": "method-DELETE",
+      "status": 405
+    },
+    {
+      "path": "/api/feedback",
+      "scenario": "method-PUT",
+      "status": 405
+    },
+    {
+      "path": "/api/feedback",
+      "scenario": "method-HEAD",
+      "status": 410
+    },
+    {
+      "path": "/api/feedback",
+      "scenario": "method-OPTIONS",
+      "status": 204
+    },
+    {
+      "path": "/api/analytics/events",
+      "scenario": "anonymous",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/analytics/events",
+      "scenario": "session",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/analytics/events",
+      "scenario": "invalid-json",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/analytics/events",
+      "scenario": "oversized-declared-partial",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/analytics/events",
+      "scenario": "method-GET",
+      "status": 405
+    },
+    {
+      "path": "/api/analytics/events",
+      "scenario": "method-POST",
+      "status": 410
+    },
+    {
+      "path": "/api/analytics/events",
+      "scenario": "method-PATCH",
+      "status": 405
+    },
+    {
+      "path": "/api/analytics/events",
+      "scenario": "method-DELETE",
+      "status": 405
+    },
+    {
+      "path": "/api/analytics/events",
+      "scenario": "method-PUT",
+      "status": 405
+    },
+    {
+      "path": "/api/analytics/events",
+      "scenario": "method-HEAD",
+      "status": 410
+    },
+    {
+      "path": "/api/analytics/events",
+      "scenario": "method-OPTIONS",
+      "status": 204
+    },
+    {
+      "path": "/api/radiographics/search",
+      "scenario": "anonymous",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiographics/search",
+      "scenario": "session",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiographics/search",
+      "scenario": "invalid-json",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiographics/search",
+      "scenario": "oversized-declared-partial",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiographics/search",
+      "scenario": "method-GET",
+      "status": 405
+    },
+    {
+      "path": "/api/radiographics/search",
+      "scenario": "method-POST",
+      "status": 410
+    },
+    {
+      "path": "/api/radiographics/search",
+      "scenario": "method-PATCH",
+      "status": 405
+    },
+    {
+      "path": "/api/radiographics/search",
+      "scenario": "method-DELETE",
+      "status": 405
+    },
+    {
+      "path": "/api/radiographics/search",
+      "scenario": "method-PUT",
+      "status": 405
+    },
+    {
+      "path": "/api/radiographics/search",
+      "scenario": "method-HEAD",
+      "status": 410
+    },
+    {
+      "path": "/api/radiographics/search",
+      "scenario": "method-OPTIONS",
+      "status": 204
+    },
+    {
+      "path": "/api/saved-topics",
+      "scenario": "anonymous",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-topics",
+      "scenario": "session",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-topics",
+      "scenario": "invalid-json",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-topics",
+      "scenario": "oversized-declared-partial",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-topics",
+      "scenario": "method-GET",
+      "status": 410
+    },
+    {
+      "path": "/api/saved-topics",
+      "scenario": "method-POST",
+      "status": 410
+    },
+    {
+      "path": "/api/saved-topics",
+      "scenario": "method-PATCH",
+      "status": 405
+    },
+    {
+      "path": "/api/saved-topics",
+      "scenario": "method-DELETE",
+      "status": 410
+    },
+    {
+      "path": "/api/saved-topics",
+      "scenario": "method-PUT",
+      "status": 405
+    },
+    {
+      "path": "/api/saved-topics",
+      "scenario": "method-HEAD",
+      "status": 410
+    },
+    {
+      "path": "/api/saved-topics",
+      "scenario": "method-OPTIONS",
+      "status": 204
+    },
+    {
+      "path": "/api/saved-articles",
+      "scenario": "anonymous",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-articles",
+      "scenario": "session",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-articles",
+      "scenario": "invalid-json",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-articles",
+      "scenario": "oversized-declared-partial",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/saved-articles",
+      "scenario": "method-GET",
+      "status": 410
+    },
+    {
+      "path": "/api/saved-articles",
+      "scenario": "method-POST",
+      "status": 410
+    },
+    {
+      "path": "/api/saved-articles",
+      "scenario": "method-PATCH",
+      "status": 405
+    },
+    {
+      "path": "/api/saved-articles",
+      "scenario": "method-DELETE",
+      "status": 410
+    },
+    {
+      "path": "/api/saved-articles",
+      "scenario": "method-PUT",
+      "status": 405
+    },
+    {
+      "path": "/api/saved-articles",
+      "scenario": "method-HEAD",
+      "status": 410
+    },
+    {
+      "path": "/api/saved-articles",
+      "scenario": "method-OPTIONS",
+      "status": 204
+    },
+    {
+      "path": "/api/developer/database",
+      "scenario": "anonymous",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/database",
+      "scenario": "session",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/database",
+      "scenario": "invalid-json",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/database",
+      "scenario": "oversized-declared-partial",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/database",
+      "scenario": "method-GET",
+      "status": 405
+    },
+    {
+      "path": "/api/developer/database",
+      "scenario": "method-POST",
+      "status": 405
+    },
+    {
+      "path": "/api/developer/database",
+      "scenario": "method-PATCH",
+      "status": 410
+    },
+    {
+      "path": "/api/developer/database",
+      "scenario": "method-DELETE",
+      "status": 405
+    },
+    {
+      "path": "/api/developer/database",
+      "scenario": "method-PUT",
+      "status": 405
+    },
+    {
+      "path": "/api/developer/database",
+      "scenario": "method-HEAD",
+      "status": 410
+    },
+    {
+      "path": "/api/developer/database",
+      "scenario": "method-OPTIONS",
+      "status": 204
+    },
+    {
+      "path": "/api/developer/second-look",
+      "scenario": "anonymous",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/second-look",
+      "scenario": "session",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/second-look",
+      "scenario": "invalid-json",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/second-look",
+      "scenario": "oversized-declared-partial",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/second-look",
+      "scenario": "method-GET",
+      "status": 410
+    },
+    {
+      "path": "/api/developer/second-look",
+      "scenario": "method-POST",
+      "status": 410
+    },
+    {
+      "path": "/api/developer/second-look",
+      "scenario": "method-PATCH",
+      "status": 410
+    },
+    {
+      "path": "/api/developer/second-look",
+      "scenario": "method-DELETE",
+      "status": 410
+    },
+    {
+      "path": "/api/developer/second-look",
+      "scenario": "method-PUT",
+      "status": 405
+    },
+    {
+      "path": "/api/developer/second-look",
+      "scenario": "method-HEAD",
+      "status": 410
+    },
+    {
+      "path": "/api/developer/second-look",
+      "scenario": "method-OPTIONS",
+      "status": 204
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "scenario": "anonymous",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "scenario": "session",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "scenario": "invalid-json",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "scenario": "oversized-declared-partial",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "scenario": "method-GET",
+      "status": 405
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "scenario": "method-POST",
+      "status": 405
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "scenario": "method-PATCH",
+      "status": 410
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "scenario": "method-DELETE",
+      "status": 405
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "scenario": "method-PUT",
+      "status": 405
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "scenario": "method-HEAD",
+      "status": 410
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "scenario": "method-OPTIONS",
+      "status": 204
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "scenario": "anonymous",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "scenario": "session",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "scenario": "invalid-json",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "scenario": "oversized-declared-partial",
+      "status": 410,
+      "markerInResponse": false
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "scenario": "method-GET",
+      "status": 405
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "scenario": "method-POST",
+      "status": 410
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "scenario": "method-PATCH",
+      "status": 405
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "scenario": "method-DELETE",
+      "status": 405
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "scenario": "method-PUT",
+      "status": 405
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "scenario": "method-HEAD",
+      "status": 410
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "scenario": "method-OPTIONS",
+      "status": 204
+    }
+  ],
+  "counts": {
+    "bodyReaders": 0,
+    "cookieReads": 0,
+    "authentication": 0,
+    "model": 0,
+    "dbReads": 0,
+    "dbWrites": 0,
+    "background": 0,
+    "relay": 0,
+    "telemetry": 0
+  },
+  "unhandledRejections": 0,
+  "rawBodiesPersisted": false
+}

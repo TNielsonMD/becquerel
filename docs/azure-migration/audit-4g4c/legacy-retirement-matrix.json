@@ -1,0 +1,666 @@
+{
+  "basis": "4G.3 inventory + current unchanged aa3b525 source inspection + actual 13-route compatibility fixtures",
+  "phase1": "No retirement. All production handlers remain intact.",
+  "routes": [
+    {
+      "route": "/api/analytics/events",
+      "methods": [
+        "POST"
+      ],
+      "source": "app/api/analytics/events/route.ts",
+      "sourceSha256": "24917016fd8cc49a80b189aee2791b691400d5b91836ce078c733038f192ae7c",
+      "activeStatus": "FUNCTIONAL / UNRETIRED; unchanged from aa3b525",
+      "authentication": "cookie getUser + fresh active membership",
+      "permissions": "active member; exposure ownership and canonical topic verification",
+      "requestParsing": "Strict request.json: allowlisted action/event UUID and optional owned exposure/canonical topic; no arbitrary report field.",
+      "processing": [],
+      "reads": [
+        "second_look_exposures",
+        "knowledge_topics"
+      ],
+      "writes": [
+        "member_interactions"
+      ],
+      "backgroundAndAccounting": "No Next after() scheduled by adapter; synchronous service/RPC effects. Pricing backfill updates historical usage/cost synchronously; interactions/feedback are themselves sensitive accounting records.",
+      "currentBrowserUsage": "No current new-client relative call; matching operation uses direct bearer independent backend; old deployed bundles may still call cookie route",
+      "independentBackend": "/api/analytics/events",
+      "cutoverPrerequisites": [
+        "Azure staging acceptance for equivalent operation/auth/ownership/accounting",
+        "Compatibility adoption/unsaved-work transition approved",
+        "Historical/preview protection and Azure-only rollback ready",
+        "Explicit Phase 2 retirement authorization"
+      ],
+      "futureMethods": {
+        "POST": "410 fixed no-store clinical_endpoint_retired; no application auth/body/provider/DB/after",
+        "HEAD": "410 no body",
+        "OPTIONS": "204 no body; Allow only; no credentialed/wildcard CORS",
+        "other": "405 fixed no-store; Allow original methods + HEAD, OPTIONS"
+      },
+      "staleClientEffect": "Previously loaded client may receive generic error; application cannot revoke its already-loaded code. New aware client preserves copyable work; no automatic mutation/generation replay.",
+      "uncertainty": "Retirement rejects this new request; does not prove an earlier accepted operation was rolled back. Verify data before any explicit retry.",
+      "edgeReceipt": "Handler retirement stops clinical application execution, not guaranteed edge/platform receipt or historical deployment execution.",
+      "responseContract": "ok boolean",
+      "dataClasses": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "route": "/api/becqi",
+      "methods": [
+        "POST"
+      ],
+      "source": "app/api/becqi/route.ts",
+      "sourceSha256": "9f5920d2db733dcf75056365c113996f908ea3909cb6da3978113d5a0e8fb9ce",
+      "activeStatus": "FUNCTIONAL / UNRETIRED; unchanged from aa3b525",
+      "authentication": "cookie getUser + fresh active membership",
+      "permissions": "active member plus rate/concurrency lease",
+      "requestParsing": "Bounded readClinicalRequest then strict BecqiRequestSchema: message, session/turn, bounded history and optional case context. NDJSON output.",
+      "processing": [
+        "OpenAI Responses streaming"
+      ],
+      "reads": [
+        "clinical knowledge/resource catalog",
+        "saved-resource references",
+        "model_pricing"
+      ],
+      "writes": [
+        "acquire_becqi_generation / release_becqi_generation RPCs",
+        "member_api_requests",
+        "member_model_usage"
+      ],
+      "backgroundAndAccounting": "Next after() via trackRequest; request ledger, model usage; Becqi terminal outcome/lease release tracked",
+      "currentBrowserUsage": "No current new-client relative call; matching operation uses direct bearer independent backend; old deployed bundles may still call cookie route",
+      "independentBackend": "/api/becqi",
+      "cutoverPrerequisites": [
+        "Azure staging acceptance for equivalent operation/auth/ownership/accounting",
+        "Compatibility adoption/unsaved-work transition approved",
+        "Historical/preview protection and Azure-only rollback ready",
+        "Explicit Phase 2 retirement authorization"
+      ],
+      "futureMethods": {
+        "POST": "410 fixed no-store clinical_endpoint_retired; no application auth/body/provider/DB/after",
+        "HEAD": "410 no body",
+        "OPTIONS": "204 no body; Allow only; no credentialed/wildcard CORS",
+        "other": "405 fixed no-store; Allow original methods + HEAD, OPTIONS"
+      },
+      "staleClientEffect": "Previously loaded client may receive generic error; application cannot revoke its already-loaded code. New aware client preserves copyable work; no automatic mutation/generation replay.",
+      "uncertainty": "Retirement rejects this new request; does not prove an earlier accepted operation was rolled back. Verify data before any explicit retry.",
+      "edgeReceipt": "Handler retirement stops clinical application execution, not guaranteed edge/platform receipt or historical deployment execution.",
+      "responseContract": "NDJSON delta/resources/done/error",
+      "dataClasses": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "route": "/api/developer/database",
+      "methods": [
+        "PATCH"
+      ],
+      "source": "app/api/developer/database/route.ts",
+      "sourceSha256": "c6ee2b7e19d7e54722ff218e9dc8d3e6fce91b824bb95700005eb2fbda1a2c43",
+      "activeStatus": "FUNCTIONAL / UNRETIRED; unchanged from aa3b525",
+      "authentication": "cookie getUser + fresh active membership",
+      "permissions": "active developer; mapping actions also require mapping permission",
+      "requestParsing": "databasePatch same-origin + developer/mapping permissions, strict action union/version/confirmation fields; request.json only for authorized mutation.",
+      "processing": [],
+      "reads": [
+        "clinical catalog tables"
+      ],
+      "writes": [
+        "clinical catalog tables",
+        "catalog/taxonomy audit tables"
+      ],
+      "backgroundAndAccounting": "No Next after() scheduled by adapter; synchronous service/RPC effects. Pricing backfill updates historical usage/cost synchronously; interactions/feedback are themselves sensitive accounting records.",
+      "currentBrowserUsage": "No current new-client relative call; matching operation uses direct bearer independent backend; old deployed bundles may still call cookie route",
+      "independentBackend": "/api/developer/database",
+      "cutoverPrerequisites": [
+        "Azure staging acceptance for equivalent operation/auth/ownership/accounting",
+        "Compatibility adoption/unsaved-work transition approved",
+        "Historical/preview protection and Azure-only rollback ready",
+        "Explicit Phase 2 retirement authorization"
+      ],
+      "futureMethods": {
+        "PATCH": "410 fixed no-store clinical_endpoint_retired; no application auth/body/provider/DB/after",
+        "HEAD": "410 no body",
+        "OPTIONS": "204 no body; Allow only; no credentialed/wildcard CORS",
+        "other": "405 fixed no-store; Allow original methods + HEAD, OPTIONS"
+      },
+      "staleClientEffect": "Previously loaded client may receive generic error; application cannot revoke its already-loaded code. New aware client preserves copyable work; no automatic mutation/generation replay.",
+      "uncertainty": "Retirement rejects this new request; does not prove an earlier accepted operation was rolled back. Verify data before any explicit retry.",
+      "edgeReceipt": "Handler retirement stops clinical application execution, not guaranteed edge/platform receipt or historical deployment execution.",
+      "responseContract": "ok/conflict/safe error",
+      "dataClasses": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "route": "/api/developer/model-pricing",
+      "methods": [
+        "POST"
+      ],
+      "source": "app/api/developer/model-pricing/route.ts",
+      "sourceSha256": "751d1ca92d5edf2ba5cbf3868d0f9848cf6273846fa4e3334be0307c865f6a41",
+      "activeStatus": "FUNCTIONAL / UNRETIRED; unchanged from aa3b525",
+      "authentication": "cookie getUser + fresh active membership",
+      "permissions": "active developer; mapping-only denied",
+      "requestParsing": "Developer permission then strict JSON model/effectiveFrom/input/cachedInput/output/backfill; shared pricing service and existing uncertainty response.",
+      "processing": [],
+      "reads": [
+        "model_pricing",
+        "member_model_usage join member_api_requests"
+      ],
+      "writes": [
+        "model_pricing insert",
+        "conditional previously-null member_model_usage cost/pricing_id"
+      ],
+      "backgroundAndAccounting": "No Next after() scheduled by adapter; synchronous service/RPC effects. Pricing backfill updates historical usage/cost synchronously; interactions/feedback are themselves sensitive accounting records.",
+      "currentBrowserUsage": "No current new-client relative call; matching operation uses direct bearer independent backend; old deployed bundles may still call cookie route",
+      "independentBackend": "/api/developer/model-pricing",
+      "cutoverPrerequisites": [
+        "Azure staging acceptance for equivalent operation/auth/ownership/accounting",
+        "Compatibility adoption/unsaved-work transition approved",
+        "Historical/preview protection and Azure-only rollback ready",
+        "Explicit Phase 2 retirement authorization"
+      ],
+      "futureMethods": {
+        "POST": "410 fixed no-store clinical_endpoint_retired; no application auth/body/provider/DB/after",
+        "HEAD": "410 no body",
+        "OPTIONS": "204 no body; Allow only; no credentialed/wildcard CORS",
+        "other": "405 fixed no-store; Allow original methods + HEAD, OPTIONS"
+      },
+      "staleClientEffect": "Previously loaded client may receive generic error; application cannot revoke its already-loaded code. New aware client preserves copyable work; no automatic mutation/generation replay.",
+      "uncertainty": "Retirement rejects this new request; does not prove an earlier accepted operation was rolled back. Verify data before any explicit retry.",
+      "edgeReceipt": "Handler retirement stops clinical application execution, not guaranteed edge/platform receipt or historical deployment execution.",
+      "responseContract": "{ok:true,updated:number} acknowledged conditional statements; duplicate/uncertain outcomes",
+      "dataClasses": [
+        "C"
+      ]
+    },
+    {
+      "route": "/api/developer/second-look",
+      "methods": [
+        "GET",
+        "POST",
+        "DELETE",
+        "PATCH"
+      ],
+      "source": "app/api/developer/second-look/route.ts",
+      "sourceSha256": "fd7031cafcdfeb719ee25a7c8076d1d3e0fb3e394f56538797b1588cac087d2a",
+      "activeStatus": "FUNCTIONAL / UNRETIRED; unchanged from aa3b525",
+      "authentication": "cookie getUser + fresh active membership",
+      "permissions": "active developer; confirmations/version checks",
+      "requestParsing": "GET corpus no body; strict pre-mutation legacyInput JSON for preview, edits/taxonomy and confirmed purge; 4G.4B safe validation/uncertain errors.",
+      "processing": [],
+      "reads": [
+        "second_look_concepts",
+        "second_look_taxonomy_values",
+        "preview_second_look_review_purge RPC"
+      ],
+      "writes": [
+        "corpus/taxonomy/audit tables",
+        "purge_second_look_review RPC",
+        "replace_second_look_applicability RPC",
+        "map_second_look_taxonomy_value RPC"
+      ],
+      "backgroundAndAccounting": "No Next after() scheduled by adapter; synchronous service/RPC effects. Pricing backfill updates historical usage/cost synchronously; interactions/feedback are themselves sensitive accounting records.",
+      "currentBrowserUsage": "No current new-client relative call; matching operation uses direct bearer independent backend; old deployed bundles may still call cookie route",
+      "independentBackend": "/api/developer/second-look",
+      "cutoverPrerequisites": [
+        "Azure staging acceptance for equivalent operation/auth/ownership/accounting",
+        "Compatibility adoption/unsaved-work transition approved",
+        "Historical/preview protection and Azure-only rollback ready",
+        "Explicit Phase 2 retirement authorization"
+      ],
+      "futureMethods": {
+        "GET": "410 fixed no-store clinical_endpoint_retired; no application auth/body/provider/DB/after",
+        "POST": "410 fixed no-store clinical_endpoint_retired; no application auth/body/provider/DB/after",
+        "DELETE": "410 fixed no-store clinical_endpoint_retired; no application auth/body/provider/DB/after",
+        "PATCH": "410 fixed no-store clinical_endpoint_retired; no application auth/body/provider/DB/after",
+        "HEAD": "410 no body",
+        "OPTIONS": "204 no body; Allow only; no credentialed/wildcard CORS",
+        "other": "405 fixed no-store; Allow original methods + HEAD, OPTIONS"
+      },
+      "staleClientEffect": "GET polling/initialization receives update-required 410 rather than empty successful data; do not erase existing UI state",
+      "uncertainty": "Retirement rejects this new request; does not prove an earlier accepted operation was rolled back. Verify data before any explicit retry.",
+      "edgeReceipt": "Handler retirement stops clinical application execution, not guaranteed edge/platform receipt or historical deployment execution.",
+      "responseContract": "corpus/taxonomy, preview, mutation/purge results",
+      "dataClasses": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "route": "/api/feedback",
+      "methods": [
+        "POST"
+      ],
+      "source": "app/api/feedback/route.ts",
+      "sourceSha256": "2d7e85949e3ce078e270be849f9c58913a524f9d6dfbd6c5c9a11cef53e95262",
+      "activeStatus": "FUNCTIONAL / UNRETIRED; unchanged from aa3b525",
+      "authentication": "cookie getUser + fresh active membership",
+      "permissions": "active member; RPC enforces exposure ownership",
+      "requestParsing": "Strict request.json: exposureId, clientEventId, useful/not_useful; verified owner RPC.",
+      "processing": [],
+      "reads": [
+        "second_look_exposures via RPC"
+      ],
+      "writes": [
+        "record_second_look_feedback RPC: feedback events/state"
+      ],
+      "backgroundAndAccounting": "No Next after() scheduled by adapter; synchronous service/RPC effects. Pricing backfill updates historical usage/cost synchronously; interactions/feedback are themselves sensitive accounting records.",
+      "currentBrowserUsage": "No current new-client relative call; matching operation uses direct bearer independent backend; old deployed bundles may still call cookie route",
+      "independentBackend": "/api/feedback",
+      "cutoverPrerequisites": [
+        "Azure staging acceptance for equivalent operation/auth/ownership/accounting",
+        "Compatibility adoption/unsaved-work transition approved",
+        "Historical/preview protection and Azure-only rollback ready",
+        "Explicit Phase 2 retirement authorization"
+      ],
+      "futureMethods": {
+        "POST": "410 fixed no-store clinical_endpoint_retired; no application auth/body/provider/DB/after",
+        "HEAD": "410 no body",
+        "OPTIONS": "204 no body; Allow only; no credentialed/wildcard CORS",
+        "other": "405 fixed no-store; Allow original methods + HEAD, OPTIONS"
+      },
+      "staleClientEffect": "Previously loaded client may receive generic error; application cannot revoke its already-loaded code. New aware client preserves copyable work; no automatic mutation/generation replay.",
+      "uncertainty": "Retirement rejects this new request; does not prove an earlier accepted operation was rolled back. Verify data before any explicit retry.",
+      "edgeReceipt": "Handler retirement stops clinical application execution, not guaranteed edge/platform receipt or historical deployment execution.",
+      "responseContract": "ok/persisted or safe failure",
+      "dataClasses": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "route": "/api/impression",
+      "methods": [
+        "POST"
+      ],
+      "source": "app/api/impression/route.ts",
+      "sourceSha256": "44f8f371258fd7381aaa398a6eaf95ead11733d7665fb489c96580d91a53769c",
+      "activeStatus": "FUNCTIONAL / UNRETIRED; unchanged from aa3b525",
+      "authentication": "cookie getUser + fresh active membership",
+      "permissions": "active member",
+      "requestParsing": "POST strict request.json: report 20\u2013100000 chars; trace header.",
+      "processing": [
+        "OpenAI Responses"
+      ],
+      "reads": [
+        "model_pricing"
+      ],
+      "writes": [
+        "member_api_requests",
+        "member_model_usage"
+      ],
+      "backgroundAndAccounting": "Next after() via trackRequest; request ledger, model usage; Becqi terminal outcome/lease release tracked",
+      "currentBrowserUsage": "No current new-client relative call; matching operation uses direct bearer independent backend; old deployed bundles may still call cookie route",
+      "independentBackend": "/api/impression",
+      "cutoverPrerequisites": [
+        "Azure staging acceptance for equivalent operation/auth/ownership/accounting",
+        "Compatibility adoption/unsaved-work transition approved",
+        "Historical/preview protection and Azure-only rollback ready",
+        "Explicit Phase 2 retirement authorization"
+      ],
+      "futureMethods": {
+        "POST": "410 fixed no-store clinical_endpoint_retired; no application auth/body/provider/DB/after",
+        "HEAD": "410 no body",
+        "OPTIONS": "204 no body; Allow only; no credentialed/wildcard CORS",
+        "other": "405 fixed no-store; Allow original methods + HEAD, OPTIONS"
+      },
+      "staleClientEffect": "Previously loaded client may receive generic error; application cannot revoke its already-loaded code. New aware client preserves copyable work; no automatic mutation/generation replay.",
+      "uncertainty": "Retirement rejects this new request; does not prove an earlier accepted operation was rolled back. Verify data before any explicit retry.",
+      "edgeReceipt": "Handler retirement stops clinical application execution, not guaranteed edge/platform receipt or historical deployment execution.",
+      "responseContract": "impression and reconciliation alerts",
+      "dataClasses": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "route": "/api/learn",
+      "methods": [
+        "POST"
+      ],
+      "source": "app/api/learn/route.ts",
+      "sourceSha256": "82300b01596a916d3d55271db8019eea4ab4ab63cb9ff3c2150692b289ddf61d",
+      "activeStatus": "FUNCTIONAL / UNRETIRED; unchanged from aa3b525",
+      "authentication": "cookie getUser + fresh active membership",
+      "permissions": "active member; mapping flags only affect projection",
+      "requestParsing": "request.json then LearnRequestSchema: bounded 1\u20134 normalized topic keys; no full report input.",
+      "processing": [
+        "OpenAI Responses for missing topics",
+        "OpenAI embeddings for reading retrieval"
+      ],
+      "reads": [
+        "knowledge_topics",
+        "radiographics_articles",
+        "radiopaedia_topic_mappings",
+        "search_radiographics_articles RPC"
+      ],
+      "writes": [
+        "knowledge_topics",
+        "member_api_requests",
+        "member_model_usage"
+      ],
+      "backgroundAndAccounting": "Next after() via trackRequest; request ledger, model usage; Becqi terminal outcome/lease release tracked",
+      "currentBrowserUsage": "No current new-client relative call; matching operation uses direct bearer independent backend; old deployed bundles may still call cookie route",
+      "independentBackend": "/api/learn",
+      "cutoverPrerequisites": [
+        "Azure staging acceptance for equivalent operation/auth/ownership/accounting",
+        "Compatibility adoption/unsaved-work transition approved",
+        "Historical/preview protection and Azure-only rollback ready",
+        "Explicit Phase 2 retirement authorization"
+      ],
+      "futureMethods": {
+        "POST": "410 fixed no-store clinical_endpoint_retired; no application auth/body/provider/DB/after",
+        "HEAD": "410 no body",
+        "OPTIONS": "204 no body; Allow only; no credentialed/wildcard CORS",
+        "other": "405 fixed no-store; Allow original methods + HEAD, OPTIONS"
+      },
+      "staleClientEffect": "Previously loaded client may receive generic error; application cannot revoke its already-loaded code. New aware client preserves copyable work; no automatic mutation/generation replay.",
+      "uncertainty": "Retirement rejects this new request; does not prove an earlier accepted operation was rolled back. Verify data before any explicit retry.",
+      "edgeReceipt": "Handler retirement stops clinical application execution, not guaranteed edge/platform receipt or historical deployment execution.",
+      "responseContract": "canonical teaching topics, cache hit/miss counts, suggested reading",
+      "dataClasses": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "route": "/api/radiographics/search",
+      "methods": [
+        "POST"
+      ],
+      "source": "app/api/radiographics/search/route.ts",
+      "sourceSha256": "7ddb4936e05cd79bad931c086c29c5e1ee61483ad10ef08591814134c407fc41",
+      "activeStatus": "FUNCTIONAL / UNRETIRED; unchanged from aa3b525",
+      "authentication": "cookie getUser + fresh active membership",
+      "permissions": "active member",
+      "requestParsing": "request.json: bounded free-text query, embedding retrieval and result projections.",
+      "processing": [
+        "OpenAI embeddings"
+      ],
+      "reads": [
+        "radiographics_articles",
+        "search_radiographics_articles RPC"
+      ],
+      "writes": [],
+      "backgroundAndAccounting": "No Next after() scheduled by adapter; synchronous service/RPC effects. Pricing backfill updates historical usage/cost synchronously; interactions/feedback are themselves sensitive accounting records.",
+      "currentBrowserUsage": "No current new-client relative call; matching operation uses direct bearer independent backend; old deployed bundles may still call cookie route",
+      "independentBackend": "/api/radiographics/search",
+      "cutoverPrerequisites": [
+        "Azure staging acceptance for equivalent operation/auth/ownership/accounting",
+        "Compatibility adoption/unsaved-work transition approved",
+        "Historical/preview protection and Azure-only rollback ready",
+        "Explicit Phase 2 retirement authorization"
+      ],
+      "futureMethods": {
+        "POST": "410 fixed no-store clinical_endpoint_retired; no application auth/body/provider/DB/after",
+        "HEAD": "410 no body",
+        "OPTIONS": "204 no body; Allow only; no credentialed/wildcard CORS",
+        "other": "405 fixed no-store; Allow original methods + HEAD, OPTIONS"
+      },
+      "staleClientEffect": "Previously loaded client may receive generic error; application cannot revoke its already-loaded code. New aware client preserves copyable work; no automatic mutation/generation replay.",
+      "uncertainty": "Retirement rejects this new request; does not prove an earlier accepted operation was rolled back. Verify data before any explicit retry.",
+      "edgeReceipt": "Handler retirement stops clinical application execution, not guaranteed edge/platform receipt or historical deployment execution.",
+      "responseContract": "resource result projections",
+      "dataClasses": [
+        "B"
+      ]
+    },
+    {
+      "route": "/api/radiopaedia-mappings",
+      "methods": [
+        "PATCH"
+      ],
+      "source": "app/api/radiopaedia-mappings/route.ts",
+      "sourceSha256": "5a582cd845090e45399f1f11c1fb6852826cae36ab561751917f7072120fecc6",
+      "activeStatus": "FUNCTIONAL / UNRETIRED; unchanged from aa3b525",
+      "authentication": "cookie getUser + fresh active membership",
+      "permissions": "active member plus mapping permission; no pricing/other developer rights implied",
+      "requestParsing": "Mapping permission then strict legacyInput JSON verify/reject/edit; normalization before update; 4G.4B safe uncertain errors.",
+      "processing": [],
+      "reads": [
+        "radiopaedia_topic_mappings"
+      ],
+      "writes": [
+        "radiopaedia_topic_mappings"
+      ],
+      "backgroundAndAccounting": "No Next after() scheduled by adapter; synchronous service/RPC effects. Pricing backfill updates historical usage/cost synchronously; interactions/feedback are themselves sensitive accounting records.",
+      "currentBrowserUsage": "No current new-client relative call; matching operation uses direct bearer independent backend; old deployed bundles may still call cookie route",
+      "independentBackend": "/api/radiopaedia-mappings",
+      "cutoverPrerequisites": [
+        "Azure staging acceptance for equivalent operation/auth/ownership/accounting",
+        "Compatibility adoption/unsaved-work transition approved",
+        "Historical/preview protection and Azure-only rollback ready",
+        "Explicit Phase 2 retirement authorization"
+      ],
+      "futureMethods": {
+        "PATCH": "410 fixed no-store clinical_endpoint_retired; no application auth/body/provider/DB/after",
+        "HEAD": "410 no body",
+        "OPTIONS": "204 no body; Allow only; no credentialed/wildcard CORS",
+        "other": "405 fixed no-store; Allow original methods + HEAD, OPTIONS"
+      },
+      "staleClientEffect": "Previously loaded client may receive generic error; application cannot revoke its already-loaded code. New aware client preserves copyable work; no automatic mutation/generation replay.",
+      "uncertainty": "Retirement rejects this new request; does not prove an earlier accepted operation was rolled back. Verify data before any explicit retry.",
+      "edgeReceipt": "Handler retirement stops clinical application execution, not guaranteed edge/platform receipt or historical deployment execution.",
+      "responseContract": "mapping status/URL",
+      "dataClasses": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "route": "/api/review",
+      "methods": [
+        "POST"
+      ],
+      "source": "app/api/review/route.ts",
+      "sourceSha256": "e386ee66132a90bbd72a46ff7072f035a364b63ed730e02c07f889ed69047e58",
+      "activeStatus": "FUNCTIONAL / UNRETIRED; unchanged from aa3b525",
+      "authentication": "cookie getUser + fresh active membership",
+      "permissions": "active member",
+      "requestParsing": "POST request.json: report 20\u2013100000 chars, secondLook/majorEditsOnly booleans; trace header. Existing Zod object behavior is unchanged.",
+      "processing": [
+        "OpenAI Responses"
+      ],
+      "reads": [
+        "second_look_concepts",
+        "second_look_concept_aliases",
+        "second_look_taxonomy_values",
+        "second_look_taxonomy_aliases",
+        "second_look_concept_applicability",
+        "second_look_user_utility_state",
+        "second_look_global_utility",
+        "model_pricing"
+      ],
+      "writes": [
+        "persist_second_look_review RPC",
+        "second_look_concepts",
+        "member_api_requests",
+        "member_model_usage"
+      ],
+      "backgroundAndAccounting": "Next after() via trackRequest; request ledger, model usage; Becqi terminal outcome/lease release tracked",
+      "currentBrowserUsage": "No current new-client relative call; matching operation uses direct bearer independent backend; old deployed bundles may still call cookie route",
+      "independentBackend": "/api/review",
+      "cutoverPrerequisites": [
+        "Azure staging acceptance for equivalent operation/auth/ownership/accounting",
+        "Compatibility adoption/unsaved-work transition approved",
+        "Historical/preview protection and Azure-only rollback ready",
+        "Explicit Phase 2 retirement authorization"
+      ],
+      "futureMethods": {
+        "POST": "410 fixed no-store clinical_endpoint_retired; no application auth/body/provider/DB/after",
+        "HEAD": "410 no body",
+        "OPTIONS": "204 no body; Allow only; no credentialed/wildcard CORS",
+        "other": "405 fixed no-store; Allow original methods + HEAD, OPTIONS"
+      },
+      "staleClientEffect": "Previously loaded client may receive generic error; application cannot revoke its already-loaded code. New aware client preserves copyable work; no automatic mutation/generation replay.",
+      "uncertainty": "Retirement rejects this new request; does not prove an earlier accepted operation was rolled back. Verify data before any explicit retry.",
+      "edgeReceipt": "Handler retirement stops clinical application execution, not guaranteed edge/platform receipt or historical deployment execution.",
+      "responseContract": "Second Look suggestions, edits, impression, Learn topic descriptors; sanitized failure",
+      "dataClasses": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "route": "/api/saved-articles",
+      "methods": [
+        "GET",
+        "POST",
+        "DELETE"
+      ],
+      "source": "app/api/saved-articles/route.ts",
+      "sourceSha256": "2544f89e7555b62ea8de838be8cf9aad34614ea3729a01180c93ded4f5621777",
+      "activeStatus": "FUNCTIONAL / UNRETIRED; unchanged from aa3b525",
+      "authentication": "cookie getUser + fresh active membership",
+      "permissions": "active member; verified owner",
+      "requestParsing": "GET has no body; POST catalog-ID, numeric PMID metadata resolution, or strict external metadata plus 4G.4B canonical URL; strict DELETE key.",
+      "processing": [
+        "NCBI esummary only for numeric public PMID"
+      ],
+      "reads": [
+        "saved_articles",
+        "radiographics_articles"
+      ],
+      "writes": [
+        "saved_articles"
+      ],
+      "backgroundAndAccounting": "No Next after() scheduled by adapter; synchronous service/RPC effects. Pricing backfill updates historical usage/cost synchronously; interactions/feedback are themselves sensitive accounting records.",
+      "currentBrowserUsage": "No current new-client relative call; matching operation uses direct bearer independent backend; old deployed bundles may still call cookie route",
+      "independentBackend": "/api/saved-articles",
+      "cutoverPrerequisites": [
+        "Azure staging acceptance for equivalent operation/auth/ownership/accounting",
+        "Compatibility adoption/unsaved-work transition approved",
+        "Historical/preview protection and Azure-only rollback ready",
+        "Explicit Phase 2 retirement authorization"
+      ],
+      "futureMethods": {
+        "GET": "410 fixed no-store clinical_endpoint_retired; no application auth/body/provider/DB/after",
+        "POST": "410 fixed no-store clinical_endpoint_retired; no application auth/body/provider/DB/after",
+        "DELETE": "410 fixed no-store clinical_endpoint_retired; no application auth/body/provider/DB/after",
+        "HEAD": "410 no body",
+        "OPTIONS": "204 no body; Allow only; no credentialed/wildcard CORS",
+        "other": "405 fixed no-store; Allow original methods + HEAD, OPTIONS"
+      },
+      "staleClientEffect": "GET polling/initialization receives update-required 410 rather than empty successful data; do not erase existing UI state",
+      "uncertainty": "Retirement rejects this new request; does not prove an earlier accepted operation was rolled back. Verify data before any explicit retry.",
+      "edgeReceipt": "Handler retirement stops clinical application execution, not guaranteed edge/platform receipt or historical deployment execution.",
+      "responseContract": "saved article keys or ok",
+      "dataClasses": [
+        "B",
+        "C",
+        "E"
+      ]
+    },
+    {
+      "route": "/api/saved-topics",
+      "methods": [
+        "GET",
+        "POST",
+        "DELETE"
+      ],
+      "source": "app/api/saved-topics/route.ts",
+      "sourceSha256": "2c0cd6208068810396a9befea675ac28d7f181b5c250806a5221c106d2cd0377",
+      "activeStatus": "FUNCTIONAL / UNRETIRED; unchanged from aa3b525",
+      "authentication": "cookie getUser + fresh active membership",
+      "permissions": "active member; user ID from verified identity",
+      "requestParsing": "GET has no body; strict POST/DELETE JSON. Learn metadata versus Becqi canonical-reference branch; verified user selects owner.",
+      "processing": [],
+      "reads": [
+        "saved_topics",
+        "knowledge_topics"
+      ],
+      "writes": [
+        "saved_topics"
+      ],
+      "backgroundAndAccounting": "No Next after() scheduled by adapter; synchronous service/RPC effects. Pricing backfill updates historical usage/cost synchronously; interactions/feedback are themselves sensitive accounting records.",
+      "currentBrowserUsage": "No current new-client relative call; matching operation uses direct bearer independent backend; old deployed bundles may still call cookie route",
+      "independentBackend": "/api/saved-topics",
+      "cutoverPrerequisites": [
+        "Azure staging acceptance for equivalent operation/auth/ownership/accounting",
+        "Compatibility adoption/unsaved-work transition approved",
+        "Historical/preview protection and Azure-only rollback ready",
+        "Explicit Phase 2 retirement authorization"
+      ],
+      "futureMethods": {
+        "GET": "410 fixed no-store clinical_endpoint_retired; no application auth/body/provider/DB/after",
+        "POST": "410 fixed no-store clinical_endpoint_retired; no application auth/body/provider/DB/after",
+        "DELETE": "410 fixed no-store clinical_endpoint_retired; no application auth/body/provider/DB/after",
+        "HEAD": "410 no body",
+        "OPTIONS": "204 no body; Allow only; no credentialed/wildcard CORS",
+        "other": "405 fixed no-store; Allow original methods + HEAD, OPTIONS"
+      },
+      "staleClientEffect": "GET polling/initialization receives update-required 410 rather than empty successful data; do not erase existing UI state",
+      "uncertainty": "Retirement rejects this new request; does not prove an earlier accepted operation was rolled back. Verify data before any explicit retry.",
+      "edgeReceipt": "Handler retirement stops clinical application execution, not guaranteed edge/platform receipt or historical deployment execution.",
+      "responseContract": "topicKeys/topic rows or ok",
+      "dataClasses": [
+        "B",
+        "C",
+        "E"
+      ]
+    }
+  ],
+  "replacementOnlyEndpoints": [
+    {
+      "path": "/api/library",
+      "method": "GET",
+      "role": "Owned topics/articles combined projection",
+      "retirement": "Remain on independent backend; not among thirteen Vercel retirement routes"
+    },
+    {
+      "path": "/api/developer/database/catalog",
+      "method": "GET",
+      "role": "Privileged clinical catalog",
+      "retirement": "Remain on independent backend; not among thirteen Vercel retirement routes"
+    },
+    {
+      "path": "/api/developer/database/article",
+      "method": "GET",
+      "role": "Privileged article detail",
+      "retirement": "Remain on independent backend; not among thirteen Vercel retirement routes"
+    },
+    {
+      "path": "/api/developer/database/topic",
+      "method": "GET",
+      "role": "Privileged topic detail",
+      "retirement": "Remain on independent backend; not among thirteen Vercel retirement routes"
+    },
+    {
+      "path": "/api/developer/member-analytics",
+      "method": "GET",
+      "role": "Privileged member clinical usage",
+      "retirement": "Remain on independent backend; not among thirteen Vercel retirement routes"
+    },
+    {
+      "path": "/api/developer/console",
+      "method": "GET",
+      "role": "Privileged Analytics/Costs/System",
+      "retirement": "Remain on independent backend; not among thirteen Vercel retirement routes"
+    },
+    {
+      "path": "/auth/me",
+      "method": "GET",
+      "role": "Bearer getUser + fresh membership projection; account provisioning policy",
+      "retirement": "Remain on independent backend; not among thirteen Vercel retirement routes"
+    },
+    {
+      "path": "/health",
+      "method": "GET",
+      "role": "Shallow liveness only; does not verify DB/provider readiness",
+      "retirement": "Remain on independent backend; not among thirteen Vercel retirement routes"
+    }
+  ],
+  "permittedVercelAPIs": [
+    "/api/preferences GET/PATCH",
+    "/api/developer/members GET/POST/PATCH"
+  ],
+  "permittedOtherVercel": "UI shells, Supabase auth/OAuth/account provisioning, fixed signout action and explicitly approved public education. No clinical relay."
+}

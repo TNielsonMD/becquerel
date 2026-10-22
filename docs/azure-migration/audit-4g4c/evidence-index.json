@@ -1,0 +1,93 @@
+{
+  "task": "4G.4C",
+  "validatedImplementationCommit": "7881688310cad727eee9862f9ec4ba96fd009a37",
+  "historicalPolicy": "Every previous artifact/index remains unchanged; original findings and prior remediation properties remain semantically identical.",
+  "originalFindingsSha256": "67d103ee90bec99edb5b8b44cc49024126b5c2a3c62fcdadf8f85a9acd169708",
+  "currentFindingsSha256": "b52da30a9d49ec75d421eba792548103d3306e69c516a4da2e45a989aa8a4fd7",
+  "artifacts": [
+    {
+      "path": "baseline-validation.json",
+      "sha256": "bc909f8f7c81e9382b556b30a8ef14d073939a31813f0f5af76a40ffb8330ac4"
+    },
+    {
+      "path": "compatibility-browser.json",
+      "sha256": "f2ff66a8bac0c753cf51f3388c8270bdb4d4ed18c0c5af83593ac55d7816020f"
+    },
+    {
+      "path": "current-hardening-browser.json",
+      "sha256": "be229790606f8cc08bc747f0a2563f426ee641449756597c919e3112208b0ec8"
+    },
+    {
+      "path": "current-hardening-http.json",
+      "sha256": "f63539e798559d5c986d52d19355397428cd9662f55f8818e1ef12a1ba889827"
+    },
+    {
+      "path": "current-hardening-logging.json",
+      "sha256": "8493efa1beb24b0a833bd9eda36743c4616d7c4936854b385adec6366eadaa7d"
+    },
+    {
+      "path": "current-transport-evidence.json",
+      "sha256": "1b704926e415b4817b9d6bcf09b0ff47b6fb2d4078df473dd66d181c02e87949"
+    },
+    {
+      "path": "deployment-controls.json",
+      "sha256": "63f3b7ea53a6c19e7ccfe4f27600cb755bcd69b83bea1b116c8b3153f38495ab"
+    },
+    {
+      "path": "education-policy.json",
+      "sha256": "ed5b2cff4b3e53ac6c03ca6e823484f3ad4cfa78a786e28a69da906ecc637478"
+    },
+    {
+      "path": "environment-inventory.json",
+      "sha256": "6c5dd4606311df875d97804789948bd3d48818afa0e69f18e70b9d91588db2eb"
+    },
+    {
+      "path": "fixture-reproductions.json",
+      "sha256": "a0d52b4da39a3717ed15d335ca4b5ddd279253937c6d262d238c4e21fec11c35"
+    },
+    {
+      "path": "future-navigation-browser-evidence.json",
+      "sha256": "24f1108c3a2b15899cb02657d60e833c3080f590dc04d22976c8b75ebdc3c34b"
+    },
+    {
+      "path": "future-navigation-runtime-evidence.json",
+      "sha256": "f9e01db22bd80cb0dbd01e28a6d240df7706e7f5e74d4ac000c437bbcf575f5c"
+    },
+    {
+      "path": "future-next-retirement.json",
+      "sha256": "0eba4b2d9a59416d02d52b0f2eaa2ab8377ff1305c2cd1b1e5af5b6a82f0fa39"
+    },
+    {
+      "path": "legacy-compatibility.json",
+      "sha256": "1fb289013f522fd7a12ad99567458c9cd032b151c50d9a32aeb1ac03ad405922"
+    },
+    {
+      "path": "legacy-retirement-matrix.json",
+      "sha256": "862158a4256522dcb59eab3a92d84389f8c4e55eacea345f33ba6b31b4c6cb15"
+    },
+    {
+      "path": "navigation-browser-evidence.json",
+      "sha256": "3b80cdaa587b5fa40db5dd32d826f471fcaaf1bf3a79c5b78b698b1f13b234da"
+    },
+    {
+      "path": "navigation-runtime-evidence.json",
+      "sha256": "4d9525d1b04acc163a57b5eef0c4eeefe3acc00d5bce708e3bd9de05be98b5f1"
+    },
+    {
+      "path": "retirement-http.json",
+      "sha256": "816bd846810ee02a3210c1493f955477e099cff8ef2d29d0440ece69f410fbfd"
+    },
+    {
+      "path": "route-integrity.json",
+      "sha256": "ddf2dbd67c5219036361b9ae0b5d1859595c2c1c30da7e308d7f147f2a7e79da"
+    },
+    {
+      "path": "source-checkpoint.json",
+      "sha256": "d8a58358ac58b63e4fee8c0d694130e641821470bfc2b295031fc4174bf91f55"
+    },
+    {
+      "path": "validation.json",
+      "sha256": "f44c2f3c902a5190199d76d31af1316701ee8537d8b4fdcec52e000dcf441e31"
+    }
+  ]
+}

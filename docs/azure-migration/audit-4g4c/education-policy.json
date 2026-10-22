@@ -1,0 +1,38 @@
+{
+  "decision": "APPROVED narrowly for these current public generic authored assets",
+  "reviewed": [
+    {
+      "path": "lib/learn/seedRepository.ts",
+      "sha256": "cdd5bab670130ba6afb047f23c033d84cc9a3b89181f2562e5761f6ee7a9446e",
+      "classification": "Reviewed developer-authored generic education/labels/references; not runtime case data"
+    },
+    {
+      "path": "lib/radiology/associations.ts",
+      "sha256": "0706ca9408620898b3f5d110a4a41188b8c52d6559d3abff61c51e544f6e232d",
+      "classification": "Reviewed developer-authored generic education/labels/references; not runtime case data"
+    },
+    {
+      "path": "lib/radiology/studies.ts",
+      "sha256": "54048a4e1ff009e98af141567ce91551dd2e61134b9222483036035473fd01ff",
+      "classification": "Reviewed developer-authored generic education/labels/references; not runtime case data"
+    },
+    {
+      "path": "lib/references/index.ts",
+      "sha256": "c60ec8df7995e1937ed2fa639ddfdb2cd98663fc4c94b1b74ccfc730a7d0d436",
+      "classification": "Reviewed developer-authored generic education/labels/references; not runtime case data"
+    },
+    {
+      "path": "lib/learn/topicKeys.ts",
+      "sha256": "109c67247b75a44951e399b33819a8be9b785e7671dc0804ad195d1177523be1",
+      "classification": "Reviewed developer-authored generic education/labels/references; not runtime case data"
+    },
+    {
+      "path": "lib/mock/review.ts",
+      "sha256": "0195b05b56bbe395f9f193f2933357b6c6b48515733d8f51769164f6515cc675",
+      "classification": "Reviewed developer-authored generic education/labels/references; not runtime case data"
+    }
+  ],
+  "seedTopics": 9,
+  "caseDerivedContentApproved": false,
+  "patientPrivacyCertified": false
+}

@@ -1,0 +1,630 @@
+{
+  "basis": "Current unchanged runtime sources and existing AST inventory, including dynamic Becqi rate-limit names; no environment files or secret values inspected",
+  "variables": [
+    {
+      "name": "BECQI_RATE_LIMIT_PER_DAY",
+      "category": "Server model/operational configuration",
+      "sourceConsumers": [
+        {
+          "file": "lib/becqi/rate-limit.ts",
+          "line": 12
+        }
+      ],
+      "azure": "Carry reviewed current approved settings; values are not read or changed here",
+      "vercel": "Keep while legacy handlers operate; assess name consumers after retirement. NODE_ENV remains production, MOCK_AI=false for real staging integration; model/reasoning/retry values are not silently changed.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "BECQI_RATE_LIMIT_PER_HOUR",
+      "category": "Server model/operational configuration",
+      "sourceConsumers": [
+        {
+          "file": "lib/becqi/rate-limit.ts",
+          "line": 12
+        }
+      ],
+      "azure": "Carry reviewed current approved settings; values are not read or changed here",
+      "vercel": "Keep while legacy handlers operate; assess name consumers after retirement. NODE_ENV remains production, MOCK_AI=false for real staging integration; model/reasoning/retry values are not silently changed.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "BECQI_RATE_LIMIT_PER_MINUTE",
+      "category": "Server model/operational configuration",
+      "sourceConsumers": [
+        {
+          "file": "lib/becqi/rate-limit.ts",
+          "line": 12
+        }
+      ],
+      "azure": "Carry reviewed current approved settings; values are not read or changed here",
+      "vercel": "Keep while legacy handlers operate; assess name consumers after retirement. NODE_ENV remains production, MOCK_AI=false for real staging integration; model/reasoning/retry values are not silently changed.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "BECQI_WEB_SEARCH_MODE",
+      "category": "Server model/operational configuration",
+      "sourceConsumers": [
+        {
+          "file": "lib/becqi/search.ts",
+          "line": 8
+        }
+      ],
+      "azure": "Carry reviewed current approved settings; values are not read or changed here",
+      "vercel": "Keep while legacy handlers operate; assess name consumers after retirement. NODE_ENV remains production, MOCK_AI=false for real staging integration; model/reasoning/retry values are not silently changed.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "BECQUEREL_BECQI_ALLOWED_ORIGINS",
+      "category": "Backend origin configuration",
+      "sourceConsumers": [
+        {
+          "file": "backend/src/app.ts",
+          "line": 74
+        }
+      ],
+      "azure": "Required exact comma-separated frontend origins for this route family; no wildcard/credentialed CORS",
+      "vercel": "Not a browser secret; never use as proxy credentials. No active value changes now.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "BECQUEREL_DEVELOPER_ALLOWED_ORIGINS",
+      "category": "Backend origin configuration",
+      "sourceConsumers": [
+        {
+          "file": "backend/src/app.ts",
+          "line": 69
+        }
+      ],
+      "azure": "Required exact comma-separated frontend origins for this route family; no wildcard/credentialed CORS",
+      "vercel": "Not a browser secret; never use as proxy credentials. No active value changes now.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "BECQUEREL_LATENCY_DIAGNOSTICS",
+      "category": "Server model/operational configuration",
+      "sourceConsumers": [
+        {
+          "file": "lib/latency/trace.ts",
+          "line": 28
+        }
+      ],
+      "azure": "Carry reviewed current approved settings; values are not read or changed here",
+      "vercel": "Keep while legacy handlers operate; assess name consumers after retirement. NODE_ENV remains production, MOCK_AI=false for real staging integration; model/reasoning/retry values are not silently changed.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "BECQUEREL_LEARN_ALLOWED_ORIGINS",
+      "category": "Backend origin configuration",
+      "sourceConsumers": [
+        {
+          "file": "backend/src/app.ts",
+          "line": 60
+        }
+      ],
+      "azure": "Required exact comma-separated frontend origins for this route family; no wildcard/credentialed CORS",
+      "vercel": "Not a browser secret; never use as proxy credentials. No active value changes now.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "BECQUEREL_PRIMARY_ALLOWED_ORIGINS",
+      "category": "Backend origin configuration",
+      "sourceConsumers": [
+        {
+          "file": "backend/src/app.ts",
+          "line": 77
+        }
+      ],
+      "azure": "Required exact comma-separated frontend origins for this route family; no wildcard/credentialed CORS",
+      "vercel": "Not a browser secret; never use as proxy credentials. No active value changes now.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "BECQUEREL_RESOURCE_ALLOWED_ORIGINS",
+      "category": "Backend origin configuration",
+      "sourceConsumers": [
+        {
+          "file": "backend/src/app.ts",
+          "line": 61
+        }
+      ],
+      "azure": "Required exact comma-separated frontend origins for this route family; no wildcard/credentialed CORS",
+      "vercel": "Not a browser secret; never use as proxy credentials. No active value changes now.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "BECQUEREL_SUPPORT_ALLOWED_ORIGINS",
+      "category": "Backend origin configuration",
+      "sourceConsumers": [
+        {
+          "file": "backend/src/app.ts",
+          "line": 64
+        }
+      ],
+      "azure": "Required exact comma-separated frontend origins for this route family; no wildcard/credentialed CORS",
+      "vercel": "Not a browser secret; never use as proxy credentials. No active value changes now.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "HOST",
+      "category": "Backend listener configuration",
+      "sourceConsumers": [
+        {
+          "file": "backend/src/server.ts",
+          "line": 8
+        }
+      ],
+      "azure": "Use platform port with HOST=0.0.0.0; verify actual runtime injection. Source defaults 3001 and 127.0.0.1 are local defaults.",
+      "vercel": "Not standalone backend listener settings.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "MOCK_AI",
+      "category": "Server model/operational configuration",
+      "sourceConsumers": [
+        {
+          "file": "lib/ai/client.ts",
+          "line": 24
+        }
+      ],
+      "azure": "Carry reviewed current approved settings; values are not read or changed here",
+      "vercel": "Keep while legacy handlers operate; assess name consumers after retirement. NODE_ENV remains production, MOCK_AI=false for real staging integration; model/reasoning/retry values are not silently changed.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "NCBI_API_KEY",
+      "category": "Optional metadata provider secret/contact",
+      "sourceConsumers": [
+        {
+          "file": "lib/radiographics/pubmed.ts",
+          "line": 28
+        },
+        {
+          "file": "lib/radiographics/pubmed.ts",
+          "line": 35
+        },
+        {
+          "file": "lib/radiographics/pubmed.ts",
+          "line": 35
+        }
+      ],
+      "azure": "Only if deployed numeric-PMID resolution/metadata feature uses it; CLI ingestion remains separate",
+      "vercel": "Keep until saved-paper legacy consumer retired; NCBI_API_KEY secret, NCBI_EMAIL contact configuration; no clinical content sent to NCBI.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "NCBI_EMAIL",
+      "category": "Optional metadata provider secret/contact",
+      "sourceConsumers": [
+        {
+          "file": "lib/radiographics/pubmed.ts",
+          "line": 35
+        }
+      ],
+      "azure": "Only if deployed numeric-PMID resolution/metadata feature uses it; CLI ingestion remains separate",
+      "vercel": "Keep until saved-paper legacy consumer retired; NCBI_API_KEY secret, NCBI_EMAIL contact configuration; no clinical content sent to NCBI.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "NEXT_PUBLIC_BECQUEREL_API_ORIGIN",
+      "category": "Public frontend build configuration",
+      "sourceConsumers": [
+        {
+          "file": "lib/becqi/browser-transport.ts",
+          "line": 11
+        },
+        {
+          "file": "lib/clinical/browser-transport.ts",
+          "line": 33
+        },
+        {
+          "file": "lib/developer-database/browser-transport.ts",
+          "line": 30
+        },
+        {
+          "file": "lib/learn/browser-transport.ts",
+          "line": 43
+        },
+        {
+          "file": "lib/library/browser-transport.ts",
+          "line": 16
+        },
+        {
+          "file": "lib/supporting/browser-transport.ts",
+          "line": 36
+        }
+      ],
+      "azure": "Not required by the standalone runtime",
+      "vercel": "Only protected staging build points at staged HTTPS API; production unchanged until authorized cutover. Exact independent origin, no same-Vercel relay.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+      "category": "Public Supabase identity configuration",
+      "sourceConsumers": [
+        {
+          "file": "lib/supabase/config.ts",
+          "line": 3
+        }
+      ],
+      "azure": "Backend getUser verifier requires same public project URL and publishable key (anon fallback supported), consistent with SUPABASE_URL",
+      "vercel": "Retain for browser/OAuth/cookie identity. These public keys never replace server authorization.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
+      "category": "Public Supabase identity configuration",
+      "sourceConsumers": [
+        {
+          "file": "lib/supabase/config.ts",
+          "line": 3
+        }
+      ],
+      "azure": "Backend getUser verifier requires same public project URL and publishable key (anon fallback supported), consistent with SUPABASE_URL",
+      "vercel": "Retain for browser/OAuth/cookie identity. These public keys never replace server authorization.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "NEXT_PUBLIC_SUPABASE_URL",
+      "category": "Public Supabase identity configuration",
+      "sourceConsumers": [
+        {
+          "file": "app/api/feedback/route.ts",
+          "line": 39
+        },
+        {
+          "file": "lib/second-look/phase1.ts",
+          "line": 24
+        },
+        {
+          "file": "lib/supabase/admin.ts",
+          "line": 9
+        },
+        {
+          "file": "lib/supabase/config.ts",
+          "line": 2
+        },
+        {
+          "file": "backend/src/routes/supporting.ts",
+          "line": 25
+        }
+      ],
+      "azure": "Backend getUser verifier requires same public project URL and publishable key (anon fallback supported), consistent with SUPABASE_URL",
+      "vercel": "Retain for browser/OAuth/cookie identity. These public keys never replace server authorization.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "NODE_ENV",
+      "category": "Server model/operational configuration",
+      "sourceConsumers": [
+        {
+          "file": "app/developer/system/page.tsx",
+          "line": 6
+        },
+        {
+          "file": "components/BecquerelApp.tsx",
+          "line": 388
+        },
+        {
+          "file": "lib/latency/trace.ts",
+          "line": 28
+        },
+        {
+          "file": "lib/learn/browser-transport.ts",
+          "line": 19
+        }
+      ],
+      "azure": "Carry reviewed current approved settings; values are not read or changed here",
+      "vercel": "Keep while legacy handlers operate; assess name consumers after retirement. NODE_ENV remains production, MOCK_AI=false for real staging integration; model/reasoning/retry values are not silently changed.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "OPENAI_API_KEY",
+      "category": "Clinical provider secret",
+      "sourceConsumers": [
+        {
+          "file": "lib/ai/client.ts",
+          "line": 7
+        },
+        {
+          "file": "lib/ai/client.ts",
+          "line": 11
+        },
+        {
+          "file": "lib/ai/client.ts",
+          "line": 24
+        }
+      ],
+      "azure": "Required for synthetic live clinical integration",
+      "vercel": "KEEP NOW. Remove only after retirement and all reachable historical clinical consumers are restricted; verify separate provider project/key and revocation effect.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "OPENAI_BECQI_MODEL",
+      "category": "Server model/operational configuration",
+      "sourceConsumers": [
+        {
+          "file": "lib/becqi/config.ts",
+          "line": 2
+        }
+      ],
+      "azure": "Carry reviewed current approved settings; values are not read or changed here",
+      "vercel": "Keep while legacy handlers operate; assess name consumers after retirement. NODE_ENV remains production, MOCK_AI=false for real staging integration; model/reasoning/retry values are not silently changed.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "OPENAI_BECQI_REASONING",
+      "category": "Server model/operational configuration",
+      "sourceConsumers": [
+        {
+          "file": "lib/becqi/config.ts",
+          "line": 3
+        }
+      ],
+      "azure": "Carry reviewed current approved settings; values are not read or changed here",
+      "vercel": "Keep while legacy handlers operate; assess name consumers after retirement. NODE_ENV remains production, MOCK_AI=false for real staging integration; model/reasoning/retry values are not silently changed.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "OPENAI_IMPRESSION_MODEL",
+      "category": "Server model/operational configuration",
+      "sourceConsumers": [
+        {
+          "file": "lib/ai/impression.ts",
+          "line": 23
+        }
+      ],
+      "azure": "Carry reviewed current approved settings; values are not read or changed here",
+      "vercel": "Keep while legacy handlers operate; assess name consumers after retirement. NODE_ENV remains production, MOCK_AI=false for real staging integration; model/reasoning/retry values are not silently changed.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "OPENAI_IMPRESSION_REASONING",
+      "category": "Server model/operational configuration",
+      "sourceConsumers": [
+        {
+          "file": "lib/ai/impression.ts",
+          "line": 24
+        }
+      ],
+      "azure": "Carry reviewed current approved settings; values are not read or changed here",
+      "vercel": "Keep while legacy handlers operate; assess name consumers after retirement. NODE_ENV remains production, MOCK_AI=false for real staging integration; model/reasoning/retry values are not silently changed.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "OPENAI_LEARN_MODEL",
+      "category": "Server model/operational configuration",
+      "sourceConsumers": [
+        {
+          "file": "lib/ai/learn.ts",
+          "line": 12
+        }
+      ],
+      "azure": "Carry reviewed current approved settings; values are not read or changed here",
+      "vercel": "Keep while legacy handlers operate; assess name consumers after retirement. NODE_ENV remains production, MOCK_AI=false for real staging integration; model/reasoning/retry values are not silently changed.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "OPENAI_REVIEW_MODEL",
+      "category": "Server model/operational configuration",
+      "sourceConsumers": [
+        {
+          "file": "lib/ai/review.ts",
+          "line": 32
+        }
+      ],
+      "azure": "Carry reviewed current approved settings; values are not read or changed here",
+      "vercel": "Keep while legacy handlers operate; assess name consumers after retirement. NODE_ENV remains production, MOCK_AI=false for real staging integration; model/reasoning/retry values are not silently changed.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "PORT",
+      "category": "Backend listener configuration",
+      "sourceConsumers": [
+        {
+          "file": "backend/src/server.ts",
+          "line": 8
+        }
+      ],
+      "azure": "Use platform port with HOST=0.0.0.0; verify actual runtime injection. Source defaults 3001 and 127.0.0.1 are local defaults.",
+      "vercel": "Not standalone backend listener settings.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "RADIOGRAPHICS_EMBEDDING_MODEL",
+      "category": "Server model/operational configuration",
+      "sourceConsumers": [
+        {
+          "file": "lib/radiographics/config.ts",
+          "line": 13
+        }
+      ],
+      "azure": "Carry reviewed current approved settings; values are not read or changed here",
+      "vercel": "Keep while legacy handlers operate; assess name consumers after retirement. NODE_ENV remains production, MOCK_AI=false for real staging integration; model/reasoning/retry values are not silently changed.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "RADIOGRAPHICS_ENRICHMENT_MODEL",
+      "category": "CLI metadata/enrichment configuration",
+      "sourceConsumers": [
+        {
+          "file": "lib/radiographics/config.ts",
+          "line": 12
+        }
+      ],
+      "azure": "Not required by normal app endpoints unless separately deploying ingestion; keep CLI jobs outside this cutover",
+      "vercel": "No removal of app secrets based solely on a CLI consumer. Not browser configuration.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "RADIOGRAPHICS_INGEST_CONCURRENCY",
+      "category": "CLI metadata/enrichment configuration",
+      "sourceConsumers": [
+        {
+          "file": "lib/radiographics/pipeline.ts",
+          "line": 72
+        }
+      ],
+      "azure": "Not required by normal app endpoints unless separately deploying ingestion; keep CLI jobs outside this cutover",
+      "vercel": "No removal of app secrets based solely on a CLI consumer. Not browser configuration.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "RADIOGRAPHICS_REQUEST_DELAY_MS",
+      "category": "CLI metadata/enrichment configuration",
+      "sourceConsumers": [
+        {
+          "file": "lib/radiographics/config.ts",
+          "line": 14
+        }
+      ],
+      "azure": "Not required by normal app endpoints unless separately deploying ingestion; keep CLI jobs outside this cutover",
+      "vercel": "No removal of app secrets based solely on a CLI consumer. Not browser configuration.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "RAID_LATENCY_DIAGNOSTICS",
+      "category": "Server model/operational configuration",
+      "sourceConsumers": [
+        {
+          "file": "lib/latency/trace.ts",
+          "line": 28
+        }
+      ],
+      "azure": "Carry reviewed current approved settings; values are not read or changed here",
+      "vercel": "Keep while legacy handlers operate; assess name consumers after retirement. NODE_ENV remains production, MOCK_AI=false for real staging integration; model/reasoning/retry values are not silently changed.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "SECOND_LOOK_PHASE1_COVERAGE_TARGET",
+      "category": "Server model/operational configuration",
+      "sourceConsumers": [
+        {
+          "file": "lib/second-look/phase1.ts",
+          "line": 19
+        }
+      ],
+      "azure": "Carry reviewed current approved settings; values are not read or changed here",
+      "vercel": "Keep while legacy handlers operate; assess name consumers after retirement. NODE_ENV remains production, MOCK_AI=false for real staging integration; model/reasoning/retry values are not silently changed.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "SUPABASE_SERVICE_ROLE_KEY",
+      "category": "Privileged database/account secret",
+      "sourceConsumers": [
+        {
+          "file": "app/api/feedback/route.ts",
+          "line": 39
+        },
+        {
+          "file": "lib/learn/topicRepository.ts",
+          "line": 58
+        },
+        {
+          "file": "lib/learn/topicRepository.ts",
+          "line": 63
+        },
+        {
+          "file": "lib/learn/topicRepository.ts",
+          "line": 85
+        },
+        {
+          "file": "lib/radiographics/database.ts",
+          "line": 8
+        },
+        {
+          "file": "lib/second-look/phase1.ts",
+          "line": 24
+        },
+        {
+          "file": "lib/supabase/admin.ts",
+          "line": 10
+        },
+        {
+          "file": "backend/src/routes/supporting.ts",
+          "line": 25
+        }
+      ],
+      "azure": "Clinical server-only DB capability",
+      "vercel": "KEEP for legitimate OAuth/profile/membership/preferences/member administration consumers; do not delete indiscriminately. Future least-privilege split is separately reviewed.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "SUPABASE_URL",
+      "category": "Server database project URL",
+      "sourceConsumers": [
+        {
+          "file": "app/api/feedback/route.ts",
+          "line": 39
+        },
+        {
+          "file": "lib/auth/bearer-user.ts",
+          "line": 47
+        },
+        {
+          "file": "lib/auth/bearer-user.ts",
+          "line": 47
+        },
+        {
+          "file": "lib/learn/topicRepository.ts",
+          "line": 58
+        },
+        {
+          "file": "lib/learn/topicRepository.ts",
+          "line": 62
+        },
+        {
+          "file": "lib/learn/topicRepository.ts",
+          "line": 84
+        },
+        {
+          "file": "lib/radiographics/database.ts",
+          "line": 8
+        },
+        {
+          "file": "lib/second-look/phase1.ts",
+          "line": 24
+        },
+        {
+          "file": "lib/supabase/admin.ts",
+          "line": 9
+        },
+        {
+          "file": "backend/src/routes/supporting.ts",
+          "line": 25
+        }
+      ],
+      "azure": "Same project origin as NEXT_PUBLIC_SUPABASE_URL; admin DB client prefers this URL, so mismatch is rejected by bearer verification.",
+      "vercel": "Retain for legitimate account/admin DB access. Not a secret value, but project configuration must remain consistent.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "VERCEL_ENV",
+      "category": "Platform nonclinical release labels",
+      "sourceConsumers": [
+        {
+          "file": "app/developer/system/page.tsx",
+          "line": 6
+        }
+      ],
+      "azure": "Not required",
+      "vercel": "Retain nonclinical developer System display; no secret or clinical value.",
+      "value": "NOT READ / NOT INCLUDED"
+    },
+    {
+      "name": "VERCEL_GIT_COMMIT_SHA",
+      "category": "Platform nonclinical release labels",
+      "sourceConsumers": [
+        {
+          "file": "app/developer/system/page.tsx",
+          "line": 6
+        }
+      ],
+      "azure": "Not required",
+      "vercel": "Retain nonclinical developer System display; no secret or clinical value.",
+      "value": "NOT READ / NOT INCLUDED"
+    }
+  ],
+  "toolingOnly": "Browser module/Chrome override, font mock and offline test configuration are validation tooling, not deployment secrets.",
+  "secretChangesThisTask": false,
+  "compatibilityConfiguration": "No new production env or version gate; proposed policy lives under tests only."
+}

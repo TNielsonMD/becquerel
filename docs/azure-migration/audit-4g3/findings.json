@@ -399,5 +399,38 @@
         "E6 deployed behavior NOT VERIFIED; no deployment or endpoint retirement occurred."
       ]
     }
-  ]
+  ],
+  "task4g4cReadiness": {
+    "sourceCommit": "7881688310cad727eee9862f9ec4ba96fd009a37",
+    "policy": "No retirement, client blocking or live configuration change during Phase 1 or Azure staging",
+    "phase1Decision": "PASS local readiness, with all thirteen handlers functional",
+    "evidence": [
+      "../TASK4G4C_CUTOVER_READINESS.md",
+      "../PHASE2_AZURE_STAGING_HANDOFF.md",
+      "../audit-4g4c/validation.json"
+    ],
+    "findings": [
+      {
+        "finding": "F004",
+        "status": "OPEN",
+        "owner": "Phase 3 PHI Scrubber; patient-use/private-beta privacy/compliance gates remain"
+      },
+      {
+        "finding": "F006",
+        "status": "APPROVED narrowly for reviewed current public generic educational bytes/policy; deployed content NOT VERIFIED",
+        "evidence": "../audit-4g4c/education-policy.json",
+        "excludes": "Case-derived/user-linked/runtime/generated/saved private content"
+      },
+      {
+        "finding": "F007",
+        "status": "OPEN \u2014 readiness strategy/simulation complete; activation deferred to Phase 2"
+      },
+      {
+        "finding": "F008",
+        "status": "OPEN \u2014 thirteen current handlers remain functional; actual retirement deferred to Phase 2"
+      }
+    ],
+    "priorLocalRemediations": "F001/F002/F003/F005/F009 preserved; deployed verification remains separate",
+    "deploymentState": "NOT VERIFIED; no Vercel or Azure account settings inspected or changed"
+  }
 }

@@ -1,0 +1,113 @@
+[
+  {
+    "path": "/api/review",
+    "existingMethods": [
+      "POST"
+    ],
+    "productionBytesUnchanged": true,
+    "futureSimulationOnly": true
+  },
+  {
+    "path": "/api/impression",
+    "existingMethods": [
+      "POST"
+    ],
+    "productionBytesUnchanged": true,
+    "futureSimulationOnly": true
+  },
+  {
+    "path": "/api/becqi",
+    "existingMethods": [
+      "POST"
+    ],
+    "productionBytesUnchanged": true,
+    "futureSimulationOnly": true
+  },
+  {
+    "path": "/api/learn",
+    "existingMethods": [
+      "POST"
+    ],
+    "productionBytesUnchanged": true,
+    "futureSimulationOnly": true
+  },
+  {
+    "path": "/api/feedback",
+    "existingMethods": [
+      "POST"
+    ],
+    "productionBytesUnchanged": true,
+    "futureSimulationOnly": true
+  },
+  {
+    "path": "/api/analytics/events",
+    "existingMethods": [
+      "POST"
+    ],
+    "productionBytesUnchanged": true,
+    "futureSimulationOnly": true
+  },
+  {
+    "path": "/api/radiographics/search",
+    "existingMethods": [
+      "POST"
+    ],
+    "productionBytesUnchanged": true,
+    "futureSimulationOnly": true
+  },
+  {
+    "path": "/api/saved-topics",
+    "existingMethods": [
+      "GET",
+      "POST",
+      "DELETE"
+    ],
+    "productionBytesUnchanged": true,
+    "futureSimulationOnly": true
+  },
+  {
+    "path": "/api/saved-articles",
+    "existingMethods": [
+      "GET",
+      "POST",
+      "DELETE"
+    ],
+    "productionBytesUnchanged": true,
+    "futureSimulationOnly": true
+  },
+  {
+    "path": "/api/developer/database",
+    "existingMethods": [
+      "PATCH"
+    ],
+    "productionBytesUnchanged": true,
+    "futureSimulationOnly": true
+  },
+  {
+    "path": "/api/developer/second-look",
+    "existingMethods": [
+      "GET",
+      "POST",
+      "PATCH",
+      "DELETE"
+    ],
+    "productionBytesUnchanged": true,
+    "futureSimulationOnly": true
+  },
+  {
+    "path": "/api/radiopaedia-mappings",
+    "existingMethods": [
+      "PATCH"
+    ],
+    "productionBytesUnchanged": true,
+    "futureSimulationOnly": true
+  },
+  {
+    "path": "/api/developer/model-pricing",
+    "existingMethods": [
+      "POST"
+    ],
+    "productionBytesUnchanged": true,
+    "futureSimulationOnly": true
+  }
+]

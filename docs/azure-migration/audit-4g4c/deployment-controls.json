@@ -1,0 +1,68 @@
+{
+  "status": "NOT VERIFIED: no Vercel/Azure dashboard or account API inspected",
+  "changesApplied": false,
+  "inventoryFields": [
+    "deploymentId",
+    "commit",
+    "artifactDigest",
+    "environment",
+    "createdAt",
+    "project",
+    "domainsAndAliases",
+    "generatedUrls",
+    "containsClinicalHandlers",
+    "protectionMode",
+    "bypassLinksAndAutomationScope",
+    "secretConsumerNames",
+    "loggingAndRetention",
+    "operator",
+    "verifiedAt",
+    "probeEvidence"
+  ],
+  "categories": [
+    {
+      "kind": "current-production",
+      "inventory": "Current production deployment and custom/project domains",
+      "phase2Action": "Keep functioning through Azure acceptance; inventory only now",
+      "currentAccountState": "UNKNOWN"
+    },
+    {
+      "kind": "historical-production",
+      "inventory": "Every retained old production deployment ID and generated URL",
+      "phase2Action": "Restrict or remove public execution after approved retirement; moving alias alone is insufficient",
+      "currentAccountState": "UNKNOWN"
+    },
+    {
+      "kind": "preview",
+      "inventory": "Every preview generated URL, shared link and automation bypass",
+      "phase2Action": "Protected testing only; verify all URLs and bypass scopes",
+      "currentAccountState": "UNKNOWN"
+    },
+    {
+      "kind": "branch",
+      "inventory": "Branch aliases and latest branch deployment URLs",
+      "phase2Action": "Restrict as preview/historical; do not assume branch name means protected",
+      "currentAccountState": "UNKNOWN"
+    },
+    {
+      "kind": "aliases",
+      "inventory": "Custom, project, hash and historical aliases/bookmarks",
+      "phase2Action": "Enumerate mapping to deployment ID; verify each directly",
+      "currentAccountState": "UNKNOWN"
+    },
+    {
+      "kind": "open-tabs",
+      "inventory": "Loaded old JavaScript in active browsers",
+      "phase2Action": "Aware client gets upgrade UX; old unaware client cannot be remotely patched",
+      "currentAccountState": "UNKNOWN"
+    },
+    {
+      "kind": "cached-js",
+      "inventory": "Cached chunks and HTTP/CDN/browser caches",
+      "phase2Action": "New HTML publication does not revoke a loaded bundle; protect reachable old services",
+      "currentAccountState": "UNKNOWN"
+    }
+  ],
+  "verification": "Authorized Phase 2 operator enumerates all deployment pages/API cursors and aliases, maps source artifacts, applies available protection/access controls, verifies unauthenticated and cookie requests plus provider/DB/accounting counters using synthetic identities; no request logging of submitted bodies/tokens. Recheck direct URLs after alias changes.",
+  "limit": "Public arbitrary requests may still reach a Vercel edge. Application/platform controls reduce receipt and prevent clinical processing; no absolute zero-receipt claim."
+}
