@@ -8,7 +8,7 @@ The nineteen sensitive browser API destinations resolve directly to the independ
 
 The audit found **0 Critical, 2 High, 5 Medium, 1 Low and 1 Informational** findings. A separate backend shutdown CORS defect was reproduced without changing it. Thirteen legacy sensitive Vercel API handlers remain expected pre-cutover exposure. No production behavior was modified or hidden to make tests green.
 
-The audit deliverables are complete when the final validation/Git record is appended below. Findings remain open. Proceed with the planned remediation and 4G.4 retirement work; do not authorize clinical cutover on this evidence alone.
+The audit deliverables and required local validation are complete. Findings remain open. Proceed with the planned remediation and 4G.4 retirement work; do not authorize clinical cutover on this evidence alone.
 
 ## B. Git and execution environment
 
@@ -166,13 +166,13 @@ No Critical cross-user or unauthorized live external forwarding was demonstrated
 
 ## R. Validation
 
-See the final execution record below and [machine evidence](audit-4g3/validation.json). The original 4G.2 baseline was independently rerun before adding audit tests: 1,448 tests plus four scripts passed, zero failed/skipped/TODO. New focused tests cover 51 deterministic/static/child-listener cases and seven rendered Chrome cases. Two final full offline runs are required after all audit-source changes. Earlier audit-fixture setup failures are recorded as diagnostics rather than erased or mistaken for production defects.
+See the final execution record below and [machine evidence](audit-4g3/validation.json). The original 4G.2 baseline was independently rerun before adding audit tests: 1,448 tests plus four scripts passed, zero failed/skipped/TODO. New focused tests cover 51 deterministic/static/child-listener cases and eight rendered Chrome cases. Two final full offline runs are required after all audit-source changes. Earlier audit-fixture setup failures are recorded as diagnostics rather than erased or mistaken for production defects.
 
 Commands: `npm run test:backend`, `npm run test:migration`, twice `npm run test:offline`, `npm run typecheck -- --incremental false`, backend tsc, `npm run backend:build`, `node scripts/migration-frontend-build.mjs`, pricing fingerprints, existing destination scanner, new inventory/checkpoint checks, focused tests and `node --import ./tests/migration/backend/loopback-preload.mjs scripts/audit4g3/build-inspect.mjs`, then `git diff --check`. Chrome uses the existing `BECQUEREL_BROWSER_TEST_MODULE` override, not a new dependency.
 
 ## S. Source integrity
 
-Production behavior is unchanged from the starting SHA. The existing pricing checker still protects 284 paths and seventeen historical manifests. The new audit checkpoint preserves all eighteen prior fingerprint manifests (including pricing), freezes all starting runtime/tooling/data/assets and lists exact added audit-only source hashes. It rejects changes to existing production/tooling, unreviewed source additions and historical manifest bytes. Deliberate AST fixtures detect relative/dynamic fetch, server model/read/write, sensitive URL, telemetry, alternate transport and server action introductions. These guards supplement actual execution tests; they are not a static proof of all possible runtime behavior.
+Production behavior is unchanged from the starting SHA. The existing pricing checker still protects 284 paths and seventeen historical manifests. The new audit checkpoint preserves all eighteen prior fingerprint manifests (including pricing), freezes 344 starting runtime/tooling/data/assets and lists nine exact added audit-only source hashes. It rejects changes to existing production/tooling, unreviewed source additions and historical manifest bytes. Deliberate AST fixtures detect relative/dynamic fetch, server model/read/write, sensitive URL, telemetry, alternate transport and server action introductions. These guards supplement actual execution tests; they are not a static proof of all possible runtime behavior.
 
 ## T. Deployment and staging dependencies
 
@@ -205,7 +205,7 @@ Starting SHA is recorded above. A labeled audit WIP is pushed before extended fi
 6. Remove unused clinical model credentials from Vercel after runtime imports/consumers are removed. Deliberately retain or split least-privilege account provisioning rather than breaking authorized auth/admin functions.
 7. Restrict/deactivate historical/preview deployment processing and inventory old URLs/domains. Audit rollback artifacts and environment scopes. Never represent a 410 as proof of zero prior edge receipt.
 8. Execute E6 staging workflow/network/Flight/CSP/logging/concurrency/ingress/shutdown tests with synthetic cases; close High findings and required security gates before any real clinical traffic.
-9. Keep rollback on a validated independent backend release and compatible frontend. If backend becomes unavailable, fail closed with copyable work and no automatic generation/pricing replay. Never restore Vercel clinical execution as an emergency fallback.
+9. Preserve the 4G.3 audit checkpoint as historical evidence. Add a narrowly reviewed 4G.4 source delta and change finding-reproduction assertions to verify remediation; do not regenerate old manifests or treat historical expected leakage as the future acceptance condition. Keep rollback on a validated independent backend release and compatible frontend. If backend becomes unavailable, fail closed with copyable work and no automatic generation/pricing replay. Never restore Vercel clinical execution as an emergency fallback.
 10. Record residual stale/malicious edge-receipt limitations and obtain appropriate operational/privacy approval for controlled production cutover. Continue Phase 2 and required pre-beta gates separately.
 
 ## X. Recommendation
@@ -271,3 +271,12 @@ flowchart LR
   Historical[Old deployment URL] -. planned platform restriction .-> Deny[No legacy execution]
   Gate -. rollback remains backend-only .-> Backend[Validated independent backend release]
 ```
+
+
+## Final executed validation record
+
+Both final exact-source runs pass **1,507 numbered tests plus four assertion scripts each**, with zero failed/skipped/TODO tests. Stages are 605 migration, 643 backend and 259 other numbered regressions. New audit cases: 51 deterministic/static/child-listener and eight rendered Chrome. Root/backend TypeScript, both production source builds, actual audit Next build and all existing/new guards pass. Existing runtime, tests, runner, prompts, model settings, auth and SQL are unchanged.
+
+Final trace: 76 sanitized requests; 69 observed 200 responses, one each of 401/403/503, and 4 without observed HTTP headers. 7 request failure/cancellation events were deliberately exercised. Received HTTP status is preserved if the body is canceled later. Zero unexpected destinations; no raw report/question/bearer values in evidence. Startup cancellation can vary the number of observed requests between runs. Twenty actual built Next HTML/Flight responses yield ten documented F001/F002 context matches. Client checks find no server-secret reference/value or source map; two assets contain generic educational seeds.
+
+Source protection: 284-path prior pricing guard; 18 historical manifests byte-preserved in the new checkpoint; 344 unchanged starting runtime/tooling/data/assets; nine exact new audit-only sources. Earlier diagnostics and passes remain in machine evidence. Trace corrections were followed by two fresh complete final passes. No E6 evidence, deployment, main merge or 4G.4 implementation occurred. Final remote SHA and clean working tree are independently checked after push and returned in the conversation.

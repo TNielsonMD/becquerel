@@ -1,0 +1,32 @@
+{
+  "audit": "4G.3",
+  "baseline": "00344340863f0fac996dcd2ee23b4203abfd51f8",
+  "evidenceLevels": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5"
+  ],
+  "E6": "NOT VERIFIED",
+  "artifactsSha256": {
+    "browser-destinations.json": "11855bb586e9ddb08ddb0059e9f6c5013cfce8fad8d07c9d61dbe55ec0be0ae9",
+    "browser-network-evidence.json": "1a53051c098c135cbdbdf133f5fdcbdba550b733f44d1507b95c1098d0ea64bd",
+    "build-runtime-evidence.json": "1c6b07f1a367d2c025b1497fe4962a93a30c6f9523167676da41e15b51d3accd",
+    "database-access-inventory.json": "7ca513bcd32c5fbdb437b807e4eacced457f979b892cb55a38eaacd4abdc51a0",
+    "deterministic-evidence.json": "251d557d3fbcf93450bfdf2081f3408205823852f91a167974a560fdc29f83d1",
+    "endpoint-inventory.json": "eeac3cca4e5f38cb3bf1e984923c819bd9ab0fd5292b5063dc9fe4cb7afe63cf",
+    "environment-inventory.json": "60ba5a279aba9229a5eff857042255714e46ce4b3a3f2e62574c3034c914b97e",
+    "findings.json": "3ddd63585e41e3b099eeda72e441ae70f7409ac7a059397856e96ac2cab1c9a5",
+    "http-evidence.json": "e5c399d61cb294177c1b0e98570aa20e8c0118f0ce573c2dea648cf293da69a8",
+    "legacy-retirement-matrix.json": "ba2990f19ca776e969e79344c3e82c72bcaf6d98f45589ca26d8de8319db383b",
+    "logging-storage-inventory.json": "52ce0d2ca2ac1db7f6870f1e0807f48272834a1859341356b4267cc652184501",
+    "source-checkpoint.json": "4c73fef90cc8d710b6fd58a2bb1d49cccf9a85395ad577011c08d920da8b2f3a",
+    "source-inventory.json": "5528f4b0d611ff005e1bd416fefe7c0a6217095465676fb47fd4e2a52e2f6773",
+    "staging-gates.json": "066406815989948bd5a2ab7ab3528c05ee88b364a6030ed1a8724f540df23cda",
+    "validation.json": "e5158d3b48bf832be66fffe9ee62710fcb9e7a8b70484d2ec5ac6fb20bb209a5",
+    "vercel-execution-graph.json": "f6dcf8176c60a11768e2adfbfcea526afb24990561b8cc7e34f6ad1259a87d0a",
+    "workflow-matrix.json": "8b7580868cbd392031e58bf4e4058c2d73fd95102921ce5ae7744c89659ec4b0"
+  },
+  "report": "../TASK4G3_BOUNDARY_AUDIT.md"
+}

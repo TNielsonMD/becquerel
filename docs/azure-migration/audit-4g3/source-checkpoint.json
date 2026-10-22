@@ -374,7 +374,7 @@
     "tests/migration/audit4g3/browser-entry.tsx": "641089d2be9dc68afe845917bbd35250a19816146fe2e43a468caede1fee863e",
     "tests/migration/audit4g3/http.ts": "3aebd8ab4ab05d5b3771f6e101ff03299db4792b76bbb62e4c876876b56ea1bf",
     "tests/migration/audit4g3/next-server.cjs": "b9fbd55715699cfcec3a14f245bea0165002ed2ae571b6802823b69ce34e2b1a",
-    "tests/migration/boundary-audit-browser.test.ts": "030f741e3df92ba67e73ceb58c8f71187cbab0d80e25a3668e8d7b1c397d7857",
+    "tests/migration/boundary-audit-browser.test.ts": "2999a72a973bc2595f6a6e00fca0b2f436221b063010b0ffa41bfd5dbd6bec35",
     "tests/migration/boundary-audit.test.ts": "7fe32e5004b0c7fb0f9ce922610f4848b45d823f0bda0140021c9e6a2a0bffe9"
   }
 }

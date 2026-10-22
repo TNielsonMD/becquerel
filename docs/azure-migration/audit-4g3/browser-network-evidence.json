@@ -11,6 +11,7 @@
     "authentication": "none",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "synthetic Vercel navigation"
   },
   {
@@ -25,6 +26,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -40,6 +42,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -58,6 +61,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -75,6 +79,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -92,6 +97,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -103,25 +109,11 @@
     "markerInURL": false,
     "bodyType": "JSON field names only",
     "bodyKeys": [
-      "question",
-      "history"
-    ],
-    "markerInBody": true,
-    "authentication": "bearer",
-    "cookiePresent": false,
-    "status": 200,
-    "receiver": "independent backend fixture",
-    "classification": "A/B/C"
-  },
-  {
-    "method": "POST",
-    "origin": "https://backend.invalid",
-    "path": "/api/becqi",
-    "queryKeys": [],
-    "markerInURL": false,
-    "bodyType": "JSON field names only",
-    "bodyKeys": [
-      "question",
+      "message",
+      "reviewMode",
+      "sessionId",
+      "turnNumber",
+      "shownResourceIds",
       "history",
       "caseContext"
     ],
@@ -129,6 +121,31 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
+    "receiver": "independent backend fixture",
+    "classification": "A/B/C"
+  },
+  {
+    "method": "POST",
+    "origin": "https://backend.invalid",
+    "path": "/api/becqi",
+    "queryKeys": [],
+    "markerInURL": false,
+    "bodyType": "JSON field names only",
+    "bodyKeys": [
+      "message",
+      "reviewMode",
+      "sessionId",
+      "turnNumber",
+      "shownResourceIds",
+      "history",
+      "caseContext"
+    ],
+    "markerInBody": true,
+    "authentication": "bearer",
+    "cookiePresent": false,
+    "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -148,6 +165,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -167,6 +185,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -184,6 +203,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -199,6 +219,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -218,6 +239,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -235,6 +257,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -250,6 +273,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -268,6 +292,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -286,6 +311,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -301,6 +327,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -316,6 +343,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -333,6 +361,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -350,6 +379,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -365,6 +395,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -383,6 +414,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -403,6 +435,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -418,6 +451,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -435,6 +469,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -452,6 +487,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -474,6 +510,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -492,8 +529,10 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 401,
+    "fixtureStatus": 401,
     "receiver": "independent backend fixture",
-    "classification": "A/B/C"
+    "classification": "A/B/C",
+    "networkFailure": true
   },
   {
     "method": "POST",
@@ -510,8 +549,10 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 403,
+    "fixtureStatus": 403,
     "receiver": "independent backend fixture",
-    "classification": "A/B/C"
+    "classification": "A/B/C",
+    "networkFailure": true
   },
   {
     "method": "POST",
@@ -528,8 +569,30 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 503,
+    "fixtureStatus": 503,
     "receiver": "independent backend fixture",
-    "classification": "A/B/C"
+    "classification": "A/B/C",
+    "networkFailure": true
+  },
+  {
+    "method": "POST",
+    "origin": "https://backend.invalid",
+    "path": "/api/review",
+    "queryKeys": [],
+    "markerInURL": false,
+    "bodyType": "JSON field names only",
+    "bodyKeys": [
+      "report",
+      "options"
+    ],
+    "markerInBody": true,
+    "authentication": "bearer",
+    "cookiePresent": false,
+    "status": null,
+    "fixtureStatus": 200,
+    "receiver": "independent backend fixture",
+    "classification": "A/B/C",
+    "networkFailure": true
   },
   {
     "method": "POST",
@@ -546,24 +609,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
-    "receiver": "independent backend fixture",
-    "classification": "A/B/C"
-  },
-  {
-    "method": "POST",
-    "origin": "https://backend.invalid",
-    "path": "/api/review",
-    "queryKeys": [],
-    "markerInURL": false,
-    "bodyType": "JSON field names only",
-    "bodyKeys": [
-      "report",
-      "options"
-    ],
-    "markerInBody": true,
-    "authentication": "bearer",
-    "cookiePresent": false,
-    "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -579,6 +625,7 @@
     "authentication": "none",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "synthetic Vercel navigation"
   },
   {
@@ -593,6 +640,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -608,6 +656,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -626,6 +675,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -641,6 +691,7 @@
     "authentication": "none",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "synthetic Vercel navigation"
   },
   {
@@ -655,6 +706,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -670,6 +722,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -688,6 +741,7 @@
     "authentication": "none",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "synthetic Vercel navigation"
   },
   {
@@ -702,6 +756,7 @@
     "authentication": "none",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "synthetic Vercel navigation"
   },
   {
@@ -716,6 +771,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -731,6 +787,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -749,6 +806,7 @@
     "authentication": "none",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "synthetic Vercel navigation"
   },
   {
@@ -763,6 +821,7 @@
     "authentication": "none",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "synthetic Vercel navigation"
   },
   {
@@ -777,6 +836,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -792,6 +852,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -809,6 +870,7 @@
     "authentication": "none",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "controlled adversarial external navigation"
   },
   {
@@ -823,6 +885,7 @@
     "authentication": "none",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "synthetic Vercel navigation"
   },
   {
@@ -837,6 +900,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -852,6 +916,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -870,6 +935,7 @@
     "authentication": "none",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "synthetic Supabase OAuth"
   },
   {
@@ -880,16 +946,39 @@
     "markerInURL": false,
     "bodyType": "JSON field names only",
     "bodyKeys": [
-      "question",
+      "message",
+      "reviewMode",
+      "sessionId",
+      "turnNumber",
+      "shownResourceIds",
       "history",
       "caseContext"
     ],
     "markerInBody": true,
     "authentication": "bearer",
     "cookiePresent": false,
-    "status": 200,
+    "status": null,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
-    "classification": "A/B/C"
+    "classification": "A/B/C",
+    "networkFailure": true
+  },
+  {
+    "method": "GET",
+    "origin": "https://backend.invalid",
+    "path": "/api/saved-topics",
+    "queryKeys": [],
+    "markerInURL": false,
+    "bodyType": "none",
+    "bodyKeys": [],
+    "markerInBody": false,
+    "authentication": "bearer",
+    "cookiePresent": false,
+    "status": null,
+    "fixtureStatus": 200,
+    "receiver": "independent backend fixture",
+    "classification": "A/B/C",
+    "networkFailure": true
   },
   {
     "method": "GET",
@@ -903,6 +992,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -918,6 +1008,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -933,6 +1024,7 @@
     "authentication": "none",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "synthetic Vercel navigation"
   },
   {
@@ -947,6 +1039,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -962,6 +1055,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -977,6 +1071,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -992,6 +1087,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -1009,6 +1105,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -1027,6 +1124,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -1042,6 +1140,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -1057,6 +1156,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -1072,6 +1172,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -1087,6 +1188,7 @@
     "authentication": "none",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "synthetic Vercel navigation"
   },
   {
@@ -1101,6 +1203,7 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
   },
@@ -1116,7 +1219,128 @@
     "authentication": "bearer",
     "cookiePresent": false,
     "status": 200,
+    "fixtureStatus": 200,
     "receiver": "independent backend fixture",
     "classification": "A/B/C"
+  },
+  {
+    "method": "GET",
+    "origin": "https://frontend.invalid",
+    "path": "/",
+    "queryKeys": [],
+    "markerInURL": false,
+    "bodyType": "none",
+    "bodyKeys": [],
+    "markerInBody": false,
+    "authentication": "none",
+    "cookiePresent": false,
+    "status": 200,
+    "fixtureStatus": 200,
+    "receiver": "synthetic Vercel navigation"
+  },
+  {
+    "method": "GET",
+    "origin": "https://backend.invalid",
+    "path": "/api/saved-topics",
+    "queryKeys": [],
+    "markerInURL": false,
+    "bodyType": "none",
+    "bodyKeys": [],
+    "markerInBody": false,
+    "authentication": "bearer",
+    "cookiePresent": false,
+    "status": 200,
+    "fixtureStatus": 200,
+    "receiver": "independent backend fixture",
+    "classification": "A/B/C"
+  },
+  {
+    "method": "GET",
+    "origin": "https://backend.invalid",
+    "path": "/api/saved-articles",
+    "queryKeys": [],
+    "markerInURL": false,
+    "bodyType": "none",
+    "bodyKeys": [],
+    "markerInBody": false,
+    "authentication": "bearer",
+    "cookiePresent": false,
+    "status": 200,
+    "fixtureStatus": 200,
+    "receiver": "independent backend fixture",
+    "classification": "A/B/C"
+  },
+  {
+    "method": "POST",
+    "origin": "https://backend.invalid",
+    "path": "/api/becqi",
+    "queryKeys": [],
+    "markerInURL": false,
+    "bodyType": "JSON field names only",
+    "bodyKeys": [
+      "message",
+      "reviewMode",
+      "caseContext",
+      "sessionId",
+      "turnNumber",
+      "shownResourceIds",
+      "history"
+    ],
+    "markerInBody": false,
+    "authentication": "bearer",
+    "cookiePresent": false,
+    "status": 200,
+    "fixtureStatus": 200,
+    "receiver": "independent backend fixture",
+    "classification": "A/B/C"
+  },
+  {
+    "method": "POST",
+    "origin": "https://backend.invalid",
+    "path": "/api/becqi",
+    "queryKeys": [],
+    "markerInURL": false,
+    "bodyType": "JSON field names only",
+    "bodyKeys": [
+      "message",
+      "reviewMode",
+      "caseContext",
+      "sessionId",
+      "turnNumber",
+      "shownResourceIds",
+      "history"
+    ],
+    "markerInBody": true,
+    "authentication": "bearer",
+    "cookiePresent": false,
+    "status": 200,
+    "fixtureStatus": 200,
+    "receiver": "independent backend fixture",
+    "classification": "A/B/C"
+  },
+  {
+    "method": "POST",
+    "origin": "https://backend.invalid",
+    "path": "/api/becqi",
+    "queryKeys": [],
+    "markerInURL": false,
+    "bodyType": "JSON field names only",
+    "bodyKeys": [
+      "message",
+      "reviewMode",
+      "caseContext",
+      "sessionId",
+      "turnNumber",
+      "shownResourceIds",
+      "history"
+    ],
+    "markerInBody": true,
+    "authentication": "bearer",
+    "cookiePresent": false,
+    "status": null,
+    "fixtureStatus": 200,
+    "receiver": "independent backend fixture",
+    "classification": "A/B/C",
+    "networkFailure": true
   }
 ]

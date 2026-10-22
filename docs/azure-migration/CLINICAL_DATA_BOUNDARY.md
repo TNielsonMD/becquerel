@@ -183,3 +183,8 @@ Model-pricing/backfill is sensitive operational processing. The new form sends a
 ## Task 4G.2 local completion — 2026-10-21
 
 The new model-pricing client is verified backend-direct through the fixed privileged transport. Rendered Chrome observed zero frontend pricing requests and zero unexpected app destinations; actual Node listeners separately verify bearer authorization and CORS. Pricing is sensitive operational metadata, not a permitted Vercel destination. Legacy handlers remain for existing releases; this is not a global boundary audit, stale-client retirement or deployed PHI/CSP validation. Those gates remain separately scoped.
+
+
+## Task 4G.3 boundary audit — 2026-10-21
+
+Two High active new-client findings remain: Learn topic navigation URLs (F001) and developer query/Flight serialization (F002). All nineteen sensitive API paths are backend-direct without fallback, but the broader Vercel clinical-derived boundary fails until navigation/serialization is remediated. Thirteen legacy sensitive Next handlers remain expected exposure. F009 separately records four unreadable Learn/resource shutdown CORS errors. No production behavior changed. See TASK4G3_BOUNDARY_AUDIT.md and audit-4g3/findings.json.

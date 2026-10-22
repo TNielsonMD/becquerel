@@ -398,3 +398,8 @@ New validation:1351 tests+4 scripts in each of two full offline runs;628 backend
 ## Task 4G.2 local completion — 2026-10-21
 
 All Task 4G.2 local gates now pass: real pricing HTTP/SQL, rendered React browser lifecycle, copied standalone production distribution, root/backend TypeScript, both builds, destination inventory and fingerprints. Two complete offline runs each pass 1,448 tests plus four assertion scripts with zero failures/skips/TODOs. Operator uncertainty/recovery and remaining real PostgreSQL/Azure ingress/shutdown risks are documented. Task 4G.3 may be separately authorized; it has not begun. No deployment or main merge occurred.
+
+
+## Task 4G.3 boundary audit — 2026-10-21
+
+Task 4G.3 audit is complete with open findings. Gates A/B/C FAIL for the strict complete data boundary; direct sensitive API routing passes. Gate D retirement inventory/plan PASS; E deployed staging and F HIPAA/private-beta remain NOT VERIFIED. Completed audit does not resolve findings or authorize cutover. Proceed to separately authorized boundary remediation/4G.4; no retirement implemented.

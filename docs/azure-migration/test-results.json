@@ -14364,5 +14364,38 @@
       "No production services, PHI, deployment, main merge or 4G.3 work.",
       "Azure ingress, realistic history capacity, deployed Supabase/CSP/OAuth, host shutdown and forced-exit accounting remain staging gates."
     ]
+  },
+  "task4g3BoundaryAudit": {
+    "auditComplete": true,
+    "startingRevision": "00344340863f0fac996dcd2ee23b4203abfd51f8",
+    "WIP": "cb191fc91ea37fdfc3986d8dedc1a2c400111fbc",
+    "validation": "audit-4g3/validation.json",
+    "report": "TASK4G3_BOUNDARY_AUDIT.md",
+    "eachFinalOffline": 1507,
+    "assertionScripts": 4,
+    "failures": 0,
+    "skips": 0,
+    "todo": 0,
+    "backend": 643,
+    "migrationIncludingBackend": 1248,
+    "findings": {
+      "Critical": 0,
+      "High": 2,
+      "Medium": 5,
+      "Low": 1,
+      "Informational": 1
+    },
+    "boundaryGates": {
+      "A": "FAIL: F001/F002 navigation; direct APIs pass",
+      "B": "FAIL: query/Flight processing; no clinical model/DB SSR observed",
+      "C": "FAIL strict whole boundary: F002 filters; rows/pricing backend-direct",
+      "D": "PASS retirement inventory/plan only",
+      "E": "NOT VERIFIED staging",
+      "F": "NOT VERIFIED HIPAA/private beta"
+    },
+    "productionBehaviorChanged": false,
+    "deployment": false,
+    "mainMerge": false,
+    "task4g4Implemented": false
   }
 }

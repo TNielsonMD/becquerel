@@ -323,3 +323,8 @@ Authoritative remote WIP: `b4353f93347e49f40849748bdc99639aa660bf67`, parent/las
 ## Task 4G.2 local completion — 2026-10-21
 
 Actual starting remote/local commit was `2ae52105ec2f7df0b28579f81668a93072419076`; available `96ea08d` has the identical tree, so no recovery cherry-pick/reset was needed. WIP `21d75e71e4f66dd79b5419ca9f1a6af228b5f9db` was pushed before final validation. Current pricing protection covers 284 paths, 17 unchanged historical manifests and 15 explicit reviewed source/tooling paths, including the isolated frontend build's file-URL correction for spaced paths. The prior primary checker independently passes its exact `29e8482` checkpoint (279 paths). Both final full offline runs pass 1,448 tests plus four assertion scripts. Earlier failed records remain historical evidence.
+
+
+## Task 4G.3 boundary audit — 2026-10-21
+
+Audit baseline: 00344340863f0fac996dcd2ee23b4203abfd51f8. Production behavior, existing tests and runner are unchanged. Existing 284-path pricing checker passes. Audit checkpoint freezes 344 starting runtime/tooling/data/assets, 18 historical fingerprint manifests and nine exact added audit sources. Both full final runs pass 1,507 tests + four scripts. Artifacts: audit-4g3/.
