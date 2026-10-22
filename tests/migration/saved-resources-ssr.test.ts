@@ -32,6 +32,6 @@ test('Library Settings stays independent; search, counts, source badges and deep
   const workspace = readFileSync('components/ProfileWorkspace.tsx', 'utf8');
   assert.match(workspace, /enabled=\{!settingsActive\}/); assert.match(workspace, /<ProfileSettings/); assert.doesNotMatch(workspace, /resources\.status|fetch\(/);
   const library = readFileSync('components/ProfileLibrary.tsx', 'utf8');
-  for (const text of ['Search Library', 'Saved Topics', 'Saved Articles', 'external_doi', 'external_journal', 'radiographics_articles', 'Show full summary', 'encodeURIComponent(topic.topic_key)']) assert.ok(library.includes(text));
+  for (const text of ['Search Library', 'Saved Topics', 'Saved Articles', 'external_doi', 'external_journal', 'radiographics_articles', 'Show full summary', 'topicKey={topic.topic_key}']) assert.ok(library.includes(text));
   assert.match(library, /resources.status === 'ready'/); assert.match(library, /resources.status === 'loading'/); assert.doesNotMatch(library, /window.location.reload|initialTopics|initialArticles/);
 });

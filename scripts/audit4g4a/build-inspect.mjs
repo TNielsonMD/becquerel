@@ -36,8 +36,8 @@ try{
   let text=await request(path,rsc),redirects=0;while(Number(text.split(' ')[1])===307&&redirects++<2){const location=text.match(/location: ([^\r]+)/i)?.[1];assert.ok(location?.startsWith('/')&&!location.startsWith('//'));text=await request(location,rsc);}const status=Number(text.split(' ')[1]),hasMarker=text.includes(marker),isFlight=text.includes('text/x-component')||text.includes('__next_f');
   assert.equal(status,200,'Expected authenticated source page: '+path.split('?')[0]+' '+(text.match(/location: ([^\r]+)/i)?.[1]??''));
   // Directly entered legacy URLs still reach Next's framework URL serialization.
-  if(!path.includes('?'))assert.equal(hasMarker,false);
-  observations.push({path:path.replace(marker,'<synthetic-context>'),response:rsc?'RSC':'HTML',status,markerInBody:hasMarker,flightPayloadPresent:isFlight,finding:path.includes('?')?'F001/F002':null});
+  if(!path.includes('?') || path==='/revisions?tab=learn')assert.equal(hasMarker,false);
+  observations.push({path:path.replace(marker,'<synthetic-context>'),response:rsc?'RSC':'HTML',status,markerInBody:hasMarker,flightPayloadPresent:isFlight,classification:path.includes(marker)?'legacy direct entry: unavoidable URL receipt':'new safe route'});
  }
  const { runNextBrowser } = await import('../../tests/migration/audit4g4a/next-browser.ts');
  await runNextBrowser({port,cookie});

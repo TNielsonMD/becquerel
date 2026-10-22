@@ -1145,7 +1145,7 @@ function DatabaseView({
         {related && (
           <p>
             Articles associated with {related.name}.{" "}
-            <Link href={base + "/radiographics"}>Show all articles</Link>
+            <ViewLink target={url("radiographics", {})}>Show all articles</ViewLink>
           </p>
         )}
         {p.total ? (

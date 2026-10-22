@@ -13,7 +13,7 @@ import { DeveloperSystem } from './DeveloperSystem';
 import { ConsoleShell } from './DeveloperConsoleShared';
 
 type Kind = 'members'|'member'|'analytics'|'costs'|'system';
-type Props = { kind: Kind; memberId?: string; query?: Record<string,string|string[]|undefined>; refreshKey?: string; deployment?: {environment:string;commit:string|null} };
+type Props = { kind: Kind; memberId?: string; refreshKey?: string; deployment?: {environment:string;commit:string|null} };
 type Result = {data: AnalyticsData;memberId:string|null}|{data:ConsoleData;filters:ConsoleFilters};
 const titles = {members:'Member usage overview',member:'Member insights',analytics:'Analytics',costs:'Costs',system:'System'};
 const descriptions = {analytics:'Product usage and retention',costs:'Usage spend and unit economics',system:'Health, latency and failures'};
