@@ -9,8 +9,9 @@ import { collectInventory, scanSource, newCalls } from '../../scripts/migration-
 test('browser AST guard reports known current calls separately and rejects new/changed fetch sites', () => {
   const known = JSON.parse(readFileSync('tests/migration/fixtures/known-browser-calls.json', 'utf8'));
   const current = collectInventory();
-  assert.equal(current.length, 10, 'Eight privileged relative fetches replaced by one fixed-operation direct transport.');
+  assert.equal(current.length, 10, 'Pricing and eight privileged relative fetches use the fixed-operation direct transport.');
   assert.equal(current.filter(call => call.file === 'lib/developer-database/browser-transport.ts').length, 1);
+  assert.ok(!known.some((call: {urls: string[]}) => call.urls.includes('/api/developer/model-pricing')), 'Pricing is no longer an allowed relative Vercel request.');
   assert.equal(current.filter(call => call.file === 'lib/supporting/browser-transport.ts').length, 1);
   assert.deepEqual(newCalls(current, known), [], 'Review additions explicitly; existing allowance is NOT a clean Vercel boundary.');
   assert.ok(!current.some(call => call.expression === 'endpoint'), 'Untyped dynamic save endpoints must not return.');
@@ -232,3 +233,13 @@ test('Task 4E.5 rejects unrelated auth/clinical/SQL/legacy changes, missing file
  test('Task 4F comparison rejects clinical/auth/SQL drift and widened exceptions',()=>{const {compareBecqiSources}=createRequire(resolve('package.json'))('./scripts/migration-becqi-fingerprints.mjs');const delta=JSON.parse(readFileSync('docs/azure-migration/task4f-becqi-fingerprints.json','utf8'));const current={...delta.files,'lib/becqi/config.ts':'frozen'};assert.deepEqual(compareBecqiSources(current,delta,current),[]);for(const path of ['lib/becqi/config.ts','lib/becqi/execution.ts','lib/auth/bearer-user.ts','lib/unreviewed.ts'])assert.deepEqual(compareBecqiSources(current,delta,{...current,[path]:'drift'}),[path]);const missing={...current};delete missing['lib/becqi/execution.ts'];assert.deepEqual(compareBecqiSources(current,delta,missing),['lib/becqi/execution.ts']);assert.throws(()=>compareBecqiSources(current,{files:{...delta.files,'lib/becqi/config.ts':'hidden'}},current),/Unexpected/);});
 
  test('Task 4G.1 rejects clinical/auth/SQL/Becqi drift, deletions and widened exceptions',()=>{const {comparePrimarySources}=createRequire(resolve('package.json'))('./scripts/migration-primary-fingerprints.mjs');const delta=JSON.parse(readFileSync('docs/azure-migration/task4g1-primary-fingerprints.json','utf8'));const current={...delta.files,'lib/becqi/config.ts':'frozen'};assert.deepEqual(comparePrimarySources(current,delta,current),[]);for(const path of ['lib/becqi/config.ts','lib/clinical/browser-transport.ts','lib/auth/bearer-user.ts','lib/ai/prompts/reviewPrompt.ts','supabase/migrations/20261021160000_second_look_atomic_persistence.sql','lib/unreviewed.ts'])assert.deepEqual(comparePrimarySources(current,delta,{...current,[path]:'drift'}),[path]);const missing={...current};delete missing['components/BecquerelApp.tsx'];assert.deepEqual(comparePrimarySources(current,delta,missing),['components/BecquerelApp.tsx']);assert.throws(()=>comparePrimarySources(current,{files:{...delta.files,'lib/auth/bearer-user.ts':'hidden'}},current),/Unexpected/);});
+
+test('Task 4G.2 rejects clinical/auth/SQL drift, missing files and widened pricing exceptions',()=>{
+ const {comparePricingSources}=createRequire(resolve('package.json'))('./scripts/migration-pricing-fingerprints.mjs');
+ const delta=JSON.parse(readFileSync('docs/azure-migration/task4g2-pricing-fingerprints.json','utf8'));
+ const current={...delta.files,'lib/member-analytics/cost.ts':'frozen'};
+ assert.deepEqual(comparePricingSources(current,delta,current),[]);
+ for(const path of ['lib/member-analytics/cost.ts','lib/auth/bearer-user.ts','lib/ai/prompts/reviewPrompt.ts','supabase/migrations/20261004120000_member_analytics.sql','lib/unreviewed.ts'])assert.deepEqual(comparePricingSources(current,delta,{...current,[path]:'drift'}),[path]);
+ const missing={...current};delete missing['lib/member-analytics/model-pricing-service.ts'];assert.deepEqual(comparePricingSources(current,delta,missing),['lib/member-analytics/model-pricing-service.ts']);
+ assert.throws(()=>comparePricingSources(current,{files:{...delta.files,'lib/member-analytics/cost.ts':'hidden'}},current),/Unexpected/);
+});

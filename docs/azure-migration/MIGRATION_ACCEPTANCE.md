@@ -382,3 +382,14 @@ Separate exact BECQUEREL_PRIMARY_ALLOWED_ORIGINS permits POST preflight Authoriz
 New validation:1351 tests+4 scripts in each of two full offline runs;628 backend;1092 migration;70 transport+4 source+39 listening/copied compiled targeted. Root/backend TypeScript, independent build, copied SDK clinical HTTP and isolated frontend build passed. Latest check node scripts/migration-primary-fingerprints.mjs:279 paths,16 preserved historical manifests,8 reviewed source/tooling paths,6 explicit UI lifecycle function overrides. Historical4F check intentionally reports its7 approved source differences; no old manifest regenerated. Full records: test-results.json.task4g1 and PRIMARY_CLINICAL_BROWSER_INTEGRATION.md.
 
 32min JSON request/provider budgets are unchanged and do not establish Azure ingress compatibility. Real latency/deadline/idle validation is a staging cutover gate. Legacy Vercel handlers remain unchanged for current releases; stale clients/retirement are Task4G.4. Model-pricing backfill Task4G.2, production deployment, global boundary verification and Phase2 PHI safeguards are not implemented. No deployment/main merge/production credential/database/model access or migration.
+
+
+## Task 4G.2 resumption acceptance — NOT COMPLETE (2026-10-21)
+
+- Preserved WIP pricing integration and cost mathematics; fixed baseline parity test initialization.
+- Added pricing SQL/cancellation/capacity, transport and actual listening HTTP test coverage.
+- Added the narrowly scoped pricing fingerprint checker and preserved all seventeen historical manifests.
+- Updated the browser destination inventory without weakening AST assertions.
+- Root/backend TypeScript, backend/frontend source builds and non-listening test coverage pass.
+- Required full offline runs remain failing at the backend stage because this environment denies loopback listeners (`EPERM`). Actual pricing HTTP, copied compiled pricing HTTP and React/browser mutation/lifecycle acceptance are not validated.
+- Do not mark this task validated, deploy, merge, retire legacy endpoints or promote a completion commit until every remaining gate passes.

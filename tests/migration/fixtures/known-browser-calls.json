@@ -1,7 +1,7 @@
 [
   {
     "file": "components/BecquerelApp.tsx",
-    "line": 141,
+    "line": 143,
     "caller": "savePreferences",
     "expression": "\"/api/preferences\"",
     "urls": [
@@ -35,19 +35,6 @@
     ],
     "method": "\"PATCH\"",
     "fingerprint": "ed5c7ea2cb486925a854eb6ad3c1d1e0eb0e5fd99208cd457147fe84a4c64215",
-    "classification": "permitted-nonclinical",
-    "future": "Vercel permitted; Azure consolidation optional"
-  },
-  {
-    "file": "components/ModelPricingForm.tsx",
-    "line": 6,
-    "caller": "save",
-    "expression": "'/api/developer/model-pricing'",
-    "urls": [
-      "/api/developer/model-pricing"
-    ],
-    "method": "'POST'",
-    "fingerprint": "2da8a5afdabeb9fbc418833a03d9c935c033b0084c8970178428057a4ae7fe15",
     "classification": "permitted-nonclinical",
     "future": "Vercel permitted; Azure consolidation optional"
   },
@@ -90,12 +77,12 @@
   },
   {
     "file": "lib/developer-database/browser-transport.ts",
-    "line": 43,
+    "line": 45,
     "caller": "requestPrivileged",
     "expression": "origin + privilegedPaths[operation].path + suffix",
     "urls": [],
     "method": "GET",
-    "fingerprint": "52d1133b2fa985307b859fb3f5ab0c2e491b352941ab6df15fd86d9c6d648385",
+    "fingerprint": "9b677cc2eb3c9931255a1ab1c1b311516815f8f1431c33baaf2219f0ccf35e12",
     "classification": "clinical-or-dynamic-review-required",
     "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
   },

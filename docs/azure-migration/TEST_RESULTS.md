@@ -975,3 +975,16 @@ The old4F checker intentionally reports7 approved primary changes, not a newly g
 Synthetic loopback review:5 samples, total median1.003ms, range0.862–3.264ms.
 Synthetic loopback impression:5 samples, total median0.993ms, range0.650–3.176ms.
 These use synthetic instant Auth/provider/database. The raw HTTP adapter returns a fully buffered HTTP result, so its firstResponse is not real TTFB. No production/Azure latency improvement is claimed. Existing32min primary deadlines/provider retries are unchanged; actual App Service idle/latency calibration remains a production-cutover gate.
+
+
+## Task 4G.2 resumption — validation blocked (2026-10-21)
+
+Source: remote WIP b4353f93347e49f40849748bdc99639aa660bf67; fully validated parent 29e8482e176a0c9143f0e9b034218c2a8b2601ea. Pricing implementation and formulas were preserved. Added strict transport, SQL/cancellation/capacity and listening HTTP coverage, corrected legacy parity harness initialization, created the additive checker and removed the obsolete relative pricing browser allowance.
+
+- Targeted non-listening coverage: 93/93 passed, zero skipped/TODOs.
+- Complete offline attempt 1: 797 numbered tests and 4 assertion scripts passed; backend stage failed (spawnSync /usr/local/bin/node ETIMEDOUT).
+- Complete offline attempt 2: 797 numbered tests and 4 assertion scripts passed; backend stage failed (spawnSync /usr/local/bin/node ETIMEDOUT).
+- Pricing HTTP: 0/8 passed; all fail at listener startup. Independent minimal Node listener reports EPERM on 127.0.0.1. No listener tests were skipped or replaced with mocks to claim success.
+- Root/backend TypeScript, backend build and isolated frontend production build pass. Historical primary fingerprint checker passes on the exact validated source (279 paths); pricing checker passes on 283 paths with seventeen historical manifests preserved. Git connectivity and diff whitespace checks pass.
+
+Not a validated completion checkpoint. Actual pricing HTTP behavior, copied compiled pricing HTTP coverage and real React/browser mutation/lifecycle acceptance remain open. No remote update, deployment or merge. Full machine-readable attempt records are additive under task4g2Resumption in test-results.json. See MODEL_PRICING_BACKFILL_MIGRATION.md and TASK4G2_RESUMPTION_REPORT.md.
