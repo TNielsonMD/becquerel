@@ -1,13 +1,15 @@
 {
   "base": "aa3b5255479d88ad501b6681b8215dadb3bb8d8e",
   "approved": {
-    "scripts/audit4g4c/checkpoint.mjs": "30163eb80fb14792e6d10480847aa7f25ba18518f344f1f366336dd121b7cb1b",
+    "scripts/audit4g4c/checkpoint.mjs": "95c2e5bcd272b40f48a4f03c3cc239b00f72ec43b5dc7384efa5bafc696af6e5",
     "scripts/audit4g4c/historical.mjs": "056b6de8ba201341e9dd9b005ccc2ff51b0ec10f65cdaf923d5ace172f9db60d",
     "scripts/audit4g4c/navigation.mjs": "9f681b75d872b152e512ecb4e638455273c2cb072f90d395c56d0921639c0fb0",
     "tests/migration/audit4g4c/compatibility-entry.tsx": "67e3490bfd1ccad9544a51aaa10ba9a4c3d7e4b272689934d16431baf5987c8d",
     "tests/migration/audit4g4c/compatibility.ts": "ebf310641926a5ffbafe6487a52434e06663329aa55bbbba2b2e7ff925c3b27d",
     "tests/migration/audit4g4c/http.ts": "5f749280aa61a17e2c1d755133606916439859a9682bc34d10d801e6b5c92b77",
     "tests/migration/audit4g4c/retirement.ts": "83c31ccff7816569df3989fb9251ae39c8ef41f417c8748909366cb800864030",
+    "tests/migration/backend/compiled-becqi-fixture.cjs": "9149211b5daf9726e09fb0173750d5f3c7752b79908a2b60e37353c955ba03c3",
+    "tests/migration/becqi-backend.test.ts": "d2c37ae5740ba18c5a8fed675d1374b6f6a6d30f1485134cd44cd0e8e8e1215d",
     "tests/migration/boundary-audit.test.ts": "8d1fbba610f5d701042310d89a277b56e1d65e2999e8a147e8751783e43b9e77",
     "tests/migration/boundary-guard.test.ts": "95450453e123af0c3f5b5f9bd2bf87a477973ea509b4ff6655534f8dc17bb7cc",
     "tests/migration/cutover-compatibility-browser.test.ts": "ecafb68feb4533c8cbdcbc9005f79ab03495b46ea9f9898412493cd9283ca6d1",

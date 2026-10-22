@@ -7,6 +7,7 @@ const approved=[
  'scripts/audit4g4c/checkpoint.mjs','scripts/audit4g4c/historical.mjs','scripts/audit4g4c/navigation.mjs',
  'tests/migration/audit4g4c/retirement.ts','tests/migration/audit4g4c/compatibility.ts','tests/migration/audit4g4c/http.ts','tests/migration/audit4g4c/compatibility-entry.tsx',
  'tests/migration/cutover-readiness.test.ts','tests/migration/cutover-compatibility-browser.test.ts','tests/migration/legacy-compatibility.test.ts',
+ 'tests/migration/becqi-backend.test.ts','tests/migration/backend/compiled-becqi-fixture.cjs',
  'tests/migration/boundary-guard.test.ts','tests/migration/boundary-audit.test.ts','tests/migration/security-hardening.test.ts',
 ].sort();
 const hash=b=>createHash('sha256').update(b).digest('hex');
