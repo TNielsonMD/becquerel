@@ -1,0 +1,4 @@
+export const identity={owner:'00000000-0000-4000-8000-000000000001',expired:false};
+const listeners=new Set<any>();
+export const auth={getSession:async()=>({data:{session:{access_token:'synthetic-audit-token',user:{id:identity.owner},expires_at:identity.expired?1:Math.floor(Date.now()/1000)+3600}},error:null}),onAuthStateChange(fn:any){listeners.add(fn);return{data:{subscription:{unsubscribe(){listeners.delete(fn);}}}};},async signOut(){for(const fn of listeners)fn('SIGNED_OUT',null);return{error:null};},async signInWithOAuth(input:any){await fetch('https://audit-auth.invalid/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(input.options.redirectTo));return{error:null};}};
+export function switchAccount(){identity.owner='00000000-0000-4000-8000-000000000002';for(const fn of listeners)fn('SIGNED_IN',{user:{id:identity.owner}});}

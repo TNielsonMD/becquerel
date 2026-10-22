@@ -1,0 +1,595 @@
+{
+  "variables": [
+    {
+      "name": "BECQI_RATE_LIMIT_PER_DAY",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "lib/becqi/rate-limit.ts",
+          "line": 12
+        }
+      ],
+      "runtimeOwnership": "see consumers; CLI-only NCBI ingestion config is not an application route",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "BECQI_RATE_LIMIT_PER_HOUR",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "lib/becqi/rate-limit.ts",
+          "line": 12
+        }
+      ],
+      "runtimeOwnership": "see consumers; CLI-only NCBI ingestion config is not an application route",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "BECQI_RATE_LIMIT_PER_MINUTE",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "lib/becqi/rate-limit.ts",
+          "line": 12
+        }
+      ],
+      "runtimeOwnership": "see consumers; CLI-only NCBI ingestion config is not an application route",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "BECQI_WEB_SEARCH_MODE",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "lib/becqi/search.ts",
+          "line": 8
+        }
+      ],
+      "runtimeOwnership": "independent backend + legacy sensitive routes",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "BECQUEREL_BECQI_ALLOWED_ORIGINS",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "backend/src/app.ts",
+          "line": 74
+        }
+      ],
+      "runtimeOwnership": "backend allowed origins/host",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "BECQUEREL_DEVELOPER_ALLOWED_ORIGINS",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "backend/src/app.ts",
+          "line": 69
+        }
+      ],
+      "runtimeOwnership": "backend allowed origins/host",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "BECQUEREL_LATENCY_DIAGNOSTICS",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "lib/latency/trace.ts",
+          "line": 28
+        }
+      ],
+      "runtimeOwnership": "see consumers; CLI-only NCBI ingestion config is not an application route",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "BECQUEREL_LEARN_ALLOWED_ORIGINS",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "backend/src/app.ts",
+          "line": 60
+        }
+      ],
+      "runtimeOwnership": "backend allowed origins/host",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "BECQUEREL_PRIMARY_ALLOWED_ORIGINS",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "backend/src/app.ts",
+          "line": 77
+        }
+      ],
+      "runtimeOwnership": "backend allowed origins/host",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "BECQUEREL_RESOURCE_ALLOWED_ORIGINS",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "backend/src/app.ts",
+          "line": 61
+        }
+      ],
+      "runtimeOwnership": "backend allowed origins/host",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "BECQUEREL_SUPPORT_ALLOWED_ORIGINS",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "backend/src/app.ts",
+          "line": 64
+        }
+      ],
+      "runtimeOwnership": "backend allowed origins/host",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "HOST",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "backend/src/server.ts",
+          "line": 8
+        }
+      ],
+      "runtimeOwnership": "backend allowed origins/host",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "MOCK_AI",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "lib/ai/client.ts",
+          "line": 24
+        }
+      ],
+      "runtimeOwnership": "see consumers; CLI-only NCBI ingestion config is not an application route",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "NCBI_API_KEY",
+      "visibility": "server secret; value never inspected",
+      "consumers": [
+        {
+          "file": "lib/radiographics/pubmed.ts",
+          "line": 28
+        },
+        {
+          "file": "lib/radiographics/pubmed.ts",
+          "line": 35
+        },
+        {
+          "file": "lib/radiographics/pubmed.ts",
+          "line": 35
+        }
+      ],
+      "runtimeOwnership": "see consumers; CLI-only NCBI ingestion config is not an application route",
+      "cutover": "Remove clinical provider credentials from Vercel only after retirement; retain account-admin capability or separately split least privilege; verify actual settings"
+    },
+    {
+      "name": "NCBI_EMAIL",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "lib/radiographics/pubmed.ts",
+          "line": 35
+        }
+      ],
+      "runtimeOwnership": "see consumers; CLI-only NCBI ingestion config is not an application route",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "NEXT_PUBLIC_BECQUEREL_API_ORIGIN",
+      "visibility": "public non-secret configuration",
+      "consumers": [
+        {
+          "file": "lib/becqi/browser-transport.ts",
+          "line": 11
+        },
+        {
+          "file": "lib/clinical/browser-transport.ts",
+          "line": 33
+        },
+        {
+          "file": "lib/developer-database/browser-transport.ts",
+          "line": 30
+        },
+        {
+          "file": "lib/learn/browser-transport.ts",
+          "line": 43
+        },
+        {
+          "file": "lib/library/browser-transport.ts",
+          "line": 16
+        },
+        {
+          "file": "lib/supporting/browser-transport.ts",
+          "line": 36
+        }
+      ],
+      "runtimeOwnership": "browser/Vercel build",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+      "visibility": "public non-secret configuration",
+      "consumers": [
+        {
+          "file": "lib/supabase/config.ts",
+          "line": 3
+        }
+      ],
+      "runtimeOwnership": "browser/Vercel build",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
+      "visibility": "public non-secret configuration",
+      "consumers": [
+        {
+          "file": "lib/supabase/config.ts",
+          "line": 3
+        }
+      ],
+      "runtimeOwnership": "browser/Vercel build",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "NEXT_PUBLIC_SUPABASE_URL",
+      "visibility": "public non-secret configuration",
+      "consumers": [
+        {
+          "file": "app/api/feedback/route.ts",
+          "line": 39
+        },
+        {
+          "file": "lib/second-look/phase1.ts",
+          "line": 24
+        },
+        {
+          "file": "lib/supabase/admin.ts",
+          "line": 9
+        },
+        {
+          "file": "lib/supabase/config.ts",
+          "line": 2
+        },
+        {
+          "file": "backend/src/routes/supporting.ts",
+          "line": 25
+        }
+      ],
+      "runtimeOwnership": "browser/Vercel build",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "NODE_ENV",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "app/developer/system/page.tsx",
+          "line": 6
+        },
+        {
+          "file": "components/BecquerelApp.tsx",
+          "line": 388
+        },
+        {
+          "file": "lib/latency/trace.ts",
+          "line": 28
+        },
+        {
+          "file": "lib/learn/browser-transport.ts",
+          "line": 19
+        }
+      ],
+      "runtimeOwnership": "see consumers; CLI-only NCBI ingestion config is not an application route",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "OPENAI_API_KEY",
+      "visibility": "server secret; value never inspected",
+      "consumers": [
+        {
+          "file": "lib/ai/client.ts",
+          "line": 7
+        },
+        {
+          "file": "lib/ai/client.ts",
+          "line": 11
+        },
+        {
+          "file": "lib/ai/client.ts",
+          "line": 24
+        }
+      ],
+      "runtimeOwnership": "independent backend + legacy sensitive routes",
+      "cutover": "Remove clinical provider credentials from Vercel only after retirement; retain account-admin capability or separately split least privilege; verify actual settings"
+    },
+    {
+      "name": "OPENAI_BECQI_MODEL",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "lib/becqi/config.ts",
+          "line": 2
+        }
+      ],
+      "runtimeOwnership": "independent backend + legacy sensitive routes",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "OPENAI_BECQI_REASONING",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "lib/becqi/config.ts",
+          "line": 3
+        }
+      ],
+      "runtimeOwnership": "independent backend + legacy sensitive routes",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "OPENAI_IMPRESSION_MODEL",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "lib/ai/impression.ts",
+          "line": 23
+        }
+      ],
+      "runtimeOwnership": "independent backend + legacy sensitive routes",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "OPENAI_IMPRESSION_REASONING",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "lib/ai/impression.ts",
+          "line": 24
+        }
+      ],
+      "runtimeOwnership": "independent backend + legacy sensitive routes",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "OPENAI_LEARN_MODEL",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "lib/ai/learn.ts",
+          "line": 12
+        }
+      ],
+      "runtimeOwnership": "independent backend + legacy sensitive routes",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "OPENAI_REVIEW_MODEL",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "lib/ai/review.ts",
+          "line": 32
+        }
+      ],
+      "runtimeOwnership": "independent backend + legacy sensitive routes",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "PORT",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "backend/src/server.ts",
+          "line": 8
+        }
+      ],
+      "runtimeOwnership": "backend allowed origins/host",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "RADIOGRAPHICS_EMBEDDING_MODEL",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "lib/radiographics/config.ts",
+          "line": 13
+        }
+      ],
+      "runtimeOwnership": "see consumers; CLI-only NCBI ingestion config is not an application route",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "RADIOGRAPHICS_ENRICHMENT_MODEL",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "lib/radiographics/config.ts",
+          "line": 12
+        }
+      ],
+      "runtimeOwnership": "see consumers; CLI-only NCBI ingestion config is not an application route",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "RADIOGRAPHICS_INGEST_CONCURRENCY",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "lib/radiographics/pipeline.ts",
+          "line": 72
+        }
+      ],
+      "runtimeOwnership": "see consumers; CLI-only NCBI ingestion config is not an application route",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "RADIOGRAPHICS_REQUEST_DELAY_MS",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "lib/radiographics/config.ts",
+          "line": 14
+        }
+      ],
+      "runtimeOwnership": "see consumers; CLI-only NCBI ingestion config is not an application route",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "RAID_LATENCY_DIAGNOSTICS",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "lib/latency/trace.ts",
+          "line": 28
+        }
+      ],
+      "runtimeOwnership": "see consumers; CLI-only NCBI ingestion config is not an application route",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "SECOND_LOOK_PHASE1_COVERAGE_TARGET",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "lib/second-look/phase1.ts",
+          "line": 19
+        }
+      ],
+      "runtimeOwnership": "independent backend + legacy sensitive routes",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "SUPABASE_SERVICE_ROLE_KEY",
+      "visibility": "server secret; value never inspected",
+      "consumers": [
+        {
+          "file": "app/api/feedback/route.ts",
+          "line": 39
+        },
+        {
+          "file": "lib/learn/topicRepository.ts",
+          "line": 58
+        },
+        {
+          "file": "lib/learn/topicRepository.ts",
+          "line": 63
+        },
+        {
+          "file": "lib/learn/topicRepository.ts",
+          "line": 85
+        },
+        {
+          "file": "lib/radiographics/database.ts",
+          "line": 8
+        },
+        {
+          "file": "lib/second-look/phase1.ts",
+          "line": 24
+        },
+        {
+          "file": "lib/supabase/admin.ts",
+          "line": 10
+        },
+        {
+          "file": "backend/src/routes/supporting.ts",
+          "line": 25
+        }
+      ],
+      "runtimeOwnership": "Vercel account provisioning/admin still requires service-role client; backend also requires it",
+      "cutover": "Remove clinical provider credentials from Vercel only after retirement; retain account-admin capability or separately split least privilege; verify actual settings"
+    },
+    {
+      "name": "SUPABASE_URL",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "app/api/feedback/route.ts",
+          "line": 39
+        },
+        {
+          "file": "lib/auth/bearer-user.ts",
+          "line": 47
+        },
+        {
+          "file": "lib/auth/bearer-user.ts",
+          "line": 47
+        },
+        {
+          "file": "lib/learn/topicRepository.ts",
+          "line": 58
+        },
+        {
+          "file": "lib/learn/topicRepository.ts",
+          "line": 62
+        },
+        {
+          "file": "lib/learn/topicRepository.ts",
+          "line": 84
+        },
+        {
+          "file": "lib/radiographics/database.ts",
+          "line": 8
+        },
+        {
+          "file": "lib/second-look/phase1.ts",
+          "line": 24
+        },
+        {
+          "file": "lib/supabase/admin.ts",
+          "line": 9
+        },
+        {
+          "file": "backend/src/routes/supporting.ts",
+          "line": 25
+        }
+      ],
+      "runtimeOwnership": "independent backend + legacy sensitive routes",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "VERCEL_ENV",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "app/developer/system/page.tsx",
+          "line": 6
+        }
+      ],
+      "runtimeOwnership": "see consumers; CLI-only NCBI ingestion config is not an application route",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    },
+    {
+      "name": "VERCEL_GIT_COMMIT_SHA",
+      "visibility": "server/build configuration",
+      "consumers": [
+        {
+          "file": "app/developer/system/page.tsx",
+          "line": 6
+        }
+      ],
+      "runtimeOwnership": "see consumers; CLI-only NCBI ingestion config is not an application route",
+      "cutover": "Set/verify in correct environment; never wildcard preview origins; actual deployment values NOT VERIFIED"
+    }
+  ],
+  "valuesInspected": false,
+  "notes": [
+    "No .env values or live vendor settings were read.",
+    "Public prefixes are inspected for runtime use, not blanket approval.",
+    "Six backend exact-origin allowlists are independent of fixed public API origin.",
+    "No repo CSP/connect-src, rewrite, APM, service-worker or client-version gate configuration found. Outside-repo deployment configuration is NOT VERIFIED."
+  ]
+}

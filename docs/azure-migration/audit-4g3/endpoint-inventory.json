@@ -1,0 +1,1707 @@
+{
+  "classificationPolicy": {
+    "A": "direct clinical report/question/history/context/results",
+    "B": "clinical-derived teaching/catalog/saved prose/feedback",
+    "C": "sensitive user-linked clinical activity, timestamps, IDs, usage/cost/pricing",
+    "D": "bounded nonclinical account/auth/UI preferences, justified field projection only",
+    "E": "mixed/unknown provenance; never assume safe aggregate"
+  },
+  "NextFileEntries": 37,
+  "NextAPIHandlers": 15,
+  "NextCallbackHandlers": 1,
+  "independentPaths": 21,
+  "sensitiveBackendPaths": 19,
+  "expectedLegacyAPIHandlers": 13,
+  "records": [
+    {
+      "route": "/access-denied",
+      "methods": [
+        "SSR/RSC page.tsx"
+      ],
+      "runtime": "Vercel/Next rendering",
+      "authentication": "public, or inherits enclosing protected layout",
+      "permissions": "member or public redirect",
+      "input": "navigation path; account session; Learn topic URL where present",
+      "output": "account/preferences/admin projection or public static/navigation shell",
+      "dbReads": [
+        "account auth/provisioning via parent layout"
+      ],
+      "dbWrites": [],
+      "providerCalls": [],
+      "dataClasses": [
+        "D account/navigation shell"
+      ],
+      "newClientDestination": "Vercel navigation/Flight",
+      "legacyStatus": "active new frontend",
+      "auditFinding": "PASS scoped shell; inspect inherited layout; no clinical DB reads observed",
+      "source": "app/access-denied/page.tsx"
+    },
+    {
+      "route": "/api/analytics/events",
+      "methods": [
+        "POST"
+      ],
+      "runtime": "Vercel/Next source; live deployment not inspected",
+      "authentication": "cookie getUser + fresh active membership",
+      "permissions": "active member; exposure ownership and canonical topic verification",
+      "input": "allowlisted action, UUID, optional topic/exposure",
+      "output": "ok boolean",
+      "dbReads": [
+        "second_look_exposures",
+        "knowledge_topics"
+      ],
+      "dbWrites": [
+        "member_interactions"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "B",
+        "C"
+      ],
+      "newClientDestination": "independent backend",
+      "legacyStatus": "awaiting 4G.4 retirement; current new client does not invoke API",
+      "auditFinding": "EXPECTED LEGACY EXPOSURE F008",
+      "source": "app/api/analytics/events/route.ts"
+    },
+    {
+      "route": "/api/becqi",
+      "methods": [
+        "POST"
+      ],
+      "runtime": "Vercel/Next source; live deployment not inspected",
+      "authentication": "cookie getUser + fresh active membership",
+      "permissions": "active member plus rate/concurrency lease",
+      "input": "question, bounded history, optional immutable current-case context, session/turn identifiers",
+      "output": "NDJSON delta/resources/done/error",
+      "dbReads": [
+        "clinical knowledge/resource catalog",
+        "saved-resource references",
+        "model_pricing"
+      ],
+      "dbWrites": [
+        "acquire_becqi_generation / release_becqi_generation RPCs",
+        "member_api_requests",
+        "member_model_usage"
+      ],
+      "providerCalls": [
+        "OpenAI Responses streaming"
+      ],
+      "dataClasses": [
+        "A",
+        "B",
+        "C"
+      ],
+      "newClientDestination": "independent backend",
+      "legacyStatus": "awaiting 4G.4 retirement; current new client does not invoke API",
+      "auditFinding": "EXPECTED LEGACY EXPOSURE F008",
+      "source": "app/api/becqi/route.ts"
+    },
+    {
+      "route": "/api/developer/database",
+      "methods": [
+        "PATCH"
+      ],
+      "runtime": "Vercel/Next source; live deployment not inspected",
+      "authentication": "cookie getUser + fresh active membership",
+      "permissions": "active developer; mapping actions also require mapping permission",
+      "input": "strict action union; IDs, names, bounded prose, expected updated timestamp, confirmations",
+      "output": "ok/conflict/safe error",
+      "dbReads": [
+        "clinical catalog tables"
+      ],
+      "dbWrites": [
+        "clinical catalog tables",
+        "catalog/taxonomy audit tables"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "B",
+        "C"
+      ],
+      "newClientDestination": "independent backend",
+      "legacyStatus": "awaiting 4G.4 retirement; current new client does not invoke API",
+      "auditFinding": "EXPECTED LEGACY EXPOSURE F008",
+      "source": "app/api/developer/database/route.ts"
+    },
+    {
+      "route": "/api/developer/members",
+      "methods": [
+        "GET",
+        "POST",
+        "PATCH"
+      ],
+      "runtime": "Vercel/Next source; live deployment not inspected",
+      "authentication": "cookie getUser + fresh active membership",
+      "permissions": "active cookie-authenticated developer; prevents self-deactivation",
+      "input": "bounded member names/email; approval status/UUID",
+      "output": "allowlist account fields only",
+      "dbReads": [
+        "allowed_users"
+      ],
+      "dbWrites": [
+        "allowed_users"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "D personal account information"
+      ],
+      "newClientDestination": "relative Vercel",
+      "legacyStatus": "retained nonclinical projection",
+      "auditFinding": "PASS bounded nonclinical account/preferences",
+      "source": "app/api/developer/members/route.ts"
+    },
+    {
+      "route": "/api/developer/model-pricing",
+      "methods": [
+        "POST"
+      ],
+      "runtime": "Vercel/Next source; live deployment not inspected",
+      "authentication": "cookie getUser + fresh active membership",
+      "permissions": "active developer; mapping-only denied",
+      "input": "strict model/effectiveFrom/input/cachedInput/output/backfill",
+      "output": "{ok:true,updated:number} acknowledged conditional statements; duplicate/uncertain outcomes",
+      "dbReads": [
+        "model_pricing",
+        "member_model_usage join member_api_requests"
+      ],
+      "dbWrites": [
+        "model_pricing insert",
+        "conditional previously-null member_model_usage cost/pricing_id"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "C"
+      ],
+      "newClientDestination": "independent backend",
+      "legacyStatus": "awaiting 4G.4 retirement; current new client does not invoke API",
+      "auditFinding": "EXPECTED LEGACY EXPOSURE F008",
+      "source": "app/api/developer/model-pricing/route.ts"
+    },
+    {
+      "route": "/api/developer/second-look",
+      "methods": [
+        "GET",
+        "POST",
+        "DELETE",
+        "PATCH"
+      ],
+      "runtime": "Vercel/Next source; live deployment not inspected",
+      "authentication": "cookie getUser + fresh active membership",
+      "permissions": "active developer; confirmations/version checks",
+      "input": "read; purge-preview identity/scope; corpus/taxonomy edits; confirmed review-event purge",
+      "output": "corpus/taxonomy, preview, mutation/purge results",
+      "dbReads": [
+        "second_look_concepts",
+        "second_look_taxonomy_values",
+        "preview_second_look_review_purge RPC"
+      ],
+      "dbWrites": [
+        "corpus/taxonomy/audit tables",
+        "purge_second_look_review RPC",
+        "replace_second_look_applicability RPC",
+        "map_second_look_taxonomy_value RPC"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "B",
+        "C"
+      ],
+      "newClientDestination": "independent backend",
+      "legacyStatus": "awaiting 4G.4 retirement; current new client does not invoke API",
+      "auditFinding": "EXPECTED LEGACY EXPOSURE F008",
+      "source": "app/api/developer/second-look/route.ts"
+    },
+    {
+      "route": "/api/feedback",
+      "methods": [
+        "POST"
+      ],
+      "runtime": "Vercel/Next source; live deployment not inspected",
+      "authentication": "cookie getUser + fresh active membership",
+      "permissions": "active member; RPC enforces exposure ownership",
+      "input": "exposure UUID; client event UUID; useful/not_useful",
+      "output": "ok/persisted or safe failure",
+      "dbReads": [
+        "second_look_exposures via RPC"
+      ],
+      "dbWrites": [
+        "record_second_look_feedback RPC: feedback events/state"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "B",
+        "C"
+      ],
+      "newClientDestination": "independent backend",
+      "legacyStatus": "awaiting 4G.4 retirement; current new client does not invoke API",
+      "auditFinding": "EXPECTED LEGACY EXPOSURE F008",
+      "source": "app/api/feedback/route.ts"
+    },
+    {
+      "route": "/api/impression",
+      "methods": [
+        "POST"
+      ],
+      "runtime": "Vercel/Next source; live deployment not inspected",
+      "authentication": "cookie getUser + fresh active membership",
+      "permissions": "active member",
+      "input": "dictated report; trace identifier",
+      "output": "impression and reconciliation alerts",
+      "dbReads": [
+        "model_pricing"
+      ],
+      "dbWrites": [
+        "member_api_requests",
+        "member_model_usage"
+      ],
+      "providerCalls": [
+        "OpenAI Responses"
+      ],
+      "dataClasses": [
+        "A",
+        "C"
+      ],
+      "newClientDestination": "independent backend",
+      "legacyStatus": "awaiting 4G.4 retirement; current new client does not invoke API",
+      "auditFinding": "EXPECTED LEGACY EXPOSURE F008",
+      "source": "app/api/impression/route.ts"
+    },
+    {
+      "route": "/api/learn",
+      "methods": [
+        "POST"
+      ],
+      "runtime": "Vercel/Next source; live deployment not inspected",
+      "authentication": "cookie getUser + fresh active membership",
+      "permissions": "active member; mapping flags only affect projection",
+      "input": "1–4 canonical topic keys",
+      "output": "canonical teaching topics, cache hit/miss counts, suggested reading",
+      "dbReads": [
+        "knowledge_topics",
+        "radiographics_articles",
+        "radiopaedia_topic_mappings",
+        "search_radiographics_articles RPC"
+      ],
+      "dbWrites": [
+        "knowledge_topics",
+        "member_api_requests",
+        "member_model_usage"
+      ],
+      "providerCalls": [
+        "OpenAI Responses for missing topics",
+        "OpenAI embeddings for reading retrieval"
+      ],
+      "dataClasses": [
+        "B",
+        "C"
+      ],
+      "newClientDestination": "independent backend",
+      "legacyStatus": "awaiting 4G.4 retirement; current new client does not invoke API",
+      "auditFinding": "EXPECTED LEGACY EXPOSURE F008",
+      "source": "app/api/learn/route.ts"
+    },
+    {
+      "route": "/api/preferences",
+      "methods": [
+        "GET",
+        "PATCH"
+      ],
+      "runtime": "Vercel/Next source; live deployment not inspected",
+      "authentication": "cookie getUser + fresh active membership",
+      "permissions": "active cookie-authenticated member; own user ID",
+      "input": "strict enums/booleans: theme/fonts/review mode/features",
+      "output": "preference projection or ok; safe errors",
+      "dbReads": [
+        "user_preferences"
+      ],
+      "dbWrites": [
+        "user_preferences"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "D"
+      ],
+      "newClientDestination": "relative Vercel",
+      "legacyStatus": "retained nonclinical projection",
+      "auditFinding": "PASS bounded nonclinical account/preferences",
+      "source": "app/api/preferences/route.ts"
+    },
+    {
+      "route": "/api/radiographics/search",
+      "methods": [
+        "POST"
+      ],
+      "runtime": "Vercel/Next source; live deployment not inspected",
+      "authentication": "cookie getUser + fresh active membership",
+      "permissions": "active member",
+      "input": "bounded free-text educational/clinical query",
+      "output": "resource result projections",
+      "dbReads": [
+        "radiographics_articles",
+        "search_radiographics_articles RPC"
+      ],
+      "dbWrites": [],
+      "providerCalls": [
+        "OpenAI embeddings"
+      ],
+      "dataClasses": [
+        "B"
+      ],
+      "newClientDestination": "independent backend",
+      "legacyStatus": "awaiting 4G.4 retirement; current new client does not invoke API",
+      "auditFinding": "EXPECTED LEGACY EXPOSURE F008",
+      "source": "app/api/radiographics/search/route.ts"
+    },
+    {
+      "route": "/api/radiopaedia-mappings",
+      "methods": [
+        "PATCH"
+      ],
+      "runtime": "Vercel/Next source; live deployment not inspected",
+      "authentication": "cookie getUser + fresh active membership",
+      "permissions": "active member plus mapping permission; no pricing/other developer rights implied",
+      "input": "verify/reject/edit mapping ID and canonical HTTPS Radiopaedia URL",
+      "output": "mapping status/URL",
+      "dbReads": [
+        "radiopaedia_topic_mappings"
+      ],
+      "dbWrites": [
+        "radiopaedia_topic_mappings"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "B",
+        "C"
+      ],
+      "newClientDestination": "independent backend",
+      "legacyStatus": "awaiting 4G.4 retirement; current new client does not invoke API",
+      "auditFinding": "EXPECTED LEGACY EXPOSURE F008",
+      "source": "app/api/radiopaedia-mappings/route.ts"
+    },
+    {
+      "route": "/api/review",
+      "methods": [
+        "POST"
+      ],
+      "runtime": "Vercel/Next source; live deployment not inspected",
+      "authentication": "cookie getUser + fresh active membership",
+      "permissions": "active member",
+      "input": "dictated report; secondLook/majorEditsOnly booleans; trace identifier",
+      "output": "Second Look suggestions, edits, impression, Learn topic descriptors; sanitized failure",
+      "dbReads": [
+        "second_look_concepts",
+        "second_look_concept_aliases",
+        "second_look_taxonomy_values",
+        "second_look_taxonomy_aliases",
+        "second_look_concept_applicability",
+        "second_look_user_utility_state",
+        "second_look_global_utility",
+        "model_pricing"
+      ],
+      "dbWrites": [
+        "persist_second_look_review RPC",
+        "second_look_concepts",
+        "member_api_requests",
+        "member_model_usage"
+      ],
+      "providerCalls": [
+        "OpenAI Responses"
+      ],
+      "dataClasses": [
+        "A",
+        "B",
+        "C"
+      ],
+      "newClientDestination": "independent backend",
+      "legacyStatus": "awaiting 4G.4 retirement; current new client does not invoke API",
+      "auditFinding": "EXPECTED LEGACY EXPOSURE F008",
+      "source": "app/api/review/route.ts"
+    },
+    {
+      "route": "/api/saved-articles",
+      "methods": [
+        "GET",
+        "POST",
+        "DELETE"
+      ],
+      "runtime": "Vercel/Next source; live deployment not inspected",
+      "authentication": "cookie getUser + fresh active membership",
+      "permissions": "active member; verified owner",
+      "input": "source type/ID; bounded external metadata for eligible sources",
+      "output": "saved article keys or ok",
+      "dbReads": [
+        "saved_articles",
+        "radiographics_articles"
+      ],
+      "dbWrites": [
+        "saved_articles"
+      ],
+      "providerCalls": [
+        "NCBI esummary only for numeric public PMID"
+      ],
+      "dataClasses": [
+        "B",
+        "C",
+        "E"
+      ],
+      "newClientDestination": "independent backend",
+      "legacyStatus": "awaiting 4G.4 retirement; current new client does not invoke API",
+      "auditFinding": "EXPECTED LEGACY EXPOSURE F008",
+      "source": "app/api/saved-articles/route.ts"
+    },
+    {
+      "route": "/api/saved-topics",
+      "methods": [
+        "GET",
+        "POST",
+        "DELETE"
+      ],
+      "runtime": "Vercel/Next source; live deployment not inspected",
+      "authentication": "cookie getUser + fresh active membership",
+      "permissions": "active member; user ID from verified identity",
+      "input": "topic key; Learn title/description/icon or Becqi canonical reference",
+      "output": "topicKeys/topic rows or ok",
+      "dbReads": [
+        "saved_topics",
+        "knowledge_topics"
+      ],
+      "dbWrites": [
+        "saved_topics"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "B",
+        "C",
+        "E"
+      ],
+      "newClientDestination": "independent backend",
+      "legacyStatus": "awaiting 4G.4 retirement; current new client does not invoke API",
+      "auditFinding": "EXPECTED LEGACY EXPOSURE F008",
+      "source": "app/api/saved-topics/route.ts"
+    },
+    {
+      "route": "/auth/callback",
+      "methods": [
+        "GET"
+      ],
+      "runtime": "Vercel/Next",
+      "authentication": "Supabase OAuth PKCE code exchange then getUser + fresh membership",
+      "permissions": "approved account",
+      "input": "OAuth authorization code in URL/cookies, no clinical body",
+      "output": "fixed same-origin revisions/login/access-denied/auth-error redirect; session cookies",
+      "dbReads": [
+        "allowed_users",
+        "profiles",
+        "user_preferences"
+      ],
+      "dbWrites": [
+        "profiles/user_preferences initialization",
+        "profiles.first_signed_in_at"
+      ],
+      "providerCalls": [
+        "Supabase Auth OAuth exchange"
+      ],
+      "dataClasses": [
+        "D account identity",
+        "C? first-login timestamp is account activity, not clinical workflow"
+      ],
+      "newClientDestination": "Vercel auth callback",
+      "legacyStatus": "retain",
+      "auditFinding": "PASS for bounded authentication; deployment logs must redact OAuth code",
+      "source": "app/auth/callback/route.ts"
+    },
+    {
+      "route": "/auth-error",
+      "methods": [
+        "SSR/RSC page.tsx"
+      ],
+      "runtime": "Vercel/Next rendering",
+      "authentication": "public, or inherits enclosing protected layout",
+      "permissions": "member or public redirect",
+      "input": "navigation path; account session; Learn topic URL where present",
+      "output": "account/preferences/admin projection or public static/navigation shell",
+      "dbReads": [
+        "account auth/provisioning via parent layout"
+      ],
+      "dbWrites": [],
+      "providerCalls": [],
+      "dataClasses": [
+        "D account/navigation shell"
+      ],
+      "newClientDestination": "Vercel navigation/Flight",
+      "legacyStatus": "active new frontend",
+      "auditFinding": "PASS scoped shell; inspect inherited layout; no clinical DB reads observed",
+      "source": "app/auth-error/page.tsx"
+    },
+    {
+      "route": "/developer/analytics",
+      "methods": [
+        "SSR/RSC page.tsx"
+      ],
+      "runtime": "Vercel/Next rendering",
+      "authentication": "getUser/fresh membership; developer layouts/pages also permission",
+      "permissions": "developer",
+      "input": "URL searchParams/params (unfiltered query forwarded)",
+      "output": "client-component shell plus query props (F002)",
+      "dbReads": [
+        "account auth/provisioning via parent layout"
+      ],
+      "dbWrites": [
+        "conditional profile/preferences initialization via auth helpers"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "B/C/E query-derived mixed"
+      ],
+      "newClientDestination": "Vercel navigation/Flight",
+      "legacyStatus": "active new frontend",
+      "auditFinding": "FAIL F002",
+      "source": "app/developer/analytics/page.tsx"
+    },
+    {
+      "route": "/developer/costs",
+      "methods": [
+        "SSR/RSC page.tsx"
+      ],
+      "runtime": "Vercel/Next rendering",
+      "authentication": "getUser/fresh membership; developer layouts/pages also permission",
+      "permissions": "developer",
+      "input": "URL searchParams/params (unfiltered query forwarded)",
+      "output": "client-component shell plus query props (F002)",
+      "dbReads": [
+        "account auth/provisioning via parent layout"
+      ],
+      "dbWrites": [
+        "conditional profile/preferences initialization via auth helpers"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "B/C/E query-derived mixed"
+      ],
+      "newClientDestination": "Vercel navigation/Flight",
+      "legacyStatus": "active new frontend",
+      "auditFinding": "FAIL F002",
+      "source": "app/developer/costs/page.tsx"
+    },
+    {
+      "route": "/developer/database/[section]",
+      "methods": [
+        "SSR/RSC page.tsx"
+      ],
+      "runtime": "Vercel/Next rendering",
+      "authentication": "getUser/fresh membership; developer layouts/pages also permission",
+      "permissions": "developer",
+      "input": "URL searchParams/params (unfiltered query forwarded)",
+      "output": "client-component shell plus query props (F002)",
+      "dbReads": [
+        "account auth/provisioning via parent layout"
+      ],
+      "dbWrites": [
+        "conditional profile/preferences initialization via auth helpers"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "B/C/E query-derived mixed"
+      ],
+      "newClientDestination": "Vercel navigation/Flight",
+      "legacyStatus": "active new frontend",
+      "auditFinding": "FAIL F002",
+      "source": "app/developer/database/[section]/page.tsx"
+    },
+    {
+      "route": "/developer/database",
+      "methods": [
+        "SSR/RSC page.tsx"
+      ],
+      "runtime": "Vercel/Next rendering",
+      "authentication": "getUser/fresh membership; developer layouts/pages also permission",
+      "permissions": "developer",
+      "input": "navigation path; account session; Learn topic URL where present",
+      "output": "account/preferences/admin projection or public static/navigation shell",
+      "dbReads": [
+        "account auth/provisioning via parent layout"
+      ],
+      "dbWrites": [
+        "conditional profile/preferences initialization via auth helpers"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "D account/navigation shell"
+      ],
+      "newClientDestination": "Vercel navigation/Flight",
+      "legacyStatus": "active new frontend",
+      "auditFinding": "PASS scoped shell; inspect inherited layout; no clinical DB reads observed",
+      "source": "app/developer/database/page.tsx"
+    },
+    {
+      "route": "/developer",
+      "methods": [
+        "SSR/RSC layout.tsx"
+      ],
+      "runtime": "Vercel/Next rendering",
+      "authentication": "getUser/fresh membership; developer layouts/pages also permission",
+      "permissions": "developer",
+      "input": "navigation path; account session; Learn topic URL where present",
+      "output": "account/preferences/admin projection or public static/navigation shell",
+      "dbReads": [
+        "account auth/provisioning via parent layout"
+      ],
+      "dbWrites": [
+        "conditional profile/preferences initialization via auth helpers"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "D account/navigation shell"
+      ],
+      "newClientDestination": "Vercel navigation/Flight",
+      "legacyStatus": "active new frontend",
+      "auditFinding": "PASS scoped shell; inspect inherited layout; no clinical DB reads observed",
+      "source": "app/developer/layout.tsx"
+    },
+    {
+      "route": "/developer/members/[memberId]",
+      "methods": [
+        "SSR/RSC page.tsx"
+      ],
+      "runtime": "Vercel/Next rendering",
+      "authentication": "getUser/fresh membership; developer layouts/pages also permission",
+      "permissions": "developer",
+      "input": "navigation path; account session; Learn topic URL where present",
+      "output": "account/preferences/admin projection or public static/navigation shell",
+      "dbReads": [
+        "account auth/provisioning via parent layout"
+      ],
+      "dbWrites": [
+        "conditional profile/preferences initialization via auth helpers"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "D account/navigation shell"
+      ],
+      "newClientDestination": "Vercel navigation/Flight",
+      "legacyStatus": "active new frontend",
+      "auditFinding": "PASS scoped shell; inspect inherited layout; no clinical DB reads observed",
+      "source": "app/developer/members/[memberId]/page.tsx"
+    },
+    {
+      "route": "/developer/members",
+      "methods": [
+        "SSR/RSC page.tsx"
+      ],
+      "runtime": "Vercel/Next rendering",
+      "authentication": "getUser/fresh membership; developer layouts/pages also permission",
+      "permissions": "developer",
+      "input": "navigation path; account session; Learn topic URL where present",
+      "output": "account/preferences/admin projection or public static/navigation shell",
+      "dbReads": [
+        "account auth/provisioning via parent layout",
+        "allowed_users account approval projection"
+      ],
+      "dbWrites": [
+        "conditional profile/preferences initialization via auth helpers"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "D account/navigation shell"
+      ],
+      "newClientDestination": "Vercel navigation/Flight",
+      "legacyStatus": "active new frontend",
+      "auditFinding": "PASS scoped shell; inspect inherited layout; no clinical DB reads observed",
+      "source": "app/developer/members/page.tsx"
+    },
+    {
+      "route": "/developer",
+      "methods": [
+        "SSR/RSC page.tsx"
+      ],
+      "runtime": "Vercel/Next rendering",
+      "authentication": "getUser/fresh membership; developer layouts/pages also permission",
+      "permissions": "developer",
+      "input": "navigation path; account session; Learn topic URL where present",
+      "output": "account/preferences/admin projection or public static/navigation shell",
+      "dbReads": [
+        "account auth/provisioning via parent layout"
+      ],
+      "dbWrites": [
+        "conditional profile/preferences initialization via auth helpers"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "D account/navigation shell"
+      ],
+      "newClientDestination": "Vercel navigation/Flight",
+      "legacyStatus": "active new frontend",
+      "auditFinding": "PASS scoped shell; inspect inherited layout; no clinical DB reads observed",
+      "source": "app/developer/page.tsx"
+    },
+    {
+      "route": "/developer/second-look",
+      "methods": [
+        "SSR/RSC page.tsx"
+      ],
+      "runtime": "Vercel/Next rendering",
+      "authentication": "getUser/fresh membership; developer layouts/pages also permission",
+      "permissions": "developer",
+      "input": "navigation path; account session; Learn topic URL where present",
+      "output": "account/preferences/admin projection or public static/navigation shell",
+      "dbReads": [
+        "account auth/provisioning via parent layout"
+      ],
+      "dbWrites": [
+        "conditional profile/preferences initialization via auth helpers"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "D account/navigation shell"
+      ],
+      "newClientDestination": "Vercel navigation/Flight",
+      "legacyStatus": "active new frontend",
+      "auditFinding": "PASS scoped shell; inspect inherited layout; no clinical DB reads observed",
+      "source": "app/developer/second-look/page.tsx"
+    },
+    {
+      "route": "/developer/system",
+      "methods": [
+        "SSR/RSC page.tsx"
+      ],
+      "runtime": "Vercel/Next rendering",
+      "authentication": "getUser/fresh membership; developer layouts/pages also permission",
+      "permissions": "developer",
+      "input": "URL searchParams/params (unfiltered query forwarded)",
+      "output": "client-component shell plus query props (F002)",
+      "dbReads": [
+        "account auth/provisioning via parent layout"
+      ],
+      "dbWrites": [
+        "conditional profile/preferences initialization via auth helpers"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "B/C/E query-derived mixed"
+      ],
+      "newClientDestination": "Vercel navigation/Flight",
+      "legacyStatus": "active new frontend",
+      "auditFinding": "FAIL F002",
+      "source": "app/developer/system/page.tsx"
+    },
+    {
+      "route": "/",
+      "methods": [
+        "SSR/RSC layout.tsx"
+      ],
+      "runtime": "Vercel/Next rendering",
+      "authentication": "public, or inherits enclosing protected layout",
+      "permissions": "member or public redirect",
+      "input": "navigation path; account session; Learn topic URL where present",
+      "output": "account/preferences/admin projection or public static/navigation shell",
+      "dbReads": [
+        "account auth/provisioning via parent layout"
+      ],
+      "dbWrites": [],
+      "providerCalls": [],
+      "dataClasses": [
+        "D account/navigation shell"
+      ],
+      "newClientDestination": "Vercel navigation/Flight",
+      "legacyStatus": "active new frontend",
+      "auditFinding": "PASS scoped shell; inspect inherited layout; no clinical DB reads observed",
+      "source": "app/layout.tsx"
+    },
+    {
+      "route": "/login",
+      "methods": [
+        "SSR/RSC page.tsx"
+      ],
+      "runtime": "Vercel/Next rendering",
+      "authentication": "getUser/fresh membership; developer layouts/pages also permission",
+      "permissions": "member or public redirect",
+      "input": "navigation path; account session; Learn topic URL where present",
+      "output": "account/preferences/admin projection or public static/navigation shell",
+      "dbReads": [
+        "account auth/provisioning via parent layout"
+      ],
+      "dbWrites": [
+        "conditional profile/preferences initialization via auth helpers"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "D account/navigation shell"
+      ],
+      "newClientDestination": "Vercel navigation/Flight",
+      "legacyStatus": "active new frontend",
+      "auditFinding": "PASS scoped shell; inspect inherited layout; no clinical DB reads observed",
+      "source": "app/login/page.tsx"
+    },
+    {
+      "route": "/",
+      "methods": [
+        "SSR/RSC page.tsx"
+      ],
+      "runtime": "Vercel/Next rendering",
+      "authentication": "getUser/fresh membership; developer layouts/pages also permission",
+      "permissions": "member or public redirect",
+      "input": "navigation path; account session; Learn topic URL where present",
+      "output": "account/preferences/admin projection or public static/navigation shell",
+      "dbReads": [
+        "account auth/provisioning via parent layout"
+      ],
+      "dbWrites": [
+        "conditional profile/preferences initialization via auth helpers"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "D account/navigation shell"
+      ],
+      "newClientDestination": "Vercel navigation/Flight",
+      "legacyStatus": "active new frontend",
+      "auditFinding": "PASS scoped shell; inspect inherited layout; no clinical DB reads observed",
+      "source": "app/page.tsx"
+    },
+    {
+      "route": "/profile",
+      "methods": [
+        "SSR/RSC layout.tsx"
+      ],
+      "runtime": "Vercel/Next rendering",
+      "authentication": "getUser/fresh membership; developer layouts/pages also permission",
+      "permissions": "member or public redirect",
+      "input": "navigation path; account session; Learn topic URL where present",
+      "output": "account/preferences/admin projection or public static/navigation shell",
+      "dbReads": [
+        "account auth/provisioning via parent layout"
+      ],
+      "dbWrites": [
+        "conditional profile/preferences initialization via auth helpers"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "D account/navigation shell"
+      ],
+      "newClientDestination": "Vercel navigation/Flight",
+      "legacyStatus": "active new frontend",
+      "auditFinding": "PASS scoped shell; inspect inherited layout; no clinical DB reads observed",
+      "source": "app/profile/layout.tsx"
+    },
+    {
+      "route": "/profile/library",
+      "methods": [
+        "SSR/RSC page.tsx"
+      ],
+      "runtime": "Vercel/Next rendering",
+      "authentication": "public, or inherits enclosing protected layout",
+      "permissions": "member or public redirect",
+      "input": "navigation path; account session; Learn topic URL where present",
+      "output": "account/preferences/admin projection or public static/navigation shell",
+      "dbReads": [
+        "account auth/provisioning via parent layout"
+      ],
+      "dbWrites": [],
+      "providerCalls": [],
+      "dataClasses": [
+        "D account/navigation shell"
+      ],
+      "newClientDestination": "Vercel navigation/Flight",
+      "legacyStatus": "active new frontend",
+      "auditFinding": "PASS scoped shell; inspect inherited layout; no clinical DB reads observed",
+      "source": "app/profile/library/page.tsx"
+    },
+    {
+      "route": "/profile",
+      "methods": [
+        "SSR/RSC loading.tsx"
+      ],
+      "runtime": "Vercel/Next rendering",
+      "authentication": "public, or inherits enclosing protected layout",
+      "permissions": "member or public redirect",
+      "input": "navigation path; account session; Learn topic URL where present",
+      "output": "account/preferences/admin projection or public static/navigation shell",
+      "dbReads": [
+        "account auth/provisioning via parent layout"
+      ],
+      "dbWrites": [],
+      "providerCalls": [],
+      "dataClasses": [
+        "D account/navigation shell"
+      ],
+      "newClientDestination": "Vercel navigation/Flight",
+      "legacyStatus": "active new frontend",
+      "auditFinding": "PASS scoped shell; inspect inherited layout; no clinical DB reads observed",
+      "source": "app/profile/loading.tsx"
+    },
+    {
+      "route": "/profile",
+      "methods": [
+        "SSR/RSC page.tsx"
+      ],
+      "runtime": "Vercel/Next rendering",
+      "authentication": "public, or inherits enclosing protected layout",
+      "permissions": "member or public redirect",
+      "input": "navigation path; account session; Learn topic URL where present",
+      "output": "account/preferences/admin projection or public static/navigation shell",
+      "dbReads": [
+        "account auth/provisioning via parent layout"
+      ],
+      "dbWrites": [],
+      "providerCalls": [],
+      "dataClasses": [
+        "D account/navigation shell"
+      ],
+      "newClientDestination": "Vercel navigation/Flight",
+      "legacyStatus": "active new frontend",
+      "auditFinding": "PASS scoped shell; inspect inherited layout; no clinical DB reads observed",
+      "source": "app/profile/page.tsx"
+    },
+    {
+      "route": "/profile/settings",
+      "methods": [
+        "SSR/RSC page.tsx"
+      ],
+      "runtime": "Vercel/Next rendering",
+      "authentication": "public, or inherits enclosing protected layout",
+      "permissions": "member or public redirect",
+      "input": "navigation path; account session; Learn topic URL where present",
+      "output": "account/preferences/admin projection or public static/navigation shell",
+      "dbReads": [
+        "account auth/provisioning via parent layout"
+      ],
+      "dbWrites": [],
+      "providerCalls": [],
+      "dataClasses": [
+        "D account/navigation shell"
+      ],
+      "newClientDestination": "Vercel navigation/Flight",
+      "legacyStatus": "active new frontend",
+      "auditFinding": "PASS scoped shell; inspect inherited layout; no clinical DB reads observed",
+      "source": "app/profile/settings/page.tsx"
+    },
+    {
+      "route": "/revisions",
+      "methods": [
+        "SSR/RSC page.tsx"
+      ],
+      "runtime": "Vercel/Next rendering",
+      "authentication": "getUser/fresh membership; developer layouts/pages also permission",
+      "permissions": "member or public redirect",
+      "input": "navigation path; account session; Learn topic URL where present",
+      "output": "account/preferences/admin projection or public static/navigation shell",
+      "dbReads": [
+        "account auth/provisioning via parent layout"
+      ],
+      "dbWrites": [
+        "conditional profile/preferences initialization via auth helpers"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "D account/navigation shell"
+      ],
+      "newClientDestination": "Vercel navigation/Flight",
+      "legacyStatus": "active new frontend",
+      "auditFinding": "F001 URL context receipt when navigated to Learn deep links",
+      "source": "app/revisions/page.tsx"
+    },
+    {
+      "route": "/api/review",
+      "methods": [
+        "POST",
+        "OPTIONS"
+      ],
+      "runtime": "independent Node (planned Azure host; local source/runtime verified)",
+      "authentication": "Supabase getUser(bearer) + fresh active membership",
+      "permissions": "active member",
+      "input": "dictated report; secondLook/majorEditsOnly booleans; trace identifier",
+      "output": "Second Look suggestions, edits, impression, Learn topic descriptors; sanitized failure",
+      "dbReads": [
+        "second_look_concepts",
+        "second_look_concept_aliases",
+        "second_look_taxonomy_values",
+        "second_look_taxonomy_aliases",
+        "second_look_concept_applicability",
+        "second_look_user_utility_state",
+        "second_look_global_utility",
+        "model_pricing"
+      ],
+      "dbWrites": [
+        "persist_second_look_review RPC",
+        "second_look_concepts",
+        "member_api_requests",
+        "member_model_usage"
+      ],
+      "providerCalls": [
+        "OpenAI Responses"
+      ],
+      "dataClasses": [
+        "A",
+        "B",
+        "C"
+      ],
+      "newClientDestination": "fixed NEXT_PUBLIC_BECQUEREL_API_ORIGIN + path; cookies omitted, no-store, redirect:error",
+      "legacyStatus": "new backend path",
+      "auditFinding": "PASS normal transport/auth boundary; F009 Learn/resource shutdown CORS; E6 NOT VERIFIED",
+      "transport": "lib/clinical/browser-transport.ts",
+      "source": "backend/src/app.ts; backend/src/routes/*"
+    },
+    {
+      "route": "/api/impression",
+      "methods": [
+        "POST",
+        "OPTIONS"
+      ],
+      "runtime": "independent Node (planned Azure host; local source/runtime verified)",
+      "authentication": "Supabase getUser(bearer) + fresh active membership",
+      "permissions": "active member",
+      "input": "dictated report; trace identifier",
+      "output": "impression and reconciliation alerts",
+      "dbReads": [
+        "model_pricing"
+      ],
+      "dbWrites": [
+        "member_api_requests",
+        "member_model_usage"
+      ],
+      "providerCalls": [
+        "OpenAI Responses"
+      ],
+      "dataClasses": [
+        "A",
+        "C"
+      ],
+      "newClientDestination": "fixed NEXT_PUBLIC_BECQUEREL_API_ORIGIN + path; cookies omitted, no-store, redirect:error",
+      "legacyStatus": "new backend path",
+      "auditFinding": "PASS normal transport/auth boundary; F009 Learn/resource shutdown CORS; E6 NOT VERIFIED",
+      "transport": "lib/clinical/browser-transport.ts",
+      "source": "backend/src/app.ts; backend/src/routes/*"
+    },
+    {
+      "route": "/api/becqi",
+      "methods": [
+        "POST",
+        "OPTIONS"
+      ],
+      "runtime": "independent Node (planned Azure host; local source/runtime verified)",
+      "authentication": "Supabase getUser(bearer) + fresh active membership",
+      "permissions": "active member plus rate/concurrency lease",
+      "input": "question, bounded history, optional immutable current-case context, session/turn identifiers",
+      "output": "NDJSON delta/resources/done/error",
+      "dbReads": [
+        "clinical knowledge/resource catalog",
+        "saved-resource references",
+        "model_pricing"
+      ],
+      "dbWrites": [
+        "acquire_becqi_generation / release_becqi_generation RPCs",
+        "member_api_requests",
+        "member_model_usage"
+      ],
+      "providerCalls": [
+        "OpenAI Responses streaming"
+      ],
+      "dataClasses": [
+        "A",
+        "B",
+        "C"
+      ],
+      "newClientDestination": "fixed NEXT_PUBLIC_BECQUEREL_API_ORIGIN + path; cookies omitted, no-store, redirect:error",
+      "legacyStatus": "new backend path",
+      "auditFinding": "PASS normal transport/auth boundary; F009 Learn/resource shutdown CORS; E6 NOT VERIFIED",
+      "transport": "lib/becqi/browser-transport.ts",
+      "source": "backend/src/app.ts; backend/src/routes/*"
+    },
+    {
+      "route": "/api/learn",
+      "methods": [
+        "POST",
+        "OPTIONS"
+      ],
+      "runtime": "independent Node (planned Azure host; local source/runtime verified)",
+      "authentication": "Supabase getUser(bearer) + fresh active membership",
+      "permissions": "active member; mapping flags only affect projection",
+      "input": "1–4 canonical topic keys",
+      "output": "canonical teaching topics, cache hit/miss counts, suggested reading",
+      "dbReads": [
+        "knowledge_topics",
+        "radiographics_articles",
+        "radiopaedia_topic_mappings",
+        "search_radiographics_articles RPC"
+      ],
+      "dbWrites": [
+        "knowledge_topics",
+        "member_api_requests",
+        "member_model_usage"
+      ],
+      "providerCalls": [
+        "OpenAI Responses for missing topics",
+        "OpenAI embeddings for reading retrieval"
+      ],
+      "dataClasses": [
+        "B",
+        "C"
+      ],
+      "newClientDestination": "fixed NEXT_PUBLIC_BECQUEREL_API_ORIGIN + path; cookies omitted, no-store, redirect:error",
+      "legacyStatus": "new backend path",
+      "auditFinding": "PASS normal transport/auth boundary; F009 Learn/resource shutdown CORS; E6 NOT VERIFIED",
+      "transport": "lib/learn/browser-transport.ts",
+      "source": "backend/src/app.ts; backend/src/routes/*"
+    },
+    {
+      "route": "/api/feedback",
+      "methods": [
+        "POST",
+        "OPTIONS"
+      ],
+      "runtime": "independent Node (planned Azure host; local source/runtime verified)",
+      "authentication": "Supabase getUser(bearer) + fresh active membership",
+      "permissions": "active member; RPC enforces exposure ownership",
+      "input": "exposure UUID; client event UUID; useful/not_useful",
+      "output": "ok/persisted or safe failure",
+      "dbReads": [
+        "second_look_exposures via RPC"
+      ],
+      "dbWrites": [
+        "record_second_look_feedback RPC: feedback events/state"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "B",
+        "C"
+      ],
+      "newClientDestination": "fixed NEXT_PUBLIC_BECQUEREL_API_ORIGIN + path; cookies omitted, no-store, redirect:error",
+      "legacyStatus": "new backend path",
+      "auditFinding": "PASS normal transport/auth boundary; F009 Learn/resource shutdown CORS; E6 NOT VERIFIED",
+      "transport": "lib/supporting/browser-transport.ts",
+      "source": "backend/src/app.ts; backend/src/routes/*"
+    },
+    {
+      "route": "/api/analytics/events",
+      "methods": [
+        "POST",
+        "OPTIONS"
+      ],
+      "runtime": "independent Node (planned Azure host; local source/runtime verified)",
+      "authentication": "Supabase getUser(bearer) + fresh active membership",
+      "permissions": "active member; exposure ownership and canonical topic verification",
+      "input": "allowlisted action, UUID, optional topic/exposure",
+      "output": "ok boolean",
+      "dbReads": [
+        "second_look_exposures",
+        "knowledge_topics"
+      ],
+      "dbWrites": [
+        "member_interactions"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "B",
+        "C"
+      ],
+      "newClientDestination": "fixed NEXT_PUBLIC_BECQUEREL_API_ORIGIN + path; cookies omitted, no-store, redirect:error",
+      "legacyStatus": "new backend path",
+      "auditFinding": "PASS normal transport/auth boundary; F009 Learn/resource shutdown CORS; E6 NOT VERIFIED",
+      "transport": "lib/supporting/browser-transport.ts",
+      "source": "backend/src/app.ts; backend/src/routes/*"
+    },
+    {
+      "route": "/api/radiographics/search",
+      "methods": [
+        "POST",
+        "OPTIONS"
+      ],
+      "runtime": "independent Node (planned Azure host; local source/runtime verified)",
+      "authentication": "Supabase getUser(bearer) + fresh active membership",
+      "permissions": "active member",
+      "input": "bounded free-text educational/clinical query",
+      "output": "resource result projections",
+      "dbReads": [
+        "radiographics_articles",
+        "search_radiographics_articles RPC"
+      ],
+      "dbWrites": [],
+      "providerCalls": [
+        "OpenAI embeddings"
+      ],
+      "dataClasses": [
+        "B"
+      ],
+      "newClientDestination": "fixed NEXT_PUBLIC_BECQUEREL_API_ORIGIN + path; cookies omitted, no-store, redirect:error",
+      "legacyStatus": "new backend path",
+      "auditFinding": "PASS normal transport/auth boundary; F009 Learn/resource shutdown CORS; E6 NOT VERIFIED",
+      "transport": "lib/supporting/browser-transport.ts",
+      "source": "backend/src/app.ts; backend/src/routes/*"
+    },
+    {
+      "route": "/api/saved-topics",
+      "methods": [
+        "GET",
+        "POST",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "runtime": "independent Node (planned Azure host; local source/runtime verified)",
+      "authentication": "Supabase getUser(bearer) + fresh active membership",
+      "permissions": "active member; user ID from verified identity",
+      "input": "topic key; Learn title/description/icon or Becqi canonical reference",
+      "output": "topicKeys/topic rows or ok",
+      "dbReads": [
+        "saved_topics",
+        "knowledge_topics"
+      ],
+      "dbWrites": [
+        "saved_topics"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "B",
+        "C",
+        "E"
+      ],
+      "newClientDestination": "fixed NEXT_PUBLIC_BECQUEREL_API_ORIGIN + path; cookies omitted, no-store, redirect:error",
+      "legacyStatus": "new backend path",
+      "auditFinding": "PASS normal transport/auth boundary; F009 Learn/resource shutdown CORS; E6 NOT VERIFIED",
+      "transport": "lib/library/browser-transport.ts",
+      "source": "backend/src/app.ts; backend/src/routes/*"
+    },
+    {
+      "route": "/api/saved-articles",
+      "methods": [
+        "GET",
+        "POST",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "runtime": "independent Node (planned Azure host; local source/runtime verified)",
+      "authentication": "Supabase getUser(bearer) + fresh active membership",
+      "permissions": "active member; verified owner",
+      "input": "source type/ID; bounded external metadata for eligible sources",
+      "output": "saved article keys or ok",
+      "dbReads": [
+        "saved_articles",
+        "radiographics_articles"
+      ],
+      "dbWrites": [
+        "saved_articles"
+      ],
+      "providerCalls": [
+        "NCBI esummary only for numeric public PMID"
+      ],
+      "dataClasses": [
+        "B",
+        "C",
+        "E"
+      ],
+      "newClientDestination": "fixed NEXT_PUBLIC_BECQUEREL_API_ORIGIN + path; cookies omitted, no-store, redirect:error",
+      "legacyStatus": "new backend path",
+      "auditFinding": "PASS normal transport/auth boundary; F009 Learn/resource shutdown CORS; E6 NOT VERIFIED",
+      "transport": "lib/library/browser-transport.ts",
+      "source": "backend/src/app.ts; backend/src/routes/*"
+    },
+    {
+      "route": "/api/library",
+      "methods": [
+        "GET",
+        "OPTIONS"
+      ],
+      "runtime": "independent Node (planned Azure host; local source/runtime verified)",
+      "authentication": "Supabase getUser(bearer) + fresh active membership",
+      "permissions": "active member; verified owner",
+      "input": "none",
+      "output": "saved topic prose and joined article metadata",
+      "dbReads": [
+        "saved_topics",
+        "saved_articles",
+        "radiographics_articles"
+      ],
+      "dbWrites": [],
+      "providerCalls": [],
+      "dataClasses": [
+        "B",
+        "C"
+      ],
+      "newClientDestination": "fixed NEXT_PUBLIC_BECQUEREL_API_ORIGIN + path; cookies omitted, no-store, redirect:error",
+      "legacyStatus": "new backend path",
+      "auditFinding": "PASS normal transport/auth boundary; F009 Learn/resource shutdown CORS; E6 NOT VERIFIED",
+      "transport": "lib/library/browser-transport.ts",
+      "source": "backend/src/app.ts; backend/src/routes/*"
+    },
+    {
+      "route": "/api/developer/database",
+      "methods": [
+        "PATCH",
+        "OPTIONS"
+      ],
+      "runtime": "independent Node (planned Azure host; local source/runtime verified)",
+      "authentication": "Supabase getUser(bearer) + fresh active membership",
+      "permissions": "active developer; mapping actions also require mapping permission",
+      "input": "strict action union; IDs, names, bounded prose, expected updated timestamp, confirmations",
+      "output": "ok/conflict/safe error",
+      "dbReads": [
+        "clinical catalog tables"
+      ],
+      "dbWrites": [
+        "clinical catalog tables",
+        "catalog/taxonomy audit tables"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "B",
+        "C"
+      ],
+      "newClientDestination": "fixed NEXT_PUBLIC_BECQUEREL_API_ORIGIN + path; cookies omitted, no-store, redirect:error",
+      "legacyStatus": "new backend path",
+      "auditFinding": "PASS normal transport/auth boundary; F009 Learn/resource shutdown CORS; E6 NOT VERIFIED",
+      "transport": "lib/developer-database/browser-transport.ts",
+      "source": "backend/src/app.ts; backend/src/routes/*"
+    },
+    {
+      "route": "/api/developer/second-look",
+      "methods": [
+        "GET",
+        "POST",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "runtime": "independent Node (planned Azure host; local source/runtime verified)",
+      "authentication": "Supabase getUser(bearer) + fresh active membership",
+      "permissions": "active developer; confirmations/version checks",
+      "input": "read; purge-preview identity/scope; corpus/taxonomy edits; confirmed review-event purge",
+      "output": "corpus/taxonomy, preview, mutation/purge results",
+      "dbReads": [
+        "second_look_concepts",
+        "second_look_taxonomy_values",
+        "preview_second_look_review_purge RPC"
+      ],
+      "dbWrites": [
+        "corpus/taxonomy/audit tables",
+        "purge_second_look_review RPC",
+        "replace_second_look_applicability RPC",
+        "map_second_look_taxonomy_value RPC"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "B",
+        "C"
+      ],
+      "newClientDestination": "fixed NEXT_PUBLIC_BECQUEREL_API_ORIGIN + path; cookies omitted, no-store, redirect:error",
+      "legacyStatus": "new backend path",
+      "auditFinding": "PASS normal transport/auth boundary; F009 Learn/resource shutdown CORS; E6 NOT VERIFIED",
+      "transport": "lib/developer-database/browser-transport.ts",
+      "source": "backend/src/app.ts; backend/src/routes/*"
+    },
+    {
+      "route": "/api/radiopaedia-mappings",
+      "methods": [
+        "PATCH",
+        "OPTIONS"
+      ],
+      "runtime": "independent Node (planned Azure host; local source/runtime verified)",
+      "authentication": "Supabase getUser(bearer) + fresh active membership",
+      "permissions": "active member plus mapping permission; no pricing/other developer rights implied",
+      "input": "verify/reject/edit mapping ID and canonical HTTPS Radiopaedia URL",
+      "output": "mapping status/URL",
+      "dbReads": [
+        "radiopaedia_topic_mappings"
+      ],
+      "dbWrites": [
+        "radiopaedia_topic_mappings"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "B",
+        "C"
+      ],
+      "newClientDestination": "fixed NEXT_PUBLIC_BECQUEREL_API_ORIGIN + path; cookies omitted, no-store, redirect:error",
+      "legacyStatus": "new backend path",
+      "auditFinding": "PASS normal transport/auth boundary; F009 Learn/resource shutdown CORS; E6 NOT VERIFIED",
+      "transport": "lib/developer-database/browser-transport.ts",
+      "source": "backend/src/app.ts; backend/src/routes/*"
+    },
+    {
+      "route": "/api/developer/model-pricing",
+      "methods": [
+        "POST",
+        "OPTIONS"
+      ],
+      "runtime": "independent Node (planned Azure host; local source/runtime verified)",
+      "authentication": "Supabase getUser(bearer) + fresh active membership",
+      "permissions": "active developer; mapping-only denied",
+      "input": "strict model/effectiveFrom/input/cachedInput/output/backfill",
+      "output": "{ok:true,updated:number} acknowledged conditional statements; duplicate/uncertain outcomes",
+      "dbReads": [
+        "model_pricing",
+        "member_model_usage join member_api_requests"
+      ],
+      "dbWrites": [
+        "model_pricing insert",
+        "conditional previously-null member_model_usage cost/pricing_id"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "C"
+      ],
+      "newClientDestination": "fixed NEXT_PUBLIC_BECQUEREL_API_ORIGIN + path; cookies omitted, no-store, redirect:error",
+      "legacyStatus": "new backend path",
+      "auditFinding": "PASS normal transport/auth boundary; F009 Learn/resource shutdown CORS; E6 NOT VERIFIED",
+      "transport": "lib/developer-database/browser-transport.ts",
+      "source": "backend/src/app.ts; backend/src/routes/*"
+    },
+    {
+      "route": "/api/developer/member-analytics",
+      "methods": [
+        "GET",
+        "OPTIONS"
+      ],
+      "runtime": "independent Node (planned Azure host; local source/runtime verified)",
+      "authentication": "Supabase getUser(bearer) + fresh active membership",
+      "permissions": "active developer",
+      "input": "optional member UUID query",
+      "output": "member identity plus usage, interactions, exposures, feedback, saved-topic activity and warnings",
+      "dbReads": [
+        "allowed_users",
+        "profiles",
+        "user_preferences",
+        "member_api_requests",
+        "member_model_usage",
+        "member_interactions",
+        "second_look_exposures",
+        "second_look_feedback_events",
+        "saved_topics",
+        "saved_articles",
+        "second_look_concepts",
+        "member_analytics_config",
+        "Auth Admin listUsers"
+      ],
+      "dbWrites": [],
+      "providerCalls": [],
+      "dataClasses": [
+        "B",
+        "C",
+        "E"
+      ],
+      "newClientDestination": "fixed NEXT_PUBLIC_BECQUEREL_API_ORIGIN + path; cookies omitted, no-store, redirect:error",
+      "legacyStatus": "new backend path",
+      "auditFinding": "PASS normal transport/auth boundary; F009 Learn/resource shutdown CORS; E6 NOT VERIFIED",
+      "transport": "lib/developer-database/browser-transport.ts",
+      "source": "backend/src/app.ts; backend/src/routes/*"
+    },
+    {
+      "route": "/api/developer/console",
+      "methods": [
+        "GET",
+        "OPTIONS"
+      ],
+      "runtime": "independent Node (planned Azure host; local source/runtime verified)",
+      "authentication": "Supabase getUser(bearer) + fresh active membership",
+      "permissions": "active developer",
+      "input": "kind/scope/range/grain/page/sort/workflow query filters",
+      "output": "analytics/cost/system snapshot and normalized filters",
+      "dbReads": [
+        "developer_console_snapshot RPC"
+      ],
+      "dbWrites": [],
+      "providerCalls": [],
+      "dataClasses": [
+        "B",
+        "C",
+        "E"
+      ],
+      "newClientDestination": "fixed NEXT_PUBLIC_BECQUEREL_API_ORIGIN + path; cookies omitted, no-store, redirect:error",
+      "legacyStatus": "new backend path",
+      "auditFinding": "PASS normal transport/auth boundary; F009 Learn/resource shutdown CORS; E6 NOT VERIFIED",
+      "transport": "lib/developer-database/browser-transport.ts",
+      "source": "backend/src/app.ts; backend/src/routes/*"
+    },
+    {
+      "route": "/api/developer/database/catalog",
+      "methods": [
+        "GET",
+        "OPTIONS"
+      ],
+      "runtime": "independent Node (planned Azure host; local source/runtime verified)",
+      "authentication": "Supabase getUser(bearer) + fresh active membership",
+      "permissions": "active developer",
+      "input": "none",
+      "output": "catalog plus mapping-edit permission projection",
+      "dbReads": [
+        "11 closed repository select tables; see database resolution inventory"
+      ],
+      "dbWrites": [],
+      "providerCalls": [],
+      "dataClasses": [
+        "B",
+        "C"
+      ],
+      "newClientDestination": "fixed NEXT_PUBLIC_BECQUEREL_API_ORIGIN + path; cookies omitted, no-store, redirect:error",
+      "legacyStatus": "new backend path",
+      "auditFinding": "PASS normal transport/auth boundary; F009 Learn/resource shutdown CORS; E6 NOT VERIFIED",
+      "transport": "lib/developer-database/browser-transport.ts",
+      "source": "backend/src/app.ts; backend/src/routes/*"
+    },
+    {
+      "route": "/api/developer/database/article",
+      "methods": [
+        "GET",
+        "OPTIONS"
+      ],
+      "runtime": "independent Node (planned Azure host; local source/runtime verified)",
+      "authentication": "Supabase getUser(bearer) + fresh active membership",
+      "permissions": "active developer",
+      "input": "article UUID query",
+      "output": "article detail incl abstract/raw metadata projections",
+      "dbReads": [
+        "radiographics_articles",
+        "radiographics_article_concepts"
+      ],
+      "dbWrites": [],
+      "providerCalls": [],
+      "dataClasses": [
+        "B"
+      ],
+      "newClientDestination": "fixed NEXT_PUBLIC_BECQUEREL_API_ORIGIN + path; cookies omitted, no-store, redirect:error",
+      "legacyStatus": "new backend path",
+      "auditFinding": "PASS normal transport/auth boundary; F009 Learn/resource shutdown CORS; E6 NOT VERIFIED",
+      "transport": "lib/developer-database/browser-transport.ts",
+      "source": "backend/src/app.ts; backend/src/routes/*"
+    },
+    {
+      "route": "/api/developer/database/topic",
+      "methods": [
+        "GET",
+        "OPTIONS"
+      ],
+      "runtime": "independent Node (planned Azure host; local source/runtime verified)",
+      "authentication": "Supabase getUser(bearer) + fresh active membership",
+      "permissions": "active developer",
+      "input": "canonical topic key query",
+      "output": "knowledge-topic detail/content",
+      "dbReads": [
+        "knowledge_topics"
+      ],
+      "dbWrites": [],
+      "providerCalls": [],
+      "dataClasses": [
+        "B"
+      ],
+      "newClientDestination": "fixed NEXT_PUBLIC_BECQUEREL_API_ORIGIN + path; cookies omitted, no-store, redirect:error",
+      "legacyStatus": "new backend path",
+      "auditFinding": "PASS normal transport/auth boundary; F009 Learn/resource shutdown CORS; E6 NOT VERIFIED",
+      "transport": "lib/developer-database/browser-transport.ts",
+      "source": "backend/src/app.ts; backend/src/routes/*"
+    },
+    {
+      "route": "/health",
+      "methods": [
+        "GET"
+      ],
+      "runtime": "independent Node",
+      "authentication": "public",
+      "permissions": "none",
+      "input": "no body",
+      "output": "{status:ok}",
+      "dbReads": [],
+      "dbWrites": [],
+      "providerCalls": [],
+      "dataClasses": [
+        "D"
+      ],
+      "newClientDestination": "backend-only; browser session transports use Supabase directly",
+      "legacyStatus": "backend-only",
+      "auditFinding": "PASS source/existing compiled HTTP tests",
+      "source": "backend/src/app.ts"
+    },
+    {
+      "route": "/auth/me",
+      "methods": [
+        "GET"
+      ],
+      "runtime": "independent Node",
+      "authentication": "getUser(bearer) + fresh active membership",
+      "permissions": "member",
+      "input": "no body",
+      "output": "minimal verified identity/permission projection",
+      "dbReads": [
+        "allowed_users",
+        "profiles",
+        "user_preferences"
+      ],
+      "dbWrites": [
+        "conditional profile/preferences provisioning"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "D"
+      ],
+      "newClientDestination": "backend-only; browser session transports use Supabase directly",
+      "legacyStatus": "backend-only",
+      "auditFinding": "PASS source/existing compiled HTTP tests",
+      "source": "backend/src/app.ts"
+    },
+    {
+      "route": "/icon.png; /_not-found; /_global-error",
+      "methods": [
+        "GET/generated render"
+      ],
+      "runtime": "Next build-generated metadata/error entrypoints",
+      "authentication": "public",
+      "permissions": "none",
+      "input": "path",
+      "output": "static icon or generic framework error shell",
+      "dbReads": [],
+      "dbWrites": [],
+      "providerCalls": [],
+      "dataClasses": [
+        "D"
+      ],
+      "newClientDestination": "Vercel assets/navigation",
+      "legacyStatus": "framework",
+      "auditFinding": "no custom clinical handler; observed in build manifest",
+      "source": "app/icon.png; .next/server/app-paths-manifest.json"
+    },
+    {
+      "route": "proxy matcher across all non-static/image paths",
+      "methods": [
+        "all matched requests"
+      ],
+      "runtime": "Next proxy/Vercel",
+      "authentication": "Supabase cookie getClaims refresh only; backend still uses getUser",
+      "permissions": "does not authorize clinical operations itself",
+      "input": "request URL/header/cookie envelope; no body read",
+      "output": "NextResponse.next plus refreshed cookies; no custom rewrite/clinical relay",
+      "dbReads": [
+        "Supabase Auth/JWKS/session refresh"
+      ],
+      "dbWrites": [
+        "no direct application table write; possible Auth refresh"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "D cookie identity; B/C URL envelope can traverse matcher"
+      ],
+      "newClientDestination": "all Next navigation and legacy APIs",
+      "legacyStatus": "active; exclude retired paths in 4G.4",
+      "auditFinding": "F007/F008: retirement must precede proxy effects",
+      "source": "proxy.ts; lib/supabase/proxy.ts"
+    },
+    {
+      "route": "/access-denied signOut server action",
+      "methods": [
+        "framework Server Action POST"
+      ],
+      "runtime": "Next/Vercel",
+      "authentication": "current cookie session",
+      "permissions": "sign out only",
+      "input": "framework action envelope; no clinical fields",
+      "output": "signOut + fixed / redirect",
+      "dbReads": [],
+      "dbWrites": [
+        "Auth session revoke/signout"
+      ],
+      "providerCalls": [],
+      "dataClasses": [
+        "D"
+      ],
+      "newClientDestination": "Vercel",
+      "legacyStatus": "retain nonclinical action",
+      "auditFinding": "PASS scoped execution; sole use-server directive",
+      "source": "app/access-denied/page.tsx:6"
+    }
+  ]
+}

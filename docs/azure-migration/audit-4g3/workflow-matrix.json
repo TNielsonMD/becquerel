@@ -1,0 +1,428 @@
+[
+  {
+    "workflow": 1,
+    "name": "Login and initial workspace loading",
+    "localEvidence": "E5 actual login control, synthetic Supabase OAuth boundary; E4 real built Next authenticated shell; real OAuth E6 NOT VERIFIED",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 2,
+    "name": "Full Review",
+    "localEvidence": "E5 actual production component interaction (Next navigation boundary substituted); E4 independent source/compiled tests separately; real HTML/Flight for navigation",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 3,
+    "name": "Impression Only",
+    "localEvidence": "E5 actual production component interaction (Next navigation boundary substituted); E4 independent source/compiled tests separately; real HTML/Flight for navigation",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 4,
+    "name": "Second Look feedback",
+    "localEvidence": "E5 production transport helper in real Chrome; E3/E4 service/SQL/HTTP and existing rendered pricing tests; not every product control clicked",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 5,
+    "name": "Learn generation",
+    "localEvidence": "E5 production transport helper in real Chrome; E3/E4 service/SQL/HTTP and existing rendered pricing tests; not every product control clicked",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 6,
+    "name": "Learn cache hit",
+    "localEvidence": "E5 production transport helper in real Chrome; E3/E4 service/SQL/HTTP and existing rendered pricing tests; not every product control clicked",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 7,
+    "name": "Learn deep link",
+    "localEvidence": "E5 actual production component interaction (Next navigation boundary substituted); E4 independent source/compiled tests separately; real HTML/Flight for navigation",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [
+      "F001"
+    ],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 8,
+    "name": "Resource search",
+    "localEvidence": "E5 production transport helper in real Chrome; E3/E4 service/SQL/HTTP and existing rendered pricing tests; not every product control clicked",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 9,
+    "name": "Save/remove topic",
+    "localEvidence": "E5 production transport helper in real Chrome; E3/E4 service/SQL/HTTP and existing rendered pricing tests; not every product control clicked",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 10,
+    "name": "Save/remove article",
+    "localEvidence": "E5 production transport helper in real Chrome; E3/E4 service/SQL/HTTP and existing rendered pricing tests; not every product control clicked",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 11,
+    "name": "Library loading",
+    "localEvidence": "E5 production transport helper in real Chrome; E3/E4 service/SQL/HTTP and existing rendered pricing tests; not every product control clicked",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 12,
+    "name": "Library deletion",
+    "localEvidence": "E5 production transport helper in real Chrome; E3/E4 service/SQL/HTTP and existing rendered pricing tests; not every product control clicked",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 13,
+    "name": "Becqi general question",
+    "localEvidence": "E5 actual production component interaction (Next navigation boundary substituted); E4 independent source/compiled tests separately; real HTML/Flight for navigation",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 14,
+    "name": "Becqi case-aware question",
+    "localEvidence": "E5 actual production component interaction (Next navigation boundary substituted); E4 independent source/compiled tests separately; real HTML/Flight for navigation",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 15,
+    "name": "Becqi streaming and Stop",
+    "localEvidence": "E5 actual production component interaction (Next navigation boundary substituted); E4 independent source/compiled tests separately; real HTML/Flight for navigation",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 16,
+    "name": "Switching to another case",
+    "localEvidence": "E3 current-case cancellation/ownership regressions newly rerun; E5 actual case editor/Becqi context snapshot and account reset; no deployed combined navigation test",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 17,
+    "name": "Profile navigation",
+    "localEvidence": "E5 actual production component interaction (Next navigation boundary substituted); E4 independent source/compiled tests separately; real HTML/Flight for navigation",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 18,
+    "name": "Developer database retrieval",
+    "localEvidence": "E5 production transport helper in real Chrome; E3/E4 service/SQL/HTTP and existing rendered pricing tests; not every product control clicked",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [
+      "F002"
+    ],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 19,
+    "name": "Second Look corpus operations",
+    "localEvidence": "E5 production transport helper in real Chrome; E3/E4 service/SQL/HTTP and existing rendered pricing tests; not every product control clicked",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 20,
+    "name": "Developer member analytics",
+    "localEvidence": "E5 production transport helper in real Chrome; E3/E4 service/SQL/HTTP and existing rendered pricing tests; not every product control clicked",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 21,
+    "name": "Developer Costs and System",
+    "localEvidence": "E5 production transport helper in real Chrome; E3/E4 service/SQL/HTTP and existing rendered pricing tests; not every product control clicked",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [
+      "F002"
+    ],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 22,
+    "name": "Model pricing/backfill",
+    "localEvidence": "E5 production transport helper in real Chrome; E3/E4 service/SQL/HTTP and existing rendered pricing tests; not every product control clicked",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 23,
+    "name": "Logout",
+    "localEvidence": "E5 actual production component interaction (Next navigation boundary substituted); E4 independent source/compiled tests separately; real HTML/Flight for navigation",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 24,
+    "name": "Account switch",
+    "localEvidence": "E5 actual production component interaction (Next navigation boundary substituted); E4 independent source/compiled tests separately; real HTML/Flight for navigation",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 25,
+    "name": "Backend failure",
+    "localEvidence": "E5 production transport helper in real Chrome; E3/E4 service/SQL/HTTP and existing rendered pricing tests; not every product control clicked",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 26,
+    "name": "Expired authorization",
+    "localEvidence": "E5 production transport helper in real Chrome; E3/E4 service/SQL/HTTP and existing rendered pricing tests; not every product control clicked",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 27,
+    "name": "Missing backend origin",
+    "localEvidence": "E5 production transport helper in real Chrome; E3/E4 service/SQL/HTTP and existing rendered pricing tests; not every product control clicked",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 28,
+    "name": "Browser refresh/navigation",
+    "localEvidence": "E5 actual production component interaction (Next navigation boundary substituted); E4 independent source/compiled tests separately; real HTML/Flight for navigation",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 29,
+    "name": "Old-client legacy request simulation",
+    "localEvidence": "E3 actual legacy handler invokes controlled provider + after ledger; E4 build includes legacy routes",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  },
+  {
+    "workflow": 30,
+    "name": "Stale deployment/version scenario",
+    "localEvidence": "E1/E2 absence of version handshake and legacy artifacts; E3 old-client simulation. Actual historical deployment URL behavior E6 NOT VERIFIED",
+    "evidenceFiles": [
+      "browser-network-evidence.json",
+      "deterministic-evidence.json",
+      "http-evidence.json",
+      "build-runtime-evidence.json",
+      "validation.json"
+    ],
+    "newClientSensitiveVercelException": [],
+    "liveDeploymentStatus": "NOT VERIFIED"
+  }
+]

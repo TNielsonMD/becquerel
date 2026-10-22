@@ -1,0 +1,496 @@
+[
+  {
+    "route": "/api/analytics/events",
+    "methods": [
+      "POST"
+    ],
+    "runtime": "Vercel/Next source; live deployment not inspected",
+    "authentication": "cookie getUser + fresh active membership",
+    "permissions": "active member; exposure ownership and canonical topic verification",
+    "input": "allowlisted action, UUID, optional topic/exposure",
+    "output": "ok boolean",
+    "dbReads": [
+      "second_look_exposures",
+      "knowledge_topics"
+    ],
+    "dbWrites": [
+      "member_interactions"
+    ],
+    "providerCalls": [],
+    "dataClasses": [
+      "B",
+      "C"
+    ],
+    "newClientDestination": "independent backend",
+    "legacyStatus": "awaiting 4G.4 retirement; current new client does not invoke API",
+    "auditFinding": "EXPECTED LEGACY EXPOSURE F008",
+    "source": "app/api/analytics/events/route.ts",
+    "bodyRead": "GET has query only; mutation methods await request.json() or shared handler; no frontend rejection gate",
+    "olderClients": "May invoke this handler from retained bundle/tab/deployment",
+    "productionReachability": "NOT VERIFIED; source includes executable handler and isolated build includes it",
+    "retirement": "Replace with rejection-only handler before auth/body reads/provider/DB/after; exclude exact paths from proxy; never relay or redirect clinical body",
+    "safeRejection": "410/426 JSON update-required; no request body parsing; no Location redirect; no-store; no raw diagnostics",
+    "credentialRemoval": "Remove clinical OpenAI model credentials after all legacy consumers retired; retain narrowly needed account-admin Supabase capability until separate redesign",
+    "edgeRisk": "A stale request may reach Vercel edge before rejection; source retirement cannot guarantee zero receipt",
+    "blocker": "cutover until retirement/version/previews/logging controls verified"
+  },
+  {
+    "route": "/api/becqi",
+    "methods": [
+      "POST"
+    ],
+    "runtime": "Vercel/Next source; live deployment not inspected",
+    "authentication": "cookie getUser + fresh active membership",
+    "permissions": "active member plus rate/concurrency lease",
+    "input": "question, bounded history, optional immutable current-case context, session/turn identifiers",
+    "output": "NDJSON delta/resources/done/error",
+    "dbReads": [
+      "clinical knowledge/resource catalog",
+      "saved-resource references",
+      "model_pricing"
+    ],
+    "dbWrites": [
+      "acquire_becqi_generation / release_becqi_generation RPCs",
+      "member_api_requests",
+      "member_model_usage"
+    ],
+    "providerCalls": [
+      "OpenAI Responses streaming"
+    ],
+    "dataClasses": [
+      "A",
+      "B",
+      "C"
+    ],
+    "newClientDestination": "independent backend",
+    "legacyStatus": "awaiting 4G.4 retirement; current new client does not invoke API",
+    "auditFinding": "EXPECTED LEGACY EXPOSURE F008",
+    "source": "app/api/becqi/route.ts",
+    "bodyRead": "GET has query only; mutation methods await request.json() or shared handler; no frontend rejection gate",
+    "olderClients": "May invoke this handler from retained bundle/tab/deployment",
+    "productionReachability": "NOT VERIFIED; source includes executable handler and isolated build includes it",
+    "retirement": "Replace with rejection-only handler before auth/body reads/provider/DB/after; exclude exact paths from proxy; never relay or redirect clinical body",
+    "safeRejection": "410/426 JSON update-required; no request body parsing; no Location redirect; no-store; no raw diagnostics",
+    "credentialRemoval": "Remove clinical OpenAI model credentials after all legacy consumers retired; retain narrowly needed account-admin Supabase capability until separate redesign",
+    "edgeRisk": "A stale request may reach Vercel edge before rejection; source retirement cannot guarantee zero receipt",
+    "blocker": "cutover until retirement/version/previews/logging controls verified"
+  },
+  {
+    "route": "/api/developer/database",
+    "methods": [
+      "PATCH"
+    ],
+    "runtime": "Vercel/Next source; live deployment not inspected",
+    "authentication": "cookie getUser + fresh active membership",
+    "permissions": "active developer; mapping actions also require mapping permission",
+    "input": "strict action union; IDs, names, bounded prose, expected updated timestamp, confirmations",
+    "output": "ok/conflict/safe error",
+    "dbReads": [
+      "clinical catalog tables"
+    ],
+    "dbWrites": [
+      "clinical catalog tables",
+      "catalog/taxonomy audit tables"
+    ],
+    "providerCalls": [],
+    "dataClasses": [
+      "B",
+      "C"
+    ],
+    "newClientDestination": "independent backend",
+    "legacyStatus": "awaiting 4G.4 retirement; current new client does not invoke API",
+    "auditFinding": "EXPECTED LEGACY EXPOSURE F008",
+    "source": "app/api/developer/database/route.ts",
+    "bodyRead": "GET has query only; mutation methods await request.json() or shared handler; no frontend rejection gate",
+    "olderClients": "May invoke this handler from retained bundle/tab/deployment",
+    "productionReachability": "NOT VERIFIED; source includes executable handler and isolated build includes it",
+    "retirement": "Replace with rejection-only handler before auth/body reads/provider/DB/after; exclude exact paths from proxy; never relay or redirect clinical body",
+    "safeRejection": "410/426 JSON update-required; no request body parsing; no Location redirect; no-store; no raw diagnostics",
+    "credentialRemoval": "Remove clinical OpenAI model credentials after all legacy consumers retired; retain narrowly needed account-admin Supabase capability until separate redesign",
+    "edgeRisk": "A stale request may reach Vercel edge before rejection; source retirement cannot guarantee zero receipt",
+    "blocker": "cutover until retirement/version/previews/logging controls verified"
+  },
+  {
+    "route": "/api/developer/model-pricing",
+    "methods": [
+      "POST"
+    ],
+    "runtime": "Vercel/Next source; live deployment not inspected",
+    "authentication": "cookie getUser + fresh active membership",
+    "permissions": "active developer; mapping-only denied",
+    "input": "strict model/effectiveFrom/input/cachedInput/output/backfill",
+    "output": "{ok:true,updated:number} acknowledged conditional statements; duplicate/uncertain outcomes",
+    "dbReads": [
+      "model_pricing",
+      "member_model_usage join member_api_requests"
+    ],
+    "dbWrites": [
+      "model_pricing insert",
+      "conditional previously-null member_model_usage cost/pricing_id"
+    ],
+    "providerCalls": [],
+    "dataClasses": [
+      "C"
+    ],
+    "newClientDestination": "independent backend",
+    "legacyStatus": "awaiting 4G.4 retirement; current new client does not invoke API",
+    "auditFinding": "EXPECTED LEGACY EXPOSURE F008",
+    "source": "app/api/developer/model-pricing/route.ts",
+    "bodyRead": "GET has query only; mutation methods await request.json() or shared handler; no frontend rejection gate",
+    "olderClients": "May invoke this handler from retained bundle/tab/deployment",
+    "productionReachability": "NOT VERIFIED; source includes executable handler and isolated build includes it",
+    "retirement": "Replace with rejection-only handler before auth/body reads/provider/DB/after; exclude exact paths from proxy; never relay or redirect clinical body",
+    "safeRejection": "410/426 JSON update-required; no request body parsing; no Location redirect; no-store; no raw diagnostics",
+    "credentialRemoval": "Remove clinical OpenAI model credentials after all legacy consumers retired; retain narrowly needed account-admin Supabase capability until separate redesign",
+    "edgeRisk": "A stale request may reach Vercel edge before rejection; source retirement cannot guarantee zero receipt",
+    "blocker": "cutover until retirement/version/previews/logging controls verified"
+  },
+  {
+    "route": "/api/developer/second-look",
+    "methods": [
+      "GET",
+      "POST",
+      "DELETE",
+      "PATCH"
+    ],
+    "runtime": "Vercel/Next source; live deployment not inspected",
+    "authentication": "cookie getUser + fresh active membership",
+    "permissions": "active developer; confirmations/version checks",
+    "input": "read; purge-preview identity/scope; corpus/taxonomy edits; confirmed review-event purge",
+    "output": "corpus/taxonomy, preview, mutation/purge results",
+    "dbReads": [
+      "second_look_concepts",
+      "second_look_taxonomy_values",
+      "preview_second_look_review_purge RPC"
+    ],
+    "dbWrites": [
+      "corpus/taxonomy/audit tables",
+      "purge_second_look_review RPC",
+      "replace_second_look_applicability RPC",
+      "map_second_look_taxonomy_value RPC"
+    ],
+    "providerCalls": [],
+    "dataClasses": [
+      "B",
+      "C"
+    ],
+    "newClientDestination": "independent backend",
+    "legacyStatus": "awaiting 4G.4 retirement; current new client does not invoke API",
+    "auditFinding": "EXPECTED LEGACY EXPOSURE F008",
+    "source": "app/api/developer/second-look/route.ts",
+    "bodyRead": "GET has query only; mutation methods await request.json() or shared handler; no frontend rejection gate",
+    "olderClients": "May invoke this handler from retained bundle/tab/deployment",
+    "productionReachability": "NOT VERIFIED; source includes executable handler and isolated build includes it",
+    "retirement": "Replace with rejection-only handler before auth/body reads/provider/DB/after; exclude exact paths from proxy; never relay or redirect clinical body",
+    "safeRejection": "410/426 JSON update-required; no request body parsing; no Location redirect; no-store; no raw diagnostics",
+    "credentialRemoval": "Remove clinical OpenAI model credentials after all legacy consumers retired; retain narrowly needed account-admin Supabase capability until separate redesign",
+    "edgeRisk": "A stale request may reach Vercel edge before rejection; source retirement cannot guarantee zero receipt",
+    "blocker": "cutover until retirement/version/previews/logging controls verified"
+  },
+  {
+    "route": "/api/feedback",
+    "methods": [
+      "POST"
+    ],
+    "runtime": "Vercel/Next source; live deployment not inspected",
+    "authentication": "cookie getUser + fresh active membership",
+    "permissions": "active member; RPC enforces exposure ownership",
+    "input": "exposure UUID; client event UUID; useful/not_useful",
+    "output": "ok/persisted or safe failure",
+    "dbReads": [
+      "second_look_exposures via RPC"
+    ],
+    "dbWrites": [
+      "record_second_look_feedback RPC: feedback events/state"
+    ],
+    "providerCalls": [],
+    "dataClasses": [
+      "B",
+      "C"
+    ],
+    "newClientDestination": "independent backend",
+    "legacyStatus": "awaiting 4G.4 retirement; current new client does not invoke API",
+    "auditFinding": "EXPECTED LEGACY EXPOSURE F008",
+    "source": "app/api/feedback/route.ts",
+    "bodyRead": "GET has query only; mutation methods await request.json() or shared handler; no frontend rejection gate",
+    "olderClients": "May invoke this handler from retained bundle/tab/deployment",
+    "productionReachability": "NOT VERIFIED; source includes executable handler and isolated build includes it",
+    "retirement": "Replace with rejection-only handler before auth/body reads/provider/DB/after; exclude exact paths from proxy; never relay or redirect clinical body",
+    "safeRejection": "410/426 JSON update-required; no request body parsing; no Location redirect; no-store; no raw diagnostics",
+    "credentialRemoval": "Remove clinical OpenAI model credentials after all legacy consumers retired; retain narrowly needed account-admin Supabase capability until separate redesign",
+    "edgeRisk": "A stale request may reach Vercel edge before rejection; source retirement cannot guarantee zero receipt",
+    "blocker": "cutover until retirement/version/previews/logging controls verified"
+  },
+  {
+    "route": "/api/impression",
+    "methods": [
+      "POST"
+    ],
+    "runtime": "Vercel/Next source; live deployment not inspected",
+    "authentication": "cookie getUser + fresh active membership",
+    "permissions": "active member",
+    "input": "dictated report; trace identifier",
+    "output": "impression and reconciliation alerts",
+    "dbReads": [
+      "model_pricing"
+    ],
+    "dbWrites": [
+      "member_api_requests",
+      "member_model_usage"
+    ],
+    "providerCalls": [
+      "OpenAI Responses"
+    ],
+    "dataClasses": [
+      "A",
+      "C"
+    ],
+    "newClientDestination": "independent backend",
+    "legacyStatus": "awaiting 4G.4 retirement; current new client does not invoke API",
+    "auditFinding": "EXPECTED LEGACY EXPOSURE F008",
+    "source": "app/api/impression/route.ts",
+    "bodyRead": "GET has query only; mutation methods await request.json() or shared handler; no frontend rejection gate",
+    "olderClients": "May invoke this handler from retained bundle/tab/deployment",
+    "productionReachability": "NOT VERIFIED; source includes executable handler and isolated build includes it",
+    "retirement": "Replace with rejection-only handler before auth/body reads/provider/DB/after; exclude exact paths from proxy; never relay or redirect clinical body",
+    "safeRejection": "410/426 JSON update-required; no request body parsing; no Location redirect; no-store; no raw diagnostics",
+    "credentialRemoval": "Remove clinical OpenAI model credentials after all legacy consumers retired; retain narrowly needed account-admin Supabase capability until separate redesign",
+    "edgeRisk": "A stale request may reach Vercel edge before rejection; source retirement cannot guarantee zero receipt",
+    "blocker": "cutover until retirement/version/previews/logging controls verified"
+  },
+  {
+    "route": "/api/learn",
+    "methods": [
+      "POST"
+    ],
+    "runtime": "Vercel/Next source; live deployment not inspected",
+    "authentication": "cookie getUser + fresh active membership",
+    "permissions": "active member; mapping flags only affect projection",
+    "input": "1–4 canonical topic keys",
+    "output": "canonical teaching topics, cache hit/miss counts, suggested reading",
+    "dbReads": [
+      "knowledge_topics",
+      "radiographics_articles",
+      "radiopaedia_topic_mappings",
+      "search_radiographics_articles RPC"
+    ],
+    "dbWrites": [
+      "knowledge_topics",
+      "member_api_requests",
+      "member_model_usage"
+    ],
+    "providerCalls": [
+      "OpenAI Responses for missing topics",
+      "OpenAI embeddings for reading retrieval"
+    ],
+    "dataClasses": [
+      "B",
+      "C"
+    ],
+    "newClientDestination": "independent backend",
+    "legacyStatus": "awaiting 4G.4 retirement; current new client does not invoke API",
+    "auditFinding": "EXPECTED LEGACY EXPOSURE F008",
+    "source": "app/api/learn/route.ts",
+    "bodyRead": "GET has query only; mutation methods await request.json() or shared handler; no frontend rejection gate",
+    "olderClients": "May invoke this handler from retained bundle/tab/deployment",
+    "productionReachability": "NOT VERIFIED; source includes executable handler and isolated build includes it",
+    "retirement": "Replace with rejection-only handler before auth/body reads/provider/DB/after; exclude exact paths from proxy; never relay or redirect clinical body",
+    "safeRejection": "410/426 JSON update-required; no request body parsing; no Location redirect; no-store; no raw diagnostics",
+    "credentialRemoval": "Remove clinical OpenAI model credentials after all legacy consumers retired; retain narrowly needed account-admin Supabase capability until separate redesign",
+    "edgeRisk": "A stale request may reach Vercel edge before rejection; source retirement cannot guarantee zero receipt",
+    "blocker": "cutover until retirement/version/previews/logging controls verified"
+  },
+  {
+    "route": "/api/radiographics/search",
+    "methods": [
+      "POST"
+    ],
+    "runtime": "Vercel/Next source; live deployment not inspected",
+    "authentication": "cookie getUser + fresh active membership",
+    "permissions": "active member",
+    "input": "bounded free-text educational/clinical query",
+    "output": "resource result projections",
+    "dbReads": [
+      "radiographics_articles",
+      "search_radiographics_articles RPC"
+    ],
+    "dbWrites": [],
+    "providerCalls": [
+      "OpenAI embeddings"
+    ],
+    "dataClasses": [
+      "B"
+    ],
+    "newClientDestination": "independent backend",
+    "legacyStatus": "awaiting 4G.4 retirement; current new client does not invoke API",
+    "auditFinding": "EXPECTED LEGACY EXPOSURE F008",
+    "source": "app/api/radiographics/search/route.ts",
+    "bodyRead": "GET has query only; mutation methods await request.json() or shared handler; no frontend rejection gate",
+    "olderClients": "May invoke this handler from retained bundle/tab/deployment",
+    "productionReachability": "NOT VERIFIED; source includes executable handler and isolated build includes it",
+    "retirement": "Replace with rejection-only handler before auth/body reads/provider/DB/after; exclude exact paths from proxy; never relay or redirect clinical body",
+    "safeRejection": "410/426 JSON update-required; no request body parsing; no Location redirect; no-store; no raw diagnostics",
+    "credentialRemoval": "Remove clinical OpenAI model credentials after all legacy consumers retired; retain narrowly needed account-admin Supabase capability until separate redesign",
+    "edgeRisk": "A stale request may reach Vercel edge before rejection; source retirement cannot guarantee zero receipt",
+    "blocker": "cutover until retirement/version/previews/logging controls verified"
+  },
+  {
+    "route": "/api/radiopaedia-mappings",
+    "methods": [
+      "PATCH"
+    ],
+    "runtime": "Vercel/Next source; live deployment not inspected",
+    "authentication": "cookie getUser + fresh active membership",
+    "permissions": "active member plus mapping permission; no pricing/other developer rights implied",
+    "input": "verify/reject/edit mapping ID and canonical HTTPS Radiopaedia URL",
+    "output": "mapping status/URL",
+    "dbReads": [
+      "radiopaedia_topic_mappings"
+    ],
+    "dbWrites": [
+      "radiopaedia_topic_mappings"
+    ],
+    "providerCalls": [],
+    "dataClasses": [
+      "B",
+      "C"
+    ],
+    "newClientDestination": "independent backend",
+    "legacyStatus": "awaiting 4G.4 retirement; current new client does not invoke API",
+    "auditFinding": "EXPECTED LEGACY EXPOSURE F008",
+    "source": "app/api/radiopaedia-mappings/route.ts",
+    "bodyRead": "GET has query only; mutation methods await request.json() or shared handler; no frontend rejection gate",
+    "olderClients": "May invoke this handler from retained bundle/tab/deployment",
+    "productionReachability": "NOT VERIFIED; source includes executable handler and isolated build includes it",
+    "retirement": "Replace with rejection-only handler before auth/body reads/provider/DB/after; exclude exact paths from proxy; never relay or redirect clinical body",
+    "safeRejection": "410/426 JSON update-required; no request body parsing; no Location redirect; no-store; no raw diagnostics",
+    "credentialRemoval": "Remove clinical OpenAI model credentials after all legacy consumers retired; retain narrowly needed account-admin Supabase capability until separate redesign",
+    "edgeRisk": "A stale request may reach Vercel edge before rejection; source retirement cannot guarantee zero receipt",
+    "blocker": "cutover until retirement/version/previews/logging controls verified"
+  },
+  {
+    "route": "/api/review",
+    "methods": [
+      "POST"
+    ],
+    "runtime": "Vercel/Next source; live deployment not inspected",
+    "authentication": "cookie getUser + fresh active membership",
+    "permissions": "active member",
+    "input": "dictated report; secondLook/majorEditsOnly booleans; trace identifier",
+    "output": "Second Look suggestions, edits, impression, Learn topic descriptors; sanitized failure",
+    "dbReads": [
+      "second_look_concepts",
+      "second_look_concept_aliases",
+      "second_look_taxonomy_values",
+      "second_look_taxonomy_aliases",
+      "second_look_concept_applicability",
+      "second_look_user_utility_state",
+      "second_look_global_utility",
+      "model_pricing"
+    ],
+    "dbWrites": [
+      "persist_second_look_review RPC",
+      "second_look_concepts",
+      "member_api_requests",
+      "member_model_usage"
+    ],
+    "providerCalls": [
+      "OpenAI Responses"
+    ],
+    "dataClasses": [
+      "A",
+      "B",
+      "C"
+    ],
+    "newClientDestination": "independent backend",
+    "legacyStatus": "awaiting 4G.4 retirement; current new client does not invoke API",
+    "auditFinding": "EXPECTED LEGACY EXPOSURE F008",
+    "source": "app/api/review/route.ts",
+    "bodyRead": "GET has query only; mutation methods await request.json() or shared handler; no frontend rejection gate",
+    "olderClients": "May invoke this handler from retained bundle/tab/deployment",
+    "productionReachability": "NOT VERIFIED; source includes executable handler and isolated build includes it",
+    "retirement": "Replace with rejection-only handler before auth/body reads/provider/DB/after; exclude exact paths from proxy; never relay or redirect clinical body",
+    "safeRejection": "410/426 JSON update-required; no request body parsing; no Location redirect; no-store; no raw diagnostics",
+    "credentialRemoval": "Remove clinical OpenAI model credentials after all legacy consumers retired; retain narrowly needed account-admin Supabase capability until separate redesign",
+    "edgeRisk": "A stale request may reach Vercel edge before rejection; source retirement cannot guarantee zero receipt",
+    "blocker": "cutover until retirement/version/previews/logging controls verified"
+  },
+  {
+    "route": "/api/saved-articles",
+    "methods": [
+      "GET",
+      "POST",
+      "DELETE"
+    ],
+    "runtime": "Vercel/Next source; live deployment not inspected",
+    "authentication": "cookie getUser + fresh active membership",
+    "permissions": "active member; verified owner",
+    "input": "source type/ID; bounded external metadata for eligible sources",
+    "output": "saved article keys or ok",
+    "dbReads": [
+      "saved_articles",
+      "radiographics_articles"
+    ],
+    "dbWrites": [
+      "saved_articles"
+    ],
+    "providerCalls": [
+      "NCBI esummary only for numeric public PMID"
+    ],
+    "dataClasses": [
+      "B",
+      "C",
+      "E"
+    ],
+    "newClientDestination": "independent backend",
+    "legacyStatus": "awaiting 4G.4 retirement; current new client does not invoke API",
+    "auditFinding": "EXPECTED LEGACY EXPOSURE F008",
+    "source": "app/api/saved-articles/route.ts",
+    "bodyRead": "GET has query only; mutation methods await request.json() or shared handler; no frontend rejection gate",
+    "olderClients": "May invoke this handler from retained bundle/tab/deployment",
+    "productionReachability": "NOT VERIFIED; source includes executable handler and isolated build includes it",
+    "retirement": "Replace with rejection-only handler before auth/body reads/provider/DB/after; exclude exact paths from proxy; never relay or redirect clinical body",
+    "safeRejection": "410/426 JSON update-required; no request body parsing; no Location redirect; no-store; no raw diagnostics",
+    "credentialRemoval": "Remove clinical OpenAI model credentials after all legacy consumers retired; retain narrowly needed account-admin Supabase capability until separate redesign",
+    "edgeRisk": "A stale request may reach Vercel edge before rejection; source retirement cannot guarantee zero receipt",
+    "blocker": "cutover until retirement/version/previews/logging controls verified"
+  },
+  {
+    "route": "/api/saved-topics",
+    "methods": [
+      "GET",
+      "POST",
+      "DELETE"
+    ],
+    "runtime": "Vercel/Next source; live deployment not inspected",
+    "authentication": "cookie getUser + fresh active membership",
+    "permissions": "active member; user ID from verified identity",
+    "input": "topic key; Learn title/description/icon or Becqi canonical reference",
+    "output": "topicKeys/topic rows or ok",
+    "dbReads": [
+      "saved_topics",
+      "knowledge_topics"
+    ],
+    "dbWrites": [
+      "saved_topics"
+    ],
+    "providerCalls": [],
+    "dataClasses": [
+      "B",
+      "C",
+      "E"
+    ],
+    "newClientDestination": "independent backend",
+    "legacyStatus": "awaiting 4G.4 retirement; current new client does not invoke API",
+    "auditFinding": "EXPECTED LEGACY EXPOSURE F008",
+    "source": "app/api/saved-topics/route.ts",
+    "bodyRead": "GET has query only; mutation methods await request.json() or shared handler; no frontend rejection gate",
+    "olderClients": "May invoke this handler from retained bundle/tab/deployment",
+    "productionReachability": "NOT VERIFIED; source includes executable handler and isolated build includes it",
+    "retirement": "Replace with rejection-only handler before auth/body reads/provider/DB/after; exclude exact paths from proxy; never relay or redirect clinical body",
+    "safeRejection": "410/426 JSON update-required; no request body parsing; no Location redirect; no-store; no raw diagnostics",
+    "credentialRemoval": "Remove clinical OpenAI model credentials after all legacy consumers retired; retain narrowly needed account-admin Supabase capability until separate redesign",
+    "edgeRisk": "A stale request may reach Vercel edge before rejection; source retirement cannot guarantee zero receipt",
+    "blocker": "cutover until retirement/version/previews/logging controls verified"
+  }
+]

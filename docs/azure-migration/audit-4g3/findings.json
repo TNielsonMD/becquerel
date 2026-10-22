@@ -1,0 +1,320 @@
+{
+  "decision": "Audit can complete with documented findings; strict new-frontend Vercel isolation is not achieved.",
+  "severityCounts": {
+    "Critical": 0,
+    "High": 2,
+    "Medium": 5,
+    "Low": 1,
+    "Informational": 1
+  },
+  "findings": [
+    {
+      "id": "F001",
+      "severity": "High",
+      "title": "Clinical-derived Learn topic keys enter Vercel navigation URLs and Flight",
+      "source": [
+        {
+          "file": "components/LearnPane.tsx",
+          "line": 74
+        },
+        {
+          "file": "components/BecqiPanel.tsx",
+          "line": 154
+        },
+        {
+          "file": "components/ProfileLibrary.tsx",
+          "line": 37
+        }
+      ],
+      "dataClasses": [
+        "B",
+        "C"
+      ],
+      "runtime": "active new browser → Next/Vercel navigation/SSR/edge URL",
+      "trigger": "Click Open topic from Learn/Becqi/Library. Topic key is derived from clinical results; no report-free provenance guarantee.",
+      "evidenceLevels": [
+        "E1",
+        "E2",
+        "E4",
+        "E5"
+      ],
+      "impact": "Direct API routing does not prevent topic context entering browser history, Vercel URL handling and framework Flight URL serialization. Actual Chrome link navigation and isolated built Next HTML/RSC both reproduced marker receipt. No full report text was observed in ordinary review URLs.",
+      "recommendedRemediation": "Move sensitive topic state to scoped transient client state or fragment consumed solely in browser; require an explicit documented policy for any remaining public topic deep link. Avoid RSC prefetch carrying context; scrub existing URL before navigation without losing transient work.",
+      "followUpTask": "4G.4 prerequisite boundary remediation",
+      "blocksCutover": true,
+      "blocksStarting4G4": false
+    },
+    {
+      "id": "F002",
+      "severity": "High",
+      "title": "Developer clinical search/filter URL parameters are echoed into SSR/RSC props",
+      "source": [
+        {
+          "file": "components/DeveloperDatabase.tsx",
+          "line": 100
+        },
+        {
+          "file": "app/developer/database/[section]/page.tsx",
+          "line": 13
+        },
+        {
+          "file": "app/developer/analytics/page.tsx",
+          "line": 6
+        },
+        {
+          "file": "app/developer/costs/page.tsx",
+          "line": 6
+        },
+        {
+          "file": "app/developer/system/page.tsx",
+          "line": 6
+        }
+      ],
+      "dataClasses": [
+        "B",
+        "C",
+        "E"
+      ],
+      "runtime": "active new browser → Next SSR/RSC",
+      "trigger": "Enter clinical catalog query q or follow detail/clinical workflow filters. Pages forward all searchParams to client props before backend contract validation.",
+      "evidenceLevels": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "impact": "Clinical search strings and unknown query values reach Vercel even though catalog/analytics rows are fetched directly. Eight marked developer HTML/RSC responses reproduce serialization; allowlist-only account DB reads do not remove URL/prop exposure. Member route IDs also create an account/activity correlation surface requiring policy.",
+      "recommendedRemediation": "Keep sensitive catalog queries, lookup context and clinical filters entirely in browser memory/fragment; forward only explicitly justified nonclinical routing props. Remove arbitrary searchParams serialization; constrain any retained values before the Next boundary and test actual Flight output.",
+      "followUpTask": "4G.4 prerequisite boundary remediation",
+      "blocksCutover": true,
+      "blocksStarting4G4": false
+    },
+    {
+      "id": "F003",
+      "severity": "Medium",
+      "title": "External citation/saved-resource links can retain arbitrary destination queries",
+      "source": [
+        {
+          "file": "components/BecqiMarkdown.tsx",
+          "line": 2
+        },
+        {
+          "file": "components/ProfileLibrary.tsx",
+          "line": 41
+        },
+        {
+          "file": "lib/library/saved-resources.ts",
+          "line": 13
+        }
+      ],
+      "dataClasses": [
+        "B",
+        "E"
+      ],
+      "runtime": "browser explicit external navigation",
+      "trigger": "Craft HTTPS citation with context in its own URL query, or an external saved article URL. Actual model-supplied malicious URL/real PHI egress was not demonstrated.",
+      "evidenceLevels": [
+        "E1",
+        "E3",
+        "E5"
+      ],
+      "impact": "Scheme-only citation validation permits arbitrary HTTP(S) host/query. noreferrer suppresses Referer but cannot remove context embedded in destination URL. Controlled adversarial fixture observed query retention on explicit click; no unprompted external forwarding demonstrated.",
+      "recommendedRemediation": "Define source-specific canonical host/path/query rules; block embedded credentials, fragments and context-bearing queries as appropriate; separate verified resource references from arbitrary model links. Preserve noreferrer and require explicit user navigation.",
+      "followUpTask": "Security hardening before cutover; no audit-time production fix",
+      "blocksCutover": true,
+      "blocksStarting4G4": false
+    },
+    {
+      "id": "F004",
+      "severity": "Medium",
+      "title": "Stored/generated clinical prose is bounded but not de-identified",
+      "source": [
+        {
+          "file": "lib/library/saved-resources.ts",
+          "line": 61
+        },
+        {
+          "file": "lib/second-look/phase1.ts",
+          "line": 77
+        },
+        {
+          "file": "lib/learn/topicRepository.ts",
+          "line": 89
+        }
+      ],
+      "dataClasses": [
+        "B",
+        "E potentially A"
+      ],
+      "runtime": "independent backend and expected legacy adapters; shared DB/process caches",
+      "trigger": "Authenticated caller supplies saved-topic description or generated clinical prose includes identifiers. Synthetic description marker persisted in isolated fixture.",
+      "evidenceLevels": [
+        "E1",
+        "E3"
+      ],
+      "impact": "The code intentionally avoids storing full reports/transcripts in the ledger, but free-text descriptions, titles, canonical prompts and educational content can preserve sensitive text. A policy of no patient PHI is not enforced by Zod length/syntax. No production rows were inspected.",
+      "recommendedRemediation": "Inventory retention/deletion and apply planned client/server de-identification checks before free-text persistence. Review existing production data through separately authorized procedures; never assume canonical key or generated prose is PHI-free.",
+      "followUpTask": "Phase 2 PHI scrubber and required pre-beta privacy/security gate",
+      "blocksCutover": true,
+      "blocksStarting4G4": false
+    },
+    {
+      "id": "F005",
+      "severity": "Medium",
+      "title": "Legacy raw exception logging and selected error-message responses remain",
+      "source": [
+        {
+          "file": "lib/second-look/phase1.ts",
+          "line": 45
+        },
+        {
+          "file": "lib/ai/client.ts",
+          "line": 14
+        },
+        {
+          "file": "app/api/developer/second-look/route.ts",
+          "line": 73
+        },
+        {
+          "file": "app/api/radiopaedia-mappings/route.ts",
+          "line": 29
+        }
+      ],
+      "dataClasses": [
+        "A/B/E possible exception text",
+        "C diagnostic identifiers"
+      ],
+      "runtime": "legacy Next clinical paths; shared SDK sink potential; backend callback is sanitized",
+      "trigger": "Force Second Look analytics callback to reject with a synthetic error marker.",
+      "evidenceLevels": [
+        "E1",
+        "E3"
+      ],
+      "impact": "Default legacy analytics error logger records the full exception; raw marker captured transiently in test. Backend onError suppresses that sink. SDK error/warn bindings and legacy error.message adapters remain source risks; vendor request-body logging is not certified by these tests.",
+      "recommendedRemediation": "Retire legacy processing before clinical secret removal; use fixed diagnostic codes/allowlisted fields in any retained sinks; prohibit bodies/tokens in APM and request logs; verify vendor logs separately.",
+      "followUpTask": "4G.4 legacy retirement + staging telemetry review",
+      "blocksCutover": true,
+      "blocksStarting4G4": false
+    },
+    {
+      "id": "F006",
+      "severity": "Low",
+      "title": "Generic clinical educational seeds remain in Vercel-served client assets",
+      "source": [
+        {
+          "file": "lib/developer-database/catalog.ts",
+          "line": 3
+        },
+        {
+          "file": "lib/learn/seedRepository.ts",
+          "line": 17
+        }
+      ],
+      "dataClasses": [
+        "B public generic education"
+      ],
+      "runtime": "static client assets served by Vercel, then browser execution",
+      "trigger": "Build frontend and inspect client JS for a known generic seed identifier.",
+      "evidenceLevels": [
+        "E1",
+        "E2",
+        "E4"
+      ],
+      "impact": "Two built client assets contain generic educational seed content. This is not case-specific data, model execution on Vercel, or demonstrated PHI leakage, but an absolute claim that Vercel serves no clinical-derived bytes would be false.",
+      "recommendedRemediation": "Explicitly approve static public teaching content as a narrow boundary exception, or move it behind the backend for a stricter content policy. Distinguish static knowledge delivery from case processing.",
+      "followUpTask": "Boundary-policy decision before cutover",
+      "blocksCutover": true,
+      "blocksStarting4G4": false
+    },
+    {
+      "id": "F007",
+      "severity": "Medium",
+      "title": "No clinical client-version gate; old tabs and historic deployments remain a cutover risk",
+      "source": [
+        {
+          "file": "next.config.ts",
+          "line": 4
+        },
+        {
+          "file": "proxy.ts",
+          "line": 5
+        }
+      ],
+      "dataClasses": [
+        "A",
+        "B",
+        "C"
+      ],
+      "runtime": "stale browser bundle → legacy Vercel origin/edge/functions",
+      "trigger": "Keep an old tab or use an old deployment URL after a new build is published. No in-app mandatory version handshake was found; source legacy endpoint still executes in an isolated test.",
+      "evidenceLevels": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "impact": "Updating the current browser bundle cannot revoke old JavaScript. 410 alone stops function processing only after request receipt and cannot guarantee Vercel edge never sees body bytes. Preview/historical deployment reachability remains uninspected.",
+      "recommendedRemediation": "Deploy nonclinical version/capability handshake to current and transition clients; preserve copyable transient work before required reload. Retire exact legacy methods before body/auth/proxy side effects; restrict historical/preview deployments at platform level. State residual edge receipt risk accurately.",
+      "followUpTask": "4G.4 stale-client and retirement safeguards",
+      "blocksCutover": true,
+      "blocksStarting4G4": false
+    },
+    {
+      "id": "F008",
+      "severity": "Informational",
+      "title": "Thirteen expected legacy sensitive Vercel API handlers remain executable",
+      "source": [
+        {
+          "file": "app/api/review/route.ts",
+          "line": 20
+        },
+        {
+          "file": "app/api/becqi/route.ts",
+          "line": 6
+        }
+      ],
+      "dataClasses": [
+        "A",
+        "B",
+        "C"
+      ],
+      "runtime": "expected legacy Next routes",
+      "trigger": "Isolated old-client POST to legacy review authenticates, invokes the synthetic provider and records usage. Build manifest contains all legacy APIs.",
+      "evidenceLevels": [
+        "E1",
+        "E3",
+        "E4"
+      ],
+      "impact": "Expected pre-cutover exposure, not a newly discovered current-client API fallback. Current deployed application settings/route reachability were not inspected. Clinical provider credentials remain source-required by these handlers; service-role also remains needed for approved account operations.",
+      "recommendedRemediation": "Follow per-route retirement matrix; rejection only without proxy/relay. Remove Vercel clinical provider credentials after runtime dependency removal; retain/split account provisioning privilege deliberately.",
+      "followUpTask": "4G.4 endpoint retirement",
+      "blocksCutover": true,
+      "blocksStarting4G4": false
+    },
+    {
+      "id": "F009",
+      "severity": "Medium",
+      "title": "Learn/resource shutdown errors omit CORS readability",
+      "source": [
+        {
+          "file": "backend/src/app.ts",
+          "line": 93
+        }
+      ],
+      "dataClasses": [
+        "C operational error handling"
+      ],
+      "runtime": "independent backend defect, separate from Vercel boundary",
+      "trigger": "Allow approved origin, stop accepting requests, request /api/learn or /api/library or either saved collection.",
+      "evidenceLevels": [
+        "E1",
+        "E4"
+      ],
+      "impact": "All four return 503 without Access-Control-Allow-Origin. Normal preflight/auth and other sampled shutdown groups pass. A browser sees a generic network failure, not the explicit shutdown response; no fallback or sensitive forwarding occurs.",
+      "recommendedRemediation": "Preserve route-group CORS handling before early shutdown rejection for Learn/resources, without admitting auth/model/DB work. Add approved/disallowed-origin shutdown regression coverage.",
+      "followUpTask": "Narrow backend reliability fix before staging/cutover",
+      "blocksCutover": true,
+      "blocksStarting4G4": false
+    }
+  ]
+}

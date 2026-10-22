@@ -1,0 +1,527 @@
+{
+  "directBackendAPIs": [
+    {
+      "path": "/api/review",
+      "methods": [
+        "POST"
+      ],
+      "permission": "active member",
+      "input": "dictated report; secondLook/majorEditsOnly booleans; trace identifier",
+      "output": "Second Look suggestions, edits, impression, Learn topic descriptors; sanitized failure",
+      "reads": [
+        "second_look_concepts",
+        "second_look_concept_aliases",
+        "second_look_taxonomy_values",
+        "second_look_taxonomy_aliases",
+        "second_look_concept_applicability",
+        "second_look_user_utility_state",
+        "second_look_global_utility",
+        "model_pricing"
+      ],
+      "writes": [
+        "persist_second_look_review RPC",
+        "second_look_concepts",
+        "member_api_requests",
+        "member_model_usage"
+      ],
+      "providers": [
+        "OpenAI Responses"
+      ],
+      "classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "transport": "lib/clinical/browser-transport.ts"
+    },
+    {
+      "path": "/api/impression",
+      "methods": [
+        "POST"
+      ],
+      "permission": "active member",
+      "input": "dictated report; trace identifier",
+      "output": "impression and reconciliation alerts",
+      "reads": [
+        "model_pricing"
+      ],
+      "writes": [
+        "member_api_requests",
+        "member_model_usage"
+      ],
+      "providers": [
+        "OpenAI Responses"
+      ],
+      "classes": [
+        "A",
+        "C"
+      ],
+      "transport": "lib/clinical/browser-transport.ts"
+    },
+    {
+      "path": "/api/becqi",
+      "methods": [
+        "POST"
+      ],
+      "permission": "active member plus rate/concurrency lease",
+      "input": "question, bounded history, optional immutable current-case context, session/turn identifiers",
+      "output": "NDJSON delta/resources/done/error",
+      "reads": [
+        "clinical knowledge/resource catalog",
+        "saved-resource references",
+        "model_pricing"
+      ],
+      "writes": [
+        "acquire_becqi_generation / release_becqi_generation RPCs",
+        "member_api_requests",
+        "member_model_usage"
+      ],
+      "providers": [
+        "OpenAI Responses streaming"
+      ],
+      "classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "transport": "lib/becqi/browser-transport.ts"
+    },
+    {
+      "path": "/api/learn",
+      "methods": [
+        "POST"
+      ],
+      "permission": "active member; mapping flags only affect projection",
+      "input": "1–4 canonical topic keys",
+      "output": "canonical teaching topics, cache hit/miss counts, suggested reading",
+      "reads": [
+        "knowledge_topics",
+        "radiographics_articles",
+        "radiopaedia_topic_mappings",
+        "search_radiographics_articles RPC"
+      ],
+      "writes": [
+        "knowledge_topics",
+        "member_api_requests",
+        "member_model_usage"
+      ],
+      "providers": [
+        "OpenAI Responses for missing topics",
+        "OpenAI embeddings for reading retrieval"
+      ],
+      "classes": [
+        "B",
+        "C"
+      ],
+      "transport": "lib/learn/browser-transport.ts"
+    },
+    {
+      "path": "/api/feedback",
+      "methods": [
+        "POST"
+      ],
+      "permission": "active member; RPC enforces exposure ownership",
+      "input": "exposure UUID; client event UUID; useful/not_useful",
+      "output": "ok/persisted or safe failure",
+      "reads": [
+        "second_look_exposures via RPC"
+      ],
+      "writes": [
+        "record_second_look_feedback RPC: feedback events/state"
+      ],
+      "providers": [],
+      "classes": [
+        "B",
+        "C"
+      ],
+      "transport": "lib/supporting/browser-transport.ts"
+    },
+    {
+      "path": "/api/analytics/events",
+      "methods": [
+        "POST"
+      ],
+      "permission": "active member; exposure ownership and canonical topic verification",
+      "input": "allowlisted action, UUID, optional topic/exposure",
+      "output": "ok boolean",
+      "reads": [
+        "second_look_exposures",
+        "knowledge_topics"
+      ],
+      "writes": [
+        "member_interactions"
+      ],
+      "providers": [],
+      "classes": [
+        "B",
+        "C"
+      ],
+      "transport": "lib/supporting/browser-transport.ts"
+    },
+    {
+      "path": "/api/radiographics/search",
+      "methods": [
+        "POST"
+      ],
+      "permission": "active member",
+      "input": "bounded free-text educational/clinical query",
+      "output": "resource result projections",
+      "reads": [
+        "radiographics_articles",
+        "search_radiographics_articles RPC"
+      ],
+      "writes": [],
+      "providers": [
+        "OpenAI embeddings"
+      ],
+      "classes": [
+        "B"
+      ],
+      "transport": "lib/supporting/browser-transport.ts"
+    },
+    {
+      "path": "/api/saved-topics",
+      "methods": [
+        "GET",
+        "POST",
+        "DELETE"
+      ],
+      "permission": "active member; user ID from verified identity",
+      "input": "topic key; Learn title/description/icon or Becqi canonical reference",
+      "output": "topicKeys/topic rows or ok",
+      "reads": [
+        "saved_topics",
+        "knowledge_topics"
+      ],
+      "writes": [
+        "saved_topics"
+      ],
+      "providers": [],
+      "classes": [
+        "B",
+        "C",
+        "E"
+      ],
+      "transport": "lib/library/browser-transport.ts"
+    },
+    {
+      "path": "/api/saved-articles",
+      "methods": [
+        "GET",
+        "POST",
+        "DELETE"
+      ],
+      "permission": "active member; verified owner",
+      "input": "source type/ID; bounded external metadata for eligible sources",
+      "output": "saved article keys or ok",
+      "reads": [
+        "saved_articles",
+        "radiographics_articles"
+      ],
+      "writes": [
+        "saved_articles"
+      ],
+      "providers": [
+        "NCBI esummary only for numeric public PMID"
+      ],
+      "classes": [
+        "B",
+        "C",
+        "E"
+      ],
+      "transport": "lib/library/browser-transport.ts"
+    },
+    {
+      "path": "/api/library",
+      "methods": [
+        "GET"
+      ],
+      "permission": "active member; verified owner",
+      "input": "none",
+      "output": "saved topic prose and joined article metadata",
+      "reads": [
+        "saved_topics",
+        "saved_articles",
+        "radiographics_articles"
+      ],
+      "writes": [],
+      "providers": [],
+      "classes": [
+        "B",
+        "C"
+      ],
+      "transport": "lib/library/browser-transport.ts"
+    },
+    {
+      "path": "/api/developer/database",
+      "methods": [
+        "PATCH"
+      ],
+      "permission": "active developer; mapping actions also require mapping permission",
+      "input": "strict action union; IDs, names, bounded prose, expected updated timestamp, confirmations",
+      "output": "ok/conflict/safe error",
+      "reads": [
+        "clinical catalog tables"
+      ],
+      "writes": [
+        "clinical catalog tables",
+        "catalog/taxonomy audit tables"
+      ],
+      "providers": [],
+      "classes": [
+        "B",
+        "C"
+      ],
+      "transport": "lib/developer-database/browser-transport.ts"
+    },
+    {
+      "path": "/api/developer/second-look",
+      "methods": [
+        "GET",
+        "POST",
+        "PATCH",
+        "DELETE"
+      ],
+      "permission": "active developer; confirmations/version checks",
+      "input": "read; purge-preview identity/scope; corpus/taxonomy edits; confirmed review-event purge",
+      "output": "corpus/taxonomy, preview, mutation/purge results",
+      "reads": [
+        "second_look_concepts",
+        "second_look_taxonomy_values",
+        "preview_second_look_review_purge RPC"
+      ],
+      "writes": [
+        "corpus/taxonomy/audit tables",
+        "purge_second_look_review RPC",
+        "replace_second_look_applicability RPC",
+        "map_second_look_taxonomy_value RPC"
+      ],
+      "providers": [],
+      "classes": [
+        "B",
+        "C"
+      ],
+      "transport": "lib/developer-database/browser-transport.ts"
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "methods": [
+        "PATCH"
+      ],
+      "permission": "active member plus mapping permission; no pricing/other developer rights implied",
+      "input": "verify/reject/edit mapping ID and canonical HTTPS Radiopaedia URL",
+      "output": "mapping status/URL",
+      "reads": [
+        "radiopaedia_topic_mappings"
+      ],
+      "writes": [
+        "radiopaedia_topic_mappings"
+      ],
+      "providers": [],
+      "classes": [
+        "B",
+        "C"
+      ],
+      "transport": "lib/developer-database/browser-transport.ts"
+    },
+    {
+      "path": "/api/developer/model-pricing",
+      "methods": [
+        "POST"
+      ],
+      "permission": "active developer; mapping-only denied",
+      "input": "strict model/effectiveFrom/input/cachedInput/output/backfill",
+      "output": "{ok:true,updated:number} acknowledged conditional statements; duplicate/uncertain outcomes",
+      "reads": [
+        "model_pricing",
+        "member_model_usage join member_api_requests"
+      ],
+      "writes": [
+        "model_pricing insert",
+        "conditional previously-null member_model_usage cost/pricing_id"
+      ],
+      "providers": [],
+      "classes": [
+        "C"
+      ],
+      "transport": "lib/developer-database/browser-transport.ts"
+    },
+    {
+      "path": "/api/developer/member-analytics",
+      "methods": [
+        "GET"
+      ],
+      "permission": "active developer",
+      "input": "optional member UUID query",
+      "output": "member identity plus usage, interactions, exposures, feedback, saved-topic activity and warnings",
+      "reads": [
+        "allowed_users",
+        "profiles",
+        "user_preferences",
+        "member_api_requests",
+        "member_model_usage",
+        "member_interactions",
+        "second_look_exposures",
+        "second_look_feedback_events",
+        "saved_topics",
+        "saved_articles",
+        "second_look_concepts",
+        "member_analytics_config",
+        "Auth Admin listUsers"
+      ],
+      "writes": [],
+      "providers": [],
+      "classes": [
+        "B",
+        "C",
+        "E"
+      ],
+      "transport": "lib/developer-database/browser-transport.ts"
+    },
+    {
+      "path": "/api/developer/console",
+      "methods": [
+        "GET"
+      ],
+      "permission": "active developer",
+      "input": "kind/scope/range/grain/page/sort/workflow query filters",
+      "output": "analytics/cost/system snapshot and normalized filters",
+      "reads": [
+        "developer_console_snapshot RPC"
+      ],
+      "writes": [],
+      "providers": [],
+      "classes": [
+        "B",
+        "C",
+        "E"
+      ],
+      "transport": "lib/developer-database/browser-transport.ts"
+    },
+    {
+      "path": "/api/developer/database/catalog",
+      "methods": [
+        "GET"
+      ],
+      "permission": "active developer",
+      "input": "none",
+      "output": "catalog plus mapping-edit permission projection",
+      "reads": [
+        "11 closed repository select tables; see database resolution inventory"
+      ],
+      "writes": [],
+      "providers": [],
+      "classes": [
+        "B",
+        "C"
+      ],
+      "transport": "lib/developer-database/browser-transport.ts"
+    },
+    {
+      "path": "/api/developer/database/article",
+      "methods": [
+        "GET"
+      ],
+      "permission": "active developer",
+      "input": "article UUID query",
+      "output": "article detail incl abstract/raw metadata projections",
+      "reads": [
+        "radiographics_articles",
+        "radiographics_article_concepts"
+      ],
+      "writes": [],
+      "providers": [],
+      "classes": [
+        "B"
+      ],
+      "transport": "lib/developer-database/browser-transport.ts"
+    },
+    {
+      "path": "/api/developer/database/topic",
+      "methods": [
+        "GET"
+      ],
+      "permission": "active developer",
+      "input": "canonical topic key query",
+      "output": "knowledge-topic detail/content",
+      "reads": [
+        "knowledge_topics"
+      ],
+      "writes": [],
+      "providers": [],
+      "classes": [
+        "B"
+      ],
+      "transport": "lib/developer-database/browser-transport.ts"
+    }
+  ],
+  "relativeApprovedAPIs": {
+    "/api/preferences": {
+      "methods": [
+        "GET",
+        "PATCH"
+      ],
+      "permission": "active cookie-authenticated member; own user ID",
+      "input": "strict enums/booleans: theme/fonts/review mode/features",
+      "output": "preference projection or ok; safe errors",
+      "reads": [
+        "user_preferences"
+      ],
+      "writes": [
+        "user_preferences"
+      ],
+      "providers": [],
+      "classes": [
+        "D"
+      ],
+      "transport": "BecquerelApp/ProfileSettings relative fetch"
+    },
+    "/api/developer/members": {
+      "methods": [
+        "GET",
+        "POST",
+        "PATCH"
+      ],
+      "permission": "active cookie-authenticated developer; prevents self-deactivation",
+      "input": "bounded member names/email; approval status/UUID",
+      "output": "allowlist account fields only",
+      "reads": [
+        "allowed_users"
+      ],
+      "writes": [
+        "allowed_users"
+      ],
+      "providers": [],
+      "classes": [
+        "D personal account information"
+      ],
+      "transport": "MemberManagement relative fetch"
+    }
+  },
+  "browserModuleCount": 92,
+  "staticSurfaceInventory": "source-inventory.json.browserSurfaces",
+  "dynamicResolution": "All 19 HTTP destinations resolved through six fixed helper families; requestPrivileged Object.hasOwn(privilegedPaths); resource closed topics/articles/library; supporting closed feedback/interaction/search; primary review/impression. No caller-supplied endpoint. Navigation dynamic expressions are separate F001/F002/F003 surfaces.",
+  "otherEgress": [
+    {
+      "destination": "Supabase Auth URL from NEXT_PUBLIC_SUPABASE_URL",
+      "fields": "session/OAuth provider/callback; no clinical inputs",
+      "runtime": "browser SDK cookie session; source inspected; OAuth initiation stubbed E5; real provider E6 not verified"
+    },
+    {
+      "destination": "same-origin /revisions?tab=learn&topic=...",
+      "fields": "clinical-derived topic key, browser history, Flight and edge URL",
+      "finding": "F001"
+    },
+    {
+      "destination": "same-origin /developer/database/<section>?q=...&detail=... etc; analytics page filters/member path UUID",
+      "fields": "clinical catalog search/lookup and operational selection; query props",
+      "finding": "F002"
+    },
+    {
+      "destination": "external article/citation links",
+      "fields": "HTTPS/HTTP URLs may retain arbitrary query; most rel=noreferrer prevents referrer, not URL payload",
+      "finding": "F003"
+    }
+  ],
+  "unsupportedTransports": "No production sendBeacon/XMLHttpRequest/WebSocket/EventSource/IndexedDB/service-worker transport found in the 239-source scan. Type-only import() expressions do not execute. Existing AST fetch inventory remains a partial surface guard, not an isolation proof."
+}

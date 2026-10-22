@@ -1,0 +1,22 @@
+import {readFileSync,writeFileSync,existsSync,readdirSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {join} from 'node:path';
+const base='00344340863f0fac996dcd2ee23b4203abfd51f8',path='docs/azure-migration/audit-4g3/source-checkpoint.json';
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+const baseline=execFileSync('git',['ls-tree','-r','--name-only',base],{encoding:'utf8'}).trim().split('\n');
+const protectedPaths=baseline.filter(p=>!p.startsWith('docs/')&&!p.startsWith('tests/'));
+const manifests=baseline.filter(p=>/^docs\/azure-migration\/.*fingerprints\.json$/.test(p));
+function files(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(join(dir,e.name)):[join(dir,e.name)]);}
+const auditPaths=[...files('scripts/audit4g3'),...files('tests/migration/audit4g3'),'tests/migration/boundary-audit.test.ts','tests/migration/boundary-audit-browser.test.ts'].sort();
+const production=Object.fromEntries(protectedPaths.map(p=>{const sha=hash(execFileSync('git',['show',base+':'+p],{maxBuffer:64*1024*1024}));if(!existsSync(p)||hash(readFileSync(p))!==sha)throw Error('Production/tooling source changed: '+p);return[p,sha];}));
+const historical=Object.fromEntries(manifests.map(p=>{const sha=hash(execFileSync('git',['show',base+':'+p],{maxBuffer:64*1024*1024}));if(hash(readFileSync(p))!==sha)throw Error('Historical manifest changed: '+p);return[p,sha];}));
+const audit=Object.fromEntries(auditPaths.map(p=>[p,hash(readFileSync(p))]));
+const checkpoint={baseCommit:base,protectedRuntimeAndTooling:production,historicalManifests:historical,auditOnlySources:audit};
+const changed=execFileSync('git',['diff','--name-only',base],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
+for(const p of changed)if(!p.startsWith('docs/azure-migration/')&&!auditPaths.includes(p))throw Error('Non-audit change: '+p);
+const extras=execFileSync('git',['ls-files','--others','--exclude-standard','-z'],{encoding:'utf8'}).split('\0').filter(Boolean);
+for(const p of extras)if(!p.startsWith('docs/azure-migration/')&&!auditPaths.includes(p))throw Error('Unreviewed addition: '+p);
+if(process.argv.includes('--seal'))writeFileSync(path,JSON.stringify(checkpoint,null,2)+'\n');
+else if(JSON.stringify(JSON.parse(readFileSync(path)))!==JSON.stringify(checkpoint))throw Error('Audit checkpoint drift; review audit-only changes explicitly. Historical hashes may never be regenerated.');
+console.log(`Audit checkpoint: ${protectedPaths.length} unchanged runtime/tooling/data/assets; ${manifests.length} byte-preserved historical manifests; ${auditPaths.length} exact audit-only source files.`);

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "S01",
+    "status": "NOT VERIFIED",
+    "gate": "Azure ingress/deadline/idle/shutdown",
+    "requiredEvidence": "Deploy authorized staging; test realistic 32-minute configured review budget against actual ingress, 180s Learn/pricing, 240s streaming, socket idle and 15s shutdown; forced accounting durability.",
+    "evidenceLevelRequired": "E6 plus focused E1–E5 regression",
+    "blocksCutover": true
+  },
+  {
+    "id": "S02",
+    "status": "NOT VERIFIED",
+    "gate": "Real Supabase Auth/OAuth/RLS/admin privilege",
+    "requiredEvidence": "Cross-project rejection, fresh revocation, cookie refresh, PKCE callback logging, actual RLS/RPC role privileges and service-role ownership.",
+    "evidenceLevelRequired": "E6 plus focused E1–E5 regression",
+    "blocksCutover": true
+  },
+  {
+    "id": "S03",
+    "status": "NOT VERIFIED",
+    "gate": "Vercel configuration, old deployments and credentials",
+    "requiredEvidence": "Verify project/preview/historical URLs and deployment protection; remove clinical model keys after retirement; audit account-admin service-role need and log redaction.",
+    "evidenceLevelRequired": "E6 plus focused E1–E5 regression",
+    "blocksCutover": true
+  },
+  {
+    "id": "S04",
+    "status": "NOT VERIFIED",
+    "gate": "CSP/CORS/referrer/caching",
+    "requiredEvidence": "Set six exact-origin lists and build-time public origin; verify CSP connect-src, credential-free preflights, errors/shutdown, Referrer-Policy, CDN no-store and source-map access.",
+    "evidenceLevelRequired": "E6 plus focused E1–E5 regression",
+    "blocksCutover": true
+  },
+  {
+    "id": "S05",
+    "status": "NOT VERIFIED",
+    "gate": "Database concurrency/capacity",
+    "requiredEvidence": "True multi-connection PostgreSQL races, model-wide history scans, partial persistence, retry/idempotency semantics, 100000-row refusal and memory/load across instances.",
+    "evidenceLevelRequired": "E6 plus focused E1–E5 regression",
+    "blocksCutover": true
+  },
+  {
+    "id": "S06",
+    "status": "NOT VERIFIED",
+    "gate": "Telemetry/vendor controls",
+    "requiredEvidence": "Inspect Azure/Vercel/OpenAI/Supabase APM/access/provider retention and BAA/compliance controls. store:false is not legal retention proof.",
+    "evidenceLevelRequired": "E6 plus focused E1–E5 regression",
+    "blocksCutover": true
+  },
+  {
+    "id": "S07",
+    "status": "NOT VERIFIED",
+    "gate": "PHI and reporting-signature gates",
+    "requiredEvidence": "Implement/validate Phase 2 scrubber and sanitized style-profile/reporting-signature design before private beta; raw text persistence policy review.",
+    "evidenceLevelRequired": "E6 plus focused E1–E5 regression",
+    "blocksCutover": true
+  },
+  {
+    "id": "S08",
+    "status": "NOT VERIFIED",
+    "gate": "Boundary findings",
+    "requiredEvidence": "Resolve F001/F002 and external URL policy F003; explicitly classify F006; correct F009; execute old-client rejection tests and acknowledge residual edge receipt risk.",
+    "evidenceLevelRequired": "E6 plus focused E1–E5 regression",
+    "blocksCutover": true
+  }
+]

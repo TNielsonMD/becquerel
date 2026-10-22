@@ -1,0 +1,819 @@
+{
+  "moduleClosure": [
+    {
+      "entry": "app/access-denied/page.tsx",
+      "serverImportClosure": [
+        "app/access-denied/page.tsx",
+        "lib/supabase/config.ts",
+        "lib/supabase/server.ts"
+      ],
+      "clientBoundaries": [],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/api/analytics/events/route.ts",
+      "serverImportClosure": [
+        "app/api/analytics/events/route.ts",
+        "lib/ai/schemas/learn.ts",
+        "lib/auth/authorization-policy.ts",
+        "lib/auth/authorized-user.ts",
+        "lib/auth/cancellation.ts",
+        "lib/auth/utils.ts",
+        "lib/latency/trace.ts",
+        "lib/learn/seedRepository.ts",
+        "lib/learn/topicKeys.ts",
+        "lib/learn/topicRepository.ts",
+        "lib/supabase/admin.ts",
+        "lib/supabase/config.ts",
+        "lib/supabase/server.ts",
+        "lib/types.ts"
+      ],
+      "clientBoundaries": [],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/api/becqi/route.ts",
+      "serverImportClosure": [
+        "app/api/becqi/route.ts",
+        "lib/ai/client.ts",
+        "lib/ai/schemas/impression.ts",
+        "lib/ai/schemas/review.ts",
+        "lib/auth/authorization-policy.ts",
+        "lib/auth/authorized-user.ts",
+        "lib/auth/cancellation.ts",
+        "lib/auth/utils.ts",
+        "lib/becqi/config.ts",
+        "lib/becqi/context.ts",
+        "lib/becqi/execution.ts",
+        "lib/becqi/handler.ts",
+        "lib/becqi/internal-resources.ts",
+        "lib/becqi/prompt.ts",
+        "lib/becqi/rate-limit.ts",
+        "lib/becqi/search.ts",
+        "lib/becqi/service.ts",
+        "lib/case-context/schema.ts",
+        "lib/latency/trace.ts",
+        "lib/learn/seedRepository.ts",
+        "lib/member-analytics/context.ts",
+        "lib/member-analytics/cost.ts",
+        "lib/member-analytics/tracking.ts",
+        "lib/privacy/prepare.ts",
+        "lib/radiographics/normalize.ts",
+        "lib/resources/search.ts",
+        "lib/supabase/admin.ts",
+        "lib/supabase/config.ts",
+        "lib/supabase/server.ts",
+        "lib/types.ts"
+      ],
+      "clientBoundaries": [],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/api/developer/database/route.ts",
+      "serverImportClosure": [
+        "app/api/developer/database/route.ts",
+        "lib/auth/authorization-policy.ts",
+        "lib/auth/authorized-user.ts",
+        "lib/auth/cancellation.ts",
+        "lib/auth/utils.ts",
+        "lib/developer-database/handler.ts",
+        "lib/developer-database/mutations.ts",
+        "lib/latency/trace.ts",
+        "lib/learn/topicKeys.ts",
+        "lib/radiographics/normalize.ts",
+        "lib/radiopaedia/normalize.ts",
+        "lib/radiopaedia/topicMapping.ts",
+        "lib/second-look/catalog.ts",
+        "lib/second-look/context.ts",
+        "lib/second-look/phase1.ts",
+        "lib/second-look/ranking.ts",
+        "lib/second-look/taxonomy.ts",
+        "lib/second-look/taxonomyCore.ts",
+        "lib/supabase/admin.ts",
+        "lib/supabase/config.ts",
+        "lib/supabase/server.ts",
+        "lib/types.ts"
+      ],
+      "clientBoundaries": [],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/api/developer/members/route.ts",
+      "serverImportClosure": [
+        "app/api/developer/members/route.ts",
+        "lib/auth/authorization-policy.ts",
+        "lib/auth/authorized-user.ts",
+        "lib/auth/cancellation.ts",
+        "lib/auth/utils.ts",
+        "lib/latency/trace.ts",
+        "lib/learn/topicKeys.ts",
+        "lib/second-look/catalog.ts",
+        "lib/second-look/context.ts",
+        "lib/second-look/phase1.ts",
+        "lib/second-look/ranking.ts",
+        "lib/second-look/taxonomy.ts",
+        "lib/second-look/taxonomyCore.ts",
+        "lib/supabase/admin.ts",
+        "lib/supabase/config.ts",
+        "lib/supabase/server.ts",
+        "lib/types.ts"
+      ],
+      "clientBoundaries": [],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/api/developer/model-pricing/route.ts",
+      "serverImportClosure": [
+        "app/api/developer/model-pricing/route.ts",
+        "lib/auth/authorization-policy.ts",
+        "lib/auth/authorized-user.ts",
+        "lib/auth/cancellation.ts",
+        "lib/auth/utils.ts",
+        "lib/latency/trace.ts",
+        "lib/learn/topicKeys.ts",
+        "lib/member-analytics/cost.ts",
+        "lib/member-analytics/model-pricing-contract.ts",
+        "lib/member-analytics/model-pricing-service.ts",
+        "lib/second-look/catalog.ts",
+        "lib/second-look/context.ts",
+        "lib/second-look/phase1.ts",
+        "lib/second-look/ranking.ts",
+        "lib/second-look/taxonomy.ts",
+        "lib/second-look/taxonomyCore.ts",
+        "lib/supabase/admin.ts",
+        "lib/supabase/config.ts",
+        "lib/supabase/server.ts",
+        "lib/types.ts"
+      ],
+      "clientBoundaries": [],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/api/developer/second-look/route.ts",
+      "serverImportClosure": [
+        "app/api/developer/second-look/route.ts",
+        "lib/auth/authorization-policy.ts",
+        "lib/auth/authorized-user.ts",
+        "lib/auth/cancellation.ts",
+        "lib/auth/utils.ts",
+        "lib/latency/trace.ts",
+        "lib/learn/topicKeys.ts",
+        "lib/second-look/catalog.ts",
+        "lib/second-look/context.ts",
+        "lib/second-look/phase1.ts",
+        "lib/second-look/ranking.ts",
+        "lib/second-look/taxonomy.ts",
+        "lib/second-look/taxonomyCore.ts",
+        "lib/supabase/admin.ts",
+        "lib/supabase/config.ts",
+        "lib/supabase/server.ts",
+        "lib/types.ts"
+      ],
+      "clientBoundaries": [],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/api/feedback/route.ts",
+      "serverImportClosure": [
+        "app/api/feedback/route.ts",
+        "lib/auth/authorization-policy.ts",
+        "lib/auth/authorized-user.ts",
+        "lib/auth/cancellation.ts",
+        "lib/auth/utils.ts",
+        "lib/latency/trace.ts",
+        "lib/supabase/admin.ts",
+        "lib/supabase/config.ts",
+        "lib/supabase/server.ts",
+        "lib/types.ts"
+      ],
+      "clientBoundaries": [],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/api/impression/route.ts",
+      "serverImportClosure": [
+        "app/api/impression/route.ts",
+        "lib/ai/client.ts",
+        "lib/ai/impression.ts",
+        "lib/ai/prompts/impressionPrompt.ts",
+        "lib/ai/schemas/impression.ts",
+        "lib/auth/authorization-policy.ts",
+        "lib/auth/authorized-user.ts",
+        "lib/auth/cancellation.ts",
+        "lib/auth/utils.ts",
+        "lib/impression/service.ts",
+        "lib/latency/trace.ts",
+        "lib/member-analytics/context.ts",
+        "lib/member-analytics/cost.ts",
+        "lib/member-analytics/tracking.ts",
+        "lib/mock/impression.ts",
+        "lib/supabase/admin.ts",
+        "lib/supabase/config.ts",
+        "lib/supabase/server.ts",
+        "lib/types.ts"
+      ],
+      "clientBoundaries": [],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/api/learn/route.ts",
+      "serverImportClosure": [
+        "app/api/learn/route.ts",
+        "lib/ai/client.ts",
+        "lib/ai/learn.ts",
+        "lib/ai/prompts/learnPrompt.ts",
+        "lib/ai/schemas/learn.ts",
+        "lib/auth/authorization-policy.ts",
+        "lib/auth/authorized-user.ts",
+        "lib/auth/cancellation.ts",
+        "lib/auth/utils.ts",
+        "lib/latency/trace.ts",
+        "lib/learn/merge.ts",
+        "lib/learn/seedRepository.ts",
+        "lib/learn/service.ts",
+        "lib/learn/suggestedReading.ts",
+        "lib/learn/topicKeys.ts",
+        "lib/learn/topicRepository.ts",
+        "lib/member-analytics/context.ts",
+        "lib/member-analytics/cost.ts",
+        "lib/member-analytics/tracking.ts",
+        "lib/mock/learn.ts",
+        "lib/radiographics/config.ts",
+        "lib/radiographics/database.ts",
+        "lib/radiographics/embedding.ts",
+        "lib/radiographics/normalize.ts",
+        "lib/radiographics/search.ts",
+        "lib/radiopaedia/normalize.ts",
+        "lib/radiopaedia/topicMapping.ts",
+        "lib/references/index.ts",
+        "lib/supabase/admin.ts",
+        "lib/supabase/config.ts",
+        "lib/supabase/server.ts",
+        "lib/types.ts",
+        "lib/ui/editorial.ts"
+      ],
+      "clientBoundaries": [],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/api/preferences/route.ts",
+      "serverImportClosure": [
+        "app/api/preferences/route.ts",
+        "lib/auth/authorization-policy.ts",
+        "lib/auth/authorized-user.ts",
+        "lib/auth/cancellation.ts",
+        "lib/auth/utils.ts",
+        "lib/latency/trace.ts",
+        "lib/supabase/admin.ts",
+        "lib/supabase/config.ts",
+        "lib/supabase/server.ts",
+        "lib/types.ts"
+      ],
+      "clientBoundaries": [],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/api/radiographics/search/route.ts",
+      "serverImportClosure": [
+        "app/api/radiographics/search/route.ts",
+        "lib/ai/client.ts",
+        "lib/auth/authorization-policy.ts",
+        "lib/auth/authorized-user.ts",
+        "lib/auth/cancellation.ts",
+        "lib/auth/utils.ts",
+        "lib/latency/trace.ts",
+        "lib/learn/suggestedReading.ts",
+        "lib/radiographics/config.ts",
+        "lib/radiographics/database.ts",
+        "lib/radiographics/embedding.ts",
+        "lib/radiographics/normalize.ts",
+        "lib/radiographics/search.ts",
+        "lib/radiopaedia/normalize.ts",
+        "lib/radiopaedia/topicMapping.ts",
+        "lib/supabase/admin.ts",
+        "lib/supabase/config.ts",
+        "lib/supabase/server.ts",
+        "lib/types.ts"
+      ],
+      "clientBoundaries": [],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/api/radiopaedia-mappings/route.ts",
+      "serverImportClosure": [
+        "app/api/radiopaedia-mappings/route.ts",
+        "lib/auth/authorization-policy.ts",
+        "lib/auth/authorized-user.ts",
+        "lib/auth/cancellation.ts",
+        "lib/auth/utils.ts",
+        "lib/latency/trace.ts",
+        "lib/radiopaedia/normalize.ts",
+        "lib/radiopaedia/topicMapping.ts",
+        "lib/supabase/admin.ts",
+        "lib/supabase/config.ts",
+        "lib/supabase/server.ts",
+        "lib/types.ts"
+      ],
+      "clientBoundaries": [],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/api/review/route.ts",
+      "serverImportClosure": [
+        "app/api/review/route.ts",
+        "lib/ai/client.ts",
+        "lib/ai/prompts/reviewPrompt.ts",
+        "lib/ai/review.ts",
+        "lib/ai/schemas/review.ts",
+        "lib/auth/authorization-policy.ts",
+        "lib/auth/authorized-user.ts",
+        "lib/auth/cancellation.ts",
+        "lib/auth/utils.ts",
+        "lib/latency/trace.ts",
+        "lib/learn/topicKeys.ts",
+        "lib/member-analytics/context.ts",
+        "lib/member-analytics/cost.ts",
+        "lib/member-analytics/tracking.ts",
+        "lib/mock/review.ts",
+        "lib/radiology/associations.ts",
+        "lib/radiology/integrity.ts",
+        "lib/radiology/knowledge.ts",
+        "lib/radiology/studies.ts",
+        "lib/review/service.ts",
+        "lib/second-look/context.ts",
+        "lib/second-look/phase1.ts",
+        "lib/second-look/ranking.ts",
+        "lib/second-look/taxonomy.ts",
+        "lib/second-look/taxonomyCore.ts",
+        "lib/supabase/admin.ts",
+        "lib/supabase/config.ts",
+        "lib/supabase/server.ts",
+        "lib/types.ts"
+      ],
+      "clientBoundaries": [],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/api/saved-articles/route.ts",
+      "serverImportClosure": [
+        "app/api/saved-articles/route.ts",
+        "lib/auth/authorization-policy.ts",
+        "lib/auth/authorized-user.ts",
+        "lib/auth/cancellation.ts",
+        "lib/auth/utils.ts",
+        "lib/becqi/resources.ts",
+        "lib/latency/trace.ts",
+        "lib/library/save-catalog-article.ts",
+        "lib/supabase/admin.ts",
+        "lib/supabase/config.ts",
+        "lib/supabase/server.ts",
+        "lib/types.ts"
+      ],
+      "clientBoundaries": [],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/api/saved-topics/route.ts",
+      "serverImportClosure": [
+        "app/api/saved-topics/route.ts",
+        "lib/ai/schemas/learn.ts",
+        "lib/auth/authorization-policy.ts",
+        "lib/auth/authorized-user.ts",
+        "lib/auth/cancellation.ts",
+        "lib/auth/utils.ts",
+        "lib/latency/trace.ts",
+        "lib/learn/seedRepository.ts",
+        "lib/learn/topicKeys.ts",
+        "lib/learn/topicRepository.ts",
+        "lib/supabase/admin.ts",
+        "lib/supabase/config.ts",
+        "lib/supabase/server.ts",
+        "lib/types.ts"
+      ],
+      "clientBoundaries": [],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/auth/callback/route.ts",
+      "serverImportClosure": [
+        "app/auth/callback/route.ts",
+        "lib/auth/authorization-policy.ts",
+        "lib/auth/authorized-user.ts",
+        "lib/auth/cancellation.ts",
+        "lib/auth/utils.ts",
+        "lib/latency/trace.ts",
+        "lib/supabase/admin.ts",
+        "lib/supabase/config.ts",
+        "lib/supabase/server.ts",
+        "lib/types.ts"
+      ],
+      "clientBoundaries": [],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/auth-error/page.tsx",
+      "serverImportClosure": [
+        "app/auth-error/page.tsx"
+      ],
+      "clientBoundaries": [],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/developer/analytics/page.tsx",
+      "serverImportClosure": [
+        "app/developer/analytics/page.tsx",
+        "components/DeveloperAnalyticsWorkspace.tsx",
+        "lib/auth/authorization-policy.ts",
+        "lib/auth/authorized-user.ts",
+        "lib/auth/cancellation.ts",
+        "lib/auth/utils.ts",
+        "lib/developer-database/page-access.ts",
+        "lib/latency/trace.ts",
+        "lib/learn/topicKeys.ts",
+        "lib/second-look/catalog.ts",
+        "lib/second-look/context.ts",
+        "lib/second-look/phase1.ts",
+        "lib/second-look/ranking.ts",
+        "lib/second-look/taxonomy.ts",
+        "lib/second-look/taxonomyCore.ts",
+        "lib/supabase/admin.ts",
+        "lib/supabase/config.ts",
+        "lib/supabase/server.ts",
+        "lib/types.ts"
+      ],
+      "clientBoundaries": [
+        "components/DeveloperAnalyticsWorkspace.tsx"
+      ],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/developer/costs/page.tsx",
+      "serverImportClosure": [
+        "app/developer/costs/page.tsx",
+        "components/DeveloperAnalyticsWorkspace.tsx",
+        "lib/auth/authorization-policy.ts",
+        "lib/auth/authorized-user.ts",
+        "lib/auth/cancellation.ts",
+        "lib/auth/utils.ts",
+        "lib/developer-database/page-access.ts",
+        "lib/latency/trace.ts",
+        "lib/learn/topicKeys.ts",
+        "lib/second-look/catalog.ts",
+        "lib/second-look/context.ts",
+        "lib/second-look/phase1.ts",
+        "lib/second-look/ranking.ts",
+        "lib/second-look/taxonomy.ts",
+        "lib/second-look/taxonomyCore.ts",
+        "lib/supabase/admin.ts",
+        "lib/supabase/config.ts",
+        "lib/supabase/server.ts",
+        "lib/types.ts"
+      ],
+      "clientBoundaries": [
+        "components/DeveloperAnalyticsWorkspace.tsx"
+      ],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/developer/database/[section]/page.tsx",
+      "serverImportClosure": [
+        "app/developer/database/[section]/page.tsx",
+        "components/DeveloperClinicalWorkspace.tsx",
+        "lib/auth/authorization-policy.ts",
+        "lib/auth/authorized-user.ts",
+        "lib/auth/cancellation.ts",
+        "lib/auth/utils.ts",
+        "lib/developer-database/navigation.ts",
+        "lib/developer-database/page-access.ts",
+        "lib/latency/trace.ts",
+        "lib/learn/topicKeys.ts",
+        "lib/second-look/catalog.ts",
+        "lib/second-look/context.ts",
+        "lib/second-look/phase1.ts",
+        "lib/second-look/ranking.ts",
+        "lib/second-look/taxonomy.ts",
+        "lib/second-look/taxonomyCore.ts",
+        "lib/supabase/admin.ts",
+        "lib/supabase/config.ts",
+        "lib/supabase/server.ts",
+        "lib/types.ts"
+      ],
+      "clientBoundaries": [
+        "components/DeveloperClinicalWorkspace.tsx"
+      ],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/developer/database/page.tsx",
+      "serverImportClosure": [
+        "app/developer/database/page.tsx"
+      ],
+      "clientBoundaries": [],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/developer/layout.tsx",
+      "serverImportClosure": [
+        "app/developer/layout.tsx",
+        "components/DeveloperNavigation.tsx",
+        "lib/auth/authorization-policy.ts",
+        "lib/auth/authorized-user.ts",
+        "lib/auth/cancellation.ts",
+        "lib/auth/utils.ts",
+        "lib/developer-database/browser-session.tsx",
+        "lib/latency/trace.ts",
+        "lib/learn/topicKeys.ts",
+        "lib/second-look/catalog.ts",
+        "lib/second-look/context.ts",
+        "lib/second-look/phase1.ts",
+        "lib/second-look/ranking.ts",
+        "lib/second-look/taxonomy.ts",
+        "lib/second-look/taxonomyCore.ts",
+        "lib/supabase/admin.ts",
+        "lib/supabase/config.ts",
+        "lib/supabase/server.ts",
+        "lib/types.ts"
+      ],
+      "clientBoundaries": [
+        "lib/developer-database/browser-session.tsx",
+        "components/DeveloperNavigation.tsx"
+      ],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/developer/members/[memberId]/page.tsx",
+      "serverImportClosure": [
+        "app/developer/members/[memberId]/page.tsx",
+        "components/DeveloperAnalyticsWorkspace.tsx",
+        "lib/auth/authorization-policy.ts",
+        "lib/auth/authorized-user.ts",
+        "lib/auth/cancellation.ts",
+        "lib/auth/utils.ts",
+        "lib/developer-console/contracts.ts",
+        "lib/developer-database/page-access.ts",
+        "lib/latency/trace.ts",
+        "lib/learn/topicKeys.ts",
+        "lib/second-look/catalog.ts",
+        "lib/second-look/context.ts",
+        "lib/second-look/phase1.ts",
+        "lib/second-look/ranking.ts",
+        "lib/second-look/taxonomy.ts",
+        "lib/second-look/taxonomyCore.ts",
+        "lib/supabase/admin.ts",
+        "lib/supabase/config.ts",
+        "lib/supabase/server.ts",
+        "lib/types.ts"
+      ],
+      "clientBoundaries": [
+        "components/DeveloperAnalyticsWorkspace.tsx"
+      ],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/developer/members/page.tsx",
+      "serverImportClosure": [
+        "app/developer/members/page.tsx",
+        "components/DeveloperAnalyticsWorkspace.tsx",
+        "components/MemberManagement.tsx",
+        "lib/auth/authorization-policy.ts",
+        "lib/auth/authorized-user.ts",
+        "lib/auth/cancellation.ts",
+        "lib/auth/utils.ts",
+        "lib/latency/trace.ts",
+        "lib/learn/topicKeys.ts",
+        "lib/second-look/catalog.ts",
+        "lib/second-look/context.ts",
+        "lib/second-look/phase1.ts",
+        "lib/second-look/ranking.ts",
+        "lib/second-look/taxonomy.ts",
+        "lib/second-look/taxonomyCore.ts",
+        "lib/supabase/admin.ts",
+        "lib/supabase/config.ts",
+        "lib/supabase/server.ts",
+        "lib/types.ts"
+      ],
+      "clientBoundaries": [
+        "components/DeveloperAnalyticsWorkspace.tsx",
+        "components/MemberManagement.tsx"
+      ],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/developer/page.tsx",
+      "serverImportClosure": [
+        "app/developer/page.tsx"
+      ],
+      "clientBoundaries": [],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/developer/second-look/page.tsx",
+      "serverImportClosure": [
+        "app/developer/second-look/page.tsx"
+      ],
+      "clientBoundaries": [],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/developer/system/page.tsx",
+      "serverImportClosure": [
+        "app/developer/system/page.tsx",
+        "components/DeveloperAnalyticsWorkspace.tsx",
+        "lib/auth/authorization-policy.ts",
+        "lib/auth/authorized-user.ts",
+        "lib/auth/cancellation.ts",
+        "lib/auth/utils.ts",
+        "lib/developer-database/page-access.ts",
+        "lib/latency/trace.ts",
+        "lib/learn/topicKeys.ts",
+        "lib/second-look/catalog.ts",
+        "lib/second-look/context.ts",
+        "lib/second-look/phase1.ts",
+        "lib/second-look/ranking.ts",
+        "lib/second-look/taxonomy.ts",
+        "lib/second-look/taxonomyCore.ts",
+        "lib/supabase/admin.ts",
+        "lib/supabase/config.ts",
+        "lib/supabase/server.ts",
+        "lib/types.ts"
+      ],
+      "clientBoundaries": [
+        "components/DeveloperAnalyticsWorkspace.tsx"
+      ],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/layout.tsx",
+      "serverImportClosure": [
+        "app/layout.tsx",
+        "components/WorkspaceMemory.tsx"
+      ],
+      "clientBoundaries": [
+        "components/WorkspaceMemory.tsx"
+      ],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/login/page.tsx",
+      "serverImportClosure": [
+        "app/login/page.tsx",
+        "components/GoogleLoginButton.tsx",
+        "lib/auth/authorization-policy.ts",
+        "lib/auth/authorized-user.ts",
+        "lib/auth/cancellation.ts",
+        "lib/auth/utils.ts",
+        "lib/latency/trace.ts",
+        "lib/supabase/admin.ts",
+        "lib/supabase/config.ts",
+        "lib/supabase/server.ts",
+        "lib/types.ts"
+      ],
+      "clientBoundaries": [
+        "components/GoogleLoginButton.tsx"
+      ],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/page.tsx",
+      "serverImportClosure": [
+        "app/page.tsx",
+        "components/LandingAuthMenu.tsx",
+        "lib/auth/authorization-policy.ts",
+        "lib/auth/authorized-user.ts",
+        "lib/auth/cancellation.ts",
+        "lib/auth/utils.ts",
+        "lib/latency/trace.ts",
+        "lib/supabase/admin.ts",
+        "lib/supabase/config.ts",
+        "lib/supabase/server.ts",
+        "lib/types.ts"
+      ],
+      "clientBoundaries": [
+        "components/LandingAuthMenu.tsx"
+      ],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/profile/layout.tsx",
+      "serverImportClosure": [
+        "app/profile/layout.tsx",
+        "components/ProfileWorkspace.tsx",
+        "lib/auth/authorization-policy.ts",
+        "lib/auth/authorized-user.ts",
+        "lib/auth/cancellation.ts",
+        "lib/auth/utils.ts",
+        "lib/latency/trace.ts",
+        "lib/supabase/admin.ts",
+        "lib/supabase/config.ts",
+        "lib/supabase/server.ts",
+        "lib/types.ts"
+      ],
+      "clientBoundaries": [
+        "components/ProfileWorkspace.tsx"
+      ],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/profile/library/page.tsx",
+      "serverImportClosure": [
+        "app/profile/library/page.tsx"
+      ],
+      "clientBoundaries": [],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/profile/loading.tsx",
+      "serverImportClosure": [
+        "app/profile/loading.tsx"
+      ],
+      "clientBoundaries": [],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/profile/page.tsx",
+      "serverImportClosure": [
+        "app/profile/page.tsx"
+      ],
+      "clientBoundaries": [],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/profile/settings/page.tsx",
+      "serverImportClosure": [
+        "app/profile/settings/page.tsx"
+      ],
+      "clientBoundaries": [],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    },
+    {
+      "entry": "app/revisions/page.tsx",
+      "serverImportClosure": [
+        "app/revisions/page.tsx",
+        "components/BecquerelApp.tsx",
+        "lib/auth/authorization-policy.ts",
+        "lib/auth/authorized-user.ts",
+        "lib/auth/cancellation.ts",
+        "lib/auth/utils.ts",
+        "lib/latency/trace.ts",
+        "lib/supabase/admin.ts",
+        "lib/supabase/config.ts",
+        "lib/supabase/server.ts",
+        "lib/types.ts"
+      ],
+      "clientBoundaries": [
+        "components/BecquerelApp.tsx"
+      ],
+      "note": "Import closure is potential dependency reachability, NOT evidence of executing every export. Executed calls/projections are independently tested."
+    }
+  ],
+  "executedSSR": {
+    "entrypoints": "20 actual HTML/Flight requests plus six deterministic page/layout projections",
+    "databaseFamilies": [
+      "allowed_users",
+      "profiles",
+      "user_preferences"
+    ],
+    "clinicalProviderCalls": 0,
+    "sensitiveQuerySerializationFindings": [
+      "F001",
+      "F002"
+    ],
+    "note": "No clinical DB retrieval observed on new-client shells; query ingestion/Flight serialization is itself a demonstrated boundary failure."
+  },
+  "nonclinicalServerAction": {
+    "source": "app/access-denied/page.tsx:6",
+    "calls": [
+      "cookie createClient",
+      "auth.signOut",
+      "redirect /"
+    ],
+    "data": "D account session only"
+  },
+  "legacyBackground": {
+    "sources": [
+      "app/api/review/route.ts",
+      "app/api/impression/route.ts",
+      "app/api/learn/route.ts",
+      "app/api/becqi/route.ts"
+    ],
+    "trigger": "legacy API POST; Next after scheduler",
+    "effects": "usage/clinical persistence or streaming accounting after response; not inert imports",
+    "retirement": "remove scheduling/model/service invocation before credential removal"
+  },
+  "backendBackground": {
+    "sources": [
+      "backend/src/clinical/accounting.ts",
+      "backend/src/lifecycle.ts",
+      "lib/learn/service.ts",
+      "lib/becqi/execution.ts"
+    ],
+    "trigger": "verified admitted request",
+    "effects": "tracked owned work, late known usage, shared generation cleanup, lease release",
+    "risk": "forced process termination/host accounting still E6 gate"
+  },
+  "CLIExclusions": [
+    "lib/radiographics/pipeline.ts",
+    "lib/radiographics/reporting.ts"
+  ],
+  "importsVersusExecution": "Developer authorization imports catalog module, whose imports include clinical helpers. Only permission helper executes in new SSR; import closure does not prove every exported mutation executes."
+}

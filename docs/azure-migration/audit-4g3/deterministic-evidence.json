@@ -1,0 +1,65 @@
+[
+  {
+    "test": "SSR projection",
+    "path": "revisions/page.tsx",
+    "markerSerialized": false,
+    "finding": null,
+    "source": "executed production server entry; client boundary replaced only"
+  },
+  {
+    "test": "SSR projection",
+    "path": "profile/layout.tsx",
+    "markerSerialized": false,
+    "finding": null,
+    "source": "executed production server entry; client boundary replaced only"
+  },
+  {
+    "test": "SSR projection",
+    "path": "developer/analytics/page.tsx",
+    "markerSerialized": true,
+    "finding": "F002",
+    "source": "executed production server entry; client boundary replaced only"
+  },
+  {
+    "test": "SSR projection",
+    "path": "developer/costs/page.tsx",
+    "markerSerialized": true,
+    "finding": "F002",
+    "source": "executed production server entry; client boundary replaced only"
+  },
+  {
+    "test": "SSR projection",
+    "path": "developer/system/page.tsx",
+    "markerSerialized": true,
+    "finding": "F002",
+    "source": "executed production server entry; client boundary replaced only"
+  },
+  {
+    "test": "SSR projection",
+    "path": "developer/database/[section]/page.tsx",
+    "markerSerialized": true,
+    "finding": "F002",
+    "source": "executed production server entry; client boundary replaced only"
+  },
+  {
+    "finding": "F005",
+    "rawErrorMarkerAtLegacySink": true,
+    "backendCallbackSuppressedRawSink": true
+  },
+  {
+    "finding": "F004",
+    "syntheticDescriptionPersisted": true,
+    "ownerEnforced": true
+  },
+  {
+    "finding": "F008",
+    "legacyReviewStatus": 200,
+    "providerInvoked": true,
+    "ledgerPersisted": true
+  },
+  {
+    "finding": "F003",
+    "unexpectedHTTPSHostAccepted": true,
+    "clinicalQueryRetained": true
+  }
+]

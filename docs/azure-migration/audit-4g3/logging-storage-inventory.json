@@ -1,0 +1,540 @@
+{
+  "sourceSites": [
+    {
+      "file": "app/auth/callback/route.ts",
+      "line": 17,
+      "function": "GET",
+      "call": "console.error",
+      "argumentKinds": [
+        "StringLiteral"
+      ],
+      "staticMessage": "First sign-in analytics could not be recorded."
+    },
+    {
+      "file": "app/auth/callback/route.ts",
+      "line": 17,
+      "function": "GET",
+      "call": "console.error",
+      "argumentKinds": [
+        "StringLiteral"
+      ],
+      "staticMessage": "First sign-in analytics could not be recorded."
+    },
+    {
+      "file": "components/BecqiPanel.tsx",
+      "line": 37,
+      "function": "<module>",
+      "call": "setTimeout",
+      "argumentKinds": [
+        "ArrowFunction",
+        "FirstLiteralToken"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "components/BecquerelApp.tsx",
+      "line": 395,
+      "function": "publishClientTrace",
+      "call": "console.info",
+      "argumentKinds": [
+        "TemplateExpression"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "components/ProfileSettings.tsx",
+      "line": 64,
+      "function": "updatePreferences",
+      "call": "window.setTimeout",
+      "argumentKinds": [
+        "ArrowFunction",
+        "FirstLiteralToken"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "components/ReportEditor.tsx",
+      "line": 31,
+      "function": "ReportEditor",
+      "call": "setTimeout",
+      "argumentKinds": [
+        "ArrowFunction",
+        "FirstLiteralToken"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "components/ReportEditor.tsx",
+      "line": 33,
+      "function": "ReportEditor",
+      "call": "setTimeout",
+      "argumentKinds": [
+        "ArrowFunction",
+        "FirstLiteralToken"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "lib/ai/client.ts",
+      "line": 14,
+      "function": "getOpenAIClient",
+      "call": "console.error.bind",
+      "argumentKinds": [
+        "Identifier"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "lib/ai/client.ts",
+      "line": 15,
+      "function": "getOpenAIClient",
+      "call": "console.warn.bind",
+      "argumentKinds": [
+        "Identifier"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "lib/becqi/execution.ts",
+      "line": 49,
+      "function": "executeBecqi",
+      "call": "setTimeout",
+      "argumentKinds": [
+        "ArrowFunction",
+        "BinaryExpression"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "lib/becqi/execution.ts",
+      "line": 78,
+      "function": "start",
+      "call": "setTimeout",
+      "argumentKinds": [
+        "ArrowFunction",
+        "BinaryExpression"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "lib/becqi/execution.ts",
+      "line": 103,
+      "function": "start",
+      "call": "console.error",
+      "argumentKinds": [
+        "StringLiteral"
+      ],
+      "staticMessage": "Becqi generation release failed."
+    },
+    {
+      "file": "lib/becqi/rate-limit.ts",
+      "line": 29,
+      "function": "acquireBecqiGeneration",
+      "call": "console.error",
+      "argumentKinds": [
+        "StringLiteral"
+      ],
+      "staticMessage": "Becqi rate-limit release failed."
+    },
+    {
+      "file": "lib/becqi/service.ts",
+      "line": 18,
+      "function": "streamBecqi",
+      "call": "setTimeout",
+      "argumentKinds": [
+        "Identifier",
+        "FirstLiteralToken"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "lib/becqi/session.ts",
+      "line": 7,
+      "function": "clearBecqiSession",
+      "call": "storage.removeItem",
+      "argumentKinds": [
+        "CallExpression"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "lib/developer-database/browser-transport.ts",
+      "line": 24,
+      "function": "requestPrivileged",
+      "call": "setTimeout",
+      "argumentKinds": [
+        "ArrowFunction",
+        "ConditionalExpression"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "lib/learn/service.ts",
+      "line": 86,
+      "function": "createLearnResolver",
+      "call": "setTimeout",
+      "argumentKinds": [
+        "ArrowFunction",
+        "PropertyAccessExpression"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "lib/member-analytics/tracking.ts",
+      "line": 55,
+      "function": "persist",
+      "call": "console.error",
+      "argumentKinds": [
+        "StringLiteral"
+      ],
+      "staticMessage": "Member analytics persistence failed; usage may be incomplete."
+    },
+    {
+      "file": "lib/member-analytics/tracking.ts",
+      "line": 58,
+      "function": "trackRequest",
+      "call": "console.error",
+      "argumentKinds": [
+        "StringLiteral"
+      ],
+      "staticMessage": "Member analytics scheduling failed; usage may be incomplete."
+    },
+    {
+      "file": "lib/radiographics/http.ts",
+      "line": 13,
+      "function": "fetchWithRetry",
+      "call": "setTimeout",
+      "argumentKinds": [
+        "Identifier",
+        "BinaryExpression"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "lib/radiographics/pipeline.ts",
+      "line": 16,
+      "function": "pause",
+      "call": "setTimeout",
+      "argumentKinds": [
+        "Identifier",
+        "Identifier"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "lib/radiographics/pipeline.ts",
+      "line": 110,
+      "function": "runRadiographicsIngestion",
+      "call": "console.warn",
+      "argumentKinds": [
+        "TemplateExpression"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "lib/radiographics/pipeline.ts",
+      "line": 118,
+      "function": "runRadiographicsIngestion",
+      "call": "console.log",
+      "argumentKinds": [
+        "TemplateExpression"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "lib/radiographics/pipeline.ts",
+      "line": 122,
+      "function": "runRadiographicsIngestion",
+      "call": "console.warn",
+      "argumentKinds": [
+        "TemplateExpression"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "lib/radiographics/pubmed.ts",
+      "line": 29,
+      "function": "ncbi",
+      "call": "setTimeout",
+      "argumentKinds": [
+        "Identifier",
+        "Identifier"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "lib/second-look/phase1.ts",
+      "line": 45,
+      "function": "applySecondLookPhase1Safely",
+      "call": "console.error",
+      "argumentKinds": [
+        "StringLiteral",
+        "Identifier"
+      ],
+      "staticMessage": "Second Look Phase I analytics failed; returning the clinical review unchanged."
+    },
+    {
+      "file": "lib/supporting/browser-transport.ts",
+      "line": 29,
+      "function": "requestSupporting",
+      "call": "setTimeout",
+      "argumentKinds": [
+        "ArrowFunction",
+        "ConditionalExpression"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "lib/ui/paced-reveal.ts",
+      "line": 3,
+      "function": "<module>",
+      "call": "setTimeout",
+      "argumentKinds": [
+        "Identifier",
+        "FirstLiteralToken"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "backend/src/app.ts",
+      "line": 140,
+      "function": "handler",
+      "call": "setTimeout",
+      "argumentKinds": [
+        "Identifier",
+        "Identifier"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "backend/src/app.ts",
+      "line": 149,
+      "function": "handler",
+      "call": "setTimeout",
+      "argumentKinds": [
+        "Identifier",
+        "Identifier"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "backend/src/app.ts",
+      "line": 150,
+      "function": "handler",
+      "call": "socket.setTimeout",
+      "argumentKinds": [
+        "BinaryExpression"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "backend/src/app.ts",
+      "line": 151,
+      "function": "restore",
+      "call": "socket.setTimeout",
+      "argumentKinds": [
+        "Identifier"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "backend/src/app.ts",
+      "line": 159,
+      "function": "handler",
+      "call": "setTimeout",
+      "argumentKinds": [
+        "Identifier",
+        "Identifier"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "backend/src/app.ts",
+      "line": 162,
+      "function": "handler",
+      "call": "socket.setTimeout",
+      "argumentKinds": [
+        "BinaryExpression"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "backend/src/app.ts",
+      "line": 163,
+      "function": "restore",
+      "call": "socket.setTimeout",
+      "argumentKinds": [
+        "Identifier"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "backend/src/app.ts",
+      "line": 170,
+      "function": "handler",
+      "call": "setTimeout",
+      "argumentKinds": [
+        "Identifier",
+        "Identifier"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "backend/src/app.ts",
+      "line": 172,
+      "function": "handler",
+      "call": "socket.setTimeout",
+      "argumentKinds": [
+        "BinaryExpression"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "backend/src/app.ts",
+      "line": 173,
+      "function": "restore",
+      "call": "socket.setTimeout",
+      "argumentKinds": [
+        "Identifier"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "backend/src/app.ts",
+      "line": 178,
+      "function": "handler",
+      "call": "setTimeout",
+      "argumentKinds": [
+        "Identifier",
+        "Identifier"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "backend/src/app.ts",
+      "line": 182,
+      "function": "handler",
+      "call": "setTimeout",
+      "argumentKinds": [
+        "Identifier",
+        "Identifier"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "backend/src/app.ts",
+      "line": 188,
+      "function": "handler",
+      "call": "socket.setTimeout",
+      "argumentKinds": [
+        "BinaryExpression"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "backend/src/app.ts",
+      "line": 189,
+      "function": "restoreTimeout",
+      "call": "socket.setTimeout",
+      "argumentKinds": [
+        "Identifier"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "backend/src/lifecycle.ts",
+      "line": 39,
+      "function": "createBackend",
+      "call": "server.setTimeout",
+      "argumentKinds": [
+        "CallExpression",
+        "ArrowFunction"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "backend/src/lifecycle.ts",
+      "line": 78,
+      "function": "shutdown",
+      "call": "setTimeout",
+      "argumentKinds": [
+        "ArrowFunction",
+        "Identifier"
+      ],
+      "staticMessage": null
+    },
+    {
+      "file": "backend/src/server.ts",
+      "line": 4,
+      "function": "diagnostic",
+      "call": "console.info",
+      "argumentKinds": [
+        "CallExpression"
+      ],
+      "staticMessage": null
+    }
+  ],
+  "runtimeEvidence": "deterministic-evidence.json; browser-network-evidence.json; build-runtime-evidence.json",
+  "logging": [
+    {
+      "file": "lib/second-look/phase1.ts:45",
+      "risk": "raw exception appended to console.error in default legacy callback",
+      "finding": "F005",
+      "evidence": "E3 synthetic exception marker observed; independent backend callback suppresses it"
+    },
+    {
+      "file": "lib/ai/client.ts:12–17",
+      "risk": "info consumed as retry categories; debug discarded; error/warn bound to console without allowlist",
+      "finding": "F005",
+      "evidence": "E1 potential SDK sink; actual installed SDK at info emits summaries, debug request bodies discarded; vendor behavior not blanket certified"
+    },
+    {
+      "file": "backend/src/server.ts:4 and http.ts",
+      "risk": "fixed event/code diagnostics; no body/token serialization by provided code",
+      "evidence": "E1/E4; deployment access/APM logging NOT VERIFIED"
+    },
+    {
+      "file": "lib/member-analytics/tracking.ts",
+      "risk": "allowlisted usage/feature identifiers/timestamps retained, no full report; still class C",
+      "evidence": "E1/E3; errors use static messages"
+    },
+    {
+      "file": "lib/radiographics/pipeline.ts, metadata.ts, database.ts",
+      "risk": "ingestion titles/URLs/errors retained in CLI logs/DB; no application route reaches ingestion",
+      "evidence": "E1 call graph exclusion, not a clinical browser network path"
+    }
+  ],
+  "storage": [
+    {
+      "source": "components/WorkspaceMemory.tsx; lib/ui/transient-memory.ts",
+      "state": "raw report/result/case/Becqi state in scoped tab-memory Map only; clears on account change; reload loses memory",
+      "evidence": "E1 + E5 storage/reload test"
+    },
+    {
+      "source": "lib/becqi/session.ts",
+      "state": "removes obsolete sessionStorage transcript key; no transcript getItem/setItem path",
+      "evidence": "E1/E3 historical tests; E5 storage check"
+    },
+    {
+      "source": "Supabase browser SDK",
+      "state": "auth/session cookie persistence is expected nonclinical identity; production OAuth/refresh and cookie policy NOT VERIFIED",
+      "evidence": "E1; synthetic SDK boundary only in Chrome"
+    },
+    {
+      "source": "lib/learn/topicRepository.ts; lib/learn/service.ts; lib/resources/search.ts",
+      "state": "process canonical-topic Map, pending generation dedup, catalog cache TTL 300s/10s after outage; generated prose not proven PHI-free",
+      "finding": "F004",
+      "evidence": "E1 + existing deterministic tests"
+    },
+    {
+      "source": "app/api sensitive responses and backend routes",
+      "state": "no-store on successful sensitive responses; no custom service worker/CDN cache configured; actual Vercel cache/log headers E6 gate",
+      "evidence": "E1/E4"
+    },
+    {
+      "source": "lib/ai/review.ts, impression.ts, learn.ts, lib/becqi/service.ts",
+      "state": "Responses store:false in source; no guarantee of vendor legal retention/training/BAA from this flag",
+      "evidence": "E1; vendor controls NOT VERIFIED"
+    }
+  ]
+}
