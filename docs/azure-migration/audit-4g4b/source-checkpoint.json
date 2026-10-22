@@ -1,0 +1,208 @@
+{
+  "base": "52cbf2a1bda710e112e0d9e46bda082652323f8c",
+  "approved": {
+    "app/api/developer/second-look/route.ts": "fd7031cafcdfeb719ee25a7c8076d1d3e0fb3e394f56538797b1588cac087d2a",
+    "app/api/radiopaedia-mappings/route.ts": "5a582cd845090e45399f1f11c1fb6852826cae36ab561751917f7072120fecc6",
+    "app/api/saved-articles/route.ts": "2544f89e7555b62ea8de838be8cf9aad34614ea3729a01180c93ded4f5621777",
+    "backend/src/app.ts": "7d02d8967d8e768d0ae958491bb9e48c86a4074581dad81d2c89eb6fc222b5d0",
+    "components/BecqiMarkdown.tsx": "410649c0ca07f40febbf7d2c227528fbff71e44c0b0e573599197c9843624a58",
+    "components/BecqiPanel.tsx": "7b7c1f775a00681ad8dd5260b25c92eae671bedab8bf23bb2222a4cccdca6a6d",
+    "components/DeveloperDatabase.tsx": "1a63ee3e0ac76ac8c86cc009d86fcf201af9d25436e461c572a2a80352cdd2a3",
+    "components/LearnPane.tsx": "62399eee89ee64c06e20a3013638614f783dae51ab5133c682ee7803fcf7e54b",
+    "components/ProfileLibrary.tsx": "293a09ecf91a8597adc93eb91336d56a360322f7006f319f4c26491a5a5890d7",
+    "lib/ai/client.ts": "7ff6c97e15a6720d63b44167bb1fdadbeb50c1bdf13d367e0ce8feb5b8f53eac",
+    "lib/library/saved-resources.ts": "870a50eb64ee2d9ca06dba8534c1739a7c3cd992f36f90dbea48fbd1a0dd7a7e",
+    "lib/second-look/phase1.ts": "faeb85a5deb2f3f3d89ac8f918d52c703f28792f668bb4342be59e93a48f2e76",
+    "lib/security/legacy-errors.ts": "3ab8aef480df318e1a898648e284b58a6f01d48617b577b4c5bd15812430c232",
+    "lib/security/resource-link.ts": "05d73458ef8587f167f5b50076fe4677b686a9a0b8cedec0923fe0a2a8550144",
+    "scripts/audit4g4b/checkpoint.mjs": "20a00cc262181b6756313c5fbb59cb56ebcd029d00a1e2fd34f00a9cf977f4cf",
+    "scripts/audit4g4b/historical.mjs": "64238d24de6388b0490c2b205b9f59c239f96b04e712e6a896ed7e3dab598fdb",
+    "tests/migration/audit4g3/http.ts": "c4a33a0321a8e6164c5f0d818bd4dab1c5de0d08403bdce3260c1e76e4301026",
+    "tests/migration/audit4g4b/browser-entry.tsx": "1accd8bb5bde2e3be0880fd1dba1a7d859f4e0c46f2549793aa4099e9e1ebe86",
+    "tests/migration/audit4g4b/http.ts": "104061c5ec6649270105da247dade60b0999d6c1561e197eafd3034c23e9b3b7",
+    "tests/migration/becqi-parity.test.ts": "47dcd61c0fc469187bf9af2037ea6fc986204ded274fdb57d77bd8c46b4c2073",
+    "tests/migration/boundary-audit-browser.test.ts": "7d0f4f70c5b5f85ccd610ec9930be1f1d3747fecc0bee81b56b2bc0a573fffb3",
+    "tests/migration/boundary-audit.test.ts": "addccc8782795a98597384f59c60cee0060b9bd3ad06875627f128ad2da02498",
+    "tests/migration/boundary-guard.test.ts": "f3d1b45f257b1601d40a908165f2072aa2bb25b72908f9deacc27e19b390bcb1",
+    "tests/migration/frontend/privileged-render.tsx": "f86cec86c6797adba97972c0eb50c8abac83f97ad215bc695097ceaf5d905d9e",
+    "tests/migration/privileged-presentation.test.ts": "585260501d881249491d0fc06d71e17d0ba0b8716476005f699f1c32113a47bc",
+    "tests/migration/saved-resources-backend.test.ts": "392e2d82a73d24ae26655e4739a8a656edc1c2c63e63f2addd840da88e4a9e19",
+    "tests/migration/security-hardening-browser.test.ts": "73adf8071bee61ac9f0c0091450031affef5201e44aa0f9fce2cf93d9f741bf6",
+    "tests/migration/security-hardening.test.ts": "6996bfe2c5d4d8c3e3db0c25f80305e222ac82112280f97e2d9afdcd4f7f3106",
+    "tests/second-look/purge.test.ts": "5fce9175e312b7cd1503e5cd26eb6afbc7ace126f4853ffa4b0cf026bc428baf"
+  },
+  "historical": [
+    {
+      "path": "docs/azure-migration/audit-4g3/browser-destinations.json",
+      "sha256": "11855bb586e9ddb08ddb0059e9f6c5013cfce8fad8d07c9d61dbe55ec0be0ae9"
+    },
+    {
+      "path": "docs/azure-migration/audit-4g3/browser-network-evidence.json",
+      "sha256": "1a53051c098c135cbdbdf133f5fdcbdba550b733f44d1507b95c1098d0ea64bd"
+    },
+    {
+      "path": "docs/azure-migration/audit-4g3/build-runtime-evidence.json",
+      "sha256": "1c6b07f1a367d2c025b1497fe4962a93a30c6f9523167676da41e15b51d3accd"
+    },
+    {
+      "path": "docs/azure-migration/audit-4g3/database-access-inventory.json",
+      "sha256": "7ca513bcd32c5fbdb437b807e4eacced457f979b892cb55a38eaacd4abdc51a0"
+    },
+    {
+      "path": "docs/azure-migration/audit-4g3/deterministic-evidence.json",
+      "sha256": "251d557d3fbcf93450bfdf2081f3408205823852f91a167974a560fdc29f83d1"
+    },
+    {
+      "path": "docs/azure-migration/audit-4g3/endpoint-inventory.json",
+      "sha256": "eeac3cca4e5f38cb3bf1e984923c819bd9ab0fd5292b5063dc9fe4cb7afe63cf"
+    },
+    {
+      "path": "docs/azure-migration/audit-4g3/environment-inventory.json",
+      "sha256": "60ba5a279aba9229a5eff857042255714e46ce4b3a3f2e62574c3034c914b97e"
+    },
+    {
+      "path": "docs/azure-migration/audit-4g3/evidence-index.json",
+      "sha256": "189dd31fee6d4e099e35431ba53043c746715120a2fc09612fc661e72b92e2b7"
+    },
+    {
+      "path": "docs/azure-migration/audit-4g3/http-evidence.json",
+      "sha256": "e5c399d61cb294177c1b0e98570aa20e8c0118f0ce573c2dea648cf293da69a8"
+    },
+    {
+      "path": "docs/azure-migration/audit-4g3/legacy-retirement-matrix.json",
+      "sha256": "ba2990f19ca776e969e79344c3e82c72bcaf6d98f45589ca26d8de8319db383b"
+    },
+    {
+      "path": "docs/azure-migration/audit-4g3/logging-storage-inventory.json",
+      "sha256": "52ce0d2ca2ac1db7f6870f1e0807f48272834a1859341356b4267cc652184501"
+    },
+    {
+      "path": "docs/azure-migration/audit-4g3/source-checkpoint.json",
+      "sha256": "4c73fef90cc8d710b6fd58a2bb1d49cccf9a85395ad577011c08d920da8b2f3a"
+    },
+    {
+      "path": "docs/azure-migration/audit-4g3/source-inventory.json",
+      "sha256": "5528f4b0d611ff005e1bd416fefe7c0a6217095465676fb47fd4e2a52e2f6773"
+    },
+    {
+      "path": "docs/azure-migration/audit-4g3/staging-gates.json",
+      "sha256": "066406815989948bd5a2ab7ab3528c05ee88b364a6030ed1a8724f540df23cda"
+    },
+    {
+      "path": "docs/azure-migration/audit-4g3/validation.json",
+      "sha256": "e5158d3b48bf832be66fffe9ee62710fcb9e7a8b70484d2ec5ac6fb20bb209a5"
+    },
+    {
+      "path": "docs/azure-migration/audit-4g3/vercel-execution-graph.json",
+      "sha256": "f6dcf8176c60a11768e2adfbfcea526afb24990561b8cc7e34f6ad1259a87d0a"
+    },
+    {
+      "path": "docs/azure-migration/audit-4g3/workflow-matrix.json",
+      "sha256": "8b7580868cbd392031e58bf4e4058c2d73fd95102921ce5ae7744c89659ec4b0"
+    },
+    {
+      "path": "docs/azure-migration/audit-4g4a/baseline-browser.json",
+      "sha256": "1a53051c098c135cbdbdf133f5fdcbdba550b733f44d1507b95c1098d0ea64bd"
+    },
+    {
+      "path": "docs/azure-migration/audit-4g4a/baseline-next.json",
+      "sha256": "1c6b07f1a367d2c025b1497fe4962a93a30c6f9523167676da41e15b51d3accd"
+    },
+    {
+      "path": "docs/azure-migration/audit-4g4a/browser-network-evidence.json",
+      "sha256": "80528d8f5bef029ac222110e8c8607cd6ff908b2542e8442fceb0d7120c7a696"
+    },
+    {
+      "path": "docs/azure-migration/audit-4g4a/build-runtime-evidence.json",
+      "sha256": "1212c9bc7b96bdb93232441d22832624e674ee49153a84f58eb4e58aaec1f55f"
+    },
+    {
+      "path": "docs/azure-migration/audit-4g4a/evidence-index.json",
+      "sha256": "984167983b751f0ece990cc199efd31a79a7b718765a4bf324f8b35d42990171"
+    },
+    {
+      "path": "docs/azure-migration/audit-4g4a/source-checkpoint.json",
+      "sha256": "e8bec9f126581879a6801470e940cff7357c295148d0cb05b715c1959e396c73"
+    },
+    {
+      "path": "docs/azure-migration/audit-4g4a/transport-regression-evidence.json",
+      "sha256": "65f276e621d4b7ec27ea3d8bb0679c34d7482453010a311689c2334895bc3043"
+    },
+    {
+      "path": "docs/azure-migration/audit-4g4a/validation.json",
+      "sha256": "2400a6b22c1aec18547fedc1ca3342ec448dc299e39a71f6e5d87b1c03bbbb38"
+    },
+    {
+      "path": "docs/azure-migration/source-fingerprints.json",
+      "sha256": "0b7a099a44e7a99a61e945267383207864ce27d250a15294db80139376d7f5bc"
+    },
+    {
+      "path": "docs/azure-migration/task3-auth-fingerprints.json",
+      "sha256": "9907200bb5f9d747ae7e2c4c403b43e497247f1bbbb540a0bc75512bffe8a966"
+    },
+    {
+      "path": "docs/azure-migration/task4a-backend-fingerprints.json",
+      "sha256": "ff1d77203e86cc222fed5dccacff4b694c41a0695e6b03fbd264c93fe1a6d18f"
+    },
+    {
+      "path": "docs/azure-migration/task4a1-cancellation-fingerprints.json",
+      "sha256": "3c8543e3c8434f757d26f33be6b324cc4ea5942c07b1065c5c97ec24afee3027"
+    },
+    {
+      "path": "docs/azure-migration/task4b-impression-fingerprints.json",
+      "sha256": "c765617c8358e2dfcd0a7d605b173f61d3eb5627b01e923134ec8a451193e924"
+    },
+    {
+      "path": "docs/azure-migration/task4c-review-fingerprints.json",
+      "sha256": "b5eee5bc3ab836f8bd6b295e7023909e390f83eb875417a068acb95222199544"
+    },
+    {
+      "path": "docs/azure-migration/task4c1-operation-fingerprints.json",
+      "sha256": "066bb6bf9325035fee89f2e6d27e6566217092b13b8ba6d0dc2ab384ebd05f70"
+    },
+    {
+      "path": "docs/azure-migration/task4c2-transaction-fingerprints.json",
+      "sha256": "f94604914a848d24ecc62249bb70b0d669f5204e2ac0d2cd127ab141a8dd06cd"
+    },
+    {
+      "path": "docs/azure-migration/task4d-auth-performance-fingerprints.json",
+      "sha256": "2f80825f8de8d1e3be762c4f30ddb4956e42d100864fb23f22c2bbef382e52ac"
+    },
+    {
+      "path": "docs/azure-migration/task4e1a-learn-fingerprints.json",
+      "sha256": "616b9104adf82703ff7c0d36f5648683cd65b6104f88b732bc27046dfa9f4d17"
+    },
+    {
+      "path": "docs/azure-migration/task4e2-ssr-fingerprints.json",
+      "sha256": "92745afe200f1725e93a2f1743453deef6247b83cc91f67376f72ced1188267f"
+    },
+    {
+      "path": "docs/azure-migration/task4e3-saved-resources-fingerprints.json",
+      "sha256": "12c9d9ac01cfa9fbd1ae70379c887c14db6e0e401147743f96461d5908640ace"
+    },
+    {
+      "path": "docs/azure-migration/task4e4-supporting-fingerprints.json",
+      "sha256": "ebfeec1b23905ab8e427bd57d208d412510780f63b41c8aded0572c6a5e55537"
+    },
+    {
+      "path": "docs/azure-migration/task4e5-privileged-fingerprints.json",
+      "sha256": "56bbe62efc41d4c02a8ad9465b6df30ad25fbdd860cb9f89b4661c14fedfdff1"
+    },
+    {
+      "path": "docs/azure-migration/task4e6-analytics-fingerprints.json",
+      "sha256": "f5e5ed6e87b65b76480f969692b0aa20704e8c09e0f530551eee8d54d056414f"
+    },
+    {
+      "path": "docs/azure-migration/task4f-becqi-fingerprints.json",
+      "sha256": "f333600036a02b0f932b165ff8fd34fce48b04e0c2ab9dc376c4bcc53dbc55fe"
+    },
+    {
+      "path": "docs/azure-migration/task4g1-primary-fingerprints.json",
+      "sha256": "c48bc8088397b748f9d63ea8981f994f4deb86aa698d4109e6dc8a5a486d5340"
+    },
+    {
+      "path": "docs/azure-migration/task4g2-pricing-fingerprints.json",
+      "sha256": "286bfef5428b56196fda73c76f31b587e8423b371337fecfa24ab498f7871d7d"
+    }
+  ]
+}

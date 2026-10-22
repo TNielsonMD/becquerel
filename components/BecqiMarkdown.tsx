@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
-export function safeLink(value: string) {
-  try { const url = new URL(value); return ['https:', 'http:'].includes(url.protocol) ? url.href : null; } catch { return null; }
-}
+/** Model Markdown lacks registered resource provenance; retain citation text only. */
+export function safeLink(_value: string): null { return null; }
+
 function inline(text: string): ReactNode[] {
   const parts: ReactNode[] = []; const pattern = /(\*\*([^*]+)\*\*|\*([^*]+)\*|`([^`]+)`|\[([^\]]+)\]\(([^\s)]+)\))/g;
   let cursor = 0;
@@ -10,7 +10,7 @@ function inline(text: string): ReactNode[] {
     if (match[2]) parts.push(<strong key={key}>{match[2]}</strong>);
     else if (match[3]) parts.push(<em key={key}>{match[3]}</em>);
     else if (match[4]) parts.push(<code key={key}>{match[4]}</code>);
-    else { const href = safeLink(match[6]); parts.push(href ? <a key={key} href={href} target="_blank" rel="noreferrer">{match[5]}</a> : match[5]); }
+    else { const href = safeLink(match[6]); parts.push(href ? <a key={key} href={href} target="_blank" rel="noopener noreferrer">{match[5]}</a> : match[5]); }
     cursor = match.index! + match[0].length;
   }
   parts.push(text.slice(cursor)); return parts;

@@ -15,7 +15,8 @@ import type { ActiveCaseContext } from '@/lib/case-context/types';
 import type { BecqiMessage } from '@/lib/becqi/types';
 import { clearBecqiSession, freshSession, type BecqiSession } from '@/lib/becqi/session';
 import { readBecqiStream } from '@/lib/becqi/stream-client';
-import { BecqiMarkdown, safeLink } from './BecqiMarkdown';
+import { resourceLink } from '@/lib/security/resource-link';
+import { BecqiMarkdown } from './BecqiMarkdown';
 import { createPacedReveal } from '@/lib/ui/paced-reveal';
 import type { BecqiDisplayState } from '@/lib/ui/right-column';
 import { useWorkspaceMemory } from './WorkspaceMemory';
@@ -146,17 +147,17 @@ export const BecqiPanel = memo(function BecqiPanel({ caseContext, userId, review
         {message.resources?.map(resource => {
           const target = resourceSaveTarget(resource);
           const key = resource.type === 'learn_topic' ? resource.id : `${resource.type === 'radiographics_article' ? 'radiographics' : resource.type}:${resource.id}`;
-          const href = safeLink(resource.url || (resource.doi ? `https://doi.org/${resource.doi}` : ''));
+          const href = resourceLink(resource.url || (resource.doi ? `https://doi.org/${resource.doi}` : ''), resource.type === 'radiographics_article' ? 'radiographics' : resource.type === 'radiopaedia' ? 'radiopaedia' : 'paper', resource.type === 'paper' ? resource.id : undefined);
           const label = resource.type === 'radiographics_article' ? 'RadioGraphics' : resource.type === 'radiopaedia' ? 'Radiopaedia' : resource.type === 'learn_topic' ? 'Becquerel Learn' : 'Paper';
           return <div className="becqi-source" key={key}><small>{label}</small><strong>{normalizeTechnicalNames(resource.title)}</strong>
             {(resource.journal || resource.publicationYear) && <small>{[resource.journal, resource.publicationYear].filter(Boolean).join(' · ')}</small>}
             {resource.doi && <small>DOI: {resource.doi}</small>}{resource.pmid && <small>PMID: {resource.pmid}</small>}
             {!!resource.matchedConcepts.length && <small>Relevant to: {resource.matchedConcepts.join(' · ')}</small>}
-            <div>{resource.type === 'learn_topic' ? <TopicLink topicKey={resource.id}><BookOpen size={14} aria-hidden="true"/> Open topic</TopicLink> : href && <a href={href} target="_blank" rel="noreferrer">Open article <ExternalLink size={14} aria-hidden="true"/></a>}{target && <button type="button" className="secondary-button" disabled={savedResources.status !== 'ready' || saved.has(key) || saving.has(key)} onClick={() => void saveReference(target.key, target.collection, target.body)}>{saved.has(key) ? 'Saved' : saving.has(key) ? 'Saving…' : 'Save to Library'}</button>}</div>
+            <div>{resource.type === 'learn_topic' ? <TopicLink topicKey={resource.id}><BookOpen size={14} aria-hidden="true"/> Open topic</TopicLink> : href && <a href={href} target="_blank" rel="noopener noreferrer">Open article <ExternalLink size={14} aria-hidden="true"/></a>}{target && <button type="button" className="secondary-button" disabled={savedResources.status !== 'ready' || saved.has(key) || saving.has(key)} onClick={() => void saveReference(target.key, target.collection, target.body)}>{saved.has(key) ? 'Saved' : saving.has(key) ? 'Saving…' : 'Save to Library'}</button>}</div>
           </div>;
         })}
         {message.topics?.map(topic => <div className="becqi-source" key={topic.topicKey}><strong>{normalizeTechnicalNames(topic.title)}</strong><TopicLink topicKey={topic.topicKey}><BookOpen size={14} aria-hidden="true"/> Open topic</TopicLink><button type="button" className="secondary-button" disabled={savedResources.status !== 'ready' || saved.has(topic.topicKey) || saving.has(topic.topicKey)} onClick={() => void saveReference(topic.topicKey, 'topics', { topicKey: topic.topicKey, source: 'becqi' })}>{saved.has(topic.topicKey) ? 'Saved' : saving.has(topic.topicKey) ? 'Saving…' : 'Save to Library'}</button></div>)}
-        {message.sources?.map(source => { const href = source.url && safeLink(source.url); const key = `${source.librarySource}:${source.sourceId}`; return <div className="becqi-source" key={key}><strong>{source.title}</strong>{source.journal && <small>{source.journal}</small>}{source.doi && <small>DOI: {source.doi}</small>}<div>{href && <a href={href} target="_blank" rel="noreferrer">Open article <ExternalLink size={14} aria-hidden="true"/></a>}{source.librarySource === 'paper' && source.sourceId && <button type="button" className="secondary-button" disabled={savedResources.status !== 'ready' || saved.has(key) || saving.has(key)} onClick={() => void saveReference(key, 'articles', { sourceType: 'paper', sourceId: source.sourceId })}>{saved.has(key) ? 'Saved' : saving.has(key) ? 'Saving…' : 'Save paper'}</button>}</div></div>; })}
+        {message.sources?.map(source => { const href = source.librarySource && resourceLink(source.url, source.librarySource, source.librarySource === 'paper' ? source.sourceId : undefined); const key = `${source.librarySource}:${source.sourceId}`; return <div className="becqi-source" key={key}><strong>{source.title}</strong>{source.journal && <small>{source.journal}</small>}{source.doi && <small>DOI: {source.doi}</small>}<div>{href && <a href={href} target="_blank" rel="noopener noreferrer">Open article <ExternalLink size={14} aria-hidden="true"/></a>}{source.librarySource === 'paper' && source.sourceId && <button type="button" className="secondary-button" disabled={savedResources.status !== 'ready' || saved.has(key) || saving.has(key)} onClick={() => void saveReference(key, 'articles', { sourceType: 'paper', sourceId: source.sourceId })}>{saved.has(key) ? 'Saved' : saving.has(key) ? 'Saving…' : 'Save paper'}</button>}</div></div>; })}
       </article>; })}
     </div>
     {error && <div className="becqi-error" hidden={minimized} role="alert">{error} {lastQuestion && <button type="button" className="secondary-button" disabled={busy} onClick={() => void submit(lastQuestion)}>Retry</button>}</div>}

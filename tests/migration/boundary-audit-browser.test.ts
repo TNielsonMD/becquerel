@@ -55,8 +55,8 @@ test('Audit Chrome F001 new Learn navigation contains no topic',()=>fixture(asyn
 test('Audit Chrome F002 developer search stays browser-owned',()=>fixture(async({page,requests}:any)=>{
  await page.evaluate(()=>(window as any).audit.mount('database'));await page.locator('[name=q]').fill(marker);await page.locator('form').first().evaluate((f:HTMLFormElement)=>f.requestSubmit());await page.waitForTimeout(30);assert.ok(!page.url().includes('q='));assert.ok(!requests.some((r:any)=>r.receiver==='synthetic Vercel navigation'&&r.markerInURL));
 }));
-test('Audit Chrome documents F003 crafted external citation retains context despite noreferrer',()=>fixture(async({page,requests}:any)=>{
- await page.evaluate(()=>(window as any).audit.mount('external'));const link=page.getByRole('link',{name:'Synthetic source'});assert.equal(await link.getAttribute('rel'),'noreferrer');const opened=contextPopup(page);await link.click();await opened;assert.ok(requests.some((r:any)=>r.receiver==='controlled adversarial external navigation'&&r.markerInURL));
+test('Audit Chrome F003 untrusted Markdown citation is text and never navigates',()=>fixture(async({page,requests}:any)=>{
+ await page.evaluate(()=>(window as any).audit.mount('external'));await page.getByText('Synthetic source',{exact:true}).waitFor();assert.equal(await page.getByRole('link',{name:'Synthetic source'}).count(),0);assert.ok(!requests.some((r:any)=>r.receiver==='controlled adversarial external navigation'));
 }));
 async function contextPopup(page:any){const popup=await page.waitForEvent('popup');await popup.waitForLoadState();await popup.close();}
 test('Audit Chrome OAuth initiation remains nonclinical and Stop/signout/account transitions do not replay',()=>fixture(async({page,requests,pending,release}:any)=>{

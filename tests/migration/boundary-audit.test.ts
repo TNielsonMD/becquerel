@@ -23,8 +23,8 @@ const senders:Record<string,(d:any,s:AbortSignal)=>Promise<unknown>>={
  becqi:(d,s)=>requestBecqi(JSON.stringify({question:marker}),s,USER_A,d),
 };
 test('Audit historical source guards and current reviewed navigation delta',()=>{
- assert.match(execFileSync(process.execPath,['scripts/audit4g4a/historical.mjs'],{encoding:'utf8'}),/344 unchanged/);
- assert.match(execFileSync(process.execPath,['scripts/audit4g4a/checkpoint.mjs'],{encoding:'utf8'}),/Navigation checkpoint/);
+ assert.match(execFileSync(process.execPath,['scripts/audit4g4b/historical.mjs'],{encoding:'utf8'}),/344 unchanged/);
+ assert.match(execFileSync(process.execPath,['scripts/audit4g4b/checkpoint.mjs'],{encoding:'utf8'}),/Security checkpoint/);
 });
 
 for(const [name,source,runtime,kind]of [
@@ -58,7 +58,7 @@ for(const path of ['revisions/page.tsx','profile/layout.tsx','developer/analytic
 });
 test('Audit raw-error logging demonstrates legacy Second Look sink; backend supplies sanitizer',async()=>{
  const {applySecondLookPhase1Safely}=requireLocal('./lib/second-look/phase1.ts'),logs:any[]=[];const old=console.error;console.error=(...args)=>logs.push(args);
- try{await applySecondLookPhase1Safely({secondLook:[{}]},{report:marker,userId:USER_A,requestId:'synthetic'},async()=>{throw Error(marker);});assert.ok(logs.some(args=>args.some((x:any)=>String(x).includes(marker))));const sanitized:any[]=[];logs.length=0;await applySecondLookPhase1Safely({secondLook:[{}]},{report:marker,userId:USER_A,requestId:'synthetic'},async()=>{throw Error(marker);},{onError:()=>sanitized.push('safe-code')});assert.equal(logs.length,0);assert.equal(sanitized.length,1);evidence.push({finding:'F005',rawErrorMarkerAtLegacySink:true,backendCallbackSuppressedRawSink:true});}finally{console.error=old;}
+ try{await applySecondLookPhase1Safely({secondLook:[{}]},{report:marker,userId:USER_A,requestId:'synthetic'},async()=>{throw Error(marker);});assert.ok(logs.some(args=>args.includes('second_look_persistence_failed')));assert.ok(!logs.some(args=>args.some((x:any)=>String(x).includes(marker))));const sanitized:any[]=[];logs.length=0;await applySecondLookPhase1Safely({secondLook:[{}]},{report:marker,userId:USER_A,requestId:'synthetic'},async()=>{throw Error(marker);},{onError:()=>sanitized.push('safe-code')});assert.equal(logs.length,0);assert.equal(sanitized.length,1);evidence.push({finding:'F005',rawErrorMarkerAtLegacySink:false,backendCallbackSuppressedRawSink:true});}finally{console.error=old;}
 });
 test('Audit authenticated saved free-text persistence is not de-identification',async()=>{
  const {savedResources}=requireLocal('./lib/library/saved-resources.ts'),response=await savedResources('topics','POST',{topicKey:marker,title:'Synthetic topic',description:marker},USER_A,new AbortController().signal);assert.equal(response.status,200);assert.ok(h.tables.saved_topics.some(r=>r.description===marker));evidence.push({finding:'F004',syntheticDescriptionPersisted:true,ownerEnforced:USER_A===h.tables.saved_topics.at(-1)?.user_id});
@@ -67,8 +67,8 @@ test('Audit old-client relative review still executes legacy provider and backgr
  const before=h.providerCalls.length,response=await h.call('review',{report:marker+' synthetic findings sufficient length',options:{secondLook:false,majorEditsOnly:true}});assert.equal(response.status,200);await h.flush();assert.equal(h.providerCalls.length,before+1);assert.ok(h.calls.some(c=>c.table==='member_api_requests'));evidence.push({finding:'F008',legacyReviewStatus:response.status,providerInvoked:true,ledgerPersisted:true});
 });
 test('Audit external link helper validates scheme but retains arbitrary host and query',()=>{
- const {safeLink}=requireLocal('./components/BecqiMarkdown.tsx');assert.equal(safeLink('javascript:alert(1)'),null);assert.ok(safeLink('https://unapproved.invalid/?context='+marker)?.includes(marker));evidence.push({finding:'F003',unexpectedHTTPSHostAccepted:true,clinicalQueryRetained:true});
+ const {safeLink}=requireLocal('./components/BecqiMarkdown.tsx');assert.equal(safeLink('javascript:alert(1)'),null);assert.equal(safeLink('https://unapproved.invalid/?context='+marker),null);evidence.push({finding:'F003',unexpectedHTTPSHostAccepted:false,clinicalQueryRetained:false});
 });
 test('Audit real listening dispatcher covers nineteen families and reproduces shutdown CORS finding',()=>{
- const {resolve}=requireLocal('node:path');const output=execFileSync(process.execPath,['--conditions=react-server','--import',resolve('tests/migration/backend/loopback-preload.mjs'),'--import','tsx',resolve('tests/migration/audit4g3/http.ts')],{env:{PATH:process.env.PATH,NODE_ENV:'test',MOCK_AI:'true'},encoding:'utf8',timeout:20000});assert.match(output,/F009 reproduced/);
+ const {resolve}=requireLocal('node:path');const output=execFileSync(process.execPath,['--conditions=react-server','--import',resolve('tests/migration/backend/loopback-preload.mjs'),'--import','tsx',resolve('tests/migration/audit4g3/http.ts')],{env:{PATH:process.env.PATH,NODE_ENV:'test',MOCK_AI:'true'},encoding:'utf8',timeout:20000});assert.match(output,/F009 corrected/);
 });

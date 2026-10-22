@@ -1,4 +1,5 @@
 "use client";
+import { resourceLink } from '@/lib/security/resource-link';
 import Link from "next/link";
 import { ViewLink, ViewForm, PrivateViewProvider, usePrivateView } from "./PrivateNavigation";
 import { viewTarget } from "@/lib/ui/private-navigation";
@@ -44,17 +45,9 @@ function External({
   url: string;
   children: React.ReactNode;
 }) {
-  let safe = false;
-  try {
-    const u = new URL(href);
-    safe =
-      u.protocol === "https:" &&
-      ["radiopaedia.org", "pubmed.ncbi.nlm.nih.gov", "doi.org"].includes(
-        u.hostname,
-      );
-  } catch {}
+  const safe = resourceLink(href, 'catalog');
   return safe ? (
-    <a href={href} target="_blank" rel="noopener noreferrer">
+    <a href={safe} target="_blank" rel="noopener noreferrer">
       {children} ↗
     </a>
   ) : (

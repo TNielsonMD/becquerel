@@ -1,0 +1,182 @@
+{
+  "evidence": "E4 actual source dispatcher listening HTTP",
+  "routes": [
+    {
+      "path": "/api/developer/model-pricing",
+      "preflight": 204,
+      "unapprovedOrigin": 403,
+      "unexpectedHeader": 400,
+      "missingBearer": 401
+    },
+    {
+      "path": "/api/developer/member-analytics",
+      "preflight": 204,
+      "unapprovedOrigin": 403,
+      "unexpectedHeader": 400,
+      "missingBearer": 401
+    },
+    {
+      "path": "/api/developer/console",
+      "preflight": 204,
+      "unapprovedOrigin": 403,
+      "unexpectedHeader": 400,
+      "missingBearer": 401
+    },
+    {
+      "path": "/api/developer/database/catalog",
+      "preflight": 204,
+      "unapprovedOrigin": 403,
+      "unexpectedHeader": 400,
+      "missingBearer": 401
+    },
+    {
+      "path": "/api/developer/database/article",
+      "preflight": 204,
+      "unapprovedOrigin": 403,
+      "unexpectedHeader": 400,
+      "missingBearer": 401
+    },
+    {
+      "path": "/api/developer/database/topic",
+      "preflight": 204,
+      "unapprovedOrigin": 403,
+      "unexpectedHeader": 400,
+      "missingBearer": 401
+    },
+    {
+      "path": "/api/developer/database",
+      "preflight": 204,
+      "unapprovedOrigin": 403,
+      "unexpectedHeader": 400,
+      "missingBearer": 401
+    },
+    {
+      "path": "/api/developer/second-look",
+      "preflight": 204,
+      "unapprovedOrigin": 403,
+      "unexpectedHeader": 400,
+      "missingBearer": 401
+    },
+    {
+      "path": "/api/radiopaedia-mappings",
+      "preflight": 204,
+      "unapprovedOrigin": 403,
+      "unexpectedHeader": 400,
+      "missingBearer": 401
+    },
+    {
+      "path": "/api/feedback",
+      "preflight": 204,
+      "unapprovedOrigin": 403,
+      "unexpectedHeader": 400,
+      "missingBearer": 401
+    },
+    {
+      "path": "/api/analytics/events",
+      "preflight": 204,
+      "unapprovedOrigin": 403,
+      "unexpectedHeader": 400,
+      "missingBearer": 401
+    },
+    {
+      "path": "/api/radiographics/search",
+      "preflight": 204,
+      "unapprovedOrigin": 403,
+      "unexpectedHeader": 400,
+      "missingBearer": 401
+    },
+    {
+      "path": "/api/review",
+      "preflight": 204,
+      "unapprovedOrigin": 403,
+      "unexpectedHeader": 400,
+      "missingBearer": 401
+    },
+    {
+      "path": "/api/impression",
+      "preflight": 204,
+      "unapprovedOrigin": 403,
+      "unexpectedHeader": 400,
+      "missingBearer": 401
+    },
+    {
+      "path": "/api/learn",
+      "preflight": 204,
+      "unapprovedOrigin": 403,
+      "unexpectedHeader": 400,
+      "missingBearer": 401
+    },
+    {
+      "path": "/api/becqi",
+      "preflight": 204,
+      "unapprovedOrigin": 403,
+      "unexpectedHeader": 400,
+      "missingBearer": 401
+    },
+    {
+      "path": "/api/saved-topics",
+      "preflight": 204,
+      "unapprovedOrigin": 403,
+      "unexpectedHeader": 400,
+      "missingBearer": 401
+    },
+    {
+      "path": "/api/saved-articles",
+      "preflight": 204,
+      "unapprovedOrigin": 403,
+      "unexpectedHeader": 400,
+      "missingBearer": 401
+    },
+    {
+      "path": "/api/library",
+      "preflight": 204,
+      "unapprovedOrigin": 403,
+      "unexpectedHeader": 400,
+      "missingBearer": 401
+    },
+    {
+      "finding": "F009",
+      "path": "/api/learn",
+      "shutdownStatus": 503,
+      "readableCORS": false
+    },
+    {
+      "finding": "F009",
+      "path": "/api/library",
+      "shutdownStatus": 503,
+      "readableCORS": false
+    },
+    {
+      "finding": "F009",
+      "path": "/api/saved-topics",
+      "shutdownStatus": 503,
+      "readableCORS": false
+    },
+    {
+      "finding": "F009",
+      "path": "/api/saved-articles",
+      "shutdownStatus": 503,
+      "readableCORS": false
+    },
+    {
+      "finding": null,
+      "path": "/api/review",
+      "shutdownStatus": 503,
+      "readableCORS": true
+    },
+    {
+      "finding": null,
+      "path": "/api/becqi",
+      "shutdownStatus": 503,
+      "readableCORS": true
+    },
+    {
+      "finding": null,
+      "path": "/api/developer/model-pricing",
+      "shutdownStatus": 503,
+      "readableCORS": true
+    }
+  ],
+  "authCalls": 0,
+  "unexpectedDependencyRequests": 0
+}

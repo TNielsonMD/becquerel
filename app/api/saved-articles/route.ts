@@ -1,3 +1,4 @@
+import { resourceLink } from '@/lib/security/resource-link';
 import { resolvePubMedPaper } from "@/lib/becqi/resources";
 import { z } from "zod";
 import { authErrorResponse, requireAuthorizedUser } from "@/lib/auth/authorized-user";
@@ -41,6 +42,9 @@ export async function POST(request: Request) {
       await saveCatalogArticle(user.authUser.id, input.sourceId, db);
       return Response.json({ ok: true });
     }
+    const canonical = resourceLink(input.url, input.sourceType, input.sourceType === 'paper' ? input.sourceId : undefined);
+    if (!canonical) throw new Error('Article link unavailable.');
+    input = { ...input, url: canonical };
     const result = await db.from("saved_articles").upsert({ user_id: user.authUser.id, source_type: input.sourceType, source_id: input.sourceId, radiographics_article_id: null, external_title: input.title, external_summary: input.summary, external_publication_year: input.publicationYear, external_url: input.url, ...(input.sourceType === "paper" ? paperMetadata : {}) }, { onConflict: "user_id,source_type,source_id" });
     const { error } = result;
     if (error) throw error;

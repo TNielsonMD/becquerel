@@ -90,16 +90,17 @@ export function createApplication(options: ApplicationOptions = {}) {
     const support = (Object.keys(supportingPaths) as SupportingOperation[]).find(operation => supportingPaths[operation] === path);
     const primary=path==='/api/review'||path==='/api/impression';
     if(primary&&!handlePrimaryCors(request,response,primaryOrigins))return;
+    const resource = path === '/api/saved-topics' ? 'topics' : path === '/api/saved-articles' ? 'articles' : path === '/api/library' ? 'library' : null;
+    if (path === '/api/learn' && !handleLearnCors(request, response, learnOrigins)) return;
+    if (resource && !handleResourceCors(request, response, resourceOrigins, resource === 'library')) return;
     if (stopping) {
-      // Keep supporting POST shutdown failures readable without admitting work.
-      // Existing endpoint-family shutdown/CORS behavior remains unchanged.
+      // Route-family CORS must run before shutdown rejection, without admitting work.
       if(path==='/api/becqi'&&!handlePrivilegedCors(request,response,becqiOrigins,['POST']))return;
       if (privileged && !handlePrivilegedCors(request, response, developerOrigins, privilegedPaths[privileged].methods)) return;
       if (support && request.method === 'POST' && !handleLearnCors(request, response, supportOrigins)) return;
       return reject(response, 503, 'shutting_down');
     }
     const supportTimeout = support === 'interaction' ? 'interaction_timeout' : support === 'search' ? 'search_timeout' : 'feedback_timeout';
-    const resource = path === '/api/saved-topics' ? 'topics' : path === '/api/saved-articles' ? 'articles' : path === '/api/library' ? 'library' : null;
     const isBecqi=path==='/api/becqi';
     const isReview = path === '/api/review';
     const isLearn = path === '/api/learn';
@@ -111,8 +112,6 @@ export function createApplication(options: ApplicationOptions = {}) {
     if (privileged && !handlePrivilegedCors(request, response, developerOrigins, privilegedPaths[privileged].methods)) return;
     if (support && !handleLearnCors(request, response, supportOrigins)) return;
     if (support && (request.url ?? '').includes('?')) return reject(response, 400, 'unexpected_query');
-    if (isLearn && !handleLearnCors(request, response, learnOrigins)) return;
-    if (resource && !handleResourceCors(request, response, resourceOrigins, resource === 'library')) return;
     if (resource && (request.url ?? '').includes('?')) return reject(response, 400, 'unexpected_query');
     const method = privileged ? privilegedPaths[privileged].methods.join(', ') : resource ? resource === 'library' ? 'GET' : 'GET, POST, DELETE' : clinical || support ? 'POST' : 'GET';
     if (!method.split(', ').includes(request.method ?? '')) return reject(response, 405, 'method_not_allowed', method);

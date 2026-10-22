@@ -1,4 +1,5 @@
 import 'server-only';
+import { resourceLink } from '../security/resource-link';
 import { z } from 'zod';
 import { createAdminClient } from '../supabase/admin';
 import { normalizeTopicKey } from '../learn/topicKeys';
@@ -80,6 +81,9 @@ export async function savedResources(collection: SavedCollection, method: string
           input = { ...ref, title: paper.title, summary: null, publicationYear: paper.publicationYear ?? null, url: paper.url };
           doi = paper.doi ?? null; journal = paper.journal ?? null;
         } else input = articleSave.parse(raw);
+        const canonical = resourceLink(input.url, input.sourceType, input.sourceType === 'paper' ? input.sourceId : undefined);
+        if (!canonical) throw new Error();
+        input = { ...input, url: canonical };
         check();
         const result = await db.from('saved_articles').upsert({ user_id: userId, source_type: input.sourceType, source_id: input.sourceId, radiographics_article_id: null, external_title: input.title, external_summary: input.summary ?? null, external_publication_year: input.publicationYear ?? null, external_url: input.url, ...(input.sourceType === 'paper' ? { external_doi: doi, external_journal: journal } : {}) }, { onConflict: 'user_id,source_type,source_id' });
         check(); if (result.error) throw new Error();

@@ -42,7 +42,7 @@ export async function applySecondLookPhase1Safely(
     transport?.signal?.throwIfAborted();
     if (error instanceof SecondLookOwnershipError) throw error;
     if (transport?.onError) { transport.onError(error); return; }
-    console.error("Second Look Phase I analytics failed; returning the clinical review unchanged.", error);
+    console.error("second_look_persistence_failed");
   });
 }
 

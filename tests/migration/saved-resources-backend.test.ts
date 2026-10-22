@@ -39,7 +39,7 @@ const cases = [
   ['saved-articles', { sourceType: 'radiographics', sourceId: 'catalog', title: 'Caller ignored title', summary: 'Caller ignored summary', publicationYear: 2024, url: 'https://ignored.invalid/' }, { sourceType: 'radiographics', sourceId: 'catalog' }],
   ['saved-articles', { sourceType: 'paper', sourceId: '12345' }, { sourceType: 'paper', sourceId: '12345' }],
   ['saved-articles', { sourceType: 'radiopaedia', sourceId: 'rp', title: 'Synthetic RP', summary: 'Summary', publicationYear: null, url: 'https://radiopaedia.org/articles/synthetic' }, { sourceType: 'radiopaedia', sourceId: 'rp' }],
-  ['saved-articles', { sourceType: 'acr', sourceId: 'acr', title: 'Synthetic ACR', summary: null, publicationYear: 2024, url: 'https://acsearch.acr.org/synthetic' }, { sourceType: 'acr', sourceId: 'acr' }],
+  ['saved-articles', { sourceType: 'acr', sourceId: 'acr', title: 'Synthetic ACR', summary: null, publicationYear: 2024, url: 'https://acsearch.acr.org/docs/70546/Narrative/' }, { sourceType: 'acr', sourceId: 'acr' }],
 ] as const;
 for (const [collection, body, key] of cases) test(`Real legacy/Node GET POST DELETE parity: ${collection} ${JSON.stringify(key)}`, { timeout: 15000 }, () => fixture(async ({ h, port }) => {
   h.tables.radiographics_articles.push({ id: 'catalog' });

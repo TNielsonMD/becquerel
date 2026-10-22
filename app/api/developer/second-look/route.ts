@@ -1,3 +1,4 @@
+import { LegacyValidationError, legacyFailure, legacyInput } from '@/lib/security/legacy-errors';
 import { z } from "zod";
 import { authErrorResponse, requireAuthorizedUser } from "@/lib/auth/authorized-user";
 import { canManageSecondLookCatalog, loadSecondLookCorpus } from "@/lib/second-look/catalog";
@@ -50,7 +51,7 @@ export async function POST(request: Request) {
   const user = await authorizedManager();
   if (user instanceof Response) return user;
   try {
-    const input = PurgePreviewSchema.parse(await request.json());
+    const input = await legacyInput(request, PurgePreviewSchema);
     const db = createAdminClient();
     const { data: relatedConcepts, error: conceptError } = await db.from("second_look_concepts")
       .select("id").or(`id.eq.${input.conceptId},merged_into_id.eq.${input.conceptId}`);
@@ -70,7 +71,7 @@ export async function POST(request: Request) {
     previews.sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
     return Response.json({ previews }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
-    return Response.json({ error: error instanceof Error ? error.message : "Purge preview failed." }, { status: 400 });
+    return legacyFailure(error, 'preview');
   }
 }
 
@@ -78,13 +79,12 @@ export async function DELETE(request: Request) {
   const user = await authorizedManager();
   if (user instanceof Response) return user;
   try {
-    const input = PurgeExecuteSchema.parse(await request.json());
+    const input = await legacyInput(request, PurgeExecuteSchema);
     const { data, error } = await createAdminClient().rpc("purge_second_look_review", { p_review_event_id: input.reviewEventId });
     if (error) throw error;
     return Response.json({ ok: true, purge: data as SecondLookPurgeResult }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Review purge failed.";
-    return Response.json({ error: message }, { status: message.includes("not found or already purged") ? 404 : 400 });
+    return legacyFailure(error, 'purge');
   }
 }
 
@@ -92,7 +92,7 @@ export async function PATCH(request: Request) {
   const user = await authorizedManager();
   if (user instanceof Response) return user;
   try {
-    const input = MutationSchema.parse(await request.json());
+    const input = await legacyInput(request, MutationSchema);
     const db = createAdminClient();
     const now = new Date().toISOString();
     if (input.action === "taxonomy_activate" || input.action === "taxonomy_deprecate" || input.action === "taxonomy_map" || input.action === "taxonomy_edit" || input.action === "taxonomy_alias") {
@@ -101,12 +101,12 @@ export async function PATCH(request: Request) {
     }
     const { data: concept, error: conceptError } = await db.from("second_look_concepts")
       .select("id,concept_key,lifecycle_status,merged_into_id").eq("id", input.conceptId).single();
-    if (conceptError || !concept) throw conceptError ?? new Error("Concept not found.");
+    if (conceptError || !concept) throw conceptError ?? new LegacyValidationError("concept_missing");
 
     if (input.action === "merge") {
-      if (input.conceptId === input.targetConceptId) throw new Error("A concept cannot be merged into itself.");
+      if (input.conceptId === input.targetConceptId) throw new LegacyValidationError("self_merge");
       const { data: target, error } = await db.from("second_look_concepts").select("id,merged_into_id").eq("id", input.targetConceptId).single();
-      if (error || !target || target.merged_into_id) throw error ?? new Error("Merge target must be a canonical concept.");
+      if (error || !target || target.merged_into_id) throw error ?? new LegacyValidationError("canonical_target");
       const { error: aliasUpdateError } = await db.from("second_look_concept_aliases").update({ concept_id: target.id }).eq("concept_id", concept.id);
       if (aliasUpdateError) throw aliasUpdateError;
       const { error: aliasError } = await db.from("second_look_concept_aliases").upsert({ alias_key: concept.concept_key, concept_id: target.id, created_by: user.authUser.id }, { onConflict: "alias_key" });
@@ -115,7 +115,7 @@ export async function PATCH(request: Request) {
       if (mergeError) throw mergeError;
       await writeAudit(concept.id, user.authUser.id, "merge", { mergedIntoId: target.id }, target.id);
     } else if (input.action === "alias") {
-      if (!isMetadataKey(input.aliasKey)) throw new Error("Alias must be a stable lowercase machine key.");
+      if (!isMetadataKey(input.aliasKey)) throw new LegacyValidationError("alias_key");
       const { error } = await db.from("second_look_concept_aliases").upsert({ alias_key: input.aliasKey, concept_id: concept.id, created_by: user.authUser.id }, { onConflict: "alias_key" });
       if (error) throw error;
       await writeAudit(concept.id, user.authUser.id, "alias", { aliasKey: input.aliasKey });
@@ -144,7 +144,7 @@ export async function PATCH(request: Request) {
     }
     return Response.json({ ok: true });
   } catch (error) {
-    return Response.json({ error: error instanceof Error ? error.message : "Catalog update failed." }, { status: 400 });
+    return legacyFailure(error, 'mutation');
   }
 }
 
@@ -160,14 +160,14 @@ async function validateCanonicalRules(rules: z.infer<typeof EditSchema>["context
     const included = rules[includeKey] ?? [];
     const excluded = rules[excludeKey] ?? [];
     const contradiction = included.find(value => excluded.includes(value));
-    if (contradiction) throw new Error(`${contradiction} cannot be both included and excluded.`);
+    if (contradiction) throw new LegacyValidationError('canonical_conflict');
     const submitted = [...new Set([...included, ...excluded])];
     if (!submitted.length) continue;
     const { data, error } = await db.from("second_look_taxonomy_values").select("key").eq("dimension", dimension).eq("status", "active").in("key", submitted);
     if (error) throw error;
     const found = new Set((data ?? []).map(value => value.key as string));
     const unknown = submitted.find(value => !found.has(value));
-    if (unknown) throw new Error(`${unknown} is not an active canonical ${dimension.replace("_", " ")}.`);
+    if (unknown) throw new LegacyValidationError('canonical_unknown');
   }
 }
 
@@ -178,7 +178,7 @@ async function mutateTaxonomy(
 ) {
   const db = createAdminClient();
   const { data: value, error } = await db.from("second_look_taxonomy_values").select("id,dimension,key,status,modality_id").eq("id", input.valueId).single();
-  if (error || !value) throw error ?? new Error("Taxonomy value not found.");
+  if (error || !value) throw error ?? new LegacyValidationError("taxonomy_missing");
   if (input.action === "taxonomy_map") {
     const { error: mapError } = await db.rpc("map_second_look_taxonomy_value", { p_source_id: value.id, p_target_id: input.targetValueId, p_actor_user_id: actorUserId });
     if (mapError) throw mapError;
@@ -193,9 +193,9 @@ async function mutateTaxonomy(
   if (input.action === "taxonomy_edit") {
     let modalityId = value.modality_id;
     if (value.dimension === "study_type") {
-      if (!input.modalityKey) throw new Error("Study types require a canonical modality.");
+      if (!input.modalityKey) throw new LegacyValidationError("modality_required");
       const { data: modality, error: modalityError } = await db.from("second_look_taxonomy_values").select("id").eq("dimension", "modality").eq("key", input.modalityKey).eq("status", "active").single();
-      if (modalityError || !modality) throw modalityError ?? new Error("Canonical modality not found.");
+      if (modalityError || !modality) throw modalityError ?? new LegacyValidationError("modality_missing");
       modalityId = modality.id;
     }
     const changes = { display_name: input.displayName, description: input.description, modality_id: modalityId, updated_by: actorUserId, updated_at: now };
