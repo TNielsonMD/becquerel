@@ -1,6 +1,8 @@
 /** Resource buttons have catalog/provider provenance. Free-form Markdown does not.
  * Canonicalization protects navigation; it does not classify prose or verify publication existence. */
 export type ResourceLinkSource = 'radiopaedia' | 'radiographics' | 'paper' | 'acr' | 'doi' | 'catalog';
+// Existing RG TEAM manifest includes numeric RG/Radiology DOIs and two older forms.
+const rsnaDoi = (doi: string) => /^10\.1148\/(?:rg\.?(?:\d+(?:si\d+)?|e\d+)|radiol\.\d+)$/i.test(doi) || ['10.1148/radiographics.20.suppl_1.g00oc19s135','10.1148/radiographics.22.3.g02ma19503'].includes(doi.toLowerCase());
 const doiPattern = /^10\.\d{4,9}\/[a-z0-9][a-z0-9._;()/:+-]*$/i;
 const acrPages = ['LI-RADS', 'PI-RADS', 'BI-RADS'].map(name => '/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/' + name);
 acrPages.push('/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems', '/Clinical-Resources/Clinical-Tools-and-Reference/Appropriateness-Criteria');
@@ -22,11 +24,11 @@ export function resourceLink(value: unknown, source: ResourceLinkSource, identit
     }
     if ((accepts('doi') || accepts('radiographics')) && ['doi.org', 'dx.doi.org'].includes(url.hostname)) {
       const doi = path.slice(1);
-      return doiPattern.test(doi) && doi.length <= 200 ? `https://doi.org/${doi}` : null;
+      return doiPattern.test(doi) && (source !== 'radiographics' || rsnaDoi(doi)) && doi.length <= 200 ? `https://doi.org/${doi}` : null;
     }
     if (accepts('radiographics') && url.hostname === 'pubs.rsna.org') {
       const doi = path.replace(/^\/doi\/(?:abs\/|full\/|epdf\/)?/, '');
-      return path.startsWith('/doi/') && doiPattern.test(doi) && doi.startsWith('10.1148/') && doi.length <= 200 ? `https://pubs.rsna.org/doi/${doi}` : null;
+      return path.startsWith('/doi/') && doiPattern.test(doi) && rsnaDoi(doi) && doi.length <= 200 ? `https://pubs.rsna.org/doi/${doi}` : null;
     }
     if (accepts('acr') && url.hostname === 'acsearch.acr.org') {
       const match = path.match(/^\/docs\/(\d{1,9})\/Narrative\/?$/i);

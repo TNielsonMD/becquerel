@@ -109,7 +109,7 @@ test('Second Look database failure keeps the clinical suggestion through real fa
     assert.equal(response.status, 200);
     assert.equal((await response.json()).secondLook[0].title, 'Synthetic check');
     assert.equal(messages.length, 1);
-    assert.ok(messages[0].length > 1, 'Baseline documents that this path logs the raw error object.');
+    assert.deepEqual(messages, [['second_look_persistence_failed']]);
   } finally { console.error = saved; }
 });
 

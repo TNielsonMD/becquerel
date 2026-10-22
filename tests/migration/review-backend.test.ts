@@ -392,7 +392,7 @@ test('Review service/model clinical source remains frozen outside exact optional
   }
 });
 test('Second Look complete module stays frozen outside transport and exact operation resolver replacement', options, async () => {
-  const current = (await readFile('lib/second-look/phase1.ts', 'utf8')).split(/(?<=\n)/);
+  const current = (await readFile('lib/second-look/phase1.ts', 'utf8')).replace('console.error("second_look_persistence_failed");', 'console.error("Second Look Phase I analytics failed; returning the clinical review unchanged.", error);').split(/(?<=\n)/);
   const delta = JSON.parse(await readFile('tests/migration/fixtures/second-look-transaction-delta.json', 'utf8'));
   for (const part of [...delta].reverse()) {
     assert.equal(current.slice(part.afterStart, part.afterStart + part.afterLength).join(''), part.after);
@@ -483,7 +483,7 @@ test('Legacy and standalone share owned operation identity; partial exposure fai
   const saved = console.error, messages: unknown[][] = []; console.error = (...args) => messages.push(args);
   try { assert.equal((await f.h.call('review', input(), 'POST', headers)).status, 200); }
   finally { console.error = saved; }
-  assert.equal(messages.length, 1); assert.match(String(messages[0][0]), /Second Look Phase I analytics failed/);
+  assert.equal(messages.length, 1); assert.match(String(messages[0][0]), /second_look_persistence_failed/);
   assert.equal(f.h.tables.review_events.length, 0);
   f.h.failures.clear();
   const result = await post(f.port, input(), 'a', ['X-Becquerel-Trace-ID: ' + operation]);

@@ -49,7 +49,7 @@ test('catalog article saves verify IDs, ignore client prose, deduplicate, and is
 });
 
 test('ordinary saved metadata currently accepts bounded free text; document rather than falsely certify PHI removal', async () => {
-  const response = await h.call('saved-articles', { sourceType: 'acr', sourceId: 'synthetic-reference', title: 'SYNTHETIC_FREE_TEXT', summary: 'SYNTHETIC_FREE_TEXT', publicationYear: null, url: 'https://example.invalid/reference' });
+  const response = await h.call('saved-articles', { sourceType: 'acr', sourceId: 'synthetic-reference', title: 'SYNTHETIC_FREE_TEXT', summary: 'SYNTHETIC_FREE_TEXT', publicationYear: null, url: 'https://acsearch.acr.org/docs/70546/Narrative/' });
   assert.equal(response.status, 200);
   assert.equal(h.tables.saved_articles.at(-1)!.external_summary, 'SYNTHETIC_FREE_TEXT');
 });

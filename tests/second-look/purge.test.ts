@@ -94,7 +94,7 @@ test("purge 14 all Second Look rows from one source review are removed together"
 
 test("purge 15 a repeated purge fails safely with a clear not-found result", () => {
   assert.match(migration, /Review event not found or already purged/);
-  assert.match(api, /message\.includes\("not found or already purged"\) \? 404/);
+  assert.match(api, /legacyFailure\(error, 'purge'\)/);const boundary=readFileSync(new URL('../../lib/security/legacy-errors.ts',import.meta.url),'utf8');assert.match(boundary,/error.code === 'P0001'/);assert.match(boundary,/message === 'Review event not found or already purged'/);
 });
 
 test("purge 16 no tombstone, archive, or soft-deleted application record is created", () => {

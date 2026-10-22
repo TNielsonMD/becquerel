@@ -68,7 +68,7 @@ test("taxonomy 8 semantic aliases resolve to one analytics category", () => {
 test("taxonomy 9 include and exclude contradictions are rejected", () => {
   const context = { canonicalStudyType: "cta_pe", modality: "ct", bodyRegion: "chest", contextTags: ["pulmonary_embolism"], contextScope: "scope" };
   assert.equal(contextRulesAllow(context, { includeModalities: ["ct"], excludeModalities: ["ct"] }), false);
-  assert.match(api, /cannot be both included and excluded/);
+  assert.match(api, /LegacyValidationError\('canonical_conflict'\)/);
   assert.match(migration, /cannot be both included and excluded/);
 });
 

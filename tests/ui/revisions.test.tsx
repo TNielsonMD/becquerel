@@ -40,7 +40,7 @@ test('chat headings and lists render semantically without enabling raw HTML or u
   assert.match(html, /<h3>Detail<\/h3>/);
   assert.match(html, /<ol><li>First<\/li><li>Second<\/li><\/ol>/);
   assert.doesNotMatch(html, /<script>|href="javascript:/);
-  assert.match(html, /href="https:\/\/pubmed.ncbi.nlm.nih.gov\/123\/"/);
+  assert.doesNotMatch(html, /href=/);assert.match(html, /Source/);
 });
 test('the report Copy action is available for current text and disabled for an empty report', () => {
   const props = { onChange: () => {}, onReview: () => {}, onRemove: () => {}, reviewing: false, reviewed: false, reviewMode: 'full' as const, onReviewModeChange: () => {} };
