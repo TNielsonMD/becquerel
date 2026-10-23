@@ -1,0 +1,32 @@
+{
+  "base": "622d468df6bac6c936e56bb7589aa06acf37b61a",
+  "files": {
+    "backend/src/app.ts": "d559af56d71f71df63f213d70432b551a88f49dd3e55278759df844986b6b929",
+    "backend/src/clinical/primary-stream.ts": "d5a1c6192f774ec8008c22616e91f9aac040228ba3512fb5a67085e80ec332af",
+    "backend/src/primary-cors.ts": "0114e5ef0cf549eaa2c984784330aea58bd64980c90b2430bdda4fc800806711",
+    "backend/src/routes/impression.ts": "4a283a4dde48ac62b1bf99551728f2f81007047ca4229148296870e63a30863f",
+    "backend/src/routes/review.ts": "ffe1e30733c3d7b3b3046a63bbb2c77742b7d805e70780fe5c132639034d533c",
+    "lib/clinical/browser-transport.ts": "febe81c14e5a247bad006577e536f7b53064a110527ce185e13fa90050f77b45",
+    "lib/clinical/response-contract.ts": "49cb73995a19851648ebd1226f37fe8e4553d4daff5bf2686d8483a9c7435272",
+    "lib/clinical/stream-client.ts": "65517b1b38d5d913791abff59a785a529f7a03941eb56e2ffa0e0c4cdd05441b",
+    "lib/clinical/stream-contract.ts": "e8b9ed34964073cacd77f8cbd21f10bcfbbfc4c78a9c70676c3619904e7467f3",
+    "scripts/migration-offline.mjs": "58ace205d8f7046364aebeba215a22e17db35d6a847262eef2874cebfb86cdc4",
+    "scripts/migration-primary-stream-fingerprints.mjs": "f705f8b9c0c55e5756151a6679b8469b7bea2b28e884f18d07abd5c997b816c7",
+    "scripts/task2a6-validation.mjs": "45bf426df65bdfd3742cf6602b14fd9ec2695785b4a97321e8482b6906fd1ff3",
+    "tests/migration/backend/raw-http.ts": "9933857d3bd5e857178f1aedc5c7f5a5defc81acaf968296c9720acb4eda8bf0",
+    "tests/migration/boundary-audit-browser.test.ts": "91fc69f03657f10901bfe676369dc820cf1016294b1297143d37fd62dcc1d51a",
+    "tests/migration/boundary-audit.test.ts": "b084bb7c545fe610b425ac7bbd88488af6bd8f68b17f90ccdb659d0b5f77d9e0",
+    "tests/migration/boundary-guard.test.ts": "4a9c97c0b3695b38e7a8d1b5ac64cfad250968db5ce68c06cdef5e6b54473e28",
+    "tests/migration/cutover-readiness.test.ts": "42e0a073ae23d4c7332bb53f4c190a54ec415f19cc266ebda0ada5b909440053",
+    "tests/migration/fixtures/known-browser-calls.json": "817d364fdfd3fceb00f81406e96540264eec1fa8e0236cd04377c37a7a38675e",
+    "tests/migration/helpers/primary-stream-http.ts": "5af9dc8da14b108c72adb68de3c889d3507ab0d7cd1e25c2f486644849edb5d6",
+    "tests/migration/primary-backend.test.ts": "e98fa7b788bc4c714741c5cc51d05c59278c9b75dd3765446c48d0e53875c097",
+    "tests/migration/primary-browser.test.ts": "d0f0d01337fee2a5791bf75368b3341d1e5e7088c73636f0bfd1ada228fec811",
+    "tests/migration/primary-source.test.ts": "2b4cd0552b3ce90854337fefdaab7ac009343ad8f24935e78cc70044015610e1",
+    "tests/migration/primary-stream-backend.test.ts": "ee12d01cfbb4c6e15162905017b76f49b3dfb4a014999f68f858e10ea69cfe99",
+    "tests/migration/primary-stream-browser.test.ts": "c5f08d6066dc6fe54989a330d9e63d2efeacb246a2724d2378e3f2079dd966c3",
+    "tests/migration/primary-stream-integrity.test.ts": "e9f6f91e17debec3ca208ff75c682e33b03d7b8a5a56db6d304e96b670651ced",
+    "tests/migration/primary-stream.test.ts": "30b67d92ddc479cd3cb64587877eb43550d593b41d9b80263c49acfb2f32e18e",
+    "tests/migration/security-hardening.test.ts": "2e143dfd5d2109384df4f01c5bdef6af8bbfc66e78cdcd5108d5b158ba06f8e5"
+  }
+}

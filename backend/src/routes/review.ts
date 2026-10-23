@@ -1,3 +1,4 @@
+import type {PrimaryStreamHooks} from '../clinical/primary-stream';
 import type { IncomingMessage } from 'node:http';
 import { z } from 'zod';
 import { reviewReport } from '../../../lib/review/service';
@@ -9,7 +10,7 @@ import type { Diagnostics } from '../http';
 
 const RequestSchema = z.object({ report: z.string().min(20).max(100_000), options: z.object({ secondLook: z.boolean(), majorEditsOnly: z.boolean() }) });
 const failure = { error: 'Review failed. The report was not stored.' };
-export async function review(request: IncomingMessage, userId: string, signal: AbortSignal, schedule: (work: () => Promise<void>) => void, diagnostic: Diagnostics): Promise<Response> {
+export async function review(request: IncomingMessage, userId: string, signal: AbortSignal, schedule: (work: () => Promise<void>) => void, diagnostic: Diagnostics, stream?: PrimaryStreamHooks): Promise<Response> {
   // Preserve the existing operation identity for deduplication; ingress validates it.
   const trace = createLatencyTrace('review', reviewOperationId(request));
   const tracking: TrackingOptions = {};
@@ -19,6 +20,8 @@ export async function review(request: IncomingMessage, userId: string, signal: A
     try {
       signal.throwIfAborted();
       const input = await traceStage('review.request_parse', 'parsing', async () => RequestSchema.parse(await readClinicalJson(request, signal)));
+      signal.throwIfAborted();
+      await stream?.admit();
       signal.throwIfAborted();
       const clinical = await traceStage('review.service_total', 'server', () => reviewReport(input, false, undefined, undefined, signal));
       signal.throwIfAborted();
@@ -37,6 +40,7 @@ export async function review(request: IncomingMessage, userId: string, signal: A
         diagnostic({ event: 'request_failed', code: error instanceof Error && error.name === 'APIConnectionTimeoutError' ? 'provider_timeout' : 'review_failed' });
       }
     }
+    if(stream)({body,status}=stream.finalize(body,status));
     const headers: Record<string, string> = { 'Cache-Control': 'no-store, max-age=0' };
     if (latencyDiagnosticsEnabled()) { headers['Server-Timing'] = serverTimingHeader(trace); headers['X-Becquerel-Trace-ID'] = trace.requestId; }
     return Response.json(body, { status, headers });

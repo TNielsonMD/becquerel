@@ -2,7 +2,7 @@ import type {IncomingMessage,ServerResponse} from 'node:http';
 import {reject} from './http';
 /** Only Review/Impression. Before authentication, body parsing, accounting and admission. */
 export function handlePrimaryCors(request:IncomingMessage,response:ServerResponse,allowed:ReadonlySet<string>):boolean{
- response.setHeader('Vary','Origin');const origin=request.headers.origin;
+ response.setHeader('Vary','Origin, Accept');const origin=request.headers.origin;
  if(origin===undefined&&request.method!=='OPTIONS')return true;
  if(typeof origin!=='string'||!allowed.has(origin)){reject(response,403,'origin_denied');return false;}
  response.setHeader('Access-Control-Allow-Origin',origin);

@@ -1,3 +1,5 @@
+import {primaryStream} from './clinical/primary-stream';
+import {PRIMARY_STREAM_TYPE} from '../../lib/clinical/stream-contract';
 import { MODEL_PRICING_DEADLINE_MS } from '../../lib/member-analytics/model-pricing-contract';
 import {handlePrimaryCors} from './primary-cors';
 import { becqi } from './routes/becqi';
@@ -125,6 +127,10 @@ export function createApplication(options: ApplicationOptions = {}) {
     // Refuse overload before authentication/model effects; no dropped accounting queue.
     if ((clinical || resource || support || privileged) && work.size >= 128) return reject(response, 503, 'backend_busy');
 
+    const accept = request.headers.accept;
+    const streaming = primary && accept === PRIMARY_STREAM_TYPE;
+    if(primary && accept !== undefined && !streaming && !['*/*','application/json'].includes(accept))return reject(response,406,'unsupported_protocol');
+    let writer:ReturnType<typeof primaryStream>|undefined;
     const controller = new AbortController();
     controllers.add(controller);
     const authorization = track(requireBearerAuthorizedUser(header, options.authDependencies, controller.signal));
@@ -188,9 +194,11 @@ export function createApplication(options: ApplicationOptions = {}) {
       const restoreTimeout = () => { response.off('finish', restoreTimeout); response.off('close', restoreTimeout); if (!socket.destroyed) socket.setTimeout(previousTimeout); };
       response.once('finish', restoreTimeout); response.once('close', restoreTimeout);
       const schedule = afterResponseScheduler(response, track, diagnostic);
+      if(streaming)writer=primaryStream(response,controller.signal,isReview?'review':'impression',track,()=>controller.abort('client_disconnect'));
       const result = isLearn
         ? await learn(request, user, controller.signal, schedule, diagnostic, learnGenerationDeadline)
-        : await (isReview ? review : impression)(request, user.authUser.id, controller.signal, schedule, diagnostic);
+        : await (isReview ? review : impression)(request, user.authUser.id, controller.signal, schedule, diagnostic, writer?.hooks);
+      if(writer?.started){await writer.complete(result);return {streamed:true};}
       return { result };
     })());
     // Keep the controller registered for the complete pipeline, not just authentication.
@@ -199,7 +207,7 @@ export function createApplication(options: ApplicationOptions = {}) {
       try {
         const result = await Promise.race([pipeline, ended]);
         if (result === 'disconnected') return;
-        if(result==='deadline'&&isBecqi&&response.headersSent)return;
+        if(result==='deadline'&&(isBecqi||primary)&&response.headersSent)return;
         if (result === 'deadline') return reject(response, phase === 'authentication' ? 503 : 504, phase === 'authentication' ? 'authentication_timeout' : phase === 'becqi' ? 'becqi_timeout' : phase === 'privileged' ? 'privileged_timeout' : phase === 'support' ? supportTimeout : phase === 'resource' ? 'resource_timeout' : phase === 'learn' ? 'learn_timeout' : phase === 'review' ? 'review_timeout' : 'impression_timeout');
         if('streamed' in result)return;
         if (result.result !== undefined) {
@@ -216,7 +224,7 @@ export function createApplication(options: ApplicationOptions = {}) {
           },
         });
       } catch (error) {
-        authenticationError(response, error, diagnostic);
+        if(writer?.started)await writer.fail();else authenticationError(response, error, diagnostic);
       } finally {
         clearTimeout(timer);
         response.removeListener('close', disconnect); request.removeListener('aborted', disconnect);

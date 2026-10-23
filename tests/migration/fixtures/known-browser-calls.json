@@ -66,12 +66,12 @@
   },
   {
     "file": "lib/clinical/browser-transport.ts",
-    "line": 37,
+    "line": 30,
     "caller": "requestPrimaryClinical",
     "expression": "origin+paths[input.operation]",
     "urls": [],
     "method": "'POST'",
-    "fingerprint": "c65731b8e9a35457869226e1613b708ac2a0464c5b0068114d653c669f6a7b8d",
+    "fingerprint": "d1c28b02d9f18b33413806762ade284e5cfd9ce42468b7bbe05a076c1f18a89a",
     "classification": "clinical-or-dynamic-review-required",
     "future": "Direct browser to Azure; resolve dynamic endpoint before cutover"
   },

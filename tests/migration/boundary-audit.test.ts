@@ -24,7 +24,7 @@ const senders:Record<string,(d:any,s:AbortSignal)=>Promise<unknown>>={
 };
 test('Audit historical source guards and current reviewed navigation delta',()=>{
  assert.match(execFileSync(process.execPath,['scripts/audit4g4c/historical.mjs'],{encoding:'utf8'}),/344 unchanged/);
- assert.match(execFileSync(process.execPath,['scripts/audit4g4c/checkpoint.mjs'],{encoding:'utf8'}),/Readiness checkpoint/);
+ assert.match(execFileSync(process.execPath,['scripts/migration-primary-stream-fingerprints.mjs'],{encoding:'utf8'}),/Task 2A.6 checkpoint/);
 });
 
 for(const [name,source,runtime,kind]of [
