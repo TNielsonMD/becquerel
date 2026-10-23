@@ -25,14 +25,19 @@ if(!process.argv.includes('--historical')){
   for(const name of ['navigation-runtime-evidence.json','navigation-browser-evidence.json'])copyFileSync(join(dir,'docs/azure-migration/audit-4g4c',name),'/tmp/2a7-'+name);
  }finally{rmSync(dir,{recursive:true,force:true});}
 }else{
- const base='6c6368fc820bf906dc22e28295fc2ad5e542f10d',dir=mkdtempSync('/tmp/becquerel-2a7-historical-'),index=dir+'.index';
+ const base='6c6368fc820bf906dc22e28295fc2ad5e542f10d',dir=mkdtempSync('/tmp/becquerel-2a7-historical-');
  try{
   execFileSync('tar',['-x','-C',dir],{input:execFileSync('git',['archive',base],{maxBuffer:64*1024*1024})});
-  writeFileSync(join(dir,'.git'),'gitdir: '+execFileSync('git',['rev-parse','--absolute-git-dir'],{encoding:'utf8'}).trim()+'\n');
+  // Nested historical tests intentionally create their own environments. Give them
+  // a private default index as well, so dropping GIT_INDEX_FILE cannot select live sources.
+  const objects=resolve(execFileSync('git',['rev-parse','--git-path','objects'],{encoding:'utf8'}).trim());
+  execFileSync('git',['init',dir],{stdio:'ignore'});
+  mkdirSync(join(dir,'.git/objects/info'),{recursive:true});
+  writeFileSync(join(dir,'.git/objects/info/alternates'),objects+'\n');
   symlinkSync(resolve('node_modules'),join(dir,'node_modules'),'dir');
-  const env={PATH:process.env.PATH,HOME:process.env.HOME,NODE_ENV:'test',MOCK_AI:'true',GIT_WORK_TREE:dir,GIT_INDEX_FILE:index};
+  const env={PATH:process.env.PATH,HOME:process.env.HOME,NODE_ENV:'test',MOCK_AI:'true',GIT_WORK_TREE:dir};
   execFileSync('git',['read-tree',base],{cwd:dir,env});
   process.stdout.write(execFileSync(process.execPath,['scripts/migration-primary-stream-fingerprints.mjs'],{cwd:dir,env,encoding:'utf8'}));
   process.stdout.write(execFileSync(process.execPath,['--import','tsx','--test','tests/migration/primary-stream-integrity.test.ts'],{cwd:dir,env,encoding:'utf8',timeout:90000,maxBuffer:4*1024*1024}));
- }finally{rmSync(dir,{recursive:true,force:true});rmSync(index,{force:true});}
+ }finally{rmSync(dir,{recursive:true,force:true});}
 }

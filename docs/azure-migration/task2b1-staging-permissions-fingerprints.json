@@ -1,0 +1,15 @@
+{
+  "base": "7d4d70eab4c0480d4655b2c62d0012921e1dee8c",
+  "sqlSHA256": "5b8ff23b27aad75abe258b25f40963f44d27296144a06f00b54b2a1878cf1623",
+  "files": {
+    "scripts/migration-staging-permissions-fingerprints.mjs": "39f23dfbe5519a325e1e958331850c9f8ca4bffdcae5a31d86f78c0fbb821ad2",
+    "scripts/task2a7-validation.mjs": "384400c1bbaf4b1d104cc5cf81339769465d238a2d9bbb294780d5b57eff19e3",
+    "supabase/migrations/20261023040000_public_application_privileges.sql": "5b8ff23b27aad75abe258b25f40963f44d27296144a06f00b54b2a1878cf1623",
+    "tests/migration/boundary-audit.test.ts": "f6950eb62dcd8d413702807a429bfed1962ad225d30eb8505ee03f7b5a040988",
+    "tests/migration/boundary-guard.test.ts": "e19b6375e0ea7143bd34d12bdfa28e27ccc629d7c861659f98b4f4a01aa32063",
+    "tests/migration/cutover-readiness.test.ts": "e0fdc65599b3d38cfc62210a294ad3aa1ac7790a9712dbf2a15138bf005846e4",
+    "tests/migration/primary-stream-integrity.test.ts": "03d2e84022b7fd5263a2371982170cb0957c0dc82d09d7ff562298cd02853129",
+    "tests/migration/security-hardening.test.ts": "f73cdcd72ad0d927078adda5c58c15cede2695d7fc90db7548446b7b27a2ff7e",
+    "tests/migration/staging-permissions-integrity.test.ts": "2e5e00e64b1e534b3564a87431624e6f8b4ab8177891e8f20f396d77ef25d977"
+  }
+}

@@ -28,7 +28,7 @@ test('Actual additive checker rejects protected-file, historical-manifest and ex
   for(const p of paths){mkdirSync(dirname(join(dir,p)),{recursive:true});copyFileSync(p,join(dir,p));}
   writeFileSync(join(dir,'.git'),'gitdir: '+execFileSync('git',['rev-parse','--absolute-git-dir'],{encoding:'utf8'}).trim()+'\n');
   const env={PATH:process.env.PATH,HOME:process.env.HOME,GIT_WORK_TREE:dir};
-  const run=()=>spawnSync(process.execPath,['scripts/migration-dependency-fingerprints.mjs'],{cwd:dir,env,encoding:'utf8',timeout:10000});
+  const run=()=>spawnSync(process.execPath,['scripts/migration-staging-permissions-fingerprints.mjs'],{cwd:dir,env,encoding:'utf8',timeout:10000});
   assert.equal(run().status,0,'Exact unmodified disposable copy must pass.');
   for(const p of ['package.json','package-lock.json','backend/src/clinical/primary-stream.ts','lib/clinical/stream-contract.ts','lib/clinical/stream-client.ts','lib/clinical/browser-transport.ts','lib/ai/prompts/reviewPrompt.ts','lib/ai/prompts/impressionPrompt.ts','lib/ai/review.ts','lib/ai/impression.ts','lib/ai/schemas/review.ts','lib/ai/schemas/impression.ts','lib/auth/bearer-user.ts','supabase/migrations/20261021160000_second_look_atomic_persistence.sql','lib/member-analytics/tracking.ts','lib/member-analytics/cost.ts','app/api/review/route.ts','app/api/impression/route.ts','lib/becqi/execution.ts','lib/learn/seedRepository.ts','backend/src/app.ts','docs/azure-migration/source-fingerprints.json','docs/azure-migration/audit-4g4c/source-checkpoint.json']){
    const file=join(dir,p),old=readFileSync(file);writeFileSync(file,Buffer.concat([old,Buffer.from('\n// synthetic mutation\n')]));
