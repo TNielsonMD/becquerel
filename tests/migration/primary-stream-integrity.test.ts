@@ -22,21 +22,23 @@ test('Actual additive checker rejects protected-file, historical-manifest and ex
  const {mkdtempSync,mkdirSync,copyFileSync,writeFileSync,rmSync}=createRequire(import.meta.url)('node:fs');
  const {join,dirname}=createRequire(import.meta.url)('node:path');
  const {createHash}=createRequire(import.meta.url)('node:crypto');
- const dir=mkdtempSync('/tmp/becquerel-2a6-negative-'),records:{path:string;rejected:boolean}[]=[];
+ const dir=mkdtempSync('/tmp/becquerel-2a7-negative-'),records:{path:string;rejected:boolean}[]=[];
  try{
   const paths=execFileSync('git',['ls-files','--cached','--others','--exclude-standard','-z'],{encoding:'utf8'}).split('\0').filter(Boolean);
   for(const p of paths){mkdirSync(dirname(join(dir,p)),{recursive:true});copyFileSync(p,join(dir,p));}
   writeFileSync(join(dir,'.git'),'gitdir: '+execFileSync('git',['rev-parse','--absolute-git-dir'],{encoding:'utf8'}).trim()+'\n');
   const env={PATH:process.env.PATH,HOME:process.env.HOME,GIT_WORK_TREE:dir};
-  const run=()=>spawnSync(process.execPath,['scripts/migration-primary-stream-fingerprints.mjs'],{cwd:dir,env,encoding:'utf8',timeout:10000});
+  const run=()=>spawnSync(process.execPath,['scripts/migration-dependency-fingerprints.mjs'],{cwd:dir,env,encoding:'utf8',timeout:10000});
   assert.equal(run().status,0,'Exact unmodified disposable copy must pass.');
-  for(const p of ['lib/ai/prompts/reviewPrompt.ts','lib/ai/prompts/impressionPrompt.ts','lib/ai/review.ts','lib/ai/impression.ts','lib/ai/schemas/review.ts','lib/ai/schemas/impression.ts','lib/auth/bearer-user.ts','supabase/migrations/20261021160000_second_look_atomic_persistence.sql','lib/member-analytics/tracking.ts','lib/member-analytics/cost.ts','app/api/review/route.ts','app/api/impression/route.ts','lib/becqi/execution.ts','lib/learn/seedRepository.ts','backend/src/app.ts','docs/azure-migration/source-fingerprints.json','docs/azure-migration/audit-4g4c/source-checkpoint.json']){
+  for(const p of ['package.json','package-lock.json','backend/src/clinical/primary-stream.ts','lib/clinical/stream-contract.ts','lib/clinical/stream-client.ts','lib/clinical/browser-transport.ts','lib/ai/prompts/reviewPrompt.ts','lib/ai/prompts/impressionPrompt.ts','lib/ai/review.ts','lib/ai/impression.ts','lib/ai/schemas/review.ts','lib/ai/schemas/impression.ts','lib/auth/bearer-user.ts','supabase/migrations/20261021160000_second_look_atomic_persistence.sql','lib/member-analytics/tracking.ts','lib/member-analytics/cost.ts','app/api/review/route.ts','app/api/impression/route.ts','lib/becqi/execution.ts','lib/learn/seedRepository.ts','backend/src/app.ts','docs/azure-migration/source-fingerprints.json','docs/azure-migration/audit-4g4c/source-checkpoint.json']){
    const file=join(dir,p),old=readFileSync(file);writeFileSync(file,Buffer.concat([old,Buffer.from('\n// synthetic mutation\n')]));
    const result=run();records.push({path:p,rejected:result.status!==0});assert.notEqual(result.status,0,p);writeFileSync(file,old);
   }
   const extra=join(dir,'lib/unapproved-primary-stream.ts');writeFileSync(extra,'export const unapproved=true;\n');assert.notEqual(run().status,0);rmSync(extra);
-  const manifest=join(dir,'docs/azure-migration/task2a6-primary-stream-fingerprints.json'),old=readFileSync(manifest),value=JSON.parse(old.toString());
-  value.files['lib/ai/review.ts']=createHash('sha256').update(readFileSync(join(dir,'lib/ai/review.ts'))).digest('hex');writeFileSync(manifest,JSON.stringify(value));assert.notEqual(run().status,0,'Adding a frozen model to exceptions must fail.');writeFileSync(manifest,old);
-  assert.equal(run().status,0,'All mutations restored.');writeFileSync('/tmp/2a6-negative-mutations.json',JSON.stringify({records,unexpectedFileRejected:true,widenedExceptionRejected:true,repositorySourcesMutated:false},null,2)+'\n');
+  for(const name of ['task2a6-primary-stream-fingerprints.json','task2a7-dependency-fingerprints.json']){
+   const manifest=join(dir,'docs/azure-migration/'+name),old=readFileSync(manifest),value=JSON.parse(old.toString());
+   value.files['lib/ai/review.ts']=createHash('sha256').update(readFileSync(join(dir,'lib/ai/review.ts'))).digest('hex');writeFileSync(manifest,JSON.stringify(value));assert.notEqual(run().status,0,'Adding a frozen model to exceptions must fail: '+name);writeFileSync(manifest,old);
+  }
+  assert.equal(run().status,0,'All mutations restored.');writeFileSync('/tmp/2a7-negative-mutations.json',JSON.stringify({records,unexpectedFileRejected:true,widenedExceptionRejected:true,repositorySourcesMutated:false},null,2)+'\n');
  }finally{rmSync(dir,{recursive:true,force:true});}
 });

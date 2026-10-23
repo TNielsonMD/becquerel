@@ -1,0 +1,16 @@
+{
+  "base": "6c6368fc820bf906dc22e28295fc2ad5e542f10d",
+  "files": {
+    "package-lock.json": "ee9abebe8f1d5aca6f39e713140ffa138656d1d6e9fb3767ac470edfd043bdfb",
+    "package.json": "dc85a06641e350b8c99efdede2498c8268088fca70b77796fb27ca52a04aef8c",
+    "scripts/migration-dependency-fingerprints.mjs": "3c2bd3d40c6b6ba135488aca438a116fd9749860af407cc23672d9025e724ca9",
+    "scripts/task2a7-validation.mjs": "df649227f3f6b90ffd6fa61afb55520b2661567402e3b8c059f95aa5d333a850",
+    "tests/migration/boundary-audit.test.ts": "a4b3682aebe3edb8ec41ed887abecf70144cafed83e3ad76fea2d937a282c00f",
+    "tests/migration/boundary-guard.test.ts": "be66f4af1d3295fd43f476e8c7924ef1defa71be93c4f4db7b2876046d747bc6",
+    "tests/migration/cutover-readiness.test.ts": "4514ef71edccc331722609f49d72b3a423e4791100a9b812e6bb90bd672efa86",
+    "tests/migration/dependency-security.test.ts": "7723a7d85bdc339e15c742fadfc9a0f887e81e88e8fad8f775a8fc7d54ebd516",
+    "tests/migration/dependency/next-actions.mjs": "6e860304d76cd36938248904b10df7a5d77a68c0293fd19e5353e16a5722aeb4",
+    "tests/migration/primary-stream-integrity.test.ts": "23bb89ce1c5882d6127881c260fda3d30127d788f158bf38a50cc37f87f05990",
+    "tests/migration/security-hardening.test.ts": "831c33de1e4788a4e6c34c925697073e81c40a800cae242c5ae059331e78da2a"
+  }
+}
