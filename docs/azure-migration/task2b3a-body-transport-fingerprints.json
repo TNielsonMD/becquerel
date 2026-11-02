@@ -1,0 +1,16 @@
+{
+  "base": "1a7ec87e92b58918b6162f8ef4f56108206dc927",
+  "files": {
+    "backend/src/clinical/body.ts": "8511bc58e7c1feb368b295ece7037c07e78a3f3ff441547bc6735272da580617",
+    "scripts/migration-body-transport-fingerprints.mjs": "c9a392249441291c0d0211f88b9abce60ba12bbc02b36d4d883037c97b7493d8",
+    "scripts/migration-offline.mjs": "acaeadfd6f6e44ce3d2cc73e63fecb089f15c8b5d1e29e240e5a7bdd704f76ec",
+    "tests/migration/body-transport-backend.test.ts": "b026fa8f4615819f2446e51b0f228676f62776c7075019d6bd3fca5f435f3e88",
+    "tests/migration/body-transport-integrity.test.ts": "9a1dc577e33d2ba6d9be1d559f9b09aa9103b6dcd78965b96312ecdaa4a3b324",
+    "tests/migration/boundary-audit.test.ts": "ac708d3b1e40e9a408066187e9121a33f80010ac06968744aa7a09894dd4e20e",
+    "tests/migration/boundary-guard.test.ts": "0376a3467702127450aff767996907cc45cff1bbb9226b5b51e7882e59b86c81",
+    "tests/migration/cutover-readiness.test.ts": "9b747839e455d03331bb78a6bbe14d6409035657f67e7861feb19833a817b598",
+    "tests/migration/primary-stream-integrity.test.ts": "60d1503da55b88cf771056b52e2ad63c8556cb04e4c2cdd0cd58ee687f0fb5c5",
+    "tests/migration/security-hardening.test.ts": "80188820ade3b9cefac1e98020ec3e6bfac99c29d15eaadddeb2ec121c1ee570",
+    "tests/migration/staging-permissions-integrity.test.ts": "323777221ac4f9a2fe704b0ca75b4991189557b37a35b52dfefebd003dfbc6fe"
+  }
+}

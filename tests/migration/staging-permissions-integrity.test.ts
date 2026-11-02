@@ -39,7 +39,7 @@ test('Actual new guard rejects changed rehearsed SQL, historical evidence and wi
   for(const p of execFileSync('git',['ls-files','--cached','--others','--exclude-standard','-z'],{encoding:'utf8'}).split('\0').filter(Boolean)){mkdirSync(dirname(join(dir,p)),{recursive:true});copyFileSync(p,join(dir,p));}
   writeFileSync(join(dir,'.git'),'gitdir: '+execFileSync('git',['rev-parse','--absolute-git-dir'],{encoding:'utf8'}).trim()+'\n');
   const env:NodeJS.ProcessEnv={PATH:process.env.PATH,HOME:process.env.HOME,NODE_ENV:'test',GIT_WORK_TREE:dir};
-  const run=()=>spawnSync(process.execPath,['scripts/migration-staging-permissions-fingerprints.mjs'],{cwd:dir,env,encoding:'utf8',timeout:10000});
+  const run=()=>spawnSync(process.execPath,['scripts/migration-body-transport-fingerprints.mjs'],{cwd:dir,env,encoding:'utf8',timeout:10000});
   assert.equal(run().status,0);
   for(const p of [sql,'scripts/migration-dependency-fingerprints.mjs','docs/azure-migration/task2a7-dependency-fingerprints.json']){
    const file=join(dir,p),old=readFileSync(file);writeFileSync(file,Buffer.concat([old,Buffer.from('\n-- synthetic drift\n')]));assert.notEqual(run().status,0,p);writeFileSync(file,old);
