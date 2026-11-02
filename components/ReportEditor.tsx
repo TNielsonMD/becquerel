@@ -29,8 +29,14 @@ export function ReportEditor({ value, submittedReport, firstUseGuide, onDismissG
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
   useEffect(() => { setCopyStatus('idle'); }, [value]);
   useEffect(() => { if (copyStatus === 'copied') { const timer = setTimeout(() => setCopyStatus('idle'), 1800); return () => clearTimeout(timer); } }, [copyStatus]);
-  const [longReview, setLongReview] = useState(false);
-  useEffect(() => { setLongReview(false); if (!reviewing) return; const timer = setTimeout(() => setLongReview(true), 30_000); return () => clearTimeout(timer); }, [reviewing]);
+  const [reviewSeconds, setReviewSeconds] = useState(0);
+  useEffect(() => {
+    setReviewSeconds(0);
+    if (!reviewing) return;
+    const startedAt = performance.now();
+    const timer = setInterval(() => setReviewSeconds(Math.floor((performance.now() - startedAt) / 1000)), 1000);
+    return () => clearInterval(timer);
+  }, [reviewing]);
   const pastePending = useRef(false);
   const editorChange = useRef(0);
   const currentContext = useRef({ value, reviewed, reviewing, reviewMode });
@@ -80,7 +86,10 @@ export function ReportEditor({ value, submittedReport, firstUseGuide, onDismissG
     <section id="working-report" className="report-pane" aria-labelledby="working-report-title">
       <div className="report-pane-title"><h2 id="working-report-title">Working report</h2><ReviewModeControl value={reviewMode} onChange={onReviewModeChange} compact /></div>
         {firstUseGuide && <aside className="review-guide"><p>Paste a report → Review → resolve uncertain suggestions against the images → apply confirmed changes. Review the final wording before copying.</p><button type="button" className="secondary-button" onClick={onDismissGuide} aria-label="Dismiss review guidance">Dismiss</button></aside>}
-        <p className="report-state" role="status">{reviewing && longReview ? "Review is taking longer than usual. Still waiting for the review service; you can keep this workspace open or clear the report to stop using this request." : reviewStateMessage(reviewState)}</p>
+        <div className="report-state">
+          <span role="status">{reviewing && reviewSeconds >= 30 ? "Review is taking longer than usual. Still waiting for the review service; you can keep this workspace open or clear the report to stop using this request." : reviewStateMessage(reviewState)}</span>
+          {reviewing && <span className="review-elapsed" role="timer" aria-live="off">working for {reviewSeconds} {reviewSeconds === 1 ? 'second' : 'seconds'}</span>}
+        </div>
         {applicationMessage && <div className="application-status"><span role="status">{applicationMessage}</span>{canUndo && <button className="secondary-button" type="button" onClick={onUndo}>Undo</button>}</div>}
         {submittedReport && <details className="submitted-report"><summary>View last submitted report</summary><pre>{submittedReport}</pre></details>}
         <textarea

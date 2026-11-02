@@ -1516,7 +1516,9 @@ html[data-theme="monochromatic"] .primary-button { color: #111; }
 .resolution-reference { padding: 16px; margin: 16px 0; border: 1px solid var(--border); border-radius: 8px; }
 .resolution-dialog label { display: block; font-weight: 700; margin-bottom: 8px; }
 .resolution-dialog textarea { width: 100%; padding: 12px; font: inherit; background: var(--surface, #fff); color: var(--text); border: 1px solid var(--border); border-radius: 8px; }
-.report-state { margin: 0; padding: 10px 18px; font-size: var(--becquerel-supporting-text); color: var(--muted); border-bottom: 1px solid var(--border); }
+.report-state { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; padding: 10px 18px; font-size: var(--becquerel-supporting-text); color: var(--muted); border-bottom: 1px solid var(--border); }
+.report-state > [role="status"] { flex: 1 1 180px; }
+.review-elapsed { margin-left: auto; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .application-status { padding: 10px 18px; display: flex; gap: 12px; align-items: center; justify-content: space-between; background: var(--accent-soft); font-size: var(--becquerel-supporting-text); }
 .report-editor.report-applied { box-shadow: inset 3px 0 var(--accent); }
 .becqi-context-divider { margin: 8px 0 12px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 12px; color: var(--muted); font-weight: 600; }
