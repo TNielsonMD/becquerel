@@ -1,3 +1,4 @@
+import { cancellationCategory } from '../clinical/accounting';
 import type { IncomingMessage } from 'node:http';
 import type { BearerAuthorizedUser } from '../../../lib/auth/bearer-user';
 import { LearnGenerationTimeoutError, LearnRequestSchema, resolveLearnTopics } from '../../../lib/learn/service';
@@ -39,11 +40,11 @@ export async function learn(request: IncomingMessage, user: BearerAuthorizedUser
       body = { ...resolved, suggestedReading };
     } catch (error) {
       if (signal.aborted) {
-        tracking.failureCategory = ['client_disconnect', 'learn_timeout', 'server_shutdown'].includes(signal.reason) ? signal.reason : 'request_cancelled';
+        tracking.failureCategory = cancellationCategory(signal.reason);
         status = signal.reason === 'learn_timeout' ? 504 : signal.reason === 'server_shutdown' ? 503 : 499;
         body = { error: { code: 'request_cancelled', message: 'Request unavailable.' } };
       } else if (error instanceof LearnGenerationTimeoutError) {
-        status = 504; tracking.failureCategory = 'learn_generation_timeout';
+        status = 504; tracking.failureCategory = 'timeout';
         body = { error: { code: 'learn_generation_timeout', message: 'Request unavailable.' } };
       } else if (error instanceof BodyError) {
         status = error.status; body = status === 400 ? failure : { error: { code: error.code, message: 'Request unavailable.' } };

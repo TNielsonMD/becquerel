@@ -277,7 +277,7 @@ for (const [table, method, phase] of [['second_look_concept_aliases', 'GET', 're
     const signal = await within(entered.promise); const aborted = new Promise<void>(resolve => signal.addEventListener('abort', () => resolve(), { once: true }));
     conn.socket.destroy(new Error('Synthetic disconnect')); await conn.observed; await within(aborted);
     assert.ok(f.backend.application.pendingWork() > 0); release.resolve(); await within(f.backend.application.drain());
-    assert.equal(ledger(f.h).outcome, 'failed'); assert.equal(ledger(f.h).failure_category, 'client_disconnect');
+    assert.equal(ledger(f.h).outcome, 'failed'); assert.equal(ledger(f.h).failure_category, 'interrupted');
     assert.equal(f.h.tables.member_model_usage.length, 1);
     const committed = phase === 'after_commit' ? 1 : 0;
     assert.equal(f.h.tables.review_events.length, committed); assert.equal(f.h.tables.second_look_exposures.length, committed); assert.equal(f.h.tables.second_look_user_utility_state.length, committed);
@@ -311,7 +311,7 @@ test('Review authentication deadline cannot start model or Second Look operation
 test('Review inference deadline aborts provider work and records failure without invented tokens', options, () => fixture(async f => {
   const entered = deferred(); f.model = async (_params, signal) => cancelled(signal!, entered);
   const response = await post(f.port, input()); assert.equal(response.status, 504); assert.equal((response.body as any).error.code, 'review_timeout');
-  await f.backend.application.drain(); assert.equal(ledger(f.h).failure_category, 'review_timeout'); assert.equal(f.h.tables.member_model_usage.length, 0);
+  await f.backend.application.drain(); assert.equal(ledger(f.h).failure_category, 'timeout'); assert.equal(f.h.tables.member_model_usage.length, 0);
 }, { reviewDeadlineMs: 30 }));
 test('Provider finishing after disconnect retains usage and cannot start Second Look', options, () => fixture(async f => {
   const entered = deferred<AbortSignal>(), release = deferred();

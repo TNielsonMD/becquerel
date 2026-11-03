@@ -1,5 +1,6 @@
 import { build } from 'esbuild';
-import { cp, mkdir, writeFile } from 'node:fs/promises';
+import { cp, mkdir, writeFile, readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { createRequire, isBuiltin } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -31,5 +32,8 @@ for (const file of ['package.json', 'index.js', 'empty.js']) {
   await cp(pathToFileURL(source), new URL(file, marker));
 }
 await writeFile(new URL('package.json', output), JSON.stringify({ name: 'becquerel-backend', private: true, engines: { node: '>=24 <25' }, scripts: { start: 'node --conditions=react-server server.cjs' } }, null, 2) + '\n');
-await writeFile(new URL('build-meta.json', output), JSON.stringify(result.metafile, null, 2) + '\n');
+// Bind metadata to the actual executable bytes, including same-length rebuilds.
+const runtimeSHA256 = Object.fromEntries(await Promise.all(['server.cjs', 'backend.cjs'].map(async name =>
+  [name, createHash('sha256').update(await readFile(new URL(name, output))).digest('hex')])));
+await writeFile(new URL('build-meta.json', output), JSON.stringify({ ...result.metafile, runtimeSHA256 }, null, 2) + '\n');
 console.log('Backend built: backend/dist/server.cjs and backend/dist/backend.cjs (Node 24; server-only condition required).');

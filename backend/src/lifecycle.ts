@@ -43,7 +43,9 @@ export function createBackend(options: BackendOptions = {}) {
     if (!socket.writable || socket.writableEnded) return socket.destroy();
     const status = error.code === 'HPE_HEADER_OVERFLOW' ? 431 : error.code === 'ERR_HTTP_REQUEST_TIMEOUT' ? 408 : 400;
     const body = JSON.stringify({ error: { code: status === 431 ? 'headers_too_large' : status === 408 ? 'request_timeout' : 'invalid_http', message: 'Request unavailable.' } });
-    socket.end(`HTTP/1.1 ${status} Request Unavailable\r\nContent-Type: application/json; charset=utf-8\r\nContent-Length: ${Buffer.byteLength(body)}\r\nConnection: close\r\nCache-Control: no-store\r\n\r\n${body}`);
+    // A raw timeout response does not finish ServerResponse. Close the read half
+    // after flushing so incomplete uploads emit aborted/close without peer cooperation.
+    socket.end(`HTTP/1.1 ${status} Request Unavailable\r\nContent-Type: application/json; charset=utf-8\r\nContent-Length: ${Buffer.byteLength(body)}\r\nConnection: close\r\nCache-Control: no-store\r\n\r\n${body}`, () => socket.destroy());
   });
   // Never log a raw listener/socket error, which can include deployment details.
   server.on('error', () => diagnostic({ event: 'request_failed', code: 'listener_error' }));
@@ -75,7 +77,16 @@ export function createBackend(options: BackendOptions = {}) {
       diagnostic({ event: 'shutdown_started' });
       closing = (async () => {
         let timer: ReturnType<typeof setTimeout>;
+        let cancelTimer: ReturnType<typeof setTimeout>;
         const expired = new Promise<true>(resolve => { timer = setTimeout(() => resolve(true), grace); });
+        // Reserve part of the same deadline for cooperative cancellation and its
+        // tracked accounting. Noncooperative work remains uncertain at forced exit.
+        let cancelled = false;
+        cancelTimer = setTimeout(() => {
+          cancelled = true;
+          application.cancelPendingRequests();
+          server.closeAllConnections();
+        }, Math.max(1, Math.floor(grace * 0.8)));
         const closed = (async () => {
           if (startup) await startup.catch(() => {});
           if (!server.listening) return;
@@ -85,8 +96,10 @@ export function createBackend(options: BackendOptions = {}) {
           });
         })();
         const completed = Promise.all([closed, application.drain()]).then(() => false as const);
-        const forced = await Promise.race([completed, expired]);
+        const expiredFirst = await Promise.race([completed, expired]);
+        const forced = expiredFirst || cancelled;
         clearTimeout(timer!);
+        clearTimeout(cancelTimer!);
         if (forced) { application.cancelPendingRequests(); server.closeAllConnections(); await closed; }
         diagnostic({ event: forced ? 'shutdown_forced' : 'shutdown_complete' });
         return { forced };

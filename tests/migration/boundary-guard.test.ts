@@ -30,7 +30,7 @@ test('AST analysis excludes comments/strings and classifies permitted nonclinica
 });
 
 test('production/configuration fingerprints match preserved historical baselines plus reviewed cancellation delta', () => {
-  assert.match(execFileSync(process.execPath, ['scripts/migration-body-transport-fingerprints.mjs'], { encoding: 'utf8' }), /Task 2B.3A checkpoint/);
+  assert.match(execFileSync(process.execPath, ['scripts/migration-cancellation-fingerprints.mjs'], { encoding: 'utf8' }), /Task 2B.3B checkpoint/);
 });
 
 test('offline guard fails closed even when a test catches fetch/TCP/HTTPS exceptions', () => {
@@ -60,7 +60,7 @@ test('Task 3 source comparison rejects unrelated drift, altered auth, deleted an
 });
 
 test('Task 4A source comparison retains backend protection with an explicit cancellation delta', () => {
-  assert.match(execFileSync(process.execPath, ['scripts/migration-body-transport-fingerprints.mjs'], { encoding: 'utf8' }), /Task 2B.3A checkpoint/);
+  assert.match(execFileSync(process.execPath, ['scripts/migration-cancellation-fingerprints.mjs'], { encoding: 'utf8' }), /Task 2B.3B checkpoint/);
   const { compareBackendSources } = createRequire(resolve('package.json'))('./scripts/migration-backend-fingerprints.mjs');
   const manifest = JSON.parse(readFileSync('docs/azure-migration/task4a-backend-fingerprints.json', 'utf8'));
   assert.deepEqual(compareBackendSources(manifest, manifest.files), []);

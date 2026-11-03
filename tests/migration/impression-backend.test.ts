@@ -228,7 +228,7 @@ test('Disconnect during abortable inference reaches SDK options and records fail
   const text = JSON.stringify({ report: REPORT });
   const conn = openHttp(f.port, `POST /api/impression HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer a\r\nContent-Length: ${Buffer.byteLength(text)}\r\n\r\n${text}`);
   const observed = conn.response.catch(() => {}); await within(entered.promise); conn.socket.destroy(new Error('Synthetic disconnect'));  await observed; await within(f.backend.application.drain());
-  assert.equal(signal!.aborted, true); assert.equal(ledger(f.h).outcome, 'failed'); assert.equal(ledger(f.h).failure_category, 'client_disconnect'); assert.equal(f.h.tables.member_model_usage.length, 0);
+  assert.equal(signal!.aborted, true); assert.equal(ledger(f.h).outcome, 'failed'); assert.equal(ledger(f.h).failure_category, 'interrupted'); assert.equal(f.h.tables.member_model_usage.length, 0);
 }));
 test('Noncooperative provider finishing after disconnect retains actual usage and tracked cleanup', options, () => fixture(async f => {
   const entered = deferred(), release = deferred(), disconnected = deferred(); f.model = async (params, signal) => { signal!.addEventListener('abort', () => disconnected.resolve(), { once: true }); entered.resolve(); await release.promise; return f.h.provider(params); };
@@ -238,7 +238,7 @@ test('Noncooperative provider finishing after disconnect retains actual usage an
   try {
     await within(entered.promise); conn.socket.destroy(new Error('Synthetic disconnect'));  await observed;
     await within(disconnected.promise); assert.ok(f.backend.application.pendingWork() > 0); release.resolve(); await within(f.backend.application.drain());
-    assert.equal(ledger(f.h).outcome, 'failed'); assert.equal(ledger(f.h).failure_category, 'client_disconnect');
+    assert.equal(ledger(f.h).outcome, 'failed'); assert.equal(ledger(f.h).failure_category, 'interrupted');
     assert.equal(f.h.tables.member_model_usage.length, 1); assert.equal(f.h.tables.member_model_usage[0].input_tokens, 100);
   } finally { release.resolve(); }
 }));
@@ -246,7 +246,7 @@ test('Impression deadline aborts pending inference and retains failed accounting
   const entered = deferred(); f.model = async (_params, signal) => cancelled(signal!, entered);
   const response = await post(f.port, { report: REPORT }); assert.equal(response.status, 504);
   await within(entered.promise); await within(f.backend.application.drain());
-  assert.equal(ledger(f.h).failure_category, 'impression_timeout'); assert.equal(ledger(f.h).http_status, 504);
+  assert.equal(ledger(f.h).failure_category, 'timeout'); assert.equal(ledger(f.h).http_status, 504);
 }, { impressionDeadlineMs: 30 }));
 test('Impression authentication timeout cannot parse or invoke clinical providers', options, () => fixture(async f => {
   const entered = deferred(); f.deps.verifyToken = async (_token, signal) => cancelled(signal!, entered);
@@ -276,7 +276,7 @@ test('Forced shutdown cancels inference, observes rejection and drains accountin
   const entered = deferred(); f.model = async (_params, signal) => cancelled(signal!, entered);
   const pending = post(f.port, { report: REPORT }).catch(() => null);
   await within(entered.promise); assert.equal((await within(f.backend.shutdown())).forced, true); await pending; await within(f.backend.application.drain());
-  assert.equal(ledger(f.h).outcome, 'failed'); assert.equal(ledger(f.h).failure_category, 'server_shutdown');
+  assert.equal(ledger(f.h).outcome, 'failed'); assert.equal(ledger(f.h).failure_category, 'unavailable');
   // Repeated shutdown legitimately preserves forced=true; the fixture handles this case.
 }, { shutdownGraceMs: 30 }));
 

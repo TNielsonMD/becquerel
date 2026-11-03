@@ -154,7 +154,7 @@ export function createApplication(options: ApplicationOptions = {}) {
         controller.signal.throwIfAborted();phase='becqi';clearTimeout(timer);timer=setTimeout(expire,becqiDeadline);
         const socket=request.socket,previous=socket.timeout??0;socket.setTimeout(becqiDeadline+1000);
         const restore=()=>{response.off('finish',restore);response.off('close',restore);if(!socket.destroyed)socket.setTimeout(previous);};response.once('finish',restore);response.once('close',restore);
-        const result=await becqi(request,user.authUser.id,controller.signal,afterResponseScheduler(response,track,diagnostic),track,becqiDeadline);
+        const result=await becqi(request,user.authUser.id,controller.signal,afterResponseScheduler(response,track,diagnostic,controller.signal),track,becqiDeadline);
         await writeBecqiResponse(result,response,controller.signal,track);
         return {streamed:true};
       }
@@ -193,7 +193,7 @@ export function createApplication(options: ApplicationOptions = {}) {
       socket.setTimeout(requestDeadline + 1000);
       const restoreTimeout = () => { response.off('finish', restoreTimeout); response.off('close', restoreTimeout); if (!socket.destroyed) socket.setTimeout(previousTimeout); };
       response.once('finish', restoreTimeout); response.once('close', restoreTimeout);
-      const schedule = afterResponseScheduler(response, track, diagnostic);
+      const schedule = afterResponseScheduler(response, track, diagnostic, controller.signal);
       if(streaming)writer=primaryStream(response,controller.signal,isReview?'review':'impression',track,()=>controller.abort('client_disconnect'));
       const result = isLearn
         ? await learn(request, user, controller.signal, schedule, diagnostic, learnGenerationDeadline)

@@ -1,3 +1,4 @@
+import { cancellationCategory } from '../clinical/accounting';
 import type {PrimaryStreamHooks} from '../clinical/primary-stream';
 import type { IncomingMessage } from 'node:http';
 import { z } from 'zod';
@@ -32,7 +33,7 @@ export async function review(request: IncomingMessage, userId: string, signal: A
       signal.throwIfAborted();
     } catch (error) {
       if (signal.aborted) {
-        tracking.failureCategory = ['client_disconnect', 'review_timeout', 'server_shutdown'].includes(signal.reason) ? signal.reason : 'request_cancelled';
+        tracking.failureCategory = cancellationCategory(signal.reason);
         status = signal.reason === 'review_timeout' ? 504 : signal.reason === 'server_shutdown' ? 503 : 499; body = { error: { code: 'request_cancelled', message: 'Request unavailable.' } }; }
       else if (error instanceof BodyError) { status = error.status; body = status === 400 ? failure : { error: { code: error.code, message: 'Request unavailable.' } }; }
       else {

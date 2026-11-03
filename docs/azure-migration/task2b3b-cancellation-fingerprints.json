@@ -1,0 +1,28 @@
+{
+  "base": "6650c440a5fa4e26f8f0177c77ef00639f8fa345",
+  "files": {
+    "backend/build.mjs": "7a0e0c99ad34deb09aa265d884b4e10b9fc8a1caa6811f3d0bea19bb16c88933",
+    "backend/src/app.ts": "023830ad98a8e0f2513775d6a6b6fb3a66cbe260c711d31ecc4d79ac861b575c",
+    "backend/src/clinical/accounting.ts": "80d75afb094739e2e79efcc58f0dd910fea26e923a8616abe4404a9f15e65b60",
+    "backend/src/lifecycle.ts": "4ca2b449f8f4131c3f55625f46f876d6152f7927acb1a639292383eccb79a860",
+    "backend/src/routes/impression.ts": "81a5e53d42e61c3ceb82765b6be004f53519011395d23b3084320427afbb6c1d",
+    "backend/src/routes/learn.ts": "53300b5af054c2b0c78ec526608c3756dd1a677a66a4e204ef27ac6cd490d569",
+    "backend/src/routes/review.ts": "01115f16f740eb729d8164ca7a94d2c1e3014497059d32894193940de727b91a",
+    "docs/azure-migration/task2b3b-cancellation-accounting.md": "2bc57748e21c0bac605f25e4f952a8903615fee97673d8b0fae8187653be7484",
+    "scripts/migration-cancellation-fingerprints.mjs": "d7b694ec0b3db32d65534e38b8121c229e1ca77fca392feb8fc456b6df42a8b4",
+    "scripts/migration-offline.mjs": "1543296cdf94c969326d39fc7b4ff6597cc515b93f1fb3eed08a4cdbfaaf7b4f",
+    "tests/migration/boundary-audit.test.ts": "4507bc4aff23e862e7a3a41bd0626fc46bf8d62a4f11b4e8a3ac34aa3e5560e9",
+    "tests/migration/boundary-guard.test.ts": "b803d6b15681448887ffdc961d44868c987453dca0be0b06c00f273d7a97ad8c",
+    "tests/migration/cancellation-accounting-backend.test.ts": "8461e32ad61cd23f13123dc47fa40f6804f631ed8bba585839c2c1cf34b09ace",
+    "tests/migration/cancellation-integrity.test.ts": "984981f1f0487e7545d35d0506637a35c66e5cde0d039e72ca1276086e2b1541",
+    "tests/migration/cutover-readiness.test.ts": "f2afb9245a4660d93f7bcedf695959c9af110794bcefdd9289e3e3cad50c1633",
+    "tests/migration/impression-backend.test.ts": "2ba2ebbc7c066d4761f381461e87637db0148b018c874528d30b557a1e15c8b9",
+    "tests/migration/learn-backend.test.ts": "5d4b9c4a53a9be21eabb0fa8fd8eba19eea2e3eafb0df4540980e6298d173f67",
+    "tests/migration/primary-source.test.ts": "6f52c943bb2e0e7d94a16b0dc5a1cb9e405e02b5211c129d783379da1d3df8ca",
+    "tests/migration/primary-stream-backend.test.ts": "f47303f52706d74c303283b45f5d4950bf47a46cf81f4a5e452fce6252645dc1",
+    "tests/migration/primary-stream-integrity.test.ts": "a5901ddde043e8b5a86021e307fd7792912de57f268e2dad66d2a16ba5115555",
+    "tests/migration/review-backend.test.ts": "cd2b78a55a809217071c3f41cb32441e6a3cee626a37d4bc9d94c7c86fdbe335",
+    "tests/migration/security-hardening.test.ts": "a004b290f80d9180a5381c3f3986af391834fbacb0b73168334de5d3a8287178",
+    "tests/migration/staging-permissions-integrity.test.ts": "1cbee7b8ee40e3629164a9dd1f8eb56bf6015ce8af07233ec135423163784c1a"
+  }
+}

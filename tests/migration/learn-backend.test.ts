@@ -207,7 +207,7 @@ test('Disconnecting creator leaves shared generation available to another user a
     await within(entered.promise); const b = post(f.port, undefined, 'b'); await within(joined.promise);
     a.socket.destroy(new Error('Synthetic disconnect')); await observed; await within(closed.promise); assert.equal(sharedSignal.aborted, false);
     gate.resolve(); assert.equal((await b).status, 200); await f.backend.application.drain();
-    assert.equal(f.h.providerCalls.length, 1); assert.equal(ledger(f.h).failure_category, 'client_disconnect');
+    assert.equal(f.h.providerCalls.length, 1); assert.equal(ledger(f.h).failure_category, 'interrupted');
     assert.equal(ledger(f.h, USER_B).outcome, 'success'); assert.equal(f.h.tables.member_model_usage.length, 1); assert.equal(f.h.tables.member_model_usage[0].request_id, ledger(f.h).id);
   } finally { gate.resolve(); a.socket.destroy(); await observed; }
 }));
@@ -220,7 +220,7 @@ test('HTTP deadline returns safe 504 while noncooperative provider remains obser
     await within(entered.promise); const result = await pending; assert.equal(result.status, 504); assert.equal((result.body as any).error.code, 'learn_timeout');
     assert.equal(signal.aborted, false, 'Shared work has its own deadline.'); assert.ok(f.backend.application.pendingWork() > 0); assert.equal(f.h.tables.member_model_usage.length, 0);
     gate.resolve(); await f.backend.application.drain();
-    assert.equal(ledger(f.h).failure_category, 'learn_timeout'); assert.equal(f.h.tables.member_model_usage.length, 1); assert.equal(f.h.tables.knowledge_topics.length, 1);
+    assert.equal(ledger(f.h).failure_category, 'timeout'); assert.equal(f.h.tables.member_model_usage.length, 1); assert.equal(f.h.tables.knowledge_topics.length, 1);
   } finally { gate.resolve(); await pending; }
 }, { learnDeadlineMs: 40, learnGenerationDeadlineMs: 1000 }));
 
@@ -300,7 +300,7 @@ test('Both HTTP callers can expire while one independently bounded shared operat
     const results = await Promise.all([a, b]); assert.deepEqual(results.map(r => r.status), [504, 504]);
     assert.equal(f.h.providerCalls.length, 1); assert.equal(shared.aborted, false);
     gate.resolve(); await f.backend.application.drain(); assert.equal(f.h.tables.member_model_usage.length, 1);
-    assert.ok(f.h.tables.member_api_requests.every(row => row.failure_category === 'learn_timeout'));
+    assert.ok(f.h.tables.member_api_requests.every(row => row.failure_category === 'timeout'));
   } finally { gate.resolve(); await a; }
 }, { learnDeadlineMs: 60, learnGenerationDeadlineMs: 1000 }));
 
@@ -405,7 +405,7 @@ test('Compiled independent Learn HTTP: cache/generation, bearer denial, sharing/
           const since = events.length; a.socket.destroy(new Error('Synthetic disconnect')); await observed; await event('caller_closed', since);
           await command('release', { topicKey: 'held_shared_topic' }); assert.equal((await b).status, 200);
           const snapshot = await command('drain'); assert.equal(snapshot.modelCalls, 2); assert.equal(snapshot.usage.length, 2); assert.equal(snapshot.unexpectedRequests, 0);
-          const failed = snapshot.ledger.find((row: any) => row.failure_category === 'client_disconnect'); assert.ok(failed); assert.ok(snapshot.usage.some((row: any) => row.request_id === failed.id));
+          const failed = snapshot.ledger.find((row: any) => row.failure_category === 'interrupted'); assert.ok(failed); assert.ok(snapshot.usage.some((row: any) => row.request_id === failed.id));
           await command('deactivate'); assert.equal((await post(port, { topicKeys: ['cirrhosis'] })).status, 403);
         } else {
           const pending = post(port, { topicKeys: ['held_deadline_topic'] }); await event('model_pending');
