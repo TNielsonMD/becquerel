@@ -21,7 +21,7 @@ assert.match(searchRoute, /requireAuthorizedUser/);
 assert.match(searchRoute, /searchRadiographicsReading/);
 assert.match(styles, /grid-template-columns: minmax\(0, 1\.22fr\) minmax\(0, 1fr\)/);
 assert.match(styles, /\.suggested-reading-card \{ grid-row: 4; \}/);
-assert.match(app, /activeTab === "revisions"[\s\S]*?<ReportEditor/);
+assert.match(app, /workspaceTab === "revisions"[\s\S]*?<ReportEditor/);
 assert.match(learnModel, /reasoning: \{ effort: "low" \}/);
 assert.match(pane, /LearnLoadingSkeleton/);
 assert.match(skeleton, /role="status"/);

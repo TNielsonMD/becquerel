@@ -12,6 +12,15 @@ async function main() {
     assert.match(source, /requireAuthorizedUser/);
   }
 
+  const home = await readFile("app/page.tsx", "utf8");
+  assert.match(home, /await requireAuthorizedUser\(\)/);
+  assert.match(home, /if \(authorized\) redirect\("\/revisions"\)/);
+  assert.match(home, /error.status === 403\) redirect\("\/access-denied"\)/);
+
+  const betaRequest = await readFile("app/api/beta-access/route.ts", "utf8");
+  assert.match(betaRequest, /rpc\("request_beta_access"/);
+  assert.doesNotMatch(betaRequest, /allowed_users|signInWithOAuth|report_text/);
+
   const developerMembersRoute = await readFile("app/api/developer/members/route.ts", "utf8");
   assert.match(developerMembersRoute, /requireAuthorizedUser/);
   assert.match(developerMembersRoute, /canManageSecondLookCatalog/);
@@ -44,7 +53,7 @@ async function main() {
 
   const styles = await readFile("app/globals.css", "utf8");
   assert.match(styles, /--becquerel-clinical-text: 14px/);
-  assert.match(styles, /--becquerel-supporting-text: 12\.5px/);
+  assert.match(styles, /--becquerel-supporting-text: 14px/);
   assert.match(styles, /\.profile-sidebar \{[^}]*grid-auto-rows: 40px;[^}]*gap: 4px;/s);
 
   const app = await readFile("components/BecquerelApp.tsx", "utf8");
