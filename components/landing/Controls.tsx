@@ -43,6 +43,7 @@ export function MobileMenu() {
     </button>
     <nav id="menu" hidden={!open} aria-label="Mobile" onClick={() => setOpen(false)}>
       <NavLinks />
+      <a className={s.menuLogin} href="/login">Log in</a>
     </nav>
   </div>;
 }

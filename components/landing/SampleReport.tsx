@@ -11,40 +11,28 @@ import { LineWaves } from "./LineWaves";
 import { CaseLearning } from "./CaseLearning";
 import d from "./review.module.css";
 import s from "./landing.module.css";
-import { AccessButton } from "./Controls";
 
 type DialogView = "draft" | "report" | "resolve" | "applied" | 0 | 1;
 type DemoProps = {
   item: Example;
   outcome: Outcome | null;
   onOutcome: (value: Outcome | null) => void;
-  walkthrough: number;
   onReset: () => void;
   onSelect: (index: number) => void;
 };
 
-function Review({ item, outcome, onOutcome, walkthrough, onReset, onSelect }: DemoProps) {
+function Review({ item, outcome, onOutcome, onReset, onSelect }: DemoProps) {
   const [full, setFull] = useState(true);
   const [pending, setPending] = useState<Outcome | null>(null);
   const [applied, setApplied] = useState(false);
   const [view, setView] = useState<DialogView | null>(null);
   const [original, setOriginal] = useState(false);
   const [active, setActive] = useState<number | null>(null);
-  const lastWalkthrough = useRef(walkthrough);
   const modal = useRef<HTMLDialogElement>(null);
   const highlight = useRef<HTMLElement>(null);
   const { check } = item;
   const links = caseLinks(item, outcome);
   const order = impressionOrder(outcome);
-
-  useEffect(() => {
-    if (walkthrough === lastWalkthrough.current) return;
-    lastWalkthrough.current = walkthrough;
-    setFull(true);
-    setApplied(false);
-    setOriginal(false);
-    setView("draft");
-  }, [walkthrough]);
 
   useEffect(() => {
     if (view === null) return;
@@ -90,7 +78,7 @@ function Review({ item, outcome, onOutcome, walkthrough, onReset, onSelect }: De
     modal.current?.close();
     const review = document.getElementById("sample");
     review?.focus({ preventScroll:true });
-    review?.scrollIntoView({ block:"start", behavior:"instant" });
+    review?.scrollIntoView({ block:"nearest", behavior:"instant" });
   }
   const text = reportText(item, original ? null : outcome, !original && applied);
   const selection = typeof view === "number" ? links[view].source
@@ -125,7 +113,7 @@ function Review({ item, outcome, onOutcome, walkthrough, onReset, onSelect }: De
           <p>{outcome ? outcome.summary : check.description}</p>
         </div>
         <aside>
-          <button className={d.secondary} aria-haspopup="dialog" onClick={() => open("resolve")}>
+          <button className={outcome ? d.secondary : d.apply} aria-haspopup="dialog" onClick={() => open("resolve")}>
             {outcome ? "Change finding" : check.action}<ArrowRight/>
           </button>
           {outcome && <button className={d.expand} onClick={() => revise(null)}><Undo2 size={14}/> Undo edit</button>}
@@ -140,7 +128,7 @@ function Review({ item, outcome, onOutcome, walkthrough, onReset, onSelect }: De
     <div className={d.grid} data-focus={active}>
       <header className={d.leftTitle}>
         <h3><FileText/>Findings</h3>
-        <button onClick={() => open("report")} className={d.expand}>Full report <Maximize2 size={13}/></button>
+        <button aria-haspopup="dialog" onClick={() => open(full && !outcome && !applied ? "draft" : "report")} className={d.expand}>Full report <Maximize2 size={13}/></button>
       </header>
       <div className={d.sources}>{pair(0,true)}{pair(1,true)}</div>
       <div className={d.paths} data-straight={outcome?.first} aria-hidden="true">
@@ -152,7 +140,7 @@ function Review({ item, outcome, onOutcome, walkthrough, onReset, onSelect }: De
       </div>
       <header className={d.rightTitle}>
         <h3><ClipboardList/>Impression</h3>
-        <button className={applied ? d.secondary : d.apply} onClick={() => {
+        <button className={applied || (full && !outcome) ? d.secondary : d.apply} onClick={() => {
           if (applied) setApplied(false);
           else { setApplied(true); open("applied"); }
         }}>
@@ -211,7 +199,6 @@ function Review({ item, outcome, onOutcome, walkthrough, onReset, onSelect }: De
 }
 
 export function SampleReport() {
-  const [walkthrough, start] = useState(0);
   const [index, choose] = useState(0);
   const [revision, restart] = useState(0);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
@@ -222,26 +209,26 @@ export function SampleReport() {
     if (i === index) restart(n => n + 1);
   }
   return <>
-    <section className={s.hero} aria-labelledby="intro">
-      <h1 id="intro">The AI workspace for radiologists</h1>
-      <p>Becquerel drafts your impression and flags associated findings worth a second look. Ask Becqi about the case and save relevant papers as you read.</p>
-      <div className={s.actions}>
-        <AccessButton />
-        <button className={s.secondary} onClick={() => { setOutcome(null); start(n => n+1); }}>Try the demo <ArrowRight size={16}/></button>
-      </div>
-    </section>
-    <section id="sample" tabIndex={-1} className={d.sample} aria-label="Interactive demo">
+    <div className={s.stage}>
       <LineWaves />
-      <h2 className={d.sr}>Interactive demo</h2>
-      <Review item={item} walkthrough={walkthrough} key={index + "/" + revision}
-        outcome={outcome} onOutcome={setOutcome}
-        onSelect={selectCase} onReset={() => selectCase(index)} />
-      <div className={d.below}>
-        <span>Interactive demo · Fictional cases with prepared responses</span>
-        <a href="#becqi"><MessageCircle/> Ask Becqi <ArrowDown/></a>
-        <a href="#learn"><BookOpen/> Learn <ArrowDown/></a>
+      <div className={s.split}>
+        <section className={s.hero} aria-labelledby="intro">
+          <h1 id="intro">The AI workspace <span>for radiologists</span></h1>
+          <p>Becquerel drafts your impression and flags associated findings worth a second look. Ask Becqi about the case and save relevant papers as you read.</p>
+        </section>
+        <section id="sample" tabIndex={-1} className={d.sample} aria-label="Interactive demo">
+          <h2 className={d.sr}>Interactive demo</h2>
+          <Review item={item} key={index + "/" + revision}
+            outcome={outcome} onOutcome={setOutcome}
+            onSelect={selectCase} onReset={() => selectCase(index)} />
+          <div className={d.below}>
+            <span>Interactive demo · Fictional cases with prepared responses</span>
+            <a href="#becqi"><MessageCircle/> Ask Becqi <ArrowDown/></a>
+            <a href="#learn"><BookOpen/> Learn <ArrowDown/></a>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
     <CaseLearning item={item} answer={outcome?.answer} />
     <section id="second-look" className={s.revisit} aria-labelledby="check-title">
       <div className={s.wrap}>
