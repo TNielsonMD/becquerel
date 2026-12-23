@@ -18,8 +18,8 @@ async function main() {
   assert.match(home, /error.status === 403\) redirect\("\/access-denied"\)/);
 
   const betaRequest = await readFile("app/api/beta-access/route.ts", "utf8");
-  assert.match(betaRequest, /rpc\("request_beta_access"/);
-  assert.doesNotMatch(betaRequest, /allowed_users|signInWithOAuth|report_text/);
+  assert.match(betaRequest, /status: 403/);
+  assert.doesNotMatch(betaRequest, /request_beta_access|createAdminClient|allowed_users|signInWithOAuth|report_text/);
 
   const developerMembersRoute = await readFile("app/api/developer/members/route.ts", "utf8");
   assert.match(developerMembersRoute, /requireAuthorizedUser/);

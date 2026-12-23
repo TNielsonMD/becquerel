@@ -1,14 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type RefObject } from "react";
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Check, CheckCheck, ChevronDown, ClipboardList,
+  ArrowDown, ArrowRight, BookOpen, Check, CheckCheck, ChevronDown, ClipboardList,
   FileText, Maximize2, MessageCircle, RotateCcw, ScanLine, ScanSearch, Undo2, X,
 } from "lucide-react";
 import { examples } from "./cases";
 import { caseLinks, impressionOrder, reportText, type Example, type Outcome } from "./case-model";
 import { LineWaves } from "./LineWaves";
 import { CaseLearning } from "./CaseLearning";
+import { SecondLook } from "./SecondLook";
 import d from "./review.module.css";
 import s from "./landing.module.css";
 
@@ -19,9 +20,78 @@ type DemoProps = {
   onOutcome: (value: Outcome | null) => void;
   onReset: () => void;
   onSelect: (index: number) => void;
+  pickerRef: RefObject<HTMLButtonElement | null>;
 };
 
-function Review({ item, outcome, onOutcome, onReset, onSelect }: DemoProps) {
+function CasePicker({ item, onSelect, pickerRef }: Pick<DemoProps, "item" | "onSelect" | "pickerRef">) {
+  const id = useId();
+  const root = useRef<HTMLDivElement>(null);
+  const selected = examples.indexOf(item);
+  const [cursor, setCursor] = useState<number | null>(null);
+  const open = cursor !== null;
+
+  useEffect(() => {
+    if (!open) return;
+    function dismiss(event: Event) {
+      if (!root.current?.contains(event.target as Node)) setCursor(null);
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
+  }, [open]);
+
+  function choose(index: number) {
+    setCursor(null);
+    if (index !== selected) onSelect(index);
+    // Switching cases remounts Review. Return focus to the new trigger.
+    requestAnimationFrame(() => pickerRef.current?.focus({ preventScroll: true }));
+  }
+
+  function navigate(event: KeyboardEvent<HTMLButtonElement>) {
+    const last = examples.length - 1;
+    switch (event.key) {
+      case "ArrowDown": setCursor(open ? Math.min(cursor + 1, last) : selected); break;
+      case "ArrowUp": setCursor(open ? Math.max(cursor - 1, 0) : selected); break;
+      case "Home": setCursor(0); break;
+      case "End": setCursor(last); break;
+      case "Escape": setCursor(null); break;
+      case "Tab": setCursor(null); return;
+      case "Enter":
+      case " ":
+        if (!open) return;
+        choose(cursor);
+        break;
+      default: {
+        if (event.ctrlKey || event.metaKey || event.altKey || event.key.length !== 1) return;
+        const index = examples.findIndex(entry => entry.exam[0].toLowerCase() === event.key.toLowerCase());
+        if (index === -1) return;
+        setCursor(index);
+      }
+    }
+    event.preventDefault();
+  }
+
+  return <div ref={root} className={d.select}>
+    <button type="button" role="combobox" aria-label="Choose a sample report" ref={pickerRef}
+      aria-expanded={open} aria-controls={id} aria-haspopup="listbox"
+      aria-activedescendant={open ? id + "-" + cursor : undefined}
+      onClick={() => setCursor(open ? null : selected)} onKeyDown={navigate}>
+      {item.exam}<ChevronDown size={14} aria-hidden="true"/>
+    </button>
+    <ul id={id} role="listbox" aria-label="Sample reports" className={d.options} hidden={!open}>
+      {examples.map((entry, i) => <li key={entry.exam} role="option" id={id + "-" + i}
+        aria-selected={i === selected} data-active={i === cursor}
+        onPointerMove={() => setCursor(i)} onMouseDown={event => event.preventDefault()} onClick={() => choose(i)}>
+        {entry.exam}{i === selected && <Check size={15} aria-hidden="true"/>}
+      </li>)}
+    </ul>
+  </div>;
+}
+
+function Review({ item, outcome, onOutcome, onReset, onSelect, pickerRef }: DemoProps) {
   const [full, setFull] = useState(true);
   const [pending, setPending] = useState<Outcome | null>(null);
   const [applied, setApplied] = useState(false);
@@ -78,7 +148,7 @@ function Review({ item, outcome, onOutcome, onReset, onSelect }: DemoProps) {
     modal.current?.close();
     const review = document.getElementById("sample");
     review?.focus({ preventScroll:true });
-    review?.scrollIntoView({ block:"nearest", behavior:"instant" });
+    review?.scrollIntoView({ block:"nearest" });
   }
   const text = reportText(item, original ? null : outcome, !original && applied);
   const selection = typeof view === "number" ? links[view].source
@@ -91,11 +161,7 @@ function Review({ item, outcome, onOutcome, onReset, onSelect }: DemoProps) {
     <div className={d.bar}>
       <div className={d.caseName}>
         <ScanLine size={18} aria-hidden="true"/>
-        <div className={d.select}>
-          <select aria-label="Choose a sample report" value={examples.indexOf(item)} onChange={e => onSelect(Number(e.target.value))}>
-            {examples.map((entry,i) => <option value={i} key={entry.exam}>{entry.exam}</option>)}
-          </select><ChevronDown size={14} />
-        </div>
+        <CasePicker item={item} onSelect={onSelect} pickerRef={pickerRef}/>
         <span>Case {examples.indexOf(item) + 1} of {examples.length}</span>
       </div>
       <div className={d.modes} role="group" aria-label="Review mode">
@@ -199,6 +265,7 @@ function Review({ item, outcome, onOutcome, onReset, onSelect }: DemoProps) {
 }
 
 export function SampleReport() {
+  const pickerRef = useRef<HTMLButtonElement>(null);
   const [index, choose] = useState(0);
   const [revision, restart] = useState(0);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
@@ -213,16 +280,15 @@ export function SampleReport() {
       <LineWaves />
       <div className={s.split}>
         <section className={s.hero} aria-labelledby="intro">
-          <h1 id="intro">The AI workspace <span>for radiologists</span></h1>
-          <p>Becquerel drafts your impression and flags associated findings worth a second look. Ask Becqi about the case and save relevant papers as you read.</p>
+          <h1 id="intro">The AI workspace <span>for radiologists,</span> <span>designed by radiologists.</span></h1>
+          <p>Becquerel drafts your impression and flags associated findings worth a second look.</p>
         </section>
         <section id="sample" tabIndex={-1} className={d.sample} aria-label="Interactive demo">
           <h2 className={d.sr}>Interactive demo</h2>
-          <Review item={item} key={index + "/" + revision}
+          <Review item={item} key={index + "/" + revision} pickerRef={pickerRef}
             outcome={outcome} onOutcome={setOutcome}
             onSelect={selectCase} onReset={() => selectCase(index)} />
           <div className={d.below}>
-            <span>Interactive demo · Fictional cases with prepared responses</span>
             <a href="#becqi"><MessageCircle/> Ask Becqi <ArrowDown/></a>
             <a href="#learn"><BookOpen/> Learn <ArrowDown/></a>
           </div>
@@ -230,25 +296,6 @@ export function SampleReport() {
       </div>
     </div>
     <CaseLearning item={item} answer={outcome?.answer} />
-    <section id="second-look" className={s.revisit} aria-labelledby="check-title">
-      <div className={s.wrap}>
-        <div className={s.context}>
-          <div>
-            <span><ScanSearch size={18} aria-hidden="true"/> Second Look</span>
-            <h2 id="check-title">What else should I check?</h2>
-          </div>
-          <p>Choose a case to see what Becquerel flags in the report, where to look on the images and how your interpretation changes the impression.</p>
-        </div>
-        <ul>
-          {examples.map((entry, i) => <li key={entry.exam}>
-            <a href="#sample" onClick={() => selectCase(i)}>
-              <strong>{entry.indication}</strong>
-              <span>{entry.check.title}</span>
-              <span className={s.jump}>{entry.exam} <ArrowUpRight size={17} aria-hidden="true"/></span>
-            </a>
-          </li>)}
-        </ul>
-      </div>
-    </section>
+    <SecondLook onSelect={selectCase} />
   </>;
 }

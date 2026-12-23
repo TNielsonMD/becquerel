@@ -35,7 +35,7 @@ Peritoneum and lymph nodes: No ascites or enlarged abdominal lymph nodes.`,
     action: "Review portal vein",
     why: "Vascular invasion changes staging. Check for motion on source images and trace the branch to the main portal vein.",
     outcomes: [
-      { label: "Enhancing tissue", phrase: "LR-TIV",
+      { label: "Enhancement", phrase: "LR-TIV",
         source: "Unequivocally enhancing soft tissue extends from the mass into the right anterior portal vein.",
         impression: "Tumor in vein (LR-TIV) contiguous with the segment VIII HCC, confined to the right anterior portal vein.",
         summary: "Enhancing tissue connects the HCC to the right anterior portal vein. The impression now describes macrovascular invasion and its extent.",
@@ -96,15 +96,15 @@ Peritoneum: Trace free fluid. No free air.`,
   check: {
     title: "Pseudoaneurysm or a vessel seen end-on?",
     description: "With falling hemoglobin, trace the splenic artery on thin arterial reformats. Does the 8 mm focus have a neck or continue as a looping vessel?",
-    action: "Trace artery",
+    action: "Review splenic artery",
     why: "A pseudoaneurysm can bleed into a necrotic collection. Compare phases for a contained sac that follows arterial enhancement or contrast spreading beyond its margins.",
     outcomes: [
-      { label: "Discrete neck", phrase: "pseudoaneurysm", first: true,
+      { label: "Pseudoaneurysm", phrase: "pseudoaneurysm", first: true,
         source: "An 8 mm saccular outpouching arising from the splenic artery via a narrow neck follows the arterial blood pool. No active extravasation.",
         impression: "8 mm splenic artery pseudoaneurysm at the collection margin. No active contrast extravasation.",
         summary: "The neck connects the sac to the splenic artery. The pseudoaneurysm now leads the impression, even without active extravasation.",
         answer: "Yes. The reformats show a sac communicating with the splenic artery through a neck. Its enhancement follows the arterial blood pool. The vascular complication now leads the impression even without visible extravasation." },
-      { label: "Vessel loop", phrase: "tortuous splenic artery",
+      { label: "Tortuous vessel", phrase: "tortuous splenic artery",
         source: "The round focus is continuous with a loop of the tortuous splenic artery on orthogonal reformats. No focal outpouching or extravasation.",
         impression: "Arterial focus corresponds to a tortuous splenic artery. No pseudoaneurysm or active extravasation.",
         summary: "The vessel loop accounts for the round focus. The updated impression removes the suspected pseudoaneurysm.",
@@ -125,7 +125,7 @@ Peritoneum: Trace free fluid. No free air.`,
   ],
 };
 
-const condyle = "Extensive marrow edema-like signal involves the weight-bearing medial femoral condyle. The articular contour is preserved.";
+const condyle = "Focal marrow edema-like signal involves the weight-bearing medial femoral condyle. The articular contour is preserved.";
 const root = "Complete radial tear of the medial meniscus 5 mm from its posterior root attachment with 4 mm of medial extrusion.";
 
 const knee: Example = {
@@ -152,24 +152,24 @@ Extensor mechanism: Intact.
 Joint: Small effusion. No displaced intra-articular body.`,
   links: [
     { label: "Medial femoral condyle", source: condyle, phrase: "marrow edema",
-      impression: "Extensive medial femoral condyle marrow edema without articular surface collapse." },
+      impression: "Focal medial femoral condyle marrow edema without articular surface collapse." },
     { label: "Medial meniscus", source: root, phrase: "root-equivalent tear",
       impression: "Posterior root-equivalent tear of the medial meniscus with 4 mm of extrusion." },
   ],
   check: {
     title: "Is there a subchondral insufficiency fracture?",
     description: "The root tear and extrusion increase medial compartment load. On coronal T1 and sagittal fluid-sensitive images, look for a low-signal line parallel to the subchondral plate.",
-    action: "Review condyle",
-    why: "Extensive edema can obscure a subtle fracture. Follow the subchondral plate in both planes and assess for flattening, a fluid cleft or collapse.",
+    action: "Review medial condyle",
+    why: "Marrow edema can obscure a subtle fracture. Follow the subchondral plate in both planes and assess for flattening, a fluid cleft or collapse.",
     outcomes: [
       { label: "Fracture line", first: true, phrase: "insufficiency fracture",
-        source: "A subchondral low-signal line parallels the articular surface of the weight-bearing medial femoral condyle with extensive surrounding edema. No collapse.",
+        source: "A subchondral low-signal line parallels the articular surface of the weight-bearing medial femoral condyle with surrounding edema. No collapse.",
         impression: "Subchondral insufficiency fracture of the medial femoral condyle without collapse.",
         summary: "The subchondral line within the edema supports an insufficiency fracture. The fracture now leads the impression, with the preserved contour documented.",
         answer: "Yes. A low-signal line just beneath and parallel to the articular surface, surrounded by edema, supports an insufficiency fracture in this atraumatic setting. The preserved contour is worth stating explicitly." },
-      { label: "Edema alone", phrase: "marrow edema",
-        source: "Extensive marrow edema-like signal in the medial femoral condyle without a discrete subchondral fracture line, flattening or collapse.",
-        impression: "Medial femoral condyle marrow edema without a visible fracture line or collapse.",
+      { label: "Focal edema without fracture", phrase: "marrow edema",
+        source: "Focal marrow edema-like signal in the medial femoral condyle without a discrete subchondral fracture line, flattening or collapse.",
+        impression: "Focal medial femoral condyle marrow edema without a visible fracture line or collapse.",
         summary: "Edema alone is nonspecific. The draft reports the absence of a visible fracture line and keeps the meniscal root tear first.",
         answer: "The edema is nonspecific. A fracture line can be subtle early on. The revised draft describes the edema and preserved contour without assigning a definite fracture diagnosis." },
     ],

@@ -5,6 +5,15 @@ import { examples } from '../../components/landing/cases';
 import { caseLinks, reportText, type Reading } from '../../components/landing/case-model';
 import { hasAdvisoryLanguage } from '../../lib/ui/report-application';
 
+test('each sample review names its target and offers the case-specific findings', () => {
+  const labels = examples.map(({ exam, check }) => [exam, check.action, check.outcomes.map(o => o.label)]);
+  assert.deepEqual(labels, [
+    ['Liver MRI', 'Review portal vein', ['Enhancement', 'No enhancement', 'Equivocal']],
+    ['Pancreas CT', 'Review splenic artery', ['Pseudoaneurysm', 'Tortuous vessel']],
+    ['Knee MRI', 'Review medial condyle', ['Fracture line', 'Focal edema without fracture']],
+  ]);
+});
+
 test('the liver MRI reserves LR-TIV for the enhancing tissue branch', () => {
   const [liver, pancreas, knee] = examples;
   assert.match(pancreas.report, /pancrea/i);
@@ -27,6 +36,15 @@ test('the liver MRI reserves LR-TIV for the enhancing tissue branch', () => {
 });
 
 for (const item of examples) {
+  test(item.exam + ' gives Becqi three distinct prompts, two answers and suggested reading', () => {
+    const prompts = item.prompts.map(prompt => prompt.trim().toLowerCase());
+    assert.equal(prompts.length, 3);
+    assert.equal(new Set(prompts.filter(Boolean)).size, 3);
+    assert.equal(item.answers.length, 2);
+    assert.ok(item.answers.every(answer => answer.trim()));
+    assert.ok(item.articles.length > 0);
+  });
+
   test(item.exam + ' links every impression to the selected findings', () => {
     assert.doesNotMatch(item.report, /^\s*impression\s*:/im);
     const { outcomes } = item.check;
@@ -70,7 +88,6 @@ test('each suggested reading matches its DOI in the bundled RadioGraphics catalo
   const { articles }: { articles: Entry[] } = JSON.parse(readFileSync(file, 'utf8'));
   const catalog = new Map(articles.map(article => [article.doi.toLowerCase(), article]));
   for (const item of examples) {
-    assert.ok(item.articles.length > 0, item.exam);
     for (const { doi, title, year } of item.articles) {
       const entry = catalog.get(doi.toLowerCase());
       assert.ok(entry, doi);

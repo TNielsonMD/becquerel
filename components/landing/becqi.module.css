@@ -1,0 +1,77 @@
+.chat {
+  --pad:24px;
+  display:grid; grid-template-rows:auto minmax(0,1fr) auto; min-width:0; height:455px;
+  border:1px solid #304059; border-radius:17px; background:radial-gradient(ellipse at 8% 0%,#193c6b55,transparent 61%),#0b1421;
+  box-shadow:inset 0 1px #a3cbff0a,0 18px 56px -20px #0007;
+}
+.head,.head button,.welcome div,.prompts button,.jump { display:flex; align-items:center; }
+.head { padding:0 var(--pad); gap:12px; height:68px; border-bottom:1px solid #29374b; }
+.head strong { font-size:17px; font-weight:550; letter-spacing:-.025em; }
+.head img { margin-left:-4px; transition:transform .38s cubic-bezier(.22,1,.36,1),filter .4s; }
+.head[data-writing=true] img {
+  transform:scale(1.29); filter:drop-shadow(0 0 6px #589cff) drop-shadow(0 0 13px #327effb3);
+}
+.writing { font-size:12px; color:#a6ccff; animation:breathe 1.3s ease-in-out infinite alternate; }
+.exam { margin-left:auto; color:#aebed6; font-size:13px; white-space:nowrap; }
+.head button { height:34px; width:34px; justify-content:center; color:#a9bdda; margin-right:-8px; border-radius:7px; }
+.head button:hover { color:white; background:#23334b; }
+.viewport { position:relative; min-height:0; }
+.transcript {
+  height:100%; overflow-y:auto; overflow-anchor:none; scrollbar-width:thin; scrollbar-color:#435771 transparent;
+}
+.transcript:focus-visible { outline:1px solid var(--blue); outline-offset:-2px; }
+.turns { padding:22px var(--pad); }
+.welcome { padding:8px 0; }
+.welcome div { font-size:13px; font-weight:490; color:#a4c9ff; gap:8px; margin-bottom:13px; }
+.welcome p { font-size:18px; line-height:1.5; letter-spacing:-.024em; max-width:37ch; text-wrap:pretty; }
+.turn+.turn { margin-top:24px; }
+.message {
+  background:#183965; color:#eaf3ff; width:fit-content; max-width:88%; margin-left:auto;
+  padding:10px 15px; border-radius:16px 16px 4px 16px; font-size:14px; line-height:1.5; animation:arrive .25s ease-out;
+}
+.answer { padding-top:16px; line-height:1.6; font-size:15px; letter-spacing:-.01em; color:#dbe7f6; }
+.answer[data-typing=true]::after {
+  content:""; display:inline-block; width:7px; height:7px; border-radius:50%; margin:0 3px 2px;
+  background:#84bfff; box-shadow:0 0 10px #2886ff; animation:breathe .5s ease-in-out infinite alternate;
+}
+.articles { margin-bottom:-10px; animation:arrive .32s ease-out; }
+.chat .jump {
+  position:absolute; bottom:8px; left:calc(50% - 17px); width:34px; height:34px;
+  border-radius:50%; justify-content:center; background:#1b314e; border:1px solid #415c80; box-shadow:0 4px 14px #0006;
+}
+.prompts { display:grid; gap:8px; margin:0 var(--pad); padding:17px 0 22px; border-top:1px solid var(--line); }
+.prompts button {
+  width:100%; min-width:0; text-align:left; padding:11px 14px; gap:11px; border-radius:11px;
+  background:#122138; border:1px solid #2a3e5c; color:#d9e7fc; font-size:14px; letter-spacing:-.012em; line-height:1.48;
+}
+.prompts button:has(svg:only-child) { justify-content:center; }
+.prompts button:hover,.prompts button:focus-visible { color:white; background:#1a3458; border-color:#4b79b7; }
+.prompts svg { color:#94bfff; }
+.prompts svg:last-child:not(:first-child) { margin-left:auto; color:#91a7c4; }
+.prompts button:hover svg:last-child:not(:first-child) { color:#cfebff; transform:translate(2px,-2px); }
+.sr { position:absolute; height:1px; width:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+@keyframes arrive { from { opacity:.15; transform:translateY(7px); } }
+@keyframes breathe { to { opacity:.55; } }
+@media(max-width:1040px) {
+  .chat { --pad:18px; }
+  .prompts button { padding-inline:11px; gap:8px; }
+}
+@media(max-width:520px) {
+  .chat { --pad:15px; height:490px; }
+  .head { height:59px; gap:9px; }
+  .head img { width:28px; height:28px; }
+  .head strong,.welcome p { font-size:16px; }
+  .exam,.writing { font-size:12px; }
+  .turns { padding-block:17px; }
+  .welcome { padding:0; }
+  .answer { font-size:14px; }
+  .prompts { padding:14px 0 16px; }
+  .prompts button { font-size:13.5px; }
+}
+@media(max-width:370px) {
+  .chat { --pad:12px; }
+  .head { gap:6px; }
+  .writing { display:none; }
+  .prompts button { font-size:13px; }
+  .prompts svg:last-child:not(:first-child) { display:none; }
+}

@@ -4,6 +4,9 @@ import { useState } from "react";
 import { ArrowDown, ArrowUpRight, BookOpen, Bookmark, BookmarkCheck, ChevronRight, Lightbulb, MessagesSquare, Search } from "lucide-react";
 import { examples } from "./cases";
 import type { Example, Reading } from "./case-model";
+import { BecqiChat } from "./BecqiChat";
+import { CountUp } from "./CountUp";
+import { Reveal } from "./Reveal";
 import c from "./learn.module.css";
 
 const catalog = examples.flatMap(item => item.articles.map(entry => ({...entry, topic: item.topic})));
@@ -30,30 +33,15 @@ function Article({ entry, shelf }: { entry: Reading; shelf: Collection }) {
 }
 
 function Conversation({ item, shelf, answer }: { item: Example; shelf: Collection; answer?: string }) {
-  const [prompt, setPrompt] = useState(0);
   return <section className={c.section} id="becqi" aria-labelledby="ask-title">
-    <div className={c.copy}>
+    <Reveal className={c.copy}>
       <p className={c.label}><MessagesSquare/> Ask Becqi</p>
       <h2 id="ask-title">Ask about the case in front of you.</h2>
       <p>Becqi already has your findings, impression, and review in context. Ask about a finding, try different wording, or look up a paper.</p>
-      <div className={c.prompts} role="group" aria-label="Example questions">
-        {item.prompts.map((p,i) =>
-          <button aria-pressed={i === prompt} key={p} onClick={() => setPrompt(i)}>{p}<ChevronRight/></button>
-        )}
-      </div>
-    </div>
-    <div className={c.chat}>
-      <div className={c.threadHead}><span className={c.gem} aria-hidden="true"/>Becqi <span>{item.exam} · Sample chat</span></div>
-      <div className={c.thread} aria-live="polite">
-        <div className={c.conversation} key={prompt}>
-          <p className={c.message}>{item.prompts[prompt]}</p>
-          {prompt === 2 ? <div className={c.results}>
-            {item.articles.map(entry => <Article key={entry.doi} entry={entry} shelf={shelf}/>)}
-          </div> : <p className={c.answer}>{prompt === 0 && answer ? answer : item.answers[prompt]}</p>}
-        </div>
-      </div>
       <a href="#learn" className={c.next}>Explore {item.topic} in Learn <ArrowDown size={15}/></a>
-    </div>
+    </Reveal>
+    <BecqiChat key={item.exam + (answer ?? "")} item={item} answer={answer}
+      articles={item.articles.map(entry => <Article key={entry.doi} entry={entry} shelf={shelf}/>)}/>
   </section>;
 }
 
@@ -77,14 +65,17 @@ function Study({ item, shelf }: { item: Example; shelf: Collection }) {
     [a.title, a.topic, "RadioGraphics", String(a.year)].some(v => v.toLowerCase().includes(q)));
   const topics = examples.filter(a => shelf.saved.includes(a.topic) && a.topic.toLowerCase().includes(q));
   return <section className={c.section} id="learn" aria-labelledby="learn-title">
-    <div className={c.copy}>
+    <Reveal className={c.copy}>
       <p className={c.label}><BookOpen/> Learn &amp; Library</p>
       <h2 id="learn-title">Keep the lesson from each case.</h2>
       <p>Full Review connects findings to board pearls, common associations, and suggested reading. Save a topic or paper to your Library and find it again after your shift.</p>
-      <div className={c.stat}><strong>1,102</strong><span>RadioGraphics articles indexed<br/>across 15 subject areas</span></div>
+      <div className={c.stat}>
+        <CountUp to={1102} duration={1.5 / 0.85}/>
+        <span>RadioGraphics articles indexed<br/>across 15 subject areas</span>
+      </div>
       <p className={c.note}>The demo includes a selection of papers. Saved items stay here until you reload.</p>
-    </div>
-    <div className={c.learning}>
+    </Reveal>
+    <Reveal className={c.learning} delay={70}>
       <div className={c.switch} role="group" aria-label="Learning workspace">
         <button aria-pressed={!library} onClick={() => setLibrary(false)}><BookOpen/> Learn</button>
         <button aria-pressed={library} onClick={() => { setSearch(""); setLibrary(true); }}><Bookmark/> Library <span aria-live="polite">{shelf.saved.length}</span></button>
@@ -103,12 +94,12 @@ function Study({ item, shelf }: { item: Example; shelf: Collection }) {
             {shelf.saved.length ? "Clear search" : "Browse the case in Learn"} <ChevronRight size={15}/>
           </button>
         </div>}
-      </div> : <div key="learn" className={c.shelf}>
+      </div> : <div key={item.exam} className={c.shelf}>
         <Topic item={item} shelf={shelf}/>
         <h4>Suggested reading</h4>
         {item.articles.map(entry => <Article key={entry.doi} entry={entry} shelf={shelf}/>)}
       </div>}
-    </div>
+    </Reveal>
   </section>;
 }
 
@@ -118,7 +109,7 @@ export function CaseLearning({ item, answer }: { item: Example; answer?: string 
     update(current => current.includes(id) ? current.filter(x => x !== id) : [...current, id]);
   }};
   return <div className={c.story}>
-    <Conversation key={item.exam + (answer ?? "")} answer={answer} item={item} shelf={shelf}/>
-    <Study key={"study-" + item.exam} item={item} shelf={shelf}/>
+    <Conversation answer={answer} item={item} shelf={shelf}/>
+    <Study item={item} shelf={shelf}/>
   </div>;
 }
